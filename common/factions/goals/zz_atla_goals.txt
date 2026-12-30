@@ -1,0 +1,135 @@
+# Ongoing faction goals. They never complete on purpose: with two goals in every
+# category the AI always has something left to pick (an empty list crashes the game).
+atla_goal_short_unity = {
+	name = atla_goal_short_unity_name
+	description = atla_goal_short_unity_desc
+	category = short_term
+	group = FOCUS_FILTER_POLITICAL_CHARACTER
+	visible = { always = yes }
+	available = { always = yes }
+	completed = {
+		custom_trigger_tooltip = {
+			tooltip = atla_goal_ongoing_tt
+			always = no
+		}
+	}
+	ai_will_do = { base = 1 }
+}
+atla_goal_short_supplies = {
+	name = atla_goal_short_supplies_name
+	description = atla_goal_short_supplies_desc
+	category = short_term
+	group = FOCUS_FILTER_INDUSTRY
+	visible = { always = yes }
+	available = { always = yes }
+	completed = {
+		custom_trigger_tooltip = {
+			tooltip = atla_goal_ongoing_tt
+			always = no
+		}
+	}
+	ai_will_do = { base = 1 }
+}
+atla_goal_medium_industry = {
+	name = atla_goal_medium_industry_name
+	description = atla_goal_medium_industry_desc
+	category = medium_term
+	group = FOCUS_FILTER_INDUSTRY
+	visible = { always = yes }
+	available = { always = yes }
+	completed = {
+		custom_trigger_tooltip = {
+			tooltip = atla_goal_ongoing_tt
+			always = no
+		}
+	}
+	ai_will_do = { base = 1 }
+}
+atla_goal_medium_defence = {
+	name = atla_goal_medium_defence_name
+	description = atla_goal_medium_defence_desc
+	category = medium_term
+	group = FOCUS_FILTER_POLITICAL_CHARACTER
+	visible = { always = yes }
+	available = { always = yes }
+	completed = {
+		custom_trigger_tooltip = {
+			tooltip = atla_goal_ongoing_tt
+			always = no
+		}
+	}
+	ai_will_do = { base = 1 }
+}
+atla_goal_long_order = {
+	name = atla_goal_long_order_name
+	description = atla_goal_long_order_desc
+	category = long_term
+	group = FOCUS_FILTER_POLITICAL_CHARACTER
+	visible = { always = yes }
+	available = { always = yes }
+	completed = {
+		custom_trigger_tooltip = {
+			tooltip = atla_goal_ongoing_tt
+			always = no
+		}
+	}
+	ai_will_do = { base = 1 }
+}
+atla_goal_long_legacy = {
+	name = atla_goal_long_legacy_name
+	description = atla_goal_long_legacy_desc
+	category = long_term
+	group = FOCUS_FILTER_INDUSTRY
+	visible = { always = yes }
+	available = { always = yes }
+	completed = {
+		custom_trigger_tooltip = {
+			tooltip = atla_goal_ongoing_tt
+			always = no
+		}
+	}
+	ai_will_do = { base = 1 }
+}
+
+# The game looks for these two goals BY NAME when the mouse is over the locked research or army tab
+# of the faction screen. Without them it crashes. Do not rename or delete them, and keep them visible.
+faction_goal_unlock_research = {
+	name = atla_goal_unlock_research_name
+	description = atla_goal_unlock_research_desc
+	category = short_term
+	group = FOCUS_FILTER_INDUSTRY
+	visible = { always = yes }
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = atla_goal_closed_tt
+			always = no
+		}
+	}
+	completed = {
+		custom_trigger_tooltip = {
+			tooltip = atla_goal_closed_tt
+			always = no
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+faction_goal_unlock_military = {
+	name = atla_goal_unlock_military_name
+	description = atla_goal_unlock_military_desc
+	category = short_term
+	group = FOCUS_FILTER_POLITICAL_CHARACTER
+	visible = { always = yes }
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = atla_goal_closed_tt
+			always = no
+		}
+	}
+	completed = {
+		custom_trigger_tooltip = {
+			tooltip = atla_goal_closed_tt
+			always = no
+		}
+	}
+	ai_will_do = { base = 0 }
+}

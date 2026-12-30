@@ -1,0 +1,58 @@
+# The total civil war of the Fire Nation: the crown, its rival (tag TEJ) and the four clans, all against all
+atla_c3_category = {
+
+	atla_c3_supply = {
+		icon = coastline
+		priority = 80
+		allowed = {
+			tag = FIR
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_to_variable = { var = atla_will_soc value = -9 tooltip = atla_will_soc_tt }
+			clamp_variable = { var = atla_will_soc min = 0 max = 100 }
+			country_event = { id = atla_twar.10 days = 3 }
+		}
+		ai_will_do = { factor = 14 }
+	}
+
+	atla_c3_names = {
+		icon = rewriting
+		priority = 79
+		allowed = {
+			tag = FIR
+		}
+		cost = 30
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = { var = atla_will_soc value = -8 tooltip = atla_will_soc_tt }
+			clamp_variable = { var = atla_will_soc min = 0 max = 100 }
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_c3_truce = {
+		icon = generic_civil_support
+		priority = 78
+		allowed = {
+			tag = FIR
+		}
+		cost = 40
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = { var = atla_will_soc value = -5 tooltip = atla_will_soc_tt }
+			clamp_variable = { var = atla_will_soc min = 0 max = 100 }
+			add_stability = 0.05
+			country_event = { id = atla_twar.11 days = 2 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+}

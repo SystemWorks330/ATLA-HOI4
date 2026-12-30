@@ -1,0 +1,80 @@
+# The Water Empire: optional path of the Southern Water Tribe
+atla_e0_category = {
+	icon = GFX_decision_category_atla_e1
+	picture = GFX_decision_cat_atla_e0
+	allowed = {
+		original_tag = SWT
+	}
+	visible = {
+		NOT = { has_country_flag = atla_empire }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 440
+	}
+}
+
+atla_e1_category = {
+	icon = GFX_decision_category_atla_e1
+	picture = GFX_decision_cat_atla_e1
+	allowed = {
+		original_tag = SWT
+	}
+	visible = {
+		has_country_flag = atla_empire
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 460
+	}
+}
+
+atla_e2_category = {
+	icon = GFX_decision_category_atla_e2
+	picture = GFX_decision_cat_atla_e2
+	allowed = {
+		original_tag = SWT
+	}
+	visible = {
+		has_country_flag = atla_empire
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 455
+	}
+}
+
+atla_e3_category = {
+	icon = GFX_decision_category_atla_e3
+	picture = GFX_decision_cat_atla_e3
+	allowed = {
+		original_tag = SWT
+	}
+	visible = {
+		has_country_flag = atla_empire
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 450
+	}
+}
+
+atla_e4_category = {
+	icon = GFX_decision_category_atla_n3
+	picture = GFX_decision_cat_atla_e0
+	allowed = {
+		original_tag = SWT
+	}
+	visible = {
+		has_country_flag = atla_empire
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 453
+	}
+}

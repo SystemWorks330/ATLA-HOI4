@@ -1,0 +1,728 @@
+# The New Ozai Society and the quarrel over the old colonies
+atla_rc_category = {
+
+	atla_rc_clock = {
+		icon = bricks_and_stones
+		allowed = {
+			tag = FIR
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			always = no
+		}
+		selectable_mission = no
+		days_mission_timeout = 240
+		is_good = no
+		complete_effect = { }
+		timeout_effect = {
+			atla_rc_last = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_rc_warclock = {
+		icon = battle
+		allowed = {
+			tag = FIR
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			always = no
+		}
+		selectable_mission = no
+		days_mission_timeout = 180
+		is_good = no
+		complete_effect = { }
+		timeout_effect = {
+			atla_rc_settle = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_rcf_look = {
+		icon = close_to_the_people_1
+		priority = 95
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = {
+				var = global.atla_rc_mid
+				value = 14
+				tooltip = atla_rc_mid_tt
+			}
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+			country_event = { id = atla_rc.5 days = 3 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_rcf_letter = {
+		icon = green_scroll
+		priority = 90
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		cost = 15
+		days_re_enable = 45
+		complete_effect = {
+			add_to_variable = {
+				var = global.atla_rc_ten
+				value = -10
+				tooltip = atla_rc_ten_tt
+			}
+			clamp_variable = { var = global.atla_rc_ten min = 0 max = 100 }
+			add_to_variable = { var = global.atla_rc_mid value = 3 tooltip = atla_rc_mid_tt }
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_rcf_avatar = {
+		icon = reveal_avatar
+		priority = 93
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+			atla_rc_avatar = yes
+		}
+		cost = 35
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = {
+				var = global.atla_rc_mid
+				value = 14
+				tooltip = atla_rc_mid_tt
+			}
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+			add_to_variable = {
+				var = global.atla_rc_ten
+				value = -5
+				tooltip = atla_rc_ten_tt
+			}
+			clamp_variable = { var = global.atla_rc_ten min = 0 max = 100 }
+			country_event = { id = atla_rc.10 days = 3 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_rcf_family = {
+		icon = generic_civil_support
+		priority = 89
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		cost = 20
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = { var = global.atla_rc_mid value = 9 tooltip = atla_rc_mid_tt }
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 22 }
+	}
+
+	atla_rcf_council = {
+		icon = appoint_minister
+		priority = 88
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 70
+			}
+		}
+		custom_cost_text = expenses_70
+		days_re_enable = 75
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 70
+			}
+			add_to_variable = { var = global.atla_rc_mid value = 9 tooltip = atla_rc_mid_tt }
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+			add_to_variable = {
+				var = global.atla_rc_ten
+				value = -2
+				tooltip = atla_rc_ten_tt
+			}
+			clamp_variable = { var = global.atla_rc_ten min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 210 }
+			}
+		}
+	}
+
+	atla_rcf_home = {
+		icon = retreat
+		priority = 87
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = {
+				var = global.atla_rc_ten
+				value = -16
+				tooltip = atla_rc_ten_tt
+			}
+			clamp_variable = { var = global.atla_rc_ten min = 0 max = 100 }
+			add_to_variable = {
+				var = global.atla_rc_mid
+				value = -4
+				tooltip = atla_rc_mid_tt
+			}
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+			add_stability = -0.02
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_rcf_troops = {
+		icon = fir_colonial_guards
+		priority = 80
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_to_variable = {
+				var = global.atla_rc_ten
+				value = 14
+				tooltip = atla_rc_ten_tt
+			}
+			clamp_variable = { var = global.atla_rc_ten min = 0 max = 100 }
+			add_war_support = 0.02
+			custom_effect_tooltip = atla_rc_guard_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = { has_template = "Occupation Guard" }
+					}
+					division_template = {
+						name = "Occupation Guard"
+						regiments = {
+							firebender = {
+								x = 0
+								y = 0
+							}
+							spearmen = {
+								x = 0
+								y = 1
+							}
+							spearmen = {
+								x = 0
+								y = 2
+							}
+							spearmen = {
+								x = 1
+								y = 0
+							}
+							spearmen = {
+								x = 1
+								y = 1
+							}
+							archers = {
+								x = 2
+								y = 0
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						230 = {
+							CONTROLLER = {
+								atla_rc_fireside = yes
+							}
+						}
+					}
+					230 = {
+						create_unit = {
+							division = "name = \"Coast Guard\" division_template = \"Occupation Guard\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = FIR
+							count = 1
+							allow_spawning_on_enemy_provs = no
+						}
+					}
+				}
+				if = {
+					limit = {
+						171 = {
+							CONTROLLER = {
+								atla_rc_fireside = yes
+							}
+						}
+					}
+					171 = {
+						create_unit = {
+							division = "name = \"Coast Guard\" division_template = \"Occupation Guard\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = FIR
+							count = 1
+							allow_spawning_on_enemy_provs = no
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_rcf_ours = {
+		icon = avatar_hunt_trap
+		priority = 70
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = {
+				var = global.atla_rc_ten
+				value = 34
+				tooltip = atla_rc_ten_tt
+			}
+			clamp_variable = { var = global.atla_rc_ten min = 0 max = 100 }
+			add_to_variable = {
+				var = global.atla_rc_mid
+				value = -18
+				tooltip = atla_rc_mid_tt
+			}
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+			add_war_support = 0.06
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	atla_rcf_hold = {
+		icon = castle_construction
+		priority = 95
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_global_flag = atla_rc_war
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			custom_effect_tooltip = atla_rc_guard_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = { has_template = "Occupation Guard" }
+					}
+					division_template = {
+						name = "Occupation Guard"
+						regiments = {
+							firebender = {
+								x = 0
+								y = 0
+							}
+							spearmen = {
+								x = 0
+								y = 1
+							}
+							spearmen = {
+								x = 0
+								y = 2
+							}
+							spearmen = {
+								x = 1
+								y = 0
+							}
+							spearmen = {
+								x = 1
+								y = 1
+							}
+							archers = {
+								x = 2
+								y = 0
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						230 = {
+							CONTROLLER = {
+								atla_rc_fireside = yes
+							}
+						}
+					}
+					230 = {
+						create_unit = {
+							division = "name = \"Coast Guard\" division_template = \"Occupation Guard\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = FIR
+							count = 2
+							allow_spawning_on_enemy_provs = no
+						}
+					}
+				}
+				if = {
+					limit = {
+						171 = {
+							CONTROLLER = {
+								atla_rc_fireside = yes
+							}
+						}
+					}
+					171 = {
+						create_unit = {
+							division = "name = \"Coast Guard\" division_template = \"Occupation Guard\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = FIR
+							count = 2
+							allow_spawning_on_enemy_provs = no
+						}
+					}
+				}
+			}
+			add_timed_idea = {
+				idea = atla_rc_hold
+				days = 45
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	atla_rc_clock_e = {
+		icon = bricks_and_stones
+		allowed = {
+			tag = EAR
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			always = no
+		}
+		selectable_mission = no
+		days_mission_timeout = 240
+		is_good = no
+		complete_effect = { }
+		timeout_effect = { }
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_rc_warclock_e = {
+		icon = battle
+		allowed = {
+			tag = EAR
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			always = no
+		}
+		selectable_mission = no
+		days_mission_timeout = 180
+		is_good = no
+		complete_effect = { }
+		timeout_effect = { }
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_rce_look = {
+		icon = close_to_the_people_1
+		priority = 95
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = {
+				var = global.atla_rc_mid
+				value = 14
+				tooltip = atla_rc_mid_tt
+			}
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+			add_to_variable = {
+				var = global.atla_rc_ten
+				value = -4
+				tooltip = atla_rc_ten_tt
+			}
+			clamp_variable = { var = global.atla_rc_ten min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_rce_letter = {
+		icon = green_scroll
+		priority = 90
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		cost = 15
+		days_re_enable = 45
+		complete_effect = {
+			add_to_variable = {
+				var = global.atla_rc_ten
+				value = -10
+				tooltip = atla_rc_ten_tt
+			}
+			clamp_variable = { var = global.atla_rc_ten min = 0 max = 100 }
+			add_to_variable = { var = global.atla_rc_mid value = 3 tooltip = atla_rc_mid_tt }
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 22 }
+	}
+
+	atla_rce_avatar = {
+		icon = reveal_avatar
+		priority = 93
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+			atla_rc_avatar = yes
+		}
+		cost = 35
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = {
+				var = global.atla_rc_mid
+				value = 14
+				tooltip = atla_rc_mid_tt
+			}
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+			add_to_variable = {
+				var = global.atla_rc_ten
+				value = -5
+				tooltip = atla_rc_ten_tt
+			}
+			clamp_variable = { var = global.atla_rc_ten min = 0 max = 100 }
+			country_event = { id = atla_rc.11 days = 3 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_rce_registry = {
+		icon = book
+		priority = 89
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		days_re_enable = 75
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+			add_to_variable = { var = global.atla_rc_mid value = 9 tooltip = atla_rc_mid_tt }
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 180 }
+			}
+		}
+	}
+
+	atla_rce_school = {
+		icon = generic_civil_support
+		priority = 88
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		cost = 20
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = { var = global.atla_rc_mid value = 9 tooltip = atla_rc_mid_tt }
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_rce_demand = {
+		icon = rewriting
+		priority = 80
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = {
+				var = global.atla_rc_ten
+				value = 14
+				tooltip = atla_rc_ten_tt
+			}
+			clamp_variable = { var = global.atla_rc_ten min = 0 max = 100 }
+			add_to_variable = {
+				var = global.atla_rc_mid
+				value = -4
+				tooltip = atla_rc_mid_tt
+			}
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 14 }
+	}
+
+	atla_rce_army = {
+		icon = battle
+		priority = 79
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_to_variable = {
+				var = global.atla_rc_ten
+				value = 14
+				tooltip = atla_rc_ten_tt
+			}
+			clamp_variable = { var = global.atla_rc_ten min = 0 max = 100 }
+			army_experience = 15
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_rce_ours = {
+		icon = peasant_war
+		priority = 70
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_global_flag = atla_rc_open
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = {
+				var = global.atla_rc_ten
+				value = 34
+				tooltip = atla_rc_ten_tt
+			}
+			clamp_variable = { var = global.atla_rc_ten min = 0 max = 100 }
+			add_to_variable = {
+				var = global.atla_rc_mid
+				value = -18
+				tooltip = atla_rc_mid_tt
+			}
+			clamp_variable = { var = global.atla_rc_mid min = 0 max = 100 }
+			add_war_support = 0.06
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	atla_rce_push = {
+		icon = ear_castle_supply
+		priority = 95
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_global_flag = atla_rc_war
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_timed_idea = {
+				idea = atla_rc_push
+				days = 45
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+}

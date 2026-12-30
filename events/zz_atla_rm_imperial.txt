@@ -1,0 +1,1527 @@
+# Fire Nation roadmap: Imperial Fire Nation
+add_namespace = atla_imp
+
+country_event = {
+	id = atla_imp.10
+	title = atla_imp.10.t
+	desc = atla_imp.10.desc
+	picture = GFX_report_event_fir_soldiers
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.10.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.03
+		add_stability = -0.03
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = -10
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_to_variable = { var = atla_paranoia value = 5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.10.b
+		ai_chance = { base = 30 }
+		add_manpower = -1000
+		add_timed_idea = {
+			idea = atla_nomad_guilt
+			days = 180
+		}
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 5
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.10.c
+		ai_chance = { base = 10 }
+		add_stability = 0.03
+		add_war_support = -0.05
+		add_to_variable = {
+			var = atla_spirituality
+			value = 10
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_noble_resistance
+			value = 2
+			tooltip = atla_noble_resistance_tt
+		}
+		clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_imp.11
+	title = atla_imp.11.t
+	desc = atla_imp.11.desc
+	picture = GFX_report_event_east_temple
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.11.a
+		ai_chance = { base = 70 }
+		add_political_power = 25
+		add_to_variable = {
+			var = atla_fire_influence
+			value = 10
+			tooltip = atla_fire_influence_tt
+		}
+		clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_spirituality
+			value = -10
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.11.b
+		ai_chance = { base = 25 }
+		add_stability = -0.02
+		add_to_variable = {
+			var = atla_centralization
+			value = 5
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+		add_to_variable = { var = atla_paranoia value = 5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.11.c
+		ai_chance = { base = 5 }
+		add_stability = 0.02
+		add_war_support = -0.03
+		add_to_variable = {
+			var = atla_spirituality
+			value = 10
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_imp.12
+	title = atla_imp.12.t
+	desc = atla_imp.12.desc
+	picture = GFX_report_event_refugees
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.12.a
+		ai_chance = { base = 20 }
+		add_stability = 0.03
+		every_other_country = {
+			limit = {
+				OR = {
+					tag = EAR
+					tag = OMS
+					tag = NWT
+					tag = SWT
+				}
+			}
+			add_opinion_modifier = {
+				target = FIR
+				modifier = atla_rm_mercy
+			}
+		}
+		add_to_variable = {
+			var = atla_spirituality
+			value = 10
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.12.b
+		ai_chance = { base = 80 }
+		army_experience = 10
+		add_war_support = 0.03
+		add_to_variable = {
+			var = atla_fire_influence
+			value = 10
+			tooltip = atla_fire_influence_tt
+		}
+		clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_spirituality
+			value = -10
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_imp.1
+	title = atla_imp.1.t
+	desc = atla_imp.1.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.1.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_paranoia value = 5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_political_power = 15
+	}
+	option = {
+		name = atla_imp.1.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_paranoia value = -5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_spirituality
+			value = -3
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_imp.2
+	title = atla_imp.2.t
+	desc = atla_imp.2.desc
+	picture = GFX_report_event_fir_colony_request
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.2.a
+		ai_chance = { base = 70 }
+		add_war_support = 0.03
+		add_to_variable = {
+			var = atla_fire_influence
+			value = 8
+			tooltip = atla_fire_influence_tt
+		}
+		clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.2.b
+		ai_chance = { base = 30 }
+		add_stability = 0.03
+		add_to_variable = {
+			var = atla_spirituality
+			value = 8
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_imp.3
+	title = atla_imp.3.t
+	desc = atla_imp.3.desc
+	picture = GFX_report_event_quest_009
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.3.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_paranoia value = 10 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_centralization
+			value = 5
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.3.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_paranoia value = -5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = atla_imp.4
+	title = atla_imp.4.t
+	desc = atla_imp.4.desc
+	picture = GFX_report_event_dragon_attack
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.4.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = atla_fire_influence
+			value = 8
+			tooltip = atla_fire_influence_tt
+		}
+		clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+		army_experience = 5
+	}
+	option = {
+		name = atla_imp.4.b
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = atla_spirituality
+			value = 8
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+		add_to_variable = { var = atla_paranoia value = -5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_imp.5
+	title = atla_imp.5.t
+	desc = atla_imp.5.desc
+	picture = GFX_report_event_fire_supremacy
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.5.a
+		ai_chance = { base = 70 }
+		army_experience = 10
+		add_to_variable = { var = atla_paranoia value = 5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_fire_influence
+			value = 5
+			tooltip = atla_fire_influence_tt
+		}
+		clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.5.b
+		ai_chance = { base = 30 }
+		add_stability = 0.03
+		add_to_variable = {
+			var = atla_spirituality
+			value = 8
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_imp.7
+	title = atla_imp.7.t
+	desc = atla_imp.7.desc
+	picture = GFX_report_event_ozais_request
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.7.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = -10
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_centralization
+			value = 10
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+		add_to_variable = { var = atla_paranoia value = 10 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.7.b
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 10
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_to_variable = { var = atla_paranoia value = -10 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_imp.6
+	title = atla_imp.6.t
+	desc = {
+		text = atla_imp.6.desc1
+		trigger = {
+			has_global_flag = air_nomad_genocide
+		}
+	}
+	desc = {
+		text = atla_imp.6.desc2
+		trigger = {
+			NOT = { has_global_flag = air_nomad_genocide }
+		}
+	}
+	picture = GFX_report_event_fire_garden_walk
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.6.a
+		trigger = {
+			has_global_flag = air_nomad_genocide
+		}
+		ai_chance = { base = 90 }
+		add_to_variable = { var = atla_paranoia value = 15 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_fire_influence
+			value = 5
+			tooltip = atla_fire_influence_tt
+		}
+		clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+		army_experience = 5
+	}
+	option = {
+		name = atla_imp.6.b
+		trigger = {
+			has_global_flag = air_nomad_genocide
+		}
+		ai_chance = { base = 10 }
+		add_to_variable = { var = atla_paranoia value = 5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_spirituality
+			value = 5
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.6.c
+		trigger = {
+			NOT = { has_global_flag = air_nomad_genocide }
+		}
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_paranoia value = -15 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_spirituality
+			value = 10
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_imp.8
+	title = atla_imp.8.t
+	desc = atla_imp.8.desc
+	picture = GFX_report_event_quest_008
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.8.a
+		ai_chance = { base = 60 }
+		set_country_flag = atla_testament_hidden
+		custom_effect_tooltip = atla_testament_hidden_tt
+		add_to_variable = { var = atla_paranoia value = -10 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_spirituality
+			value = 5
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.8.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_paranoia value = 5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_fire_influence
+			value = 10
+			tooltip = atla_fire_influence_tt
+		}
+		clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = atla_imp.9
+	title = atla_imp.9.t
+	desc = atla_imp.9.desc
+	picture = GFX_report_event_ursas_conspiracy
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.9.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_paranoia value = 5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_stability = -0.02
+		add_to_variable = {
+			var = atla_centralization
+			value = 3
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.9.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_paranoia value = -10 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_stability = 0.02
+		add_political_power = -15
+	}
+}
+
+country_event = {
+	id = atla_imp.15
+	title = atla_imp.15.t
+	desc = atla_imp.15.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.15.a
+		ai_chance = { base = 70 }
+		country_event = { id = atla_imp.16 days = 2 }
+	}
+	option = {
+		name = atla_imp.15.b
+		ai_chance = { base = 30 }
+		add_political_power = 25
+		add_to_variable = {
+			var = atla_fire_influence
+			value = 5
+			tooltip = atla_fire_influence_tt
+		}
+		clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_imp.16
+	title = atla_imp.16.t
+	desc = atla_imp.16.desc
+	picture = GFX_report_event_volcano
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.16.a
+		ai_chance = { base = 100 }
+		country_event = { id = atla_imp.17 days = 2 }
+	}
+}
+
+country_event = {
+	id = atla_imp.17
+	title = atla_imp.17.t
+	desc = {
+		text = atla_imp.17.desc1
+		trigger = {
+			has_country_leader = { character = FIR_zuko ruling_only = yes }
+		}
+	}
+	desc = {
+		text = atla_imp.17.desc2
+		trigger = {
+			NOT = {
+				has_country_leader = { character = FIR_zuko ruling_only = yes }
+			}
+		}
+	}
+	picture = GFX_report_event_avatar_day
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.17.a
+		ai_chance = { base = 30 }
+		set_country_flag = atla_roku_truth
+		custom_effect_tooltip = atla_roku_truth_tt
+		add_war_support = -0.05
+		add_stability = 0.03
+		add_to_variable = {
+			var = atla_spirituality
+			value = 15
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_noble_resistance
+			value = 2
+			tooltip = atla_noble_resistance_tt
+		}
+		clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.17.b
+		ai_chance = { base = 20 }
+		set_country_flag = atla_roku_truth
+		custom_effect_tooltip = atla_roku_truth_tt
+		add_to_variable = { var = atla_paranoia value = -10 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_spirituality
+			value = 5
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.17.c
+		ai_chance = { base = 50 }
+		add_to_variable = {
+			var = atla_fire_influence
+			value = 15
+			tooltip = atla_fire_influence_tt
+		}
+		clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+		add_to_variable = { var = atla_paranoia value = 10 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = atla_imp.20
+	title = atla_imp.20.t
+	desc = atla_imp.20.desc
+	picture = GFX_report_event_fir_ambassador
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.20.a
+		ai_chance = { base = 40 }
+		var:atla_gov_target = {
+			hidden_effect = {
+				atla_gov_clear = yes
+			}
+			add_ideas = atla_gov_iron
+		}
+		add_to_variable = {
+			var = atla_centralization
+			value = 3
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.20.b
+		ai_chance = { base = 30 }
+		var:atla_gov_target = {
+			hidden_effect = {
+				atla_gov_clear = yes
+			}
+			add_ideas = atla_gov_merchant
+		}
+		add_to_variable = { var = money_variable value = 15 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_imp.20.c
+		ai_chance = { base = 30 }
+		var:atla_gov_target = {
+			hidden_effect = {
+				atla_gov_clear = yes
+			}
+			add_ideas = atla_gov_reform
+		}
+		add_to_variable = {
+			var = atla_centralization
+			value = -3
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.20.d
+		ai_chance = { base = 0 }
+		var:atla_gov_target = {
+			atla_gov_clear = yes
+		}
+		add_to_variable = {
+			var = atla_centralization
+			value = 5
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_imp.21
+	title = atla_imp.21.t
+	desc = atla_imp.21.desc
+	picture = GFX_report_event_fir_colony_compromise
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.21.a
+		ai_chance = { base = 40 }
+		add_to_variable = { var = money_variable value = 40 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = -0.02
+		add_to_variable = { var = atla_unrest value = 3 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.21.b
+		ai_chance = { base = 40 }
+		add_political_power = -20
+		add_stability = 0.02
+		random_subject_country = {
+			limit = {
+				has_idea = atla_gov_merchant
+			}
+			atla_gov_clear = yes
+		}
+	}
+	option = {
+		name = atla_imp.21.c
+		ai_chance = { base = 20 }
+		add_political_power = -10
+		random_subject_country = {
+			limit = {
+				has_idea = atla_gov_merchant
+			}
+			capital_scope = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_imp.22
+	title = atla_imp.22.t
+	desc = atla_imp.22.desc
+	picture = GFX_report_event_fir_uprising
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.22.a
+		ai_chance = { base = 50 }
+		add_manpower = -1500
+		add_to_variable = {
+			var = atla_centralization
+			value = 3
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+		random_subject_country = {
+			limit = {
+				has_idea = atla_gov_iron
+			}
+			add_stability = -0.05
+			add_war_support = 0.05
+		}
+	}
+	option = {
+		name = atla_imp.22.b
+		ai_chance = { base = 50 }
+		add_political_power = -15
+		random_subject_country = {
+			limit = {
+				has_idea = atla_gov_iron
+			}
+			add_stability = 0.05
+		}
+	}
+}
+
+country_event = {
+	id = atla_imp.23
+	title = atla_imp.23.t
+	desc = atla_imp.23.desc
+	picture = GFX_report_event_fir_colony_request
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.23.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = money_variable value = -40 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.02
+		every_subject_country = {
+			add_stability = 0.03
+		}
+		add_to_variable = {
+			var = atla_centralization
+			value = -5
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.23.b
+		ai_chance = { base = 50 }
+		add_political_power = -25
+		add_to_variable = {
+			var = atla_centralization
+			value = 8
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+		every_subject_country = {
+			add_stability = -0.03
+		}
+	}
+}
+
+country_event = {
+	id = atla_imp.30
+	title = atla_imp.30.t
+	desc = atla_imp.30.desc
+	picture = GFX_report_event_zukos_war_meeting
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.30.a
+		ai_chance = { base = 40 }
+		add_timed_idea = {
+			idea = atla_plan_walls
+			days = 120
+		}
+	}
+	option = {
+		name = atla_imp.30.b
+		ai_chance = { base = 30 }
+		add_timed_idea = {
+			idea = atla_plan_coast
+			days = 120
+		}
+	}
+	option = {
+		name = atla_imp.30.c
+		ai_chance = { base = 30 }
+		add_timed_idea = {
+			idea = atla_plan_roads
+			days = 120
+		}
+	}
+	option = {
+		name = atla_imp.30.d
+		ai_chance = { base = 10 }
+		army_experience = 15
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 5
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_imp.31
+	title = atla_imp.31.t
+	desc = atla_imp.31.desc
+	picture = GFX_report_event_zukos_war_meeting
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.31.a
+		ai_chance = { base = 40 }
+		add_timed_idea = {
+			idea = atla_plan_roads
+			days = 60
+		}
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = -3
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.31.b
+		ai_chance = { base = 30 }
+		army_experience = 15
+		add_to_variable = {
+			var = atla_noble_resistance
+			value = 2
+			tooltip = atla_noble_resistance_tt
+		}
+		clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.31.c
+		ai_chance = { base = 30 }
+		add_to_variable = {
+			var = atla_centralization
+			value = 5
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = -5
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = atla_imp.32
+	title = atla_imp.32.t
+	desc = atla_imp.32.desc
+	picture = GFX_report_event_fir_approach_field
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.32.a
+		ai_chance = { base = 60 }
+		random_list = {
+			70 = {
+				add_timed_idea = {
+					idea = atla_plan_dispatches
+					days = 60
+				}
+			}
+			30 = {
+				add_manpower = -2500
+				custom_effect_tooltip = atla_dispatch_trap_tt
+			}
+		}
+	}
+	option = {
+		name = atla_imp.32.b
+		ai_chance = { base = 40 }
+		army_experience = 20
+		add_command_power = 15
+	}
+}
+
+country_event = {
+	id = atla_imp.33
+	title = atla_imp.33.t
+	desc = atla_imp.33.desc
+	picture = GFX_report_event_fir_soldiers_2
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.33.a
+		ai_chance = { base = 60 }
+		add_manpower = -5000
+		add_timed_idea = {
+			idea = atla_plan_bait
+			days = 60
+		}
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = -10
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_fire_influence
+			value = 5
+			tooltip = atla_fire_influence_tt
+		}
+		clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.33.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+		add_war_support = -0.03
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 10
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_imp.34
+	title = atla_imp.34.t
+	desc = atla_imp.34.desc
+	picture = GFX_report_event_fir_approach_city
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.34.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = money_variable value = -20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_timed_idea = {
+			idea = atla_plan_roads
+			days = 90
+		}
+	}
+	option = {
+		name = atla_imp.34.b
+		ai_chance = { base = 50 }
+		add_manpower = -800
+		army_experience = 10
+	}
+}
+
+country_event = {
+	id = atla_imp.40
+	title = atla_imp.40.t
+	desc = atla_imp.40.desc
+	picture = GFX_report_event_ursas_conspiracy_2
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.40.a
+		ai_chance = { base = 60 }
+		army_experience = -10
+		add_to_variable = {
+			var = atla_centralization
+			value = 10
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 10
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_timed_idea = {
+			idea = atla_purged_officers
+			days = 90
+		}
+	}
+	option = {
+		name = atla_imp.40.b
+		ai_chance = { base = 35 }
+		army_experience = -25
+		add_to_variable = {
+			var = atla_centralization
+			value = 20
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 15
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_noble_resistance
+			value = 4
+			tooltip = atla_noble_resistance_tt
+		}
+		clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+		add_to_variable = { var = atla_paranoia value = 5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_timed_idea = {
+			idea = atla_purged_officers
+			days = 180
+		}
+	}
+	option = {
+		name = atla_imp.40.c
+		ai_chance = { base = 5 }
+		army_experience = -50
+		add_stability = -0.05
+		add_to_variable = {
+			var = atla_centralization
+			value = 35
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 20
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_noble_resistance
+			value = 10
+			tooltip = atla_noble_resistance_tt
+		}
+		clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+		add_to_variable = { var = atla_paranoia value = 15 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		add_timed_idea = {
+			idea = atla_purged_officers
+			days = 365
+		}
+		random_army_leader = {
+			limit = {
+				NOT = { has_trait = dragon_of_the_west }
+			}
+			add_skill_level = -1
+		}
+	}
+	option = {
+		name = atla_imp.40.d
+		ai_chance = { base = 0 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 5
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = atla_imp.41
+	title = atla_imp.41.t
+	desc = atla_imp.41.desc
+	picture = GFX_report_event_fir_soldiers
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.41.a
+		ai_chance = { base = 50 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 25
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_centralization
+			value = -20
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+		add_political_power = -25
+	}
+	option = {
+		name = atla_imp.41.b
+		ai_chance = { base = 40 }
+		random_list = {
+			55 = {
+				add_to_variable = {
+					var = atla_centralization
+					value = 15
+					tooltip = atla_centralization_tt
+				}
+				clamp_variable = { var = atla_centralization min = 0 max = 100 }
+				add_to_variable = {
+					var = atla_officer_loyalty
+					value = 10
+					tooltip = atla_officer_loyalty_tt
+				}
+				clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+				army_experience = -15
+			}
+			45 = {
+				add_timed_idea = {
+					idea = atla_mutiny
+					days = 120
+				}
+				add_to_variable = {
+					var = atla_officer_loyalty
+					value = -10
+					tooltip = atla_officer_loyalty_tt
+				}
+				clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+			}
+		}
+	}
+	option = {
+		name = atla_imp.41.c
+		trigger = {
+			atla_duel_ready = yes
+		}
+		ai_chance = { base = 10 }
+		set_variable = { atla_duel_type = 1 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 5
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		country_event = { id = atla_imp.51 hours = 2 }
+		hidden_effect = {
+			atla_duel_begin = yes
+		}
+	}
+}
+
+country_event = {
+	id = atla_imp.50
+	title = atla_imp.50.t
+	desc = atla_imp.50.desc
+	picture = GFX_report_event_zukos_agni_kai
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.50.a
+		ai_chance = { base = 50 }
+		set_variable = { atla_duel_type = 1 }
+		hidden_effect = {
+			atla_duel_begin = yes
+		}
+		country_event = { id = atla_imp.51 hours = 1 }
+	}
+	option = {
+		name = atla_imp.50.b
+		ai_chance = { base = 30 }
+		set_variable = { atla_duel_type = 2 }
+		hidden_effect = {
+			atla_duel_begin = yes
+		}
+		country_event = { id = atla_imp.51 hours = 1 }
+	}
+	option = {
+		name = atla_imp.50.c
+		trigger = {
+			has_power_balance = { id = atla_fire_clans_bop }
+		}
+		ai_chance = { base = 20 }
+		set_variable = { atla_duel_type = 3 }
+		hidden_effect = {
+			atla_duel_begin = yes
+		}
+		country_event = { id = atla_imp.51 hours = 1 }
+	}
+	option = {
+		name = atla_imp.50.d
+		ai_chance = { base = 0 }
+		add_command_power = 15
+	}
+}
+
+country_event = {
+	id = atla_imp.51
+	title = atla_imp.51.t
+	desc = {
+		text = atla_imp.51.desc1
+		trigger = {
+			check_variable = { atla_duel_last = 0 }
+		}
+	}
+	desc = {
+		text = atla_imp.51.desc2
+		trigger = {
+			check_variable = { atla_duel_last = 1 }
+		}
+	}
+	desc = {
+		text = atla_imp.51.desc3
+		trigger = {
+			check_variable = { atla_duel_last = 2 }
+		}
+	}
+	desc = {
+		text = atla_imp.51.desc4
+		trigger = {
+			check_variable = { atla_duel_last = 3 }
+		}
+	}
+	picture = GFX_report_event_fire_training
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.51.a
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = atla_duel_attack_tt
+		hidden_effect = {
+			atla_duel_attack = yes
+		}
+	}
+	option = {
+		name = atla_imp.51.b
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = atla_duel_defend_tt
+		hidden_effect = {
+			atla_duel_defend = yes
+		}
+	}
+	option = {
+		name = atla_imp.51.c
+		trigger = {
+			check_variable = { atla_duel_round < 3 }
+		}
+		ai_chance = { base = 10 }
+		custom_effect_tooltip = atla_duel_breathe_tt
+		hidden_effect = {
+			atla_duel_breathe = yes
+		}
+	}
+	option = {
+		name = atla_imp.51.d
+		trigger = {
+			atla_duel_lightning = yes
+			NOT = { has_country_flag = atla_duel_bolt }
+		}
+		ai_chance = { base = 20 }
+		custom_effect_tooltip = atla_duel_bolt_tt
+		hidden_effect = {
+			atla_duel_strike_lightning = yes
+		}
+	}
+	option = {
+		name = atla_imp.51.e
+		trigger = {
+			check_variable = { atla_duel_type = 4 }
+		}
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = atla_duel_bow_tt
+		hidden_effect = {
+			country_event = { id = atla_src.27 hours = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_imp.52
+	title = atla_imp.52.t
+	desc = {
+		text = atla_imp.52.desc1
+		trigger = {
+			check_variable = { atla_duel_us > atla_duel_them }
+		}
+	}
+	desc = {
+		text = atla_imp.52.desc2
+		trigger = {
+			check_variable = { atla_duel_us < atla_duel_them }
+		}
+	}
+	desc = {
+		text = atla_imp.52.desc3
+		trigger = {
+			check_variable = { atla_duel_us = atla_duel_them }
+		}
+	}
+	picture = GFX_report_event_zukos_agni_kai
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.52.a
+		trigger = {
+			check_variable = { atla_duel_us > atla_duel_them }
+			check_variable = { atla_duel_type = 1 }
+		}
+		ai_chance = { base = 100 }
+		add_timed_idea = {
+			idea = atla_agni_kai_glory
+			days = 180
+		}
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 20
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_to_variable = { var = atla_paranoia value = -5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.52.b
+		trigger = {
+			check_variable = { atla_duel_us > atla_duel_them }
+			check_variable = { atla_duel_type = 2 }
+		}
+		ai_chance = { base = 100 }
+		add_timed_idea = {
+			idea = atla_agni_kai_glory
+			days = 180
+		}
+		add_to_variable = {
+			var = atla_noble_resistance
+			value = -10
+			tooltip = atla_noble_resistance_tt
+		}
+		clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+		add_to_variable = { var = money_variable value = 40 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_imp.52.c
+		trigger = {
+			check_variable = { atla_duel_us > atla_duel_them }
+			check_variable = { atla_duel_type = 3 }
+		}
+		ai_chance = { base = 100 }
+		add_timed_idea = {
+			idea = atla_agni_kai_glory
+			days = 180
+		}
+		if = {
+			limit = {
+				has_power_balance = { id = atla_fire_clans_bop }
+			}
+			add_power_balance_value = { id = atla_fire_clans_bop value = 0.15 }
+		}
+		add_to_variable = {
+			var = atla_noble_resistance
+			value = -4
+			tooltip = atla_noble_resistance_tt
+		}
+		clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+	}
+	option = {
+		name = atla_imp.52.d
+		trigger = {
+			check_variable = { atla_duel_us > atla_duel_them }
+			check_variable = { atla_duel_type = 4 }
+		}
+		ai_chance = { base = 100 }
+		add_timed_idea = {
+			idea = atla_agni_kai_glory
+			days = 180
+		}
+		hidden_effect = {
+			country_event = { id = atla_src.25 hours = 2 }
+		}
+	}
+	option = {
+		name = atla_imp.52.e
+		trigger = {
+			check_variable = { atla_duel_us < atla_duel_them }
+			NOT = {
+				check_variable = { atla_duel_type = 4 }
+			}
+		}
+		ai_chance = { base = 100 }
+		add_timed_idea = {
+			idea = atla_burned_leader
+			days = 120
+		}
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = -10
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_noble_resistance
+			value = 4
+			tooltip = atla_noble_resistance_tt
+		}
+		clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+		add_to_variable = { var = atla_paranoia value = 10 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_fire_clans_bop }
+			}
+			add_power_balance_value = { id = atla_fire_clans_bop value = -0.1 }
+		}
+	}
+	option = {
+		name = atla_imp.52.f
+		trigger = {
+			check_variable = { atla_duel_us < atla_duel_them }
+			check_variable = { atla_duel_type = 4 }
+		}
+		ai_chance = { base = 100 }
+		add_timed_idea = {
+			idea = atla_burned_leader
+			days = 150
+		}
+		hidden_effect = {
+			country_event = { id = atla_src.26 hours = 2 }
+		}
+	}
+	option = {
+		name = atla_imp.52.g
+		trigger = {
+			check_variable = { atla_duel_us = atla_duel_them }
+		}
+		ai_chance = { base = 100 }
+		add_political_power = 25
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 5
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_imp.55
+	title = atla_imp.55.t
+	desc = atla_imp.55.desc
+	picture = GFX_report_event_zukos_agni_kai
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_imp.55.a
+		ai_chance = { base = 40 }
+		set_variable = { atla_duel_type = 1 }
+		hidden_effect = {
+			atla_duel_begin = yes
+		}
+		country_event = { id = atla_imp.51 days = 1 }
+	}
+	option = {
+		name = atla_imp.55.b
+		ai_chance = { base = 40 }
+		random_list = {
+			55 = {
+				add_to_variable = {
+					var = atla_officer_loyalty
+					value = 5
+					tooltip = atla_officer_loyalty_tt
+				}
+				clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+			}
+			45 = {
+				add_to_variable = {
+					var = atla_officer_loyalty
+					value = -10
+					tooltip = atla_officer_loyalty_tt
+				}
+				clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+				add_stability = -0.02
+			}
+		}
+	}
+	option = {
+		name = atla_imp.55.c
+		ai_chance = { base = 20 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = -10
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_centralization
+			value = 5
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+		add_to_variable = { var = atla_paranoia value = 5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+	}
+}

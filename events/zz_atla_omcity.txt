@@ -1,0 +1,188 @@
+# Azula takes Omashu first, Ba Sing Se afterwards
+add_namespace = atla_omcity
+
+country_event = {
+	id = atla_omcity.1
+	title = atla_omcity.1.t
+	desc = atla_omcity.1.desc
+	picture = GFX_report_event_atla_fe_azula
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_omcity.1.a
+		ai_chance = { base = 55 }
+		add_to_variable = { var = atla_omg value = 8 tooltip = atla_omg_tt }
+		clamp_variable = { var = atla_omg min = 0 max = 100 }
+	}
+	option = {
+		name = atla_omcity.1.b
+		ai_chance = { base = 45 }
+		add_to_variable = { var = atla_omg value = 4 tooltip = atla_omg_tt }
+		clamp_variable = { var = atla_omg min = 0 max = 100 }
+		army_experience = 10
+	}
+}
+
+country_event = {
+	id = atla_omcity.2
+	title = atla_omcity.2.t
+	desc = atla_omcity.2.desc
+	picture = GFX_report_event_atla_fe_newozai
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_omcity.2.a
+		ai_chance = { base = 60 }
+		atla_o_fall = yes
+		add_war_support = 0.04
+	}
+	option = {
+		name = atla_omcity.2.b
+		ai_chance = { base = 40 }
+		atla_o_fall = yes
+		hidden_effect = {
+			if = {
+				limit = {
+					country_exists = OMS
+				}
+				OMS = {
+					add_war_support = -0.1
+					add_stability = -0.05
+				}
+			}
+		}
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_omcity.3
+	title = atla_omcity.3.t
+	desc = atla_omcity.3.desc
+	picture = GFX_report_event_atla_fe_train
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_omcity.3.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_omg value = -25 tooltip = atla_omg_tt }
+		clamp_variable = { var = atla_omg min = 0 max = 100 }
+	}
+	option = {
+		name = atla_omcity.3.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_omg value = -20 tooltip = atla_omg_tt }
+		clamp_variable = { var = atla_omg min = 0 max = 100 }
+		add_political_power = -15
+	}
+}
+
+country_event = {
+	id = atla_omcity.4
+	title = atla_omcity.4.t
+	desc = {
+		text = atla_omcity.4.desc1
+		trigger = {
+			has_country_flag = atla_omashu_done
+		}
+	}
+	desc = {
+		text = atla_omcity.4.desc2
+		trigger = {
+			205 = {
+				atla_fire_holds = yes
+			}
+		}
+	}
+	desc = {
+		text = atla_omcity.4.desc3
+		trigger = { }
+	}
+	picture = GFX_report_event_atla_emp_map
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_omcity.4.a
+		ai_chance = { base = 60 }
+		set_country_flag = atla_az_east
+		add_to_variable = { var = atla_inside value = 15 tooltip = atla_inside_tt }
+		clamp_variable = { var = atla_inside min = 0 max = 100 }
+		custom_effect_tooltip = atla_o_east_tt
+	}
+	option = {
+		name = atla_omcity.4.b
+		ai_chance = { base = 40 }
+		set_country_flag = atla_az_east
+		add_to_variable = { var = atla_inside value = 10 tooltip = atla_inside_tt }
+		clamp_variable = { var = atla_inside min = 0 max = 100 }
+		add_stability = 0.02
+		custom_effect_tooltip = atla_o_east_tt
+	}
+}
+
+news_event = {
+	id = atla_omcity.5
+	title = atla_omcity.5.t
+	desc = atla_omcity.5.desc
+	picture = GFX_far_news_event_008
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_omcity.5.a
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = atla_omcity.11
+	title = atla_omcity.11.t
+	desc = atla_omcity.11.desc
+	picture = GFX_report_event_ear_feast
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_omcity.11.a
+		ai_chance = { base = 45 }
+		hidden_effect = {
+			FIR = {
+				add_to_variable = { atla_omg = -14 }
+				clamp_variable = { var = atla_omg min = 0 max = 100 }
+			}
+		}
+		add_political_power = -15
+	}
+	option = {
+		name = atla_omcity.11.b
+		ai_chance = { base = 55 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_omcity.12
+	title = atla_omcity.12.t
+	desc = atla_omcity.12.desc
+	picture = GFX_report_event_atla_fe_newozai
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_omcity.12.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.05
+	}
+	option = {
+		name = atla_omcity.12.b
+		ai_chance = { base = 40 }
+		add_manpower = 2000
+		add_stability = -0.03
+	}
+}

@@ -1,0 +1,208 @@
+# The Fire Lord gives conquered land to his colonies
+# State scope
+atla_gr_give = {
+	if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_FBC
+			}
+		}
+		FBC = {
+			transfer_state = PREV
+		}
+		add_core_of = FBC
+		atla_settle_colony_state = yes
+	}
+	else_if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_OMC
+			}
+		}
+		OMC = {
+			transfer_state = PREV
+		}
+		add_core_of = OMC
+		atla_settle_colony_state = yes
+	}
+	else_if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_FGC
+			}
+		}
+		FGC = {
+			transfer_state = PREV
+		}
+		add_core_of = FGC
+		atla_settle_colony_state = yes
+	}
+	else_if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_FTC
+			}
+		}
+		FTC = {
+			transfer_state = PREV
+		}
+		add_core_of = FTC
+		atla_settle_colony_state = yes
+	}
+	else_if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_FMC
+			}
+		}
+		FMC = {
+			transfer_state = PREV
+		}
+		add_core_of = FMC
+		atla_settle_colony_state = yes
+	}
+	else_if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_FCC
+			}
+		}
+		FCC = {
+			transfer_state = PREV
+		}
+		add_core_of = FCC
+		atla_settle_colony_state = yes
+	}
+	else_if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_FNC
+			}
+		}
+		FNC = {
+			transfer_state = PREV
+		}
+		add_core_of = FNC
+		atla_settle_ice_state = yes
+	}
+	else_if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_FSC
+			}
+		}
+		FSC = {
+			transfer_state = PREV
+		}
+		add_core_of = FSC
+		atla_settle_ice_state = yes
+	}
+	else_if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_YFC
+			}
+		}
+		YFC = {
+			transfer_state = PREV
+		}
+		add_core_of = YFC
+		atla_settle_colony_state = yes
+	}
+	else_if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_KFC
+			}
+		}
+		KFC = {
+			transfer_state = PREV
+		}
+		add_core_of = KFC
+		atla_settle_colony_state = yes
+	}
+	else_if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_PFC
+			}
+		}
+		PFC = {
+			transfer_state = PREV
+		}
+		add_core_of = PFC
+		atla_settle_colony_state = yes
+	}
+	else_if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_HFC
+			}
+		}
+		HFC = {
+			transfer_state = PREV
+		}
+		add_core_of = HFC
+		atla_settle_colony_state = yes
+	}
+	else_if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_MFC
+			}
+		}
+		MFC = {
+			transfer_state = PREV
+		}
+		add_core_of = MFC
+		atla_settle_colony_state = yes
+	}
+	else_if = {
+		limit = {
+			FIR = {
+				has_country_flag = atla_gr_GFC
+			}
+		}
+		GFC = {
+			transfer_state = PREV
+		}
+		add_core_of = GFC
+		atla_settle_colony_state = yes
+	}
+}
+
+atla_gr_clear = {
+	clr_country_flag = atla_gr_FBC
+	clr_country_flag = atla_gr_OMC
+	clr_country_flag = atla_gr_FGC
+	clr_country_flag = atla_gr_FTC
+	clr_country_flag = atla_gr_FMC
+	clr_country_flag = atla_gr_FCC
+	clr_country_flag = atla_gr_FNC
+	clr_country_flag = atla_gr_FSC
+	clr_country_flag = atla_gr_YFC
+	clr_country_flag = atla_gr_KFC
+	clr_country_flag = atla_gr_PFC
+	clr_country_flag = atla_gr_HFC
+	clr_country_flag = atla_gr_MFC
+	clr_country_flag = atla_gr_GFC
+}
+
+# FIR scope: first mark, then give, so that the land does not spread by itself
+atla_gr_give_all = {
+	hidden_effect = {
+		every_controlled_state = {
+			limit = {
+				atla_gr_fit = yes
+			}
+			set_state_flag = atla_gr_mark
+		}
+		every_state = {
+			limit = {
+				has_state_flag = atla_gr_mark
+			}
+			clr_state_flag = atla_gr_mark
+			atla_gr_give = yes
+		}
+	}
+}

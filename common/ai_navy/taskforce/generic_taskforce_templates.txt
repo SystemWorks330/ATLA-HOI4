@@ -1,305 +1,425 @@
-StrikeForce_1 = {
+# Task forces built from the mod's own ship types. Vanilla ship names must not be used here:
+# they do not exist in this mod and crash the naval AI.
+
+atla_generic_Strike = {
 	allowed = {
 		NOT = {
-			original_tag = JAP
-			original_tag = ENG
-			original_tag = SOV
-			original_tag = USA
-			original_tag = ITA
-			original_tag = GER
-			original_tag = FRA
-		}		
+			original_tag = FIR
+			original_tag = GFC
+			original_tag = HFC
+			original_tag = KFC
+			original_tag = NWT
+			original_tag = SWT
+		}
 	}
 	ai_will_do = {
 		factor = 1
-	}	
+	}
 	mission = { naval_strike }
 	min_composition = {
-		destroyer = {
-			amount = 6
-		}
-	}
-	
-	optimal_composition = {
-		carrier = {
-			amount = 2
-		}
-		battleship = {
-			amount = 3
-		}
-		heavy_cruiser = {
-			amount = 3
-		}
-		light_cruiser = {
-			amount = 3
-		}
-		destroyer = {
-			amount = 18
-		}
-	}
-}
-
-PatrolReconForce_1 = {
-	allowed = {
-		NOT = {
-			original_tag = JAP
-			original_tag = ENG
-			original_tag = SOV
-			original_tag = USA
-			original_tag = ITA
-			original_tag = GER
-			original_tag = FRA
-		}		
-	}
-	ai_will_do = {
-		factor = 5
-	}
-	mission = { naval_patrol }
-	min_composition = {
-		light_cruiser = {
-			amount = 1
-		}
-	}	
-	optimal_composition = {
-		light_cruiser = {
-			amount = 2
-		}
-	}
-}
-
-PatrolDominanceForce_CA_1 = {
-	allowed = {
-		NOT = {
-			original_tag = JAP
-			original_tag = ENG
-			original_tag = SOV
-			original_tag = USA
-			original_tag = ITA
-			original_tag = GER
-			original_tag = FRA
-		}		
-	}
-	ai_will_do = {
-		factor = 5
-	}	
-	mission = { naval_patrol }
-	min_composition = {
-		destroyer = {
+		galley = {
 			amount = 4
 		}
 	}
-
 	optimal_composition = {
-		heavy_cruiser = {
+		warship = {
 			amount = 2
 		}
-		destroyer = {
+		heavy_junk = {
+			amount = 1
+		}
+		junk = {
+			amount = 3
+		}
+		barque = {
+			amount = 6
+		}
+		galley = {
 			amount = 8
 		}
 	}
 }
 
-PatrolDominanceForce_BC_1 = {
+atla_generic_Recon = {
 	allowed = {
 		NOT = {
-			original_tag = JAP
-			original_tag = ENG
-			original_tag = SOV
-			original_tag = USA
-			original_tag = ITA
-			original_tag = GER
-			original_tag = FRA
-		}		
+			original_tag = FIR
+			original_tag = GFC
+			original_tag = HFC
+			original_tag = KFC
+			original_tag = NWT
+			original_tag = SWT
+		}
 	}
 	ai_will_do = {
 		factor = 5
-	}	
+	}
 	mission = { naval_patrol }
 	min_composition = {
-		destroyer = {
-			amount = 4
-		}
-	}
-
-	optimal_composition = {
-		battle_cruiser = {
-			amount = 3
-		}
-		destroyer = {
-			amount = 12
-		}
-	}
-}
-
-ConvoyRaiding_1 = {
-	allowed = {
-		NOT = {
-			original_tag = JAP
-			original_tag = ENG
-			original_tag = SOV
-			original_tag = USA
-			original_tag = ITA
-			original_tag = GER
-			original_tag = FRA
-		}		
-	}
-	ai_will_do = {
-		factor = 1
-	}	
-	mission = { convoy_raiding }
-	min_composition = {
-		submarine = {
-			amount = 4
-		}
-	}
-
-	optimal_composition = {
-		submarine = {
-			amount = 12
-		}
-	}
-}
-
-ConvoySurfaceRaiding_1 = {
-	allowed = {
-		NOT = {
-			original_tag = JAP
-			original_tag = ENG
-			original_tag = SOV
-			original_tag = USA
-			original_tag = ITA
-			original_tag = GER
-			original_tag = FRA
-		}		
-	}
-	ai_will_do = {
-		factor = 1
-	}
-	mission = { convoy_raiding }
-	min_composition = {
-		battle_cruiser = {
+		galley = {
 			amount = 1
 		}
 	}
-
 	optimal_composition = {
-		battle_cruiser = {
+		galley = {
 			amount = 2
 		}
 	}
 }
 
-ConvoyEscort_1 = {
+atla_generic_Dominance = {
 	allowed = {
 		NOT = {
-			original_tag = JAP
-			original_tag = ENG
-			original_tag = SOV
-			original_tag = USA
-			original_tag = ITA
-			original_tag = GER
-			original_tag = FRA
-		}		
+			original_tag = FIR
+			original_tag = GFC
+			original_tag = HFC
+			original_tag = KFC
+			original_tag = NWT
+			original_tag = SWT
+		}
 	}
 	ai_will_do = {
 		factor = 5
-	}	
-	mission = { convoy_escort }
+	}
+	mission = { naval_patrol }
 	min_composition = {
-		destroyer = {
-			amount = 4
+		barque = {
+			amount = 2
 		}
 	}
-	
 	optimal_composition = {
-		destroyer = {
-			amount = 10
+		junk = {
+			amount = 2
+		}
+		barque = {
+			amount = 4
+		}
+		galley = {
+			amount = 2
 		}
 	}
 }
 
-MineLaying_1 = {
+atla_generic_Escort = {
 	allowed = {
 		NOT = {
-			original_tag = JAP
-			original_tag = ENG
-			original_tag = SOV
-			original_tag = USA
-			original_tag = ITA
-			original_tag = GER
-			original_tag = FRA
-		}		
+			original_tag = FIR
+			original_tag = GFC
+			original_tag = HFC
+			original_tag = KFC
+			original_tag = NWT
+			original_tag = SWT
+		}
+	}
+	ai_will_do = {
+		factor = 5
+	}
+	mission = { convoy_escort }
+	min_composition = {
+		galley = {
+			amount = 2
+		}
+	}
+	optimal_composition = {
+		galley = {
+			amount = 6
+		}
+	}
+}
+
+atla_generic_Raiding = {
+	allowed = {
+		NOT = {
+			original_tag = FIR
+			original_tag = GFC
+			original_tag = HFC
+			original_tag = KFC
+			original_tag = NWT
+			original_tag = SWT
+		}
 	}
 	ai_will_do = {
 		factor = 1
-	}	
-	mission = { mines_planting }
+	}
+	mission = { convoy_raiding }
 	min_composition = {
-		destroyer = {
+		barque = {
 			amount = 1
-			role = 4
 		}
 	}
-	
 	optimal_composition = {
-		destroyer = {
+		barque = {
 			amount = 4
-			role = 4
-		}
-		
-		light_cruiser = {
-			amount = 2
-			role = 4
 		}
 	}
 }
 
-#NavalInvasionSupport_1 = { #Commented out for now as it throws the error, for some reason
-#	allowed = {
-#		NOT = {
-#			original_tag = JAP
-#			original_tag = ENG
-#			original_tag = SOV
-#			original_tag = USA
-#			original_tag = ITA
-#			original_tag = GER
-#			original_tag = FRA
-#		}		
-#	}
-#	ai_will_do = {
-#	 factor = 1
-#	}
+atla_fire_Strike = {
+	allowed = {
+		OR = {
+			original_tag = FIR
+			original_tag = GFC
+			original_tag = HFC
+			original_tag = KFC
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+	mission = { naval_strike }
+	min_composition = {
+		firenation_cruiser = {
+			amount = 4
+		}
+	}
+	optimal_composition = {
+		firenation_battleship = {
+			amount = 2
+		}
+		firenation_heavy_cruiser = {
+			amount = 4
+		}
+		firenation_cruiser = {
+			amount = 12
+		}
+		firenation_frigate = {
+			amount = 12
+		}
+	}
+}
 
-#	mission = { naval_invasion_support }
+atla_fire_Recon = {
+	allowed = {
+		OR = {
+			original_tag = FIR
+			original_tag = GFC
+			original_tag = HFC
+			original_tag = KFC
+		}
+	}
+	ai_will_do = {
+		factor = 5
+	}
+	mission = { naval_patrol }
+	min_composition = {
+		firenation_frigate = {
+			amount = 1
+		}
+	}
+	optimal_composition = {
+		firenation_frigate = {
+			amount = 2
+		}
+	}
+}
 
+atla_fire_Dominance = {
+	allowed = {
+		OR = {
+			original_tag = FIR
+			original_tag = GFC
+			original_tag = HFC
+			original_tag = KFC
+		}
+	}
+	ai_will_do = {
+		factor = 5
+	}
+	mission = { naval_patrol }
+	min_composition = {
+		firenation_cruiser = {
+			amount = 2
+		}
+	}
+	optimal_composition = {
+		firenation_heavy_cruiser = {
+			amount = 2
+		}
+		firenation_cruiser = {
+			amount = 4
+		}
+		firenation_frigate = {
+			amount = 4
+		}
+	}
+}
 
-#	min_composition = {
-#		heavy_cruiser = {
-#			amount = 2
-#		}
-#		battleship = {
-#			amount = 2
-#		}
-#	}
-	
-#	optimal_composition = {
-#		carrier = {
-#			amount = 2
-#		}
-#		battleship = {
-#			amount = 2
-#		}
-#		heavy_cruiser = {
-#			amount = 5
-#		}
-#		destroyer = {
-#			amount = 12
-#		}
-#		battle_cruiser = {
-#			amount = 4
-#		}
-#		light_cruiser = {
-#			amount = 4
-#		}
-#	}
-#}
+atla_fire_Escort = {
+	allowed = {
+		OR = {
+			original_tag = FIR
+			original_tag = GFC
+			original_tag = HFC
+			original_tag = KFC
+		}
+	}
+	ai_will_do = {
+		factor = 5
+	}
+	mission = { convoy_escort }
+	min_composition = {
+		firenation_frigate = {
+			amount = 2
+		}
+	}
+	optimal_composition = {
+		firenation_frigate = {
+			amount = 6
+		}
+	}
+}
+
+atla_fire_Raiding = {
+	allowed = {
+		OR = {
+			original_tag = FIR
+			original_tag = GFC
+			original_tag = HFC
+			original_tag = KFC
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+	mission = { convoy_raiding }
+	min_composition = {
+		galley = {
+			amount = 2
+		}
+	}
+	optimal_composition = {
+		galley = {
+			amount = 6
+		}
+	}
+}
+
+atla_water_Strike = {
+	allowed = {
+		OR = {
+			original_tag = NWT
+			original_tag = SWT
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+	mission = { naval_strike }
+	min_composition = {
+		watertribe_cutter_ship = {
+			amount = 4
+		}
+	}
+	optimal_composition = {
+		watertribe_warship = {
+			amount = 2
+		}
+		watertribe_cutter_flagship = {
+			amount = 2
+		}
+		watertribe_cutter_ship = {
+			amount = 10
+		}
+		watertribe_canoe = {
+			amount = 6
+		}
+	}
+}
+
+atla_water_Recon = {
+	allowed = {
+		OR = {
+			original_tag = NWT
+			original_tag = SWT
+		}
+	}
+	ai_will_do = {
+		factor = 5
+	}
+	mission = { naval_patrol }
+	min_composition = {
+		watertribe_canoe = {
+			amount = 1
+		}
+	}
+	optimal_composition = {
+		watertribe_canoe = {
+			amount = 3
+		}
+	}
+}
+
+atla_water_Dominance = {
+	allowed = {
+		OR = {
+			original_tag = NWT
+			original_tag = SWT
+		}
+	}
+	ai_will_do = {
+		factor = 5
+	}
+	mission = { naval_patrol }
+	min_composition = {
+		watertribe_cutter_ship = {
+			amount = 2
+		}
+	}
+	optimal_composition = {
+		watertribe_cutter_ship = {
+			amount = 6
+		}
+		watertribe_raft = {
+			amount = 2
+		}
+	}
+}
+
+atla_water_Escort = {
+	allowed = {
+		OR = {
+			original_tag = NWT
+			original_tag = SWT
+		}
+	}
+	ai_will_do = {
+		factor = 5
+	}
+	mission = { convoy_escort }
+	min_composition = {
+		watertribe_canoe = {
+			amount = 2
+		}
+	}
+	optimal_composition = {
+		watertribe_canoe = {
+			amount = 6
+		}
+	}
+}
+
+atla_water_Raiding = {
+	allowed = {
+		OR = {
+			original_tag = NWT
+			original_tag = SWT
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+	mission = { convoy_raiding }
+	min_composition = {
+		watertribe_cutter_ship = {
+			amount = 1
+		}
+	}
+	optimal_composition = {
+		watertribe_submarine = {
+			amount = 2
+		}
+		watertribe_cutter_ship = {
+			amount = 4
+		}
+	}
+}

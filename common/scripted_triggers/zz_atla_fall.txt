@@ -1,0 +1,23 @@
+# Country scope: may land in the Fire Nation after the Avatar's victory
+atla_can_land = {
+	exists = yes
+	has_war_with = FIR
+	NOT = { is_subject_of = FIR }
+}
+
+atla_somebody_lands = {
+	OR = {
+		EAR = { atla_can_land = yes }
+		NWT = { atla_can_land = yes }
+		SWT = { atla_can_land = yes }
+	}
+}
+
+# FIR scope
+atla_azula_can_rule = {
+	has_character = FIR_azula
+	FIR_azula = {
+		has_character_flag = character_born
+		NOT = { has_character_flag = FIR_character_death }
+	}
+}

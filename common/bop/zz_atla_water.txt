@@ -1,0 +1,132 @@
+atla_moon_ocean_bop = {
+	initial_value = 0
+	left_side = atla_bop_tui
+	right_side = atla_bop_la
+	decision_category = atla_moon_category
+	range = {
+		id = atla_bop_dance_range
+		min = -0.2
+		max = 0.2
+		modifier = {
+			stability_factor = 0.05
+			army_org_factor = 0.03
+			research_speed_factor = 0.03
+		}
+	}
+	side = {
+		id = atla_bop_tui
+		icon = GFX_idea_full_moon
+		range = {
+			id = atla_bop_tui_range
+			min = -0.6
+			max = -0.2
+			modifier = {
+				army_core_defence_factor = 0.08
+				research_speed_factor = 0.05
+				experience_loss_factor = -0.05
+			}
+		}
+		range = {
+			id = atla_bop_tui_deep_range
+			min = -1
+			max = -0.6
+			modifier = {
+				army_core_defence_factor = 0.15
+				modifier_army_sub_unit_waterbender_defence_factor = 0.1
+				army_core_attack_factor = -0.08
+				war_support_factor = -0.08
+			}
+		}
+	}
+	side = {
+		id = atla_bop_la
+		icon = GFX_idea_water_intervention
+		range = {
+			id = atla_bop_la_range
+			min = 0.2
+			max = 0.6
+			modifier = {
+				naval_damage_factor = 0.06
+				army_attack_factor = 0.05
+				naval_speed_factor = 0.05
+			}
+		}
+		range = {
+			id = atla_bop_la_deep_range
+			min = 0.6
+			max = 1
+			modifier = {
+				naval_damage_factor = 0.12
+				army_attack_factor = 0.08
+				modifier_army_sub_unit_waterbender_attack_factor = 0.1
+				stability_factor = -0.08
+			}
+		}
+	}
+}
+
+atla_villages_chief_bop = {
+	initial_value = -0.3
+	left_side = atla_bop_villages
+	right_side = atla_bop_chief
+	decision_category = atla_s2_category
+	range = {
+		id = atla_bop_circle_range
+		min = -0.2
+		max = 0.2
+		modifier = {
+			stability_factor = 0.06
+			political_power_factor = 0.05
+			conscription_factor = 0.05
+		}
+	}
+	side = {
+		id = atla_bop_villages
+		icon = GFX_idea_loose_federation
+		range = {
+			id = atla_bop_villages_range
+			min = -0.6
+			max = -0.2
+			modifier = {
+				army_core_defence_factor = 0.08
+				stability_factor = 0.03
+				political_power_factor = -0.05
+			}
+		}
+		range = {
+			id = atla_bop_villages_deep_range
+			min = -1
+			max = -0.6
+			modifier = {
+				army_core_defence_factor = 0.1
+				political_power_factor = -0.15
+				conscription_factor = -0.1
+			}
+		}
+	}
+	side = {
+		id = atla_bop_chief
+		icon = GFX_idea_one_tribe
+		range = {
+			id = atla_bop_chief_range
+			min = 0.2
+			max = 0.6
+			modifier = {
+				political_power_factor = 0.1
+				war_support_factor = 0.05
+				training_time_factor = -0.05
+			}
+		}
+		range = {
+			id = atla_bop_chief_deep_range
+			min = 0.6
+			max = 1
+			modifier = {
+				political_power_factor = 0.15
+				war_support_factor = 0.08
+				army_core_attack_factor = 0.05
+				stability_factor = -0.1
+			}
+		}
+	}
+}

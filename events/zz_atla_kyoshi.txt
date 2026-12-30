@@ -1,0 +1,311 @@
+add_namespace = atla_kyoshi
+
+country_event = {
+	id = atla_kyoshi.1
+	title = atla_kyoshi.1.t
+	desc = atla_kyoshi.1.d
+	picture = GFX_report_event_water_birth
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_kyoshi.1.a
+		add_stability = 0.05
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = atla_kyoshi.1.b
+		army_experience = 10
+		add_stability = -0.03
+		ai_chance = { base = 25 }
+	}
+}
+
+country_event = {
+	id = atla_kyoshi.2
+	title = atla_kyoshi.2.t
+	desc = atla_kyoshi.2.d
+	picture = GFX_report_event_ear_feast
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_kyoshi.2.a
+		add_stability = 0.05
+		add_political_power = -25
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = atla_kyoshi.2.b
+		add_war_support = 0.05
+		army_experience = 5
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = atla_kyoshi.3
+	title = atla_kyoshi.3.t
+	desc = atla_kyoshi.3.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_kyoshi.3.a
+		add_stability = 0.05
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = atla_kyoshi.3.b
+		army_experience = 15
+		add_war_support = 0.05
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = atla_kyoshi.10
+	title = atla_kyoshi.10.t
+	desc = atla_kyoshi.10.d
+	picture = GFX_report_event_refugees
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_kyoshi.10.a
+		add_manpower = 600
+		add_timed_idea = { idea = atla_k_refugees days = 180 }
+		add_political_power = 25
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = atla_kyoshi.10.b
+		add_stability = 0.03
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = atla_kyoshi.11
+	title = atla_kyoshi.11.t
+	desc = atla_kyoshi.11.d
+	picture = GFX_report_event_occupation
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_kyoshi.11.a
+		add_timed_idea = { idea = atla_k_coastal_watch days = 365 }
+		army_experience = 10
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = atla_kyoshi.11.b
+		add_stability = 0.05
+		add_political_power = 30
+		ai_chance = { base = 35 }
+	}
+}
+
+country_event = {
+	id = atla_kyoshi.20
+	title = atla_kyoshi.20.t
+	desc = atla_kyoshi.20.d
+	picture = GFX_report_event_fire_training
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { has_character = KYI_suki }
+				KYI_suki = { set_character_flag = atla_suki_grown }
+			}
+		}
+	}
+
+	option = {
+		name = atla_kyoshi.20.a
+		army_experience = 15
+		add_war_support = 0.05
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = atla_kyoshi.21
+	title = atla_kyoshi.21.t
+	desc = atla_kyoshi.21.d
+	picture = GFX_report_event_quest_005
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_kyoshi.21.a
+		add_timed_idea = { idea = atla_k_avatar_visit days = 365 }
+		add_political_power = 50
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = atla_kyoshi.21.b
+		add_stability = 0.03
+		ai_chance = { base = 20 }
+	}
+}
+
+country_event = {
+	id = atla_kyoshi.23
+	title = atla_kyoshi.23.t
+	desc = atla_kyoshi.23.d
+	picture = GFX_report_event_people_concerned
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_kyoshi.23.a
+		custom_effect_tooltip = atla_kyi_suki_joins_tt
+		hidden_effect = { atla_kyi_suki_join = yes }
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = atla_kyoshi.23.b
+		add_stability = 0.03
+		ai_chance = { base = 25 }
+	}
+}
+
+country_event = {
+	id = atla_kyoshi.24
+	title = atla_kyoshi.24.t
+	desc = atla_kyoshi.24.d
+	picture = GFX_report_event_refugees
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_kyoshi.24.a
+		army_experience = 20
+		add_political_power = 30
+		add_manpower = -40
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = atla_kyoshi.24.b
+		add_stability = 0.03
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = atla_kyoshi.25
+	title = atla_kyoshi.25.t
+	desc = atla_kyoshi.25.d
+	picture = GFX_report_event_rebells
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_kyoshi.25.a
+		add_timed_idea = { idea = atla_k_war_footing days = 365 }
+		add_war_support = 0.1
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = atla_kyoshi.26
+	title = atla_kyoshi.26.t
+	desc = atla_kyoshi.26.d
+	picture = GFX_report_event_fir_uprising
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_kyoshi.26.a
+		add_political_power = -50
+		army_experience = 25
+		add_war_support = 0.05
+		add_manpower = 40
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = atla_kyoshi.26.b
+		add_war_support = -0.03
+		add_stability = 0.03
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = atla_kyoshi.27
+	title = atla_kyoshi.27.t
+	desc = atla_kyoshi.27.d
+	picture = GFX_report_event_volcano
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_kyoshi.27.a
+		add_timed_idea = { idea = atla_k_comet days = 45 }
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = atla_kyoshi.28
+	title = atla_kyoshi.28.t
+	desc = atla_kyoshi.28.d
+	picture = GFX_report_event_tribe_unification
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_kyoshi.28.a
+		add_stability = 0.1
+		add_political_power = 50
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = atla_kyoshi.28.b
+		army_experience = 20
+		add_stability = 0.03
+		ai_chance = { base = 30 }
+	}
+}
+
+country_event = {
+	id = atla_kyoshi.29
+	title = atla_kyoshi.29.t
+	desc = atla_kyoshi.29.d
+	picture = GFX_report_event_fire_training
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_kyoshi.29.a
+		add_manpower = 200
+		add_timed_idea = { idea = atla_k_fan_drills days = 180 }
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = atla_kyoshi.40
+	title = atla_kyoshi.40.t
+	desc = atla_kyoshi.40.d
+	picture = GFX_avatar_news_event_011
+	major = yes
+	is_triggered_only = yes
+	option = { name = atla_kyoshi.40.a }
+}

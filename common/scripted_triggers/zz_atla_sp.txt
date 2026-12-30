@@ -1,0 +1,83 @@
+# The Moon Spirit and the Ocean Spirit: Zhao, the pond of Agna Qel'a and the host of the Spirit World
+atla_sp_zhao = {
+	has_start_date > 100.1.1
+	original_tag = FIR
+	has_country_flag = atla_zhao_up
+	has_character = FIR_zhao
+	FIR_zhao = {
+		has_character_flag = atla_here
+	}
+}
+
+atla_sp_ai_moon = {
+	OR = {
+		is_ai = no
+		AND = {
+			has_country_flag = atla_sp_ai_will
+			NOT = { has_country_flag = atla_sp_ai_done }
+		}
+	}
+}
+
+atla_sp_yue_can = {
+	NOT = { has_global_flag = atla_sp_yue_helped }
+	NOT = {
+		NWT = {
+			has_country_flag = atla_moon_yue_gone
+		}
+	}
+}
+
+atla_sp_is_host = {
+	tag = SPI
+	has_global_flag = atla_spirits_active
+}
+
+atla_sp_av_ok = {
+	custom_trigger_tooltip = {
+		tooltip = atla_sp_av_ok_tt
+		NOT = { has_global_flag = avatar_cycle_broken }
+	}
+}
+
+atla_sp_giver = {
+	OR = {
+		is_ai = no
+		is_major = yes
+		tag = EAR
+		tag = OMS
+		tag = NWT
+		tag = SWT
+		tag = FIR
+		tag = KYI
+	}
+}
+
+atla_sp_ai_sea = {
+	is_ai = yes
+	OR = {
+		AND = {
+			has_country_flag = atla_sp_sea_will
+			NOT = {
+				has_game_rule = {
+					rule = atla_spirits_rule
+					option = NEVER
+				}
+			}
+		}
+		has_game_rule = {
+			rule = atla_spirits_rule
+			option = BOTH
+		}
+	}
+}
+
+atla_sp_ai_ocean = {
+	OR = {
+		is_ai = no
+		AND = {
+			atla_sp_ai_sea = yes
+			has_country_flag = atla_sp_ai_done
+		}
+	}
+}

@@ -1,0 +1,366 @@
+# Fire Nation and Earth Kingdom: the story of the show
+atla_f2_category = {
+
+	atla_f2_admiral = {
+		icon = fire_navy
+		priority = 95
+		allowed = {
+			tag = FIR
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			if = {
+				limit = {
+					has_character = FIR_zhao
+				}
+				FIR_zhao = {
+					set_character_flag = atla_here
+				}
+			}
+			set_country_flag = atla_zhao_up
+			add_ideas = atla_zhao_i
+			country_event = { id = atla_fzhao.1 days = 3 }
+			hidden_effect = {
+				set_global_flag = {
+					flag = atla_zhao_armada
+					days = 240
+					value = 1
+				}
+			}
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_f2_library = {
+		icon = book
+		priority = 90
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_zhao_up
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = knowledge_cost_20
+		fire_only_once = yes
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 20
+			}
+			set_country_flag = atla_moon_secret
+			add_to_variable = { var = atla_armada value = 8 tooltip = atla_armada_tt }
+			clamp_variable = { var = atla_armada min = 0 max = 100 }
+			country_event = { id = atla_fzhao.2 days = 3 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_f2_ships = {
+		icon = convoy
+		priority = 80
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_zhao_up
+			NOT = { has_country_flag = atla_sailed }
+		}
+		available = {
+			check_variable = { atla_armada < 100 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+			add_to_variable = { var = atla_armada value = 14 tooltip = atla_armada_tt }
+			clamp_variable = { var = atla_armada min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 12
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 300 }
+			}
+		}
+	}
+
+	atla_f2_marines = {
+		icon = generic_army_support
+		priority = 78
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_zhao_up
+			NOT = { has_country_flag = atla_sailed }
+		}
+		available = {
+			check_variable = { atla_armada < 100 }
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_to_variable = { var = atla_armada value = 12 tooltip = atla_armada_tt }
+			clamp_variable = { var = atla_armada min = 0 max = 100 }
+			army_experience = 5
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_f2_yard = {
+		icon = fire_industry
+		priority = 76
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_zhao_up
+			NOT = { has_country_flag = atla_sailed }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 150
+			}
+		}
+		custom_cost_text = expenses_150
+		fire_only_once = yes
+		days_remove = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 150
+			}
+		}
+		remove_effect = {
+			add_to_variable = { var = atla_armada value = 15 tooltip = atla_armada_tt }
+			clamp_variable = { var = atla_armada min = 0 max = 100 }
+			create_ship = {
+				type = firenation_cruiser_hull_1
+				equipment_variant = "Capital Class"
+				amount = 3
+			}
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 450 }
+			}
+		}
+	}
+
+	atla_f2_prince = {
+		icon = fire_sphere
+		priority = 70
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_zhao_up
+			NOT = { has_country_flag = atla_sailed }
+			has_character = FIR_zuko
+			FIR_zuko = {
+				has_character_flag = in_exile
+			}
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_armada value = 10 tooltip = atla_armada_tt }
+			clamp_variable = { var = atla_armada min = 0 max = 100 }
+			if = {
+				limit = {
+					has_character = FIR_jee
+				}
+				FIR_jee = {
+					set_character_flag = atla_here
+				}
+			}
+			custom_effect_tooltip = atla_jee_tt
+			country_event = { id = atla_fzhao.4 days = 3 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_f2_iroh = {
+		icon = generic_political_discourse
+		priority = 68
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_zhao_up
+			NOT = { has_country_flag = atla_sailed }
+			has_character = FIR_iroh
+			NOT = {
+				has_country_leader = { character = FIR_iroh ruling_only = yes }
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_armada value = 10 tooltip = atla_armada_tt }
+			clamp_variable = { var = atla_armada min = 0 max = 100 }
+			set_country_flag = atla_iroh_aboard
+			country_event = { id = atla_fzhao.5 days = 3 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_f2_sail = {
+		icon = attack_plan
+		priority = 99
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_zhao_up
+			NOT = { has_country_flag = atla_sailed }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_armada60
+				check_variable = { atla_armada > 59 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_nwt_war
+				country_exists = NWT
+				has_war_with = NWT
+			}
+			NOT = {
+				NWT = {
+					has_country_flag = atla_moon_crisis_done
+				}
+			}
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_sailed
+			hidden_effect = {
+				clr_global_flag = atla_zhao_armada
+				set_global_flag = atla_zhao_armada
+			}
+			add_timed_idea = {
+				idea = atla_armada_i
+				days = 120
+			}
+			country_event = { id = atla_fzhao.6 days = 14 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_f2_forget = {
+		icon = generic_no
+		priority = 10
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_sailed }
+			OR = {
+				has_country_leader = { character = FIR_zuko ruling_only = yes }
+				has_country_leader = { character = FIR_iroh ruling_only = yes }
+				date > 112.9.1
+			}
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_north_done
+			add_stability = 0.03
+			hidden_effect = {
+				clr_global_flag = atla_zhao_armada
+				if = {
+					limit = {
+						country_exists = NWT
+					}
+					NWT = {
+						add_stability = 0.03
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_f2_after = {
+		icon = supply_bases
+		priority = 60
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_fleet_lost
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+			if = {
+				limit = {
+					has_idea = atla_fleet_lost_i
+				}
+				remove_ideas = atla_fleet_lost_i
+			}
+			add_timed_idea = {
+				idea = atla_fleet_lost_2
+				days = 240
+			}
+			navy_experience = 20
+			country_event = { id = atla_fzhao.13 days = 3 }
+		}
+		ai_will_do = {
+			factor = 25
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 300 }
+			}
+		}
+	}
+}

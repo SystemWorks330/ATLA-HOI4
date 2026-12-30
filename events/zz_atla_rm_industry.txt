@@ -1,0 +1,530 @@
+# Fire Nation roadmap: Industrial Revolution
+add_namespace = atla_ind
+
+country_event = {
+	id = atla_ind.50
+	title = atla_ind.50.t
+	desc = atla_ind.50.desc
+	picture = GFX_report_event_fir_approach_city
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.50.a
+		ai_chance = { base = 100 }
+		add_ideas = atla_steel_fleet
+		navy_experience = 50
+		add_war_support = 0.05
+		add_to_variable = {
+			var = atla_fire_influence
+			value = 5
+			tooltip = atla_fire_influence_tt
+		}
+		clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_ind.51
+	title = atla_ind.51.t
+	desc = atla_ind.51.desc
+	picture = GFX_report_event_fir_colony_failed
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.51.a
+		ai_chance = { base = 60 }
+		add_political_power = -50
+		add_war_support = -0.03
+	}
+	option = {
+		name = atla_ind.51.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = money_variable value = -50 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		navy_experience = 15
+		add_to_variable = { var = atla_unrest value = -5 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_ind.20
+	title = atla_ind.20.t
+	desc = atla_ind.20.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.20.a
+		ai_chance = { base = 50 }
+		add_tech_bonus = {
+			name = atla_stolen_designs
+			bonus = 0.75
+			uses = 1
+			category = industry
+		}
+		add_timed_idea = {
+			idea = atla_stolen_designs
+			days = 180
+		}
+	}
+	option = {
+		name = atla_ind.20.b
+		ai_chance = { base = 30 }
+		add_tech_bonus = {
+			name = atla_stolen_designs
+			bonus = 0.75
+			uses = 1
+			category = cat_power
+		}
+		army_experience = 10
+	}
+	option = {
+		name = atla_ind.20.c
+		ai_chance = { base = 20 }
+		add_to_variable = { var = money_variable value = 50 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		var:atla_spy_target = {
+			add_opinion_modifier = {
+				target = FIR
+				modifier = atla_rm_spies
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_ind.21
+	title = atla_ind.21.t
+	desc = atla_ind.21.desc
+	picture = GFX_report_event_ursas_conspiracy_2
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.21.a
+		ai_chance = { base = 60 }
+		add_political_power = -20
+		var:atla_spy_target = {
+			add_opinion_modifier = {
+				target = FIR
+				modifier = atla_rm_spies
+			}
+		}
+		add_to_variable = { var = atla_paranoia value = 5 tooltip = atla_paranoia_tt }
+		clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+	}
+	option = {
+		name = atla_ind.21.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = money_variable value = -40 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 3
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_ind.22
+	title = atla_ind.22.t
+	desc = atla_ind.22.desc
+	picture = GFX_report_event_ear_ek_join
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.22.a
+		ai_chance = { base = 50 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_ind.22.b
+		ai_chance = { base = 50 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = atla_ind.1
+	title = atla_ind.1.t
+	desc = atla_ind.1.desc
+	picture = GFX_report_event_rebells
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.1.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = money_variable value = -40 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_unrest value = -20 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+	}
+	option = {
+		name = atla_ind.1.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_unrest value = -5 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+		add_political_power = -10
+	}
+	option = {
+		name = atla_ind.1.c
+		ai_chance = { base = 20 }
+		add_to_variable = { var = atla_unrest value = 5 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_centralization
+			value = 5
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = atla_ind.2
+	title = atla_ind.2.t
+	desc = atla_ind.2.desc
+	picture = GFX_report_event_fire_garden_walk
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.2.a
+		ai_chance = { base = 40 }
+		add_to_variable = { var = money_variable value = -50 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_unrest value = -15 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_spirituality
+			value = 8
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+	}
+	option = {
+		name = atla_ind.2.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_unrest value = 12 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_spirituality
+			value = -5
+			tooltip = atla_spirituality_tt
+		}
+		clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+		army_experience = 3
+	}
+	option = {
+		name = atla_ind.2.c
+		ai_chance = { base = 20 }
+		add_to_variable = { var = money_variable value = -20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_unrest value = -8 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_ind.3
+	title = atla_ind.3.t
+	desc = atla_ind.3.desc
+	picture = GFX_invention_event_008
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.3.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = money_variable value = -30 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_tech_bonus = {
+			name = atla_clever_machine
+			bonus = 0.5
+			uses = 1
+			category = industry
+		}
+		add_to_variable = { var = atla_unrest value = 8 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+	}
+	option = {
+		name = atla_ind.3.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = money_variable value = -50 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_tech_bonus = {
+			name = atla_clever_machine
+			bonus = 0.5
+			uses = 1
+			category = industry
+		}
+		add_to_variable = { var = atla_unrest value = -5 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+	}
+	option = {
+		name = atla_ind.3.c
+		ai_chance = { base = 20 }
+		add_to_variable = { var = atla_unrest value = -8 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_ind.4
+	title = atla_ind.4.t
+	desc = atla_ind.4.desc
+	picture = GFX_invention_event_018
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.4.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = money_variable value = -25 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_unrest value = -12 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+	}
+	option = {
+		name = atla_ind.4.b
+		ai_chance = { base = 20 }
+		add_to_variable = { var = atla_unrest value = 10 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+		add_political_power = 10
+	}
+	option = {
+		name = atla_ind.4.c
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_unrest value = -5 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_ind.10
+	title = atla_ind.10.t
+	desc = atla_ind.10.desc
+	picture = GFX_report_event_rebells
+	is_triggered_only = yes
+	timeout_days = 15
+	immediate = {
+		hidden_effect = {
+			atla_ind_start_rebellion = yes
+		}
+	}
+	option = {
+		name = atla_ind.10.a
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = atla_rebellion_tt
+	}
+}
+
+country_event = {
+	id = atla_ind.11
+	title = atla_ind.11.t
+	desc = atla_ind.11.desc
+	picture = GFX_report_event_occupation
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.11.a
+		ai_chance = { base = 100 }
+		atla_ind_end_rebellion = yes
+		add_stability = 0.03
+		custom_effect_tooltip = atla_rebellion_over_tt
+	}
+}
+
+country_event = {
+	id = atla_ind.12
+	title = atla_ind.12.t
+	desc = atla_ind.12.desc
+	picture = GFX_report_event_fir_uprising
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.12.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = money_variable value = -100 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		atla_ind_end_rebellion = yes
+		add_stability = -0.05
+		add_political_power = -50
+		add_to_variable = { var = atla_unrest value = -50 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_centralization
+			value = -10
+			tooltip = atla_centralization_tt
+		}
+		clamp_variable = { var = atla_centralization min = 0 max = 100 }
+	}
+	option = {
+		name = atla_ind.12.b
+		ai_chance = { base = 30 }
+		add_stability = -0.1
+		add_manpower = -5000
+		add_to_variable = { var = atla_unrest value = -20 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+		random_owned_controlled_state = {
+			limit = {
+				is_core_of = FIR
+				arms_factory > 0
+				has_dynamic_modifier = { modifier = atla_worker_rebellion }
+			}
+			remove_building = {
+				type = arms_factory
+				level = 1
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { atla_unrest > 44 }
+				}
+				activate_mission = atla_ind_rebellion_m
+			}
+			else = {
+				atla_ind_end_rebellion = yes
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_ind.30
+	title = atla_ind.30.t
+	desc = atla_ind.30.desc
+	picture = GFX_report_event_fongs_base
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.30.a
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = -5
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_political_power = -10
+	}
+	option = {
+		name = atla_ind.30.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = money_variable value = -30 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = 5
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+	}
+	option = {
+		name = atla_ind.30.c
+		ai_chance = { base = 30 }
+		add_to_variable = { var = money_variable value = 30 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = {
+			var = atla_officer_loyalty
+			value = -10
+			tooltip = atla_officer_loyalty_tt
+		}
+		clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		add_war_support = -0.02
+	}
+}
+
+country_event = {
+	id = atla_ind.40
+	title = atla_ind.40.t
+	desc = atla_ind.40.desc
+	picture = GFX_report_event_cabbage_merchant
+	is_triggered_only = yes
+	timeout_days = 15
+	immediate = {
+		hidden_effect = {
+			var:atla_gold_target = {
+				add_to_variable = { money_variable = -60 }
+				clamp_variable = { var = money_variable min = 0 }
+			}
+		}
+	}
+	option = {
+		name = atla_ind.40.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = money_variable value = 80 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_ind.40.b
+		ai_chance = { base = 25 }
+		add_to_variable = { var = money_variable value = 30 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		navy_experience = 15
+		add_to_variable = { var = atla_unrest value = -5 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+	}
+	option = {
+		name = atla_ind.40.c
+		ai_chance = { base = 15 }
+		add_to_variable = { var = money_variable value = 20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_unrest value = -15 tooltip = atla_unrest_tt }
+		clamp_variable = { var = atla_unrest min = 0 max = 100 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_ind.41
+	title = atla_ind.41.t
+	desc = atla_ind.41.desc
+	picture = GFX_report_event_ear_denied_kingdom
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.41.a
+		ai_chance = { base = 100 }
+		add_political_power = -25
+		var:atla_gold_target = {
+			add_opinion_modifier = {
+				target = FIR
+				modifier = atla_rm_gold
+			}
+		}
+		add_named_threat = {
+			threat = 1
+			name = atla_gold_threat
+		}
+	}
+}
+
+country_event = {
+	id = atla_ind.42
+	title = atla_ind.42.t
+	desc = atla_ind.42.desc
+	picture = GFX_report_event_cabbage_merchant
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ind.42.a
+		ai_chance = { base = 60 }
+		add_political_power = -10
+		add_opinion_modifier = {
+			target = FIR
+			modifier = atla_rm_gold
+		}
+	}
+	option = {
+		name = atla_ind.42.b
+		ai_chance = { base = 40 }
+		add_stability = -0.01
+		add_opinion_modifier = {
+			target = FIR
+			modifier = atla_rm_gold
+		}
+	}
+}

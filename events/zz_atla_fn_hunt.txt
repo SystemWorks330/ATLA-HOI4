@@ -1,0 +1,503 @@
+# Fire Nation and Earth Kingdom: the story of the show
+add_namespace = atla_fhunt
+
+country_event = {
+	id = atla_fhunt.1
+	title = atla_fhunt.1.t
+	desc = atla_fhunt.1.desc
+	picture = GFX_report_event_quest_004
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.1.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_trail value = 6 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fhunt.1.b
+		ai_chance = { base = 40 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_fhunt.2
+	title = atla_fhunt.2.t
+	desc = atla_fhunt.2.desc
+	picture = GFX_report_event_avatar_day
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.2.a
+		ai_chance = { base = 30 }
+		add_to_variable = { var = money_variable value = -20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		if = {
+			limit = {
+				country_exists = KYI
+			}
+			KYI = {
+				add_stability = 0.03
+			}
+		}
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_fhunt.2.b
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_trail value = 6 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		if = {
+			limit = {
+				country_exists = KYI
+			}
+			KYI = {
+				add_war_support = 0.08
+			}
+		}
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = atla_fhunt.3
+	title = atla_fhunt.3.t
+	desc = atla_fhunt.3.desc
+	picture = GFX_report_event_atla_fe_temple
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.3.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_trail value = 6 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		add_stability = -0.03
+		add_political_power = 25
+	}
+	option = {
+		name = atla_fhunt.3.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_trail value = 3 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fhunt.3.c
+		ai_chance = { base = 15 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 12
+			tooltip = atla_knowledge_tt
+		}
+		custom_effect_tooltip = atla_comet_known_tt
+	}
+}
+
+country_event = {
+	id = atla_fhunt.4
+	title = atla_fhunt.4.t
+	desc = atla_fhunt.4.desc
+	picture = GFX_report_event_atla_fe_hunters
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.4.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_trail value = 8 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fhunt.4.b
+		ai_chance = { base = 30 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 8
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_fhunt.5
+	title = atla_fhunt.5.t
+	desc = atla_fhunt.5.desc
+	picture = GFX_report_event_atla_fe_shinu
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.5.a
+		ai_chance = { base = 60 }
+		army_experience = 10
+		add_command_power = 10
+	}
+	option = {
+		name = atla_fhunt.5.b
+		ai_chance = { base = 40 }
+		add_timed_idea = {
+			idea = atla_yuyan_i
+			days = 365
+		}
+	}
+}
+
+country_event = {
+	id = atla_fhunt.6
+	title = atla_fhunt.6.t
+	desc = atla_fhunt.6.desc
+	picture = GFX_report_event_fir_soldiers_2
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.6.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_trail value = 5 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 3
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_fhunt.6.b
+		ai_chance = { base = 40 }
+		add_stability = 0.02
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = atla_fhunt.7
+	title = atla_fhunt.7.t
+	desc = atla_fhunt.7.desc
+	picture = GFX_report_event_atla_fe_jeong
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.7.a
+		ai_chance = { base = 55 }
+		add_political_power = 15
+		add_stability = -0.01
+	}
+	option = {
+		name = atla_fhunt.7.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_trail value = 5 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_fhunt.7.c
+		ai_chance = { base = 15 }
+		add_to_variable = { var = atla_youth value = -4 tooltip = atla_youth_tt }
+		clamp_variable = { var = atla_youth min = 0 max = 100 }
+		army_experience = 10
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_fhunt.8
+	title = atla_fhunt.8.t
+	desc = atla_fhunt.8.desc
+	picture = GFX_report_event_atla_fe_azula
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.8.a
+		ai_chance = { base = 70 }
+		add_war_support = 0.03
+		add_to_variable = { var = atla_trail value = 5 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fhunt.8.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_fhunt.10
+	title = atla_fhunt.10.t
+	desc = atla_fhunt.10.desc
+	picture = GFX_report_event_atla_fe_cage
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.10.a
+		ai_chance = { base = 60 }
+		set_country_flag = atla_avatar_had
+		add_war_support = 0.08
+		add_political_power = 50
+		country_event = { id = atla_fhunt.11 days = 2 }
+	}
+	option = {
+		name = atla_fhunt.10.b
+		ai_chance = { base = 40 }
+		set_country_flag = atla_avatar_had
+		add_war_support = 0.04
+		add_command_power = 10
+		country_event = { id = atla_fhunt.11 days = 3 }
+	}
+}
+
+country_event = {
+	id = atla_fhunt.11
+	title = atla_fhunt.11.t
+	desc = atla_fhunt.11.desc
+	picture = GFX_report_event_atla_fe_blue
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.11.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_trail value = -30 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 6
+			tooltip = atla_knowledge_tt
+		}
+		set_country_flag = atla_blue_spirit
+	}
+	option = {
+		name = atla_fhunt.11.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_trail value = -30 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		add_stability = -0.02
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = atla_fhunt.12
+	title = atla_fhunt.12.t
+	desc = atla_fhunt.12.desc
+	picture = GFX_report_event_atla_fe_hunters
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.12.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_trail value = -15 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		army_experience = 5
+	}
+	option = {
+		name = atla_fhunt.12.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_trail value = -6 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_fhunt.13
+	title = atla_fhunt.13.t
+	desc = atla_fhunt.13.desc
+	picture = GFX_report_event_atla_fe_hunters
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.13.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_trail value = 4 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fhunt.13.b
+		ai_chance = { base = 50 }
+		add_stability = 0.01
+		add_to_variable = { var = atla_trail value = -3 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_fhunt.14
+	title = atla_fhunt.14.t
+	desc = atla_fhunt.14.desc
+	picture = GFX_report_event_atla_fe_combustion
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.14.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = money_variable value = -15 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_fhunt.14.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_trail value = 8 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_fhunt.15
+	title = atla_fhunt.15.t
+	desc = atla_fhunt.15.desc
+	picture = GFX_report_event_atla_fe_combustion
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.15.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_trail value = -10 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fhunt.15.b
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 3
+			tooltip = atla_knowledge_tt
+		}
+		add_to_variable = { var = atla_trail value = -6 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_fhunt.16
+	title = atla_fhunt.16.t
+	desc = atla_fhunt.16.desc
+	picture = GFX_report_event_quest_004
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.16.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_trail value = 6 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fhunt.16.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_trail value = 3 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		add_stability = -0.01
+	}
+}
+
+country_event = {
+	id = atla_fhunt.17
+	title = atla_fhunt.17.t
+	desc = atla_fhunt.17.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.17.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.1
+		add_stability = 0.05
+		add_to_variable = { var = atla_trail value = -40 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		set_country_flag = atla_avatar_dead
+	}
+	option = {
+		name = atla_fhunt.17.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.05
+		add_to_variable = { var = atla_trail value = -15 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_fhunt.18
+	title = atla_fhunt.18.t
+	desc = atla_fhunt.18.desc
+	picture = GFX_report_event_avatar_day
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.18.a
+		ai_chance = { base = 60 }
+		add_stability = 0.02
+		add_to_variable = { var = atla_trail value = -2 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fhunt.18.b
+		ai_chance = { base = 40 }
+		add_political_power = 15
+		add_to_variable = { var = atla_trail value = -5 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_fhunt.19
+	title = atla_fhunt.19.t
+	desc = atla_fhunt.19.desc
+	picture = GFX_report_event_atla_fe_jeong
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.19.a
+		ai_chance = { base = 45 }
+		add_stability = 0.02
+		add_manpower = -50
+	}
+	option = {
+		name = atla_fhunt.19.b
+		ai_chance = { base = 55 }
+		army_experience = 5
+		add_stability = -0.01
+	}
+}
+
+country_event = {
+	id = atla_fhunt.20
+	title = atla_fhunt.20.t
+	desc = atla_fhunt.20.desc
+	picture = GFX_report_event_atla_fe_cage
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fhunt.20.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_trail value = -20 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		add_war_support = 0.03
+		army_experience = 10
+	}
+	option = {
+		name = atla_fhunt.20.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_trail value = -20 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		add_stability = 0.02
+		add_to_variable = {
+			var = knowledge_variable
+			value = 3
+			tooltip = atla_knowledge_tt
+		}
+	}
+}

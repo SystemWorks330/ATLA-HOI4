@@ -1,0 +1,173 @@
+atla_kyi_warriors_category = {
+
+	atla_kyi_suki_leads = {
+		icon = generic_political_discourse
+		cost = 50
+		visible = {
+			atla_suki_here = yes
+			has_government = pluralist_culture
+			NOT = { has_country_leader = { character = KYI_suki ruling_only = yes } }
+		}
+		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = atla_suki_leader_role } }
+				set_country_flag = atla_suki_leader_role
+				add_country_leader_role = {
+					character = KYI_suki
+					promote_leader = yes
+					country_leader = {
+						ideology = democracy
+						expire = "200.1.1.1"
+						traits = { atla_kyoshi_warrior_chief }
+					}
+				}
+			}
+			else = {
+				promote_character = KYI_suki
+			}
+			add_stability = 0.05
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	atla_kyi_elders_lead = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = {
+			has_character = KYI_oyaji
+			has_country_leader = { character = KYI_suki ruling_only = yes }
+		}
+		complete_effect = {
+			promote_character = KYI_oyaji
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	atla_kyi_suki_joins_avatar = {
+		icon = generic_break_treaty
+		cost = 25
+		visible = {
+			atla_suki_here = yes
+			NOT = { is_in_array = { global.avatar_team = token:KYI_suki } }
+		}
+		available = {
+			has_global_flag = avatar_born_air
+			NOT = { has_global_flag = avatar_frozen }
+			check_variable = { global.avatar_team^num < 10 }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_kyi_suki_joins_tt
+			hidden_effect = { atla_kyi_suki_join = yes }
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	atla_kyi_suki_comes_home = {
+		icon = generic_break_treaty
+		cost = 10
+		visible = {
+			is_in_array = { global.avatar_team = token:KYI_suki }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_kyi_suki_home_tt
+			hidden_effect = {
+				remove_from_array = { global.avatar_team = token:KYI_suki }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	atla_kyi_forge_fans = {
+		icon = generic_prepare_civil_war
+		cost = 35
+		days_re_enable = 180
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = kyoshi_equipment_1
+				amount = 200
+				producer = KYI
+			}
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	atla_kyi_build_forge = {
+		icon = generic_construction
+		cost = 75
+		fire_only_once = yes
+		available = {
+			owns_state = 347
+			controls_state = 347
+		}
+		complete_effect = {
+			347 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	atla_kyi_open_dojo = {
+		icon = generic_army_support
+		cost = 40
+		days_re_enable = 200
+		complete_effect = {
+			add_manpower = 300
+			army_experience = 15
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	atla_kyi_fan_drills = {
+		icon = generic_army_support
+		cost = 30
+		visible = {
+			NOT = { has_idea = atla_k_fan_drills }
+		}
+		complete_effect = {
+			add_timed_idea = { idea = atla_k_fan_drills days = 180 }
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	atla_kyi_fortify_shore = {
+		icon = generic_fortification
+		cost = 50
+		fire_only_once = yes
+		available = {
+			owns_state = 347
+			controls_state = 347
+		}
+		complete_effect = {
+			347 = {
+				add_building_construction = {
+					type = coastal_fortress
+					level = 2
+					province = 9322
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	atla_kyi_name_captain = {
+		icon = generic_army_support
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			has_character = KYI_kyoshi_warrior
+			NOT = { has_country_flag = atla_kyi_captain_named }
+		}
+		complete_effect = {
+			set_country_flag = atla_kyi_captain_named
+			KYI_kyoshi_warrior = { set_character_flag = atla_kyi_captain }
+		}
+		ai_will_do = { base = 5 }
+	}
+}

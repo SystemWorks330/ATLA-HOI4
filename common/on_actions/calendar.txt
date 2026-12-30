@@ -56,27 +56,9 @@ on_actions = {
 
 
 
-				### great comet
+				# Sozin's comet, volcanoes and the other calendar events are handled
+				# day by day in common/on_actions/zz_atla_calendar.txt
 
-				if = {
-					limit = {
-						check_variable = { global.year = global.great_comet_year }
-						check_variable = { global.calendar_month = global.great_comet_month }
-					}
-					news_event = { id = calendar_event.1 days = global.great_comet_day }
-				}
-
-				### volcano
-
-				if = {
-					limit = {
-						check_variable = { global.year = global.volcano_year }
-						check_variable = { global.calendar_month = global.volcano_month }
-					}
-					var:global.volcano_state@OWNER = { country_event = { id = nature.1  days = global.volcano_day } }
-
-				}
-				
 				### months and years
 
 

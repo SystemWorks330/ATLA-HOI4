@@ -1,0 +1,1073 @@
+# Water Tribe roadmap: Children of the Ice
+add_namespace = atla_sice
+
+country_event = {
+	id = atla_sice.1
+	title = atla_sice.1.t
+	desc = atla_sice.1.desc
+	picture = GFX_report_event_quest_001
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.1.a
+		ai_chance = { base = 45 }
+		set_country_flag = atla_light_seen
+		add_to_variable = {
+			var = atla_iceberg_trust
+			value = 15
+			tooltip = atla_iceberg_trust_tt
+		}
+		clamp_variable = { var = atla_iceberg_trust min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_sice.1.b
+		ai_chance = { base = 35 }
+		add_to_variable = {
+			var = atla_iceberg_trust
+			value = 5
+			tooltip = atla_iceberg_trust_tt
+		}
+		clamp_variable = { var = atla_iceberg_trust min = 0 max = 100 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_sice.1.c
+		ai_chance = { base = 20 }
+		add_to_variable = { var = atla_secret value = 5 tooltip = atla_secret_tt }
+		clamp_variable = { var = atla_secret min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_iceberg_trust
+			value = 8
+			tooltip = atla_iceberg_trust_tt
+		}
+		clamp_variable = { var = atla_iceberg_trust min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_sice.2
+	title = atla_sice.2.t
+	desc = atla_sice.2.desc
+	picture = GFX_report_event_quest_002
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.2.a
+		ai_chance = { base = 60 }
+		add_stability = 0.02
+		add_to_variable = {
+			var = atla_iceberg_trust
+			value = 8
+			tooltip = atla_iceberg_trust_tt
+		}
+		clamp_variable = { var = atla_iceberg_trust min = 0 max = 100 }
+	}
+	option = {
+		name = atla_sice.2.b
+		ai_chance = { base = 40 }
+		add_manpower = -20
+		add_to_variable = {
+			var = atla_raid_ready
+			value = 4
+			tooltip = atla_raid_ready_tt
+		}
+		clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_sice.3
+	title = atla_sice.3.t
+	desc = atla_sice.3.desc
+	picture = GFX_report_event_child_labour
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.3.a
+		ai_chance = { base = 65 }
+		add_stability = 0.05
+		add_to_variable = {
+			var = atla_iceberg_trust
+			value = 15
+			tooltip = atla_iceberg_trust_tt
+		}
+		clamp_variable = { var = atla_iceberg_trust min = 0 max = 100 }
+	}
+	option = {
+		name = atla_sice.3.b
+		ai_chance = { base = 35 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 6
+			tooltip = atla_knowledge_tt
+		}
+		add_to_variable = {
+			var = atla_iceberg_trust
+			value = 8
+			tooltip = atla_iceberg_trust_tt
+		}
+		clamp_variable = { var = atla_iceberg_trust min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_sice.4
+	title = atla_sice.4.t
+	desc = atla_sice.4.desc
+	picture = GFX_report_event_atla_wt_hunters
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.4.a
+		ai_chance = { base = 50 }
+		add_to_variable = {
+			var = atla_iceberg_trust
+			value = 12
+			tooltip = atla_iceberg_trust_tt
+		}
+		clamp_variable = { var = atla_iceberg_trust min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_raid_ready
+			value = -10
+			tooltip = atla_raid_ready_tt
+		}
+		clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_sice.4.b
+		ai_chance = { base = 30 }
+		add_to_variable = {
+			var = atla_iceberg_trust
+			value = -15
+			tooltip = atla_iceberg_trust_tt
+		}
+		clamp_variable = { var = atla_iceberg_trust min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_raid_ready
+			value = 10
+			tooltip = atla_raid_ready_tt
+		}
+		clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+	}
+	option = {
+		name = atla_sice.4.c
+		ai_chance = { base = 20 }
+		add_to_variable = {
+			var = atla_raid_ready
+			value = 5
+			tooltip = atla_raid_ready_tt
+		}
+		clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+		add_to_variable = { var = atla_wrecks value = 1 tooltip = atla_wrecks_tt }
+		clamp_variable = { var = atla_wrecks min = 0 max = 60 }
+		add_to_variable = { var = atla_engines value = 1 tooltip = atla_engines_tt }
+		clamp_variable = { var = atla_engines min = 0 max = 60 }
+	}
+}
+
+country_event = {
+	id = atla_sice.5
+	title = atla_sice.5.t
+	desc = {
+		text = atla_sice.5.desc1
+		trigger = {
+			check_variable = { atla_iceberg_trust > 45 }
+		}
+	}
+	desc = {
+		text = atla_sice.5.desc2
+		trigger = { }
+	}
+	picture = GFX_avatar_protection_pact
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.5.a
+		ai_chance = { base = 60 }
+		add_ideas = atla_home_ice
+		SWT_unity_medium_support = yes
+		add_to_variable = {
+			var = atla_iceberg_trust
+			value = 20
+			tooltip = atla_iceberg_trust_tt
+		}
+		clamp_variable = { var = atla_iceberg_trust min = 0 max = 100 }
+	}
+	option = {
+		name = atla_sice.5.b
+		ai_chance = { base = 40 }
+		add_political_power = 25
+		SWT_unity_small_support = yes
+	}
+}
+
+country_event = {
+	id = atla_sice.6
+	title = atla_sice.6.t
+	desc = atla_sice.6.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.6.a
+		ai_chance = { base = 70 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 10
+			tooltip = atla_knowledge_tt
+		}
+		add_stability = 0.04
+		add_to_variable = { var = atla_north_inf value = 4 tooltip = atla_north_inf_tt }
+		clamp_variable = { var = atla_north_inf min = 0 max = 100 }
+	}
+	option = {
+		name = atla_sice.6.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_sice.10
+	title = atla_sice.10.t
+	desc = atla_sice.10.desc
+	picture = GFX_invention_event_014
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.10.a
+		ai_chance = { base = 60 }
+		add_stability = 0.05
+		add_manpower = 600
+	}
+	option = {
+		name = atla_sice.10.b
+		ai_chance = { base = 40 }
+		add_stability = 0.04
+		add_to_variable = { var = atla_tradition value = 5 tooltip = atla_tradition_tt }
+		clamp_variable = { var = atla_tradition min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_sice.11
+	title = atla_sice.11.t
+	desc = atla_sice.11.desc
+	picture = GFX_report_event_atla_wt_snowfield
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.11.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.05
+		army_experience = 10
+	}
+	option = {
+		name = atla_sice.11.b
+		ai_chance = { base = 40 }
+		add_stability = 0.04
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_sice.12
+	title = atla_sice.12.t
+	desc = atla_sice.12.desc
+	picture = GFX_invention_event_014
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.12.a
+		ai_chance = { base = 70 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 12
+			tooltip = atla_knowledge_tt
+		}
+		add_war_support = 0.03
+	}
+	option = {
+		name = atla_sice.12.b
+		ai_chance = { base = 30 }
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = atla_sice.13
+	title = atla_sice.13.t
+	desc = atla_sice.13.desc
+	picture = GFX_report_event_tribe_unification
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.13.a
+		ai_chance = { base = 100 }
+		SWT_unity_medium_support = yes
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = atla_sice.20
+	title = atla_sice.20.t
+	desc = atla_sice.20.desc
+	picture = GFX_report_event_atla_wt_coast
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.20.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					SWT_sokka = {
+						is_unit_leader = yes
+					}
+				}
+				SWT_sokka = {
+					gain_xp = 100
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_sice.20.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_sice.21
+	title = atla_sice.21.t
+	desc = atla_sice.21.desc
+	picture = GFX_report_event_quest_003
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.21.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					SWT_sokka = {
+						is_unit_leader = yes
+					}
+				}
+				SWT_sokka = {
+					gain_xp = 100
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_sice.21.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_sice.22
+	title = atla_sice.22.t
+	desc = atla_sice.22.desc
+	picture = GFX_invention_event_016
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.22.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		navy_experience = 15
+		add_to_variable = { var = atla_inv_plan value = 10 tooltip = atla_inv_plan_tt }
+		clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+		hidden_effect = {
+			if = {
+				limit = {
+					SWT_sokka = {
+						is_unit_leader = yes
+					}
+				}
+				SWT_sokka = {
+					gain_xp = 100
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_sice.22.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+		navy_experience = 15
+		add_to_variable = { var = atla_inv_plan value = 10 tooltip = atla_inv_plan_tt }
+		clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_sice.23
+	title = atla_sice.23.t
+	desc = atla_sice.23.desc
+	picture = GFX_report_event_atla_wt_snowfield
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.23.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					SWT_sokka = {
+						is_unit_leader = yes
+					}
+				}
+				SWT_sokka = {
+					gain_xp = 100
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_sice.23.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_sice.24
+	title = atla_sice.24.t
+	desc = atla_sice.24.desc
+	picture = GFX_invention_event_016
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.24.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					SWT_sokka = {
+						is_unit_leader = yes
+					}
+				}
+				SWT_sokka = {
+					gain_xp = 100
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_sice.24.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_sice.25
+	title = atla_sice.25.t
+	desc = atla_sice.25.desc
+	picture = GFX_report_event_atla_wt_coast
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.25.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		navy_experience = 10
+		add_to_variable = {
+			var = atla_raid_ready
+			value = 10
+			tooltip = atla_raid_ready_tt
+		}
+		clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+		hidden_effect = {
+			if = {
+				limit = {
+					SWT_sokka = {
+						is_unit_leader = yes
+					}
+				}
+				SWT_sokka = {
+					gain_xp = 100
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_sice.25.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+		navy_experience = 10
+		add_to_variable = {
+			var = atla_raid_ready
+			value = 10
+			tooltip = atla_raid_ready_tt
+		}
+		clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_sice.26
+	title = atla_sice.26.t
+	desc = atla_sice.26.desc
+	picture = GFX_report_event_atla_wt_icewave
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.26.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					SWT_sokka = {
+						is_unit_leader = yes
+					}
+				}
+				SWT_sokka = {
+					gain_xp = 100
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_sice.26.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_sice.27
+	title = atla_sice.27.t
+	desc = atla_sice.27.desc
+	picture = GFX_invention_event_016
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.27.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					SWT_sokka = {
+						is_unit_leader = yes
+					}
+				}
+				SWT_sokka = {
+					gain_xp = 100
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_sice.27.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_sice.28
+	title = atla_sice.28.t
+	desc = atla_sice.28.desc
+	picture = GFX_invention_event_016
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.28.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		army_experience = 15
+		add_to_variable = { var = atla_inv_plan value = 10 tooltip = atla_inv_plan_tt }
+		clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+		hidden_effect = {
+			if = {
+				limit = {
+					SWT_sokka = {
+						is_unit_leader = yes
+					}
+				}
+				SWT_sokka = {
+					gain_xp = 100
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_sice.28.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+		army_experience = 15
+		add_to_variable = { var = atla_inv_plan value = 10 tooltip = atla_inv_plan_tt }
+		clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_sice.29
+	title = atla_sice.29.t
+	desc = atla_sice.29.desc
+	picture = GFX_invention_event_016
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.29.a
+		ai_chance = { base = 100 }
+		add_stability = 0.04
+		add_to_variable = {
+			var = knowledge_variable
+			value = 10
+			tooltip = atla_knowledge_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					SWT_sokka = {
+						is_unit_leader = yes
+					}
+				}
+				SWT_sokka = {
+					add_unit_leader_trait = atla_sokka_t_inventor
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_sice.40
+	title = atla_sice.40.t
+	desc = atla_sice.40.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.40.a
+		ai_chance = { base = 100 }
+		add_ideas = atla_team_ours
+		add_stability = 0.05
+		SWT_unity_medium_support = yes
+	}
+}
+
+country_event = {
+	id = atla_sice.50
+	title = atla_sice.50.t
+	desc = atla_sice.50.desc
+	picture = GFX_report_event_atla_wt_icewave
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.50.a
+		ai_chance = { base = 70 }
+		add_stability = 0.03
+		SWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_sice.50.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = atla_sice.51
+	title = atla_sice.51.t
+	desc = atla_sice.51.desc
+	picture = GFX_report_event_anti_sozin_pact
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.51.a
+		ai_chance = { base = 70 }
+		add_war_support = 0.03
+		SWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_sice.51.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = atla_sice.52
+	title = atla_sice.52.t
+	desc = atla_sice.52.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.52.a
+		ai_chance = { base = 70 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+		army_experience = 5
+		SWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_sice.52.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = atla_sice.53
+	title = atla_sice.53.t
+	desc = atla_sice.53.desc
+	picture = GFX_invention_event_016
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.53.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 8
+			tooltip = atla_knowledge_tt
+		}
+		SWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_sice.53.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = atla_sice.54
+	title = atla_sice.54.t
+	desc = atla_sice.54.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.54.a
+		ai_chance = { base = 70 }
+		add_stability = 0.05
+		SWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_sice.54.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = atla_sice.55
+	title = atla_sice.55.t
+	desc = atla_sice.55.desc
+	picture = GFX_report_event_refugees
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.55.a
+		ai_chance = { base = 70 }
+		add_political_power = 15
+		hidden_effect = {
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					add_opinion_modifier = {
+						target = SWT
+						modifier = atla_wt_relief
+					}
+				}
+			}
+		}
+		SWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_sice.55.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = atla_sice.56
+	title = atla_sice.56.t
+	desc = atla_sice.56.desc
+	picture = GFX_report_event_quest_003
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.56.a
+		ai_chance = { base = 70 }
+		add_stability = 0.04
+		navy_experience = 8
+		SWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_sice.56.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = atla_sice.57
+	title = atla_sice.57.t
+	desc = atla_sice.57.desc
+	picture = GFX_report_event_atla_wt_snowfield
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.57.a
+		ai_chance = { base = 70 }
+		add_war_support = 0.02
+		add_to_variable = {
+			var = atla_raid_ready
+			value = 4
+			tooltip = atla_raid_ready_tt
+		}
+		clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+		SWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_sice.57.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = atla_sice.60
+	title = atla_sice.60.t
+	desc = atla_sice.60.desc
+	picture = GFX_report_event_child_labour
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.60.a
+		ai_chance = { base = 60 }
+		add_stability = 0.03
+		add_to_variable = { var = atla_secret value = -6 tooltip = atla_secret_tt }
+		clamp_variable = { var = atla_secret min = 0 max = 100 }
+		add_to_variable = { var = atla_tradition value = 5 tooltip = atla_tradition_tt }
+		clamp_variable = { var = atla_tradition min = 0 max = 100 }
+	}
+	option = {
+		name = atla_sice.60.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_secret value = 10 tooltip = atla_secret_tt }
+		clamp_variable = { var = atla_secret min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_sice.70
+	title = atla_sice.70.t
+	desc = atla_sice.70.desc
+	picture = GFX_report_event_child_labour
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.70.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_hidden value = 1 tooltip = atla_hidden_tt }
+		clamp_variable = { var = atla_hidden min = 0 max = 60 }
+		add_stability = 0.04
+	}
+}
+
+country_event = {
+	id = atla_sice.71
+	title = atla_sice.71.t
+	desc = atla_sice.71.desc
+	picture = GFX_report_event_child_labour
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.71.a
+		ai_chance = { base = 100 }
+		add_stability = 0.04
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_sice.72
+	title = atla_sice.72.t
+	desc = atla_sice.72.desc
+	picture = GFX_invention_event_014
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.72.a
+		ai_chance = { base = 100 }
+		add_stability = 0.08
+		add_war_support = 0.08
+		SWT_unity_large_support = yes
+		hidden_effect = {
+			remove_ideas = atla_last_bender
+			add_ideas = atla_first_bender
+		}
+	}
+}
+
+country_event = {
+	id = atla_sice.80
+	title = atla_sice.80.t
+	desc = atla_sice.80.desc
+	picture = GFX_report_event_atla_wt_wolfcove
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.80.a
+		ai_chance = { base = 60 }
+		add_stability = 0.03
+		add_to_variable = {
+			var = atla_raid_ready
+			value = 5
+			tooltip = atla_raid_ready_tt
+		}
+		clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+	}
+	option = {
+		name = atla_sice.80.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = money_variable value = -5 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = {
+			var = atla_raid_ready
+			value = 8
+			tooltip = atla_raid_ready_tt
+		}
+		clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_sice.81
+	title = atla_sice.81.t
+	desc = atla_sice.81.desc
+	picture = GFX_report_event_atla_wt_coast
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sice.81.a
+		ai_chance = { base = 70 }
+		add_stability = 0.04
+	}
+	option = {
+		name = atla_sice.81.b
+		ai_chance = { base = 30 }
+		add_political_power = 5
+		add_to_variable = { var = atla_tradition value = 3 tooltip = atla_tradition_tt }
+		clamp_variable = { var = atla_tradition min = 0 max = 100 }
+	}
+}

@@ -1,0 +1,497 @@
+# Fire Nation roadmap: Imperial Fire Nation
+air_genocide_category = {
+
+	atla_nomad_scout = {
+		icon = attack_plan
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = genocide_active
+			NOT = {
+				has_global_flag = sozins_comet_first
+				has_global_flag = air_nomad_genocide
+			}
+			NOT = { has_country_flag = hired_dai_li }
+		}
+		cost = 25
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = { }
+		remove_effect = {
+			add_to_variable = { genocide_preparation = 2 }
+			custom_effect_tooltip = atla_nomad_force_2_tt
+			army_experience = 5
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	atla_nomad_drill_dec = {
+		icon = fire_helmet
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = genocide_active
+			NOT = {
+				has_global_flag = sozins_comet_first
+				has_global_flag = air_nomad_genocide
+			}
+			NOT = { has_country_flag = hired_dai_li }
+			NOT = { has_country_flag = atla_nomads_let_flee }
+		}
+		custom_cost_trigger = {
+			has_army_experience > 9
+		}
+		custom_cost_text = atla_axp_10
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			army_experience = -10
+			set_country_flag = atla_nomads_drilled
+		}
+		remove_effect = {
+			add_to_variable = { genocide_preparation = 3 }
+			custom_effect_tooltip = atla_nomad_force_3_tt
+			add_timed_idea = {
+				idea = atla_nomad_drill
+				days = 365
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	atla_nomad_let_flee = {
+		icon = spare_the_nomads
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = genocide_active
+			NOT = {
+				has_global_flag = sozins_comet_first
+				has_global_flag = air_nomad_genocide
+			}
+			NOT = { has_country_flag = hired_dai_li }
+			NOT = { has_country_flag = atla_nomads_drilled }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_nomads_let_flee
+			add_to_variable = { genocide_preparation = -2 }
+			custom_effect_tooltip = atla_nomad_force_m2_tt
+			add_stability = 0.05
+			add_war_support = -0.05
+			add_to_variable = {
+				var = atla_spirituality
+				value = 5
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_officer_loyalty
+				value = -5
+				tooltip = atla_officer_loyalty_tt
+			}
+			clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_nomad_lies = {
+		icon = fir_propaganda
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = genocide_active
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			add_war_support = 0.08
+			add_to_variable = {
+				var = atla_fire_influence
+				value = 5
+				tooltip = atla_fire_influence_tt
+			}
+			clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+			add_to_variable = { var = atla_paranoia value = 5 tooltip = atla_paranoia_tt }
+			clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_nomad_call_off = {
+		icon = generic_no
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = genocide_active
+			NOT = {
+				has_global_flag = sozins_comet_first
+				has_global_flag = air_nomad_genocide
+			}
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = atla_nomad_call_off_tt
+			add_stability = 0.05
+			add_war_support = -0.1
+			add_to_variable = {
+				var = atla_officer_loyalty
+				value = -10
+				tooltip = atla_officer_loyalty_tt
+			}
+			clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_spirituality
+				value = 15
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+			hidden_effect = {
+				clr_country_flag = genocide_active
+				clr_country_flag = hired_dai_li
+				clr_country_flag = firebender_operation
+				set_country_flag = fire_no_genocide
+				if = {
+					limit = {
+						EAR = {
+							has_country_flag = genocide_active
+						}
+					}
+					EAR = {
+						clr_country_flag = genocide_active
+					}
+				}
+				if = {
+					limit = {
+						has_idea = ruthless_expansionism
+					}
+					swap_ideas = {
+						remove_idea = ruthless_expansionism
+						add_idea = legacy_of_roku_and_sozin
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+
+atla_imp_category = {
+
+	atla_imp_palace_eyes = {
+		icon = visible
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			check_variable = { atla_paranoia > 25 }
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { var = atla_paranoia value = -10 tooltip = atla_paranoia_tt }
+			clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_centralization
+				value = 5
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = 2
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_imp_garden = {
+		icon = health
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			check_variable = { atla_paranoia > 10 }
+		}
+		cost = 25
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = { var = atla_paranoia value = -15 tooltip = atla_paranoia_tt }
+			clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_spirituality
+				value = 3
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	atla_imp_archives = {
+		icon = book
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = {
+				has_country_leader = { character = FIR_sozin ruling_only = yes }
+			}
+			date > 40.1.1
+		}
+		cost = 40
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			country_event = { id = atla_imp.15 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_imp_governor = {
+		icon = appoint_minister
+		allowed = {
+			tag = FIR
+		}
+		targets = {
+			PFC
+			YFC
+			HFC
+			KFC
+			MFC
+			GFC
+			OMC
+			FGC
+			FMC
+			FTC
+			FCC
+			FBC
+			FNC
+			FSC
+		}
+		target_trigger = {
+			FROM = {
+				exists = yes
+				is_subject_of = ROOT
+			}
+		}
+		visible = {
+			FROM = {
+				is_subject_of = ROOT
+			}
+		}
+		cost = 30
+		days_re_enable = 180
+		complete_effect = {
+			set_variable = { atla_gov_target = FROM.id }
+			country_event = { id = atla_imp.20 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_imp_war_council = {
+		icon = attack_plan
+		priority = 20
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_war = yes
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 100
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			country_event = { id = atla_imp.30 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_imp_oath = {
+		icon = fire_defense
+		allowed = {
+			tag = FIR
+		}
+		cost = 50
+		days_re_enable = 150
+		complete_effect = {
+			add_to_variable = {
+				var = atla_officer_loyalty
+				value = 10
+				tooltip = atla_officer_loyalty_tt
+			}
+			clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_centralization
+				value = 5
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = 1
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 5
+				check_variable = { atla_officer_loyalty < 40 }
+			}
+		}
+	}
+
+	atla_imp_promote = {
+		icon = general
+		allowed = {
+			tag = FIR
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_to_variable = {
+				var = atla_officer_loyalty
+				value = 12
+				tooltip = atla_officer_loyalty_tt
+			}
+			clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+			army_experience = -5
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_imp_academy = {
+		icon = research_slot
+		allowed = {
+			tag = FIR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_remove = 60
+		days_re_enable = 180
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+		}
+		remove_effect = {
+			army_experience = 20
+			add_to_variable = {
+				var = atla_centralization
+				value = 8
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_officer_loyalty
+				value = 5
+				tooltip = atla_officer_loyalty_tt
+			}
+			clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_imp_delegate = {
+		icon = xp_change
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			check_variable = { atla_centralization > 20 }
+		}
+		cost = 25
+		days_re_enable = 150
+		complete_effect = {
+			add_to_variable = {
+				var = atla_centralization
+				value = -20
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_officer_loyalty
+				value = 10
+				tooltip = atla_officer_loyalty_tt
+			}
+			clamp_variable = { var = atla_officer_loyalty min = 0 max = 100 }
+			add_command_power = 15
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				check_variable = { atla_centralization < 70 }
+			}
+		}
+	}
+
+	atla_imp_purge = {
+		icon = generic_prepare_civil_war
+		allowed = {
+			tag = FIR
+		}
+		cost = 75
+		days_re_enable = 240
+		complete_effect = {
+			country_event = { id = atla_imp.40 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_imp_agni_kai = {
+		icon = fire_violence
+		priority = 15
+		allowed = {
+			tag = FIR
+		}
+		available = {
+			atla_duel_ready = yes
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			country_event = { id = atla_imp.50 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

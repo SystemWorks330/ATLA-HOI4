@@ -1,0 +1,982 @@
+# The Water Empire: optional path of the Southern Water Tribe
+atla_e2_category = {
+
+	atla_e2_s_maps = {
+		icon = attack_plan
+		priority = 70
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+			NOT = { has_country_flag = atla_prince_exile }
+			NOT = { has_country_flag = atla_prince_lost }
+		}
+		cost = 15
+		days_re_enable = 45
+		complete_effect = {
+			add_to_variable = {
+				var = atla_sokka_favor
+				value = 8
+				tooltip = atla_sokka_favor_tt
+			}
+			clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+			hidden_effect = {
+				if = {
+					limit = {
+						SWT_sokka = {
+							is_unit_leader = yes
+						}
+					}
+					SWT_sokka = {
+						gain_xp = 100
+					}
+				}
+			}
+			army_experience = 2
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_e2_s_fleet = {
+		icon = convoy
+		priority = 69
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+			NOT = { has_country_flag = atla_prince_exile }
+			NOT = { has_country_flag = atla_prince_lost }
+		}
+		custom_cost_trigger = {
+			has_navy_experience > 9
+		}
+		custom_cost_text = atla_nxp_10
+		days_remove = 60
+		days_re_enable = 120
+		complete_effect = {
+			navy_experience = -10
+		}
+		remove_effect = {
+			add_to_variable = {
+				var = atla_sokka_favor
+				value = 14
+				tooltip = atla_sokka_favor_tt
+			}
+			clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+			hidden_effect = {
+				if = {
+					limit = {
+						SWT_sokka = {
+							is_unit_leader = yes
+						}
+					}
+					SWT_sokka = {
+						gain_xp = 300
+					}
+				}
+			}
+			navy_experience = 5
+			country_event = { id = atla_heir.11 days = 1 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_e2_s_shop = {
+		icon = research_boost
+		priority = 68
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+			NOT = { has_country_flag = atla_prince_exile }
+			NOT = { has_country_flag = atla_prince_lost }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 10
+			}
+		}
+		custom_cost_text = knowledge_cost_10
+		days_re_enable = 90
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 10
+			}
+			add_to_variable = {
+				var = atla_sokka_favor
+				value = 8
+				tooltip = atla_sokka_favor_tt
+			}
+			clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+			add_timed_idea = {
+				idea = atla_e_workshop
+				days = 120
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_e2_s_cmd = {
+		icon = general
+		priority = 75
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { has_country_flag = atla_prince_exile }
+			NOT = { has_country_flag = atla_prince_lost }
+			SWT_sokka = {
+				NOT = { has_character_flag = character_general }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_s14_tt
+				check_variable = { mtth:sokka_age > 13 }
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			SWT_sokka = {
+				set_character_flag = character_general
+			}
+			custom_effect_tooltip = atla_scmd_tt
+			add_to_variable = {
+				var = atla_sokka_favor
+				value = 10
+				tooltip = atla_sokka_favor_tt
+			}
+			clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+			country_event = { id = atla_heir.12 days = 3 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_e2_k_table = {
+		icon = weapon_stand
+		priority = 66
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+		}
+		cost = 20
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = {
+				var = atla_katara_favor
+				value = 12
+				tooltip = atla_katara_favor_tt
+			}
+			clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+			army_experience = 3
+			hidden_effect = {
+				if = {
+					limit = {
+						SWT_katara = {
+							is_unit_leader = yes
+						}
+					}
+					SWT_katara = {
+						gain_xp = 100
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_e2_k_witch = {
+		icon = riot
+		priority = 65
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+			NOT = { has_country_flag = atla_k_heal }
+		}
+		available = {
+			atla_is_full_moon = yes
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_to_variable = {
+				var = atla_katara_favor
+				value = 14
+				tooltip = atla_katara_favor_tt
+			}
+			clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+			hidden_effect = {
+				if = {
+					limit = {
+						SWT_katara = {
+							is_unit_leader = yes
+						}
+					}
+					SWT_katara = {
+						gain_xp = 250
+					}
+				}
+			}
+			add_to_variable = { var = atla_blood value = 10 tooltip = atla_blood_tt }
+			clamp_variable = { var = atla_blood min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = 0.05 }
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = atla_k_witch }
+				}
+				set_country_flag = atla_k_witch
+				country_event = { id = atla_heir.21 days = 2 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_e2_k_granny = {
+		icon = health
+		priority = 64
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+			NOT = { has_country_flag = atla_k_witch }
+			NOT = { has_country_flag = atla_granny_gone }
+		}
+		cost = 15
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = {
+				var = atla_katara_favor
+				value = 10
+				tooltip = atla_katara_favor_tt
+			}
+			clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+			hidden_effect = {
+				if = {
+					limit = {
+						SWT_katara = {
+							is_unit_leader = yes
+						}
+					}
+					SWT_katara = {
+						gain_xp = 150
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = atla_k_heal }
+				}
+				set_country_flag = atla_k_heal
+				country_event = { id = atla_heir.22 days = 2 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_e2_k_cmd = {
+		icon = general
+		priority = 74
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			SWT_katara = {
+				NOT = { has_character_flag = character_general }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_k14_tt
+				check_variable = { mtth:katara_age > 13 }
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			SWT_katara = {
+				set_character_flag = character_general
+			}
+			custom_effect_tooltip = atla_kcmd_tt
+			add_to_variable = {
+				var = atla_katara_favor
+				value = 12
+				tooltip = atla_katara_favor_tt
+			}
+			clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+			country_event = { id = atla_heir.23 days = 3 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_e2_recall = {
+		icon = green_scroll
+		priority = 80
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_prince_exile
+		}
+		cost = 50
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { atla_exile_heart = -15 }
+			hidden_effect = {
+				random_list = {
+					60 = {
+						country_event = { id = atla_heir.36 days = 15 random_days = 10 }
+					}
+					40 = {
+						country_event = { id = atla_heir.39 days = 15 random_days = 10 }
+					}
+				}
+			}
+			custom_effect_tooltip = atla_recall_tt
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_e2_name_s = {
+		icon = appoint_minister
+		priority = 78
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+			NOT = { has_country_flag = atla_prince_exile }
+			NOT = { has_country_flag = atla_prince_lost }
+			NOT = { has_country_flag = atla_heir_s }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_s60_tt
+				check_variable = { atla_sokka_favor > 59 }
+				check_variable = { atla_sokka_favor > atla_katara_favor }
+			}
+		}
+		cost = 50
+		days_re_enable = 200
+		complete_effect = {
+			clr_country_flag = atla_heir_k
+			set_country_flag = atla_heir_s
+			add_to_variable = {
+				var = atla_sokka_favor
+				value = 10
+				tooltip = atla_sokka_favor_tt
+			}
+			clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_katara_favor
+				value = -15
+				tooltip = atla_katara_favor_tt
+			}
+			clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+			country_event = { id = atla_heir.40 days = 2 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e2_name_k = {
+		icon = appoint_minister
+		priority = 77
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+			NOT = { has_country_flag = atla_heir_k }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_k60_tt
+				check_variable = { atla_katara_favor > 59 }
+				check_variable = { atla_katara_favor > atla_sokka_favor }
+			}
+		}
+		cost = 50
+		days_re_enable = 200
+		complete_effect = {
+			clr_country_flag = atla_heir_s
+			set_country_flag = atla_heir_k
+			add_to_variable = {
+				var = atla_katara_favor
+				value = 10
+				tooltip = atla_katara_favor_tt
+			}
+			clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_sokka_favor
+				value = -15
+				tooltip = atla_sokka_favor_tt
+			}
+			clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+			country_event = { id = atla_heir.41 days = 2 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e2_step = {
+		icon = rewriting
+		priority = 90
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+			OR = {
+				has_country_flag = atla_heir_s
+				has_country_flag = atla_heir_k
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_step_tt
+				OR = {
+					AND = {
+						has_country_flag = atla_heir_s
+						check_variable = { mtth:sokka_age > 13 }
+					}
+					AND = {
+						has_country_flag = atla_heir_k
+						check_variable = { mtth:katara_age > 13 }
+					}
+				}
+			}
+		}
+		cost = 75
+		days_re_enable = 60
+		complete_effect = {
+			country_event = { id = atla_heir.50 days = 3 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_e2_coup_k = {
+		icon = generic_prepare_civil_war
+		priority = 88
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+			OR = {
+				has_country_flag = atla_k_witch
+				has_country_flag = atla_heirs_rivals
+			}
+			check_variable = { atla_katara_favor > 39 }
+		}
+		available = {
+			atla_is_full_moon = yes
+			custom_trigger_tooltip = {
+				tooltip = atla_k16_tt
+				check_variable = { mtth:katara_age > 13 }
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 29
+		}
+		custom_cost_text = atla_cp_30
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -30
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { atla_katara_favor > 79 }
+					}
+					random_list = {
+						80 = {
+							country_event = { id = atla_heir.51 days = 1 }
+						}
+						20 = {
+							country_event = { id = atla_heir.53 days = 1 }
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { atla_katara_favor > 59 }
+					}
+					random_list = {
+						60 = {
+							country_event = { id = atla_heir.51 days = 1 }
+						}
+						40 = {
+							country_event = { id = atla_heir.53 days = 1 }
+						}
+					}
+				}
+				else = {
+					random_list = {
+						35 = {
+							country_event = { id = atla_heir.51 days = 1 }
+						}
+						65 = {
+							country_event = { id = atla_heir.53 days = 1 }
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_e2_coup_s = {
+		icon = generic_prepare_civil_war
+		priority = 87
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = { has_country_flag = atla_prince_exile }
+			NOT = { has_country_flag = atla_prince_lost }
+			check_variable = { atla_sokka_favor > 39 }
+			OR = {
+				has_country_flag = atla_heirs_rivals
+				has_country_flag = atla_heir_k
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_s16_tt
+				check_variable = { mtth:sokka_age > 13 }
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 29
+		}
+		custom_cost_text = atla_cp_30
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -30
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { atla_sokka_favor > 79 }
+					}
+					random_list = {
+						80 = {
+							country_event = { id = atla_heir.52 days = 1 }
+						}
+						20 = {
+							country_event = { id = atla_heir.54 days = 1 }
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { atla_sokka_favor > 59 }
+					}
+					random_list = {
+						60 = {
+							country_event = { id = atla_heir.52 days = 1 }
+						}
+						40 = {
+							country_event = { id = atla_heir.54 days = 1 }
+						}
+					}
+				}
+				else = {
+					random_list = {
+						35 = {
+							country_event = { id = atla_heir.52 days = 1 }
+						}
+						65 = {
+							country_event = { id = atla_heir.54 days = 1 }
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_e2_sr_1 = {
+		icon = water_factory
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_sokka_reign
+			has_country_leader = { character = SWT_sokka ruling_only = yes }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+		}
+		remove_effect = {
+			add_ideas = atla_sr_1
+			add_to_variable = {
+				var = knowledge_variable
+				value = 10
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e2_sr_2 = {
+		icon = attack_plan
+		priority = 59
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_sokka_reign
+			has_country_leader = { character = SWT_sokka ruling_only = yes }
+		}
+		custom_cost_trigger = {
+			has_army_experience > 29
+		}
+		custom_cost_text = atla_axp_30
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			army_experience = -30
+		}
+		remove_effect = {
+			add_ideas = atla_sr_2
+			army_experience = 10
+			add_to_variable = { var = atla_horde value = 10 tooltip = atla_horde_tt }
+			clamp_variable = { var = atla_horde min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e2_sr_3 = {
+		icon = water_and_earth_flag
+		priority = 58
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_sokka_reign
+			has_country_leader = { character = SWT_sokka ruling_only = yes }
+		}
+		available = {
+			num_subjects > 0
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_heir.62 days = 5 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_e2_sr_4 = {
+		icon = spare_the_nomads
+		priority = 57
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_sokka_reign
+			has_country_leader = { character = SWT_sokka ruling_only = yes }
+		}
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = atla_cp_25
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+			army_experience = 20
+			add_war_support = 0.06
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = -0.1 }
+			}
+			hidden_effect = {
+				every_army_leader = {
+					gain_xp = 150
+				}
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e2_kr_1 = {
+		icon = weapon_stand
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_katara_reign
+			has_country_leader = { character = SWT_katara ruling_only = yes }
+		}
+		custom_cost_trigger = {
+			has_army_experience > 24
+		}
+		custom_cost_text = atla_axp_25
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			army_experience = -25
+		}
+		remove_effect = {
+			add_ideas = atla_kr_1
+			army_experience = 10
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e2_kr_2 = {
+		icon = riot
+		priority = 59
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_katara_reign
+			has_country_leader = { character = SWT_katara ruling_only = yes }
+			NOT = { has_country_flag = atla_k_heal }
+		}
+		available = {
+			atla_is_full_moon = yes
+		}
+		custom_cost_trigger = {
+			command_power > 29
+		}
+		custom_cost_text = atla_cp_30
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -30
+			}
+			add_ideas = atla_kr_blood
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = 0.2 }
+			}
+			add_to_variable = { var = atla_blood value = 20 tooltip = atla_blood_tt }
+			clamp_variable = { var = atla_blood min = 0 max = 100 }
+			hidden_effect = {
+				atla_emp_templates = yes
+				if = {
+					limit = {
+						85 = {
+							is_controlled_by = SWT
+						}
+					}
+					85 = {
+						create_unit = {
+							division = "name = \"Moon Guard\" division_template = \"Moon Guard\" start_experience_factor = 0.8 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = SWT
+							count = 4
+							allow_spawning_on_enemy_provs = no
+						}
+					}
+				}
+			}
+			country_event = { id = atla_heir.71 days = 3 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e2_kr_3 = {
+		icon = health
+		priority = 58
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_katara_reign
+			has_country_leader = { character = SWT_katara ruling_only = yes }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 75
+			}
+		}
+		custom_cost_text = expenses_75
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 75
+			}
+			add_ideas = atla_kr_heal
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = -0.25 }
+			}
+			add_to_variable = { var = atla_resist value = -20 tooltip = atla_resist_tt }
+			clamp_variable = { var = atla_resist min = 0 max = 100 }
+			add_to_variable = { var = atla_blood value = -20 tooltip = atla_blood_tt }
+			clamp_variable = { var = atla_blood min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_e2_kr_4 = {
+		icon = visible
+		priority = 57
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_katara_reign
+			has_country_leader = { character = SWT_katara ruling_only = yes }
+		}
+		available = {
+			atla_is_full_moon = yes
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_heir.72 days = 2 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_e2_wolf = {
+		icon = generic_prepare_civil_war
+		priority = 20
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_leader = { character = SWT_hakoda ruling_only = yes }
+			NOT = { has_country_flag = atla_crowned_2 }
+			OR = {
+				has_country_flag = atla_heir_s
+				has_country_flag = atla_heir_k
+				has_country_flag = atla_prince_lost
+			}
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_heir.80 days = 3 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+}

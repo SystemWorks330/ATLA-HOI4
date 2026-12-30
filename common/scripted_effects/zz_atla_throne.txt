@@ -1,0 +1,278 @@
+atla_ozai_normal_portrait = {
+	if = {
+		limit = { check_variable = { mtth:ozai_age > 54 } }
+		set_portraits = {
+			character = FIR_ozai
+			civilian = { large = GFX_Portrait_Ozai_old }
+			army = { large = GFX_Portrait_Ozai_old }
+		}
+	}
+	else = {
+		set_portraits = {
+			character = FIR_ozai
+			civilian = { large = GFX_Portrait_Ozai_young }
+			army = { large = GFX_Portrait_Ozai_young }
+		}
+	}
+}
+
+# Called from coronations and every month (character_aging), so aging does not undo throne portraits
+atla_throne_portraits = {
+	if = {
+		limit = {
+			has_country_flag = atla_phoenix
+			has_country_leader = { character = FIR_ozai ruling_only = yes }
+		}
+		if = {
+			limit = { check_variable = { mtth:ozai_age > 54 } }
+			set_portraits = {
+				character = FIR_ozai
+				civilian = { large = GFX_Portrait_Ozai_phoenix_king_old }
+				army = { large = GFX_Portrait_Ozai_phoenix_king_old }
+			}
+		}
+		else = {
+			set_portraits = {
+				character = FIR_ozai
+				civilian = { large = GFX_Portrait_Ozai_phoenix_king }
+				army = { large = GFX_Portrait_Ozai_phoenix_king }
+			}
+		}
+	}
+	if = {
+		limit = { has_country_leader = { character = FIR_zuko ruling_only = yes } }
+		if = {
+			limit = { FIR_zuko = { has_character_flag = burned_face } }
+			set_portraits = {
+				character = FIR_zuko
+				civilian = { large = GFX_atla_zuko_firelord }
+				army = { large = GFX_atla_zuko_firelord }
+			}
+		}
+		else = {
+			set_portraits = {
+				character = FIR_zuko
+				civilian = { large = GFX_atla_zuko_firelord_noscar }
+				army = { large = GFX_atla_zuko_firelord_noscar }
+			}
+		}
+	}
+	if = {
+		limit = { has_country_leader = { character = FIR_azula ruling_only = yes } }
+		if = {
+			limit = { has_country_flag = atla_phoenix }
+			set_portraits = {
+				character = FIR_azula
+				civilian = { large = GFX_atla_azula_phoenix }
+				army = { large = GFX_atla_azula_phoenix }
+			}
+		}
+		else = {
+			set_portraits = {
+				character = FIR_azula
+				civilian = { large = GFX_atla_azula_firequeen }
+				army = { large = GFX_atla_azula_firequeen }
+			}
+		}
+	}
+}
+
+# A new ruler takes the throne: the old Phoenix Empire and throne names end
+atla_end_child_reign = {
+	if = {
+		limit = { has_country_flag = atla_phoenix }
+		clr_country_flag = atla_phoenix
+		drop_cosmetic_tag = yes
+		remove_dynamic_modifier = { modifier = atla_phoenix_empire }
+	}
+	if = {
+		limit = {
+			has_character = FIR_ozai
+			FIR_ozai = { has_character_flag = atla_is_phoenix }
+		}
+		FIR_ozai = {
+			swap_country_leader_traits = { remove = phoenixking add = firelord ideology = colonialism }
+			clr_character_flag = atla_is_phoenix
+		}
+		set_character_name = { character = FIR_ozai name = FIR_ozai }
+		atla_ozai_normal_portrait = yes
+	}
+	if = {
+		limit = {
+			has_character = FIR_iroh
+			FIR_iroh = { has_character_flag = atla_is_phoenix }
+		}
+		FIR_iroh = {
+			swap_country_leader_traits = { remove = phoenixking add = firelord ideology = colonialism }
+			clr_character_flag = atla_is_phoenix
+		}
+		set_character_name = { character = FIR_iroh name = FIR_iroh }
+	}
+	if = {
+		limit = {
+			has_character = FIR_azula
+			FIR_azula = { has_character_flag = atla_throne_role }
+		}
+		set_character_name = { character = FIR_azula name = FIR_azula }
+		set_portraits = {
+			character = FIR_azula
+			civilian = { large = GFX_Portrait_Azula }
+			army = { large = GFX_Portrait_Azula }
+		}
+	}
+	if = {
+		limit = {
+			has_character = FIR_zuko
+			FIR_zuko = { has_character_flag = atla_throne_role }
+		}
+		set_character_name = { character = FIR_zuko name = FIR_zuko }
+		set_portraits = {
+			character = FIR_zuko
+			civilian = { large = GFX_Portrait_Zuko }
+			army = { large = GFX_Portrait_Zuko }
+		}
+	}
+}
+
+atla_crown_azula_effect = {
+	atla_end_child_reign = yes
+	if = {
+		limit = { FIR_azula = { has_character_flag = atla_throne_role } }
+		promote_character = { character = FIR_azula ideology = colonialism }
+		if = {
+			limit = { FIR_azula = { has_character_flag = atla_is_phoenix } }
+			FIR_azula = {
+				swap_country_leader_traits = { remove = atla_phoenixqueen add = atla_firequeen ideology = colonialism }
+				clr_character_flag = atla_is_phoenix
+			}
+		}
+	}
+	else = {
+		add_country_leader_role = {
+			character = FIR_azula
+			promote_leader = yes
+			country_leader = {
+				ideology = colonialism
+				expire = "300.1.1.1"
+				traits = { atla_firequeen }
+			}
+		}
+		FIR_azula = { set_character_flag = atla_throne_role }
+	}
+	set_character_name = { character = FIR_azula name = atla_name_queen_azula }
+	atla_throne_portraits = yes
+	news_event = { id = atla_throne.10 hours = 6 }
+}
+
+atla_crown_zuko_effect = {
+	atla_end_child_reign = yes
+	if = {
+		limit = { FIR_zuko = { has_character_flag = atla_throne_role } }
+		promote_character = { character = FIR_zuko ideology = colonialism }
+		if = {
+			limit = { FIR_zuko = { has_character_flag = atla_is_phoenix } }
+			FIR_zuko = {
+				swap_country_leader_traits = { remove = phoenixking add = firelord ideology = colonialism }
+				clr_character_flag = atla_is_phoenix
+			}
+		}
+	}
+	else = {
+		add_country_leader_role = {
+			character = FIR_zuko
+			promote_leader = yes
+			country_leader = {
+				ideology = colonialism
+				expire = "300.1.1.1"
+				traits = { firelord }
+			}
+		}
+		FIR_zuko = { set_character_flag = atla_throne_role }
+	}
+	set_character_name = { character = FIR_zuko name = atla_name_lord_zuko }
+	if = {
+		limit = { has_idea = spirit_prince_zuko }
+		remove_ideas = spirit_prince_zuko
+	}
+	if = {
+		limit = { has_idea = banished_prince }
+		remove_ideas = banished_prince
+	}
+	atla_throne_portraits = yes
+	news_event = { id = atla_throne.11 hours = 6 }
+	# A Zuko who seized the throne marries Mai
+	if = {
+		limit = {
+			is_ai = yes
+			has_country_flag = atla_zuko_took_throne
+			NOT = { has_country_flag = atla_mai_married }
+			has_character = FIR_mai
+			check_variable = { mtth:zuko_age > 17 }
+		}
+		country_event = { id = atla_girls.4 days = 5 }
+	}
+}
+
+# Iroh has no country leader role in the character file, so give him one the first time
+atla_crown_iroh_effect = {
+	atla_end_child_reign = yes
+	if = {
+		limit = { FIR_iroh = { has_character_flag = atla_throne_role } }
+		promote_character = { character = FIR_iroh ideology = colonialism }
+	}
+	else = {
+		add_country_leader_role = {
+			character = FIR_iroh
+			promote_leader = yes
+			country_leader = {
+				ideology = colonialism
+				expire = "300.1.1.1"
+				traits = { firelord }
+			}
+		}
+		FIR_iroh = { set_character_flag = atla_throne_role }
+	}
+}
+
+atla_phoenix_effect = {
+	set_country_flag = atla_phoenix
+	set_cosmetic_tag = FIR_phoenix
+	add_dynamic_modifier = { modifier = atla_phoenix_empire }
+	if = {
+		limit = { has_country_leader = { character = FIR_azula ruling_only = yes } }
+		FIR_azula = {
+			swap_country_leader_traits = { remove = atla_firequeen add = atla_phoenixqueen ideology = colonialism }
+			set_character_flag = atla_is_phoenix
+		}
+		set_character_name = { character = FIR_azula name = atla_name_phoenix_azula }
+		news_event = { id = atla_throne.12 hours = 6 }
+	}
+	else_if = {
+		limit = { has_country_leader = { character = FIR_zuko ruling_only = yes } }
+		FIR_zuko = {
+			swap_country_leader_traits = { remove = firelord add = phoenixking ideology = colonialism }
+			set_character_flag = atla_is_phoenix
+		}
+		set_character_name = { character = FIR_zuko name = atla_name_phoenix_zuko }
+		news_event = { id = atla_throne.13 hours = 6 }
+	}
+	else_if = {
+		limit = { has_country_leader = { character = FIR_ozai ruling_only = yes } }
+		FIR_ozai = {
+			swap_country_leader_traits = { remove = firelord add = phoenixking ideology = colonialism }
+			set_character_flag = atla_is_phoenix
+		}
+		set_character_name = { character = FIR_ozai name = atla_name_phoenix_ozai }
+		news_event = { id = atla_throne.14 hours = 6 }
+	}
+	else_if = {
+		limit = { has_country_leader = { character = FIR_iroh ruling_only = yes } }
+		FIR_iroh = {
+			swap_country_leader_traits = { remove = firelord add = phoenixking ideology = colonialism }
+			set_character_flag = atla_is_phoenix
+		}
+		set_character_name = { character = FIR_iroh name = atla_name_phoenix_iroh }
+		news_event = { id = atla_throne.15 hours = 6 }
+	}
+	atla_throne_portraits = yes
+}

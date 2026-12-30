@@ -1,0 +1,679 @@
+# Water Tribe roadmap: Tui and La
+add_namespace = atla_ntui
+
+country_event = {
+	id = atla_ntui.10
+	title = atla_ntui.10.t
+	desc = atla_ntui.10.desc
+	picture = GFX_invention_event_014
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.10.a
+		trigger = {
+			atla_avatar_is_free = yes
+		}
+		ai_chance = { base = 20 }
+		add_to_variable = { global.avatar_waterbender_skill = 6 }
+		add_to_variable = { global.avatar_spirituality = 5 }
+		custom_effect_tooltip = atla_vial_av_tt
+		add_to_variable = {
+			var = atla_avatar_north
+			value = 12
+			tooltip = atla_avatar_north_tt
+		}
+		clamp_variable = { var = atla_avatar_north min = 0 max = 100 }
+	}
+	option = {
+		name = atla_ntui.10.b
+		ai_chance = { base = 30 }
+		add_timed_idea = {
+			idea = atla_vial_heart
+			days = 240
+		}
+		hidden_effect = {
+			random_army_leader = {
+				gain_xp = 400
+			}
+		}
+		army_experience = 15
+	}
+	option = {
+		name = atla_ntui.10.c
+		ai_chance = { base = 25 }
+		add_to_variable = { var = atla_wall value = 22 tooltip = atla_wall_tt }
+		clamp_variable = { var = atla_wall min = 0 max = 100 }
+	}
+	option = {
+		name = atla_ntui.10.d
+		trigger = {
+			country_exists = SWT
+		}
+		ai_chance = { base = 15 }
+		hidden_effect = {
+			SWT = {
+				SWT_unity_medium_support = yes
+				add_opinion_modifier = {
+					target = NWT
+					modifier = atla_wt_vial
+				}
+			}
+		}
+		custom_effect_tooltip = atla_vial_swt_tt
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = -0.05 }
+		}
+		add_political_power = 30
+	}
+	option = {
+		name = atla_ntui.10.e
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_vials value = 1 tooltip = atla_vials_tt }
+		clamp_variable = { var = atla_vials min = 0 max = 60 }
+	}
+}
+
+country_event = {
+	id = atla_ntui.12
+	title = atla_ntui.12.t
+	desc = atla_ntui.12.desc
+	picture = GFX_report_event_atla_wt_moon
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.12.a
+		ai_chance = { base = 100 }
+		add_stability = 0.1
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = -0.15 }
+		}
+		NWT_unity_medium_support = yes
+	}
+}
+
+country_event = {
+	id = atla_ntui.20
+	title = atla_ntui.20.t
+	desc = atla_ntui.20.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.20.a
+		ai_chance = { base = 65 }
+		add_political_power = -15
+		add_to_variable = { var = atla_oasis value = 5 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		set_country_flag = atla_plot_known
+		country_event = { id = atla_ntui.21 days = 40 random_days = 40 }
+	}
+	option = {
+		name = atla_ntui.20.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_oasis value = -8 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		country_event = { id = atla_ntui.21 days = 40 random_days = 40 }
+	}
+}
+
+country_event = {
+	id = atla_ntui.21
+	title = atla_ntui.21.t
+	desc = atla_ntui.21.desc
+	picture = GFX_report_event_atla_wt_harbour
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.21.a
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_oasis value = 10 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+		country_event = { id = atla_ntui.22 days = 50 random_days = 40 }
+	}
+	option = {
+		name = atla_ntui.21.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_oasis value = 15 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		add_political_power = -20
+		set_country_flag = atla_plot_known
+		country_event = { id = atla_ntui.22 days = 50 random_days = 40 }
+	}
+	option = {
+		name = atla_ntui.21.c
+		ai_chance = { base = 20 }
+		add_political_power = 10
+		add_to_variable = { var = atla_oasis value = 6 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		set_country_flag = atla_plot_fooled
+		country_event = { id = atla_ntui.22 days = 50 random_days = 40 }
+	}
+}
+
+country_event = {
+	id = atla_ntui.22
+	title = atla_ntui.22.t
+	desc = atla_ntui.22.desc
+	picture = GFX_report_event_atla_wt_nomoon
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.22.a
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = atla_plot_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					OR = {
+						check_variable = { atla_oasis > 74 }
+						has_country_flag = atla_plot_fooled
+					}
+				}
+				country_event = { id = atla_ntui.23 days = 1 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { atla_oasis > 44 }
+				}
+				random_list = {
+					70 = {
+						country_event = { id = atla_ntui.23 days = 1 }
+					}
+					30 = {
+						country_event = { id = atla_ntui.24 days = 1 }
+					}
+				}
+			}
+			else = {
+				random_list = {
+					30 = {
+						country_event = { id = atla_ntui.23 days = 1 }
+					}
+					70 = {
+						country_event = { id = atla_ntui.24 days = 1 }
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_ntui.23
+	title = atla_ntui.23.t
+	desc = atla_ntui.23.desc
+	picture = GFX_report_event_nwt_riots
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.23.a
+		ai_chance = { base = 60 }
+		set_country_flag = atla_moon_oasis_warded
+		add_to_variable = { var = atla_oasis value = 10 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		add_political_power = 40
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = -0.08 }
+		}
+		country_event = { id = atla_ntui.25 days = 12 random_days = 10 }
+	}
+	option = {
+		name = atla_ntui.23.b
+		ai_chance = { base = 40 }
+		set_country_flag = atla_moon_oasis_warded
+		add_stability = 0.05
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = -0.12 }
+		}
+		set_country_flag = atla_plot_mercy
+		country_event = { id = atla_ntui.25 days = 12 random_days = 10 }
+	}
+}
+
+country_event = {
+	id = atla_ntui.24
+	title = atla_ntui.24.t
+	desc = atla_ntui.24.desc
+	picture = GFX_report_event_atla_wt_nomoon
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.24.a
+		ai_chance = { base = 55 }
+		remove_ideas = atla_wounded_fish
+		add_timed_idea = {
+			idea = atla_wounded_fish
+			days = 90
+		}
+		add_to_variable = { var = money_variable value = -30 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_oasis value = 10 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = -0.1 }
+		}
+		country_event = { id = atla_ntui.25 days = 12 random_days = 10 }
+	}
+	option = {
+		name = atla_ntui.24.b
+		ai_chance = { base = 45 }
+		add_timed_idea = {
+			idea = atla_wounded_fish
+			days = 150
+		}
+		add_to_variable = { var = atla_oasis value = 30 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		add_stability = -0.03
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = 0.1 }
+		}
+		country_event = { id = atla_ntui.25 days = 12 random_days = 10 }
+	}
+}
+
+country_event = {
+	id = atla_ntui.25
+	title = atla_ntui.25.t
+	desc = {
+		text = atla_ntui.25.desc1
+		trigger = {
+			has_country_flag = atla_plot_mercy
+		}
+	}
+	desc = {
+		text = atla_ntui.25.desc2
+		trigger = { }
+	}
+	picture = GFX_avatar_protection_pact
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.25.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_oasis value = 15 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 10
+			tooltip = atla_knowledge_tt
+		}
+		army_experience = 10
+	}
+	option = {
+		name = atla_ntui.25.b
+		trigger = {
+			country_exists = EAR
+		}
+		ai_chance = { base = 25 }
+		add_political_power = 25
+		hidden_effect = {
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					add_opinion_modifier = {
+						target = NWT
+						modifier = atla_wt_warning
+					}
+				}
+			}
+		}
+		custom_effect_tooltip = atla_plot_ear_tt
+	}
+	option = {
+		name = atla_ntui.25.c
+		trigger = {
+			has_country_flag = atla_plot_mercy
+		}
+		ai_chance = { base = 15 }
+		add_stability = 0.04
+		add_to_variable = { var = atla_oasis value = 20 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_ntui.30
+	title = atla_ntui.30.t
+	desc = atla_ntui.30.desc
+	picture = GFX_report_event_atla_wt_canal
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.30.a
+		ai_chance = { base = 60 }
+		add_timed_idea = {
+			idea = atla_drowned_harbour
+			days = 90
+		}
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = -0.35 }
+		}
+		add_to_variable = { var = atla_wrecks value = 4 tooltip = atla_wrecks_tt }
+		clamp_variable = { var = atla_wrecks min = 0 max = 60 }
+		add_war_support = 0.1
+		add_stability = -0.05
+	}
+	option = {
+		name = atla_ntui.30.b
+		ai_chance = { base = 40 }
+		add_timed_idea = {
+			idea = atla_drowned_harbour
+			days = 60
+		}
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = -0.5 }
+		}
+		add_to_variable = { var = atla_wrecks value = 2 tooltip = atla_wrecks_tt }
+		clamp_variable = { var = atla_wrecks min = 0 max = 60 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_ntui.31
+	title = atla_ntui.31.t
+	desc = atla_ntui.31.desc
+	picture = GFX_report_event_atla_wt_hunters
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.31.a
+		ai_chance = { base = 70 }
+		add_war_support = -0.05
+	}
+	option = {
+		name = atla_ntui.31.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = money_variable value = -60 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+}
+
+country_event = {
+	id = atla_ntui.40
+	title = atla_ntui.40.t
+	desc = atla_ntui.40.desc
+	picture = GFX_report_event_atla_wt_aurora_green
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.40.a
+		ai_chance = { base = 50 }
+		add_timed_idea = {
+			idea = atla_omen_green
+			days = 180
+		}
+		add_to_variable = { var = atla_whales value = 6 tooltip = atla_whales_tt }
+		clamp_variable = { var = atla_whales min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = 0.05 }
+		}
+	}
+	option = {
+		name = atla_ntui.40.b
+		ai_chance = { base = 50 }
+		add_stability = 0.03
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = -0.08 }
+		}
+		NWT_unity_small_support = yes
+	}
+}
+
+country_event = {
+	id = atla_ntui.41
+	title = atla_ntui.41.t
+	desc = atla_ntui.41.desc
+	picture = GFX_report_event_atla_wt_aurora_red
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.41.a
+		ai_chance = { base = 50 }
+		add_timed_idea = {
+			idea = atla_omen_red
+			days = 180
+		}
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = 0.1 }
+		}
+	}
+	option = {
+		name = atla_ntui.41.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_wall value = 6 tooltip = atla_wall_tt }
+		clamp_variable = { var = atla_wall min = 0 max = 100 }
+		add_to_variable = { var = atla_oasis value = 6 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = -0.05 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_ntui.42
+	title = atla_ntui.42.t
+	desc = atla_ntui.42.desc
+	picture = GFX_report_event_atla_wt_aurora_green
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.42.a
+		ai_chance = { base = 50 }
+		add_timed_idea = {
+			idea = atla_omen_still
+			days = 180
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					country_exists = SWT
+				}
+				SWT = {
+					add_opinion_modifier = {
+						target = NWT
+						modifier = atla_wt_vial
+					}
+				}
+			}
+		}
+		add_political_power = 15
+	}
+	option = {
+		name = atla_ntui.42.b
+		ai_chance = { base = 50 }
+		add_timed_idea = {
+			idea = atla_omen_still
+			days = 180
+		}
+		NWT_unity_medium_support = yes
+	}
+}
+
+country_event = {
+	id = atla_ntui.43
+	title = atla_ntui.43.t
+	desc = atla_ntui.43.desc
+	picture = GFX_report_event_atla_wt_aurora_green
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.43.a
+		ai_chance = { base = 50 }
+		add_stability = 0.02
+		add_to_variable = {
+			var = knowledge_variable
+			value = 6
+			tooltip = atla_knowledge_tt
+		}
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = -0.04 }
+		}
+	}
+	option = {
+		name = atla_ntui.43.b
+		ai_chance = { base = 50 }
+		add_political_power = 15
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = atla_ntui.44
+	title = atla_ntui.44.t
+	desc = atla_ntui.44.desc
+	picture = GFX_report_event_atla_wt_nomoon
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.44.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_oasis value = 10 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		add_to_variable = { var = atla_wall value = 4 tooltip = atla_wall_tt }
+		clamp_variable = { var = atla_wall min = 0 max = 100 }
+	}
+	option = {
+		name = atla_ntui.44.b
+		ai_chance = { base = 40 }
+		add_political_power = 10
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = 0.05 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_ntui.45
+	title = atla_ntui.45.t
+	desc = atla_ntui.45.desc
+	picture = GFX_report_event_water_birth
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.45.a
+		ai_chance = { base = 50 }
+		add_stability = 0.06
+		add_to_variable = { var = atla_oasis value = -10 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = -0.08 }
+		}
+	}
+	option = {
+		name = atla_ntui.45.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_ntui.45.c
+		ai_chance = { base = 10 }
+		add_to_variable = { var = atla_oasis value = 5 tooltip = atla_oasis_tt }
+		clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		add_stability = -0.03
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = 0.05 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_ntui.46
+	title = atla_ntui.46.t
+	desc = atla_ntui.46.desc
+	picture = GFX_report_event_atla_wt_canal
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ntui.46.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_whales value = 12 tooltip = atla_whales_tt }
+		clamp_variable = { var = atla_whales min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = 0.1 }
+		}
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_ntui.46.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_whales value = -6 tooltip = atla_whales_tt }
+		clamp_variable = { var = atla_whales min = 0 max = 100 }
+		add_to_variable = { var = money_variable value = 40 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_moon_ocean_bop }
+			}
+			add_power_balance_value = { id = atla_moon_ocean_bop value = -0.05 }
+		}
+	}
+}

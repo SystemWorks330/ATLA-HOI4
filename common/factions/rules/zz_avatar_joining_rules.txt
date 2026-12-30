@@ -1,0 +1,42 @@
+joining_rule_neighbors_only = {
+	type = joining_rules
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1
+			has_government = pluralist_culture
+			has_war = no
+		}
+	}
+	trigger = {
+		any_neighbor_country = {
+			is_in_faction_with = FROM
+		}
+	}
+	modifier = {
+		enemy_justify_war_goal_time = 0.2
+	}
+}
+
+joining_rule_has_no_offensive_war = {
+	type = joining_rules
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 2
+			OR = {
+				has_government = air_culture
+				has_government = pluralist_culture
+			}
+		}
+	}
+	trigger = {
+		custom_trigger_tooltip = {
+			tooltip = TRIGGER_HAS_NOT_OFFENSIVE_WAR
+			has_offensive_war = no
+		}
+	}
+	modifier = {
+		defensive_war_stability_factor = 0.15
+	}
+}

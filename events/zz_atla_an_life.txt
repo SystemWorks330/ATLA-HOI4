@@ -1,0 +1,301 @@
+# The Air Nomads: the story of the show
+add_namespace = atla_alife
+
+country_event = {
+	id = atla_alife.1
+	title = atla_alife.1.t
+	desc = atla_alife.1.desc
+	picture = GFX_report_event_atla_an_sanctuary
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_alife.1.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_spirit value = 5 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_alife.1.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_vigil value = 8 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_alife.2
+	title = atla_alife.2.t
+	desc = atla_alife.2.desc
+	picture = GFX_report_event_atla_an_lemur
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_alife.2.a
+		ai_chance = { base = 75 }
+		add_to_variable = { var = atla_spirit value = 3 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_alife.2.b
+		ai_chance = { base = 25 }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = atla_alife.3
+	title = atla_alife.3.t
+	desc = atla_alife.3.desc
+	picture = GFX_report_event_atla_an_flags
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_alife.3.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_spirit value = 6 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_alife.3.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_vigil value = 12 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_alife.4
+	title = atla_alife.4.t
+	desc = atla_alife.4.desc
+	picture = GFX_report_event_atla_an_bison
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_alife.4.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_bison value = 1 tooltip = atla_bison_tt }
+		clamp_variable = { var = atla_bison min = 0 max = 60 }
+		add_to_variable = { var = atla_spirit value = 3 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+	option = {
+		name = atla_alife.4.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		add_to_variable = { var = atla_spirit value = 2 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_alife.5
+	title = atla_alife.5.t
+	desc = atla_alife.5.desc
+	picture = GFX_report_event_atla_an_monks
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_alife.5.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = atla_spirit value = 5 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+	option = {
+		name = atla_alife.5.b
+		ai_chance = { base = 35 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		add_to_variable = { var = atla_spirit value = 2 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_alife.6
+	title = atla_alife.6.t
+	desc = atla_alife.6.desc
+	picture = GFX_report_event_atla_an_monks
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_alife.6.a
+		ai_chance = { base = 55 }
+		add_to_variable = { var = atla_spirit value = 3 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_to_variable = { var = money_variable value = 5 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_alife.6.b
+		ai_chance = { base = 45 }
+		add_to_variable = { var = money_variable value = 40 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_spirit value = -4 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_alife.7
+	title = atla_alife.7.t
+	desc = atla_alife.7.desc
+	picture = GFX_report_event_atla_an_flags
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_alife.7.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_spirit value = 5 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_alife.8
+	title = atla_alife.8.t
+	desc = atla_alife.8.desc
+	picture = GFX_report_event_atla_an_temple_s
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_alife.8.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_spirit value = 2 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		army_experience = 5
+	}
+	option = {
+		name = atla_alife.8.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_training value = 4 tooltip = atla_training_tt }
+		clamp_variable = { var = atla_training min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 3
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_alife.9
+	title = atla_alife.9.t
+	desc = atla_alife.9.desc
+	picture = GFX_report_event_atla_an_monks
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_alife.9.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = atla_spirit value = 3 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		if = {
+			limit = {
+				country_exists = SWT
+			}
+			SWT = {
+				add_opinion_modifier = {
+					target = SAT
+					modifier = atla_an_guests
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_alife.9.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_spirit value = 1 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = atla_alife.10
+	title = atla_alife.10.t
+	desc = atla_alife.10.desc
+	picture = GFX_report_event_atla_an_temple_s
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_alife.10.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_spirit value = 5 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+	option = {
+		name = atla_alife.10.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_vigil value = 4 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_alife.11
+	title = atla_alife.11.t
+	desc = atla_alife.11.desc
+	picture = GFX_report_event_atla_an_monks
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_alife.11.a
+		ai_chance = { base = 75 }
+		add_to_variable = { var = atla_spirit value = 5 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_alife.11.b
+		ai_chance = { base = 25 }
+		add_to_variable = { var = atla_spirit value = 1 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_to_variable = { var = atla_training value = 2 tooltip = atla_training_tt }
+		clamp_variable = { var = atla_training min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_alife.12
+	title = atla_alife.12.t
+	desc = atla_alife.12.desc
+	picture = GFX_report_event_atla_an_bison
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_alife.12.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_vigil value = 10 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+		add_to_variable = { var = atla_spirit value = 2 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+	option = {
+		name = atla_alife.12.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_bison value = 1 tooltip = atla_bison_tt }
+		clamp_variable = { var = atla_bison min = 0 max = 60 }
+		add_political_power = 10
+	}
+}

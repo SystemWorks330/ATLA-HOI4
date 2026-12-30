@@ -1,0 +1,15 @@
+on_actions = {
+	# also mends games in which Zuko had already made peace
+	on_weekly_FIR = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = atla_honor_restored
+					NOT = { has_country_flag = atla_colonies_returned }
+				}
+				atla_colonies_go_home = yes
+				news_event = { id = atla_return.1 }
+			}
+		}
+	}
+}

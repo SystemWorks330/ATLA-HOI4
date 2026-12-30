@@ -1,0 +1,114 @@
+# The year 12: every nation before and after the first coming of the comet
+atla_t5_category = {
+
+	atla_t_chutes = {
+		icon = ear_castle_supply
+		priority = 90
+		allowed = {
+			tag = OMS
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		days_re_enable = 150
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+			add_political_power = 15
+			add_to_variable = { var = atla_t_boy value = 8 tooltip = atla_t_boy_tt }
+			clamp_variable = { var = atla_t_boy min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 180 }
+			}
+		}
+	}
+
+	atla_t_school = {
+		icon = book
+		priority = 88
+		allowed = {
+			tag = OMS
+		}
+		cost = 15
+		days_re_enable = 150
+		complete_effect = {
+			add_to_variable = { var = atla_t_boy value = 12 tooltip = atla_t_boy_tt }
+			clamp_variable = { var = atla_t_boy min = 0 max = 100 }
+			add_to_variable = {
+				var = knowledge_variable
+				value = 8
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_gates = {
+		icon = ear_castle_wall
+		priority = 86
+		allowed = {
+			tag = OMS
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			army_experience = 10
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_lovers = {
+		icon = green_scroll
+		priority = 84
+		allowed = {
+			tag = OMS
+		}
+		cost = 20
+		days_re_enable = 200
+		complete_effect = {
+			add_stability = 0.04
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_monktrade = {
+		icon = generic_civil_support
+		priority = 82
+		allowed = {
+			tag = OMS
+		}
+		available = {
+			country_exists = SAT
+			NOT = { has_global_flag = air_nomad_genocide }
+		}
+		cost = 10
+		days_re_enable = 150
+		complete_effect = {
+			add_to_variable = { var = money_variable value = 60 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

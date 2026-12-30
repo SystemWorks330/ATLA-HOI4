@@ -1,0 +1,116 @@
+# Mai and Ty Lee: stay with Azula, or follow Zuko to the Avatar
+
+# Any scope: ask the Fire Nation once Zuko has left
+atla_girls_ask = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = atla_girls_asked }
+			country_exists = FIR
+			FIR = {
+				has_character = FIR_mai
+				has_character = FIR_ty_lee
+			}
+		}
+		set_global_flag = atla_girls_asked
+		FIR = { country_event = { id = atla_girls.1 days = 10 } }
+	}
+}
+
+# FIR scope, monthly
+atla_girls_monthly = {
+	if = {
+		limit = { is_in_array = { global.avatar_team = token:FIR_zuko } }
+		atla_girls_ask = yes
+	}
+	else_if = {
+		limit = {
+			NOT = { has_global_flag = atla_girls_asked }
+			has_character = FIR_mai
+			has_character = FIR_ty_lee
+			OR = {
+				has_global_flag = atla_zuko_stayed
+				date > 112.8.24
+			}
+		}
+		set_global_flag = atla_girls_asked
+		country_event = { id = atla_girls.2 days = 3 }
+	}
+}
+
+atla_girls_join_avatar = {
+	set_country_flag = atla_girls_left
+	add_dynamic_modifier = { modifier = atla_girls_betrayal }
+	if = {
+		limit = { NOT = { is_in_array = { global.avatar_team = token:FIR_mai } } }
+		add_to_array = { global.avatar_team = token:FIR_mai }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.avatar_team = token:FIR_ty_lee } } }
+		add_to_array = { global.avatar_team = token:FIR_ty_lee }
+	}
+	retire_character = FIR_mai
+	retire_character = FIR_ty_lee
+	news_event = { id = atla_girls.3 hours = 6 }
+}
+
+# Each stays with her partner: Mai with Zuko, Ty Lee with Azula
+atla_girls_split = {
+	set_country_flag = atla_ty_lee_stayed
+	add_dynamic_modifier = { modifier = atla_ty_lee_loyalty }
+	if = {
+		limit = { NOT = { is_in_array = { global.avatar_team = token:FIR_mai } } }
+		add_to_array = { global.avatar_team = token:FIR_mai }
+	}
+	retire_character = FIR_mai
+	add_corps_commander_role = {
+		character = FIR_ty_lee
+		traits = { brave }
+		skill = 3
+		attack_skill = 2
+		defense_skill = 3
+		planning_skill = 1
+		logistics_skill = 2
+	}
+	news_event = { id = atla_siblings.40 hours = 6 }
+}
+
+atla_girls_stay = {
+	set_country_flag = atla_girls_stayed
+	add_dynamic_modifier = { modifier = atla_girls_loyalty }
+	if = {
+		limit = { NOT = { has_country_flag = atla_girls_commanders } }
+		set_country_flag = atla_girls_commanders
+		add_corps_commander_role = {
+			character = FIR_mai
+			traits = { sneak_attack calm }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+		}
+		add_corps_commander_role = {
+			character = FIR_ty_lee
+			traits = { brave }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}
+}
+
+atla_zuko_marries_mai = {
+	set_country_flag = atla_mai_married
+	# Mai is no longer at Azula's side
+	clr_country_flag = atla_girls_stayed
+	add_dynamic_modifier = { modifier = atla_zuko_mai_marriage }
+	news_event = { id = atla_girls.5 hours = 6 }
+}
+
+atla_azula_marries_ty_lee = {
+	set_country_flag = atla_ty_lee_married
+	add_dynamic_modifier = { modifier = atla_azula_ty_lee_marriage }
+	news_event = { id = atla_girls.7 hours = 6 }
+}

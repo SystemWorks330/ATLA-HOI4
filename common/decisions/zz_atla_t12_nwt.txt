@@ -1,0 +1,129 @@
+# The year 12: every nation before and after the first coming of the comet
+atla_t3_category = {
+
+	atla_t_soundings = {
+		icon = battle
+		priority = 90
+		allowed = {
+			tag = NWT
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			add_to_variable = { var = atla_t_smoke value = 12 tooltip = atla_t_smoke_tt }
+			clamp_variable = { var = atla_t_smoke min = 0 max = 100 }
+			navy_experience = 8
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_masters = {
+		icon = generic_political_discourse
+		priority = 86
+		allowed = {
+			tag = NWT
+		}
+		cost = 25
+		days_re_enable = 150
+		complete_effect = {
+			add_to_variable = { var = atla_t_smoke value = 10 tooltip = atla_t_smoke_tt }
+			clamp_variable = { var = atla_t_smoke min = 0 max = 100 }
+			army_experience = 12
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_trade = {
+		icon = close_to_the_people_1
+		priority = 84
+		allowed = {
+			tag = NWT
+		}
+		available = {
+			date < 12.8.20
+		}
+		cost = 10
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { var = money_variable value = 120 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_monkfeast = {
+		icon = generic_civil_support
+		priority = 82
+		allowed = {
+			tag = NWT
+		}
+		available = {
+			date < 12.8.20
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = 0.04
+			add_political_power = 25
+			add_to_variable = {
+				var = knowledge_variable
+				value = 6
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_iron = {
+		icon = iron_and_steel
+		priority = 80
+		allowed = {
+			tag = NWT
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_t_smoke30
+				check_variable = { atla_t_smoke > 29 }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+			add_to_variable = {
+				var = knowledge_variable
+				value = 15
+				tooltip = atla_knowledge_tt
+			}
+			navy_experience = 20
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 300 }
+			}
+		}
+	}
+}

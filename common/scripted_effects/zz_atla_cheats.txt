@@ -1,0 +1,15 @@
+# Console:  effect FIR atla_cheat_literacy
+atla_cheat_literacy = {
+	set_variable = { literacy_variable = 100 }
+	# keeps the target at 100, otherwise literacy drifts back down
+	if = {
+		limit = { NOT = { has_country_flag = atla_cheat_literacy_on } }
+		set_country_flag = atla_cheat_literacy_on
+		add_dynamic_modifier = { modifier = atla_cheat_literacy_modifier }
+	}
+}
+
+# Console:  effect FIR atla_cheat_knowledge
+atla_cheat_knowledge = {
+	set_variable = { knowledge_variable = modifier@knowledge_cap }
+}

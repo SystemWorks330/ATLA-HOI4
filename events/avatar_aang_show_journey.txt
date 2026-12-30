@@ -98,6 +98,8 @@ country_event = {
 
 	trigger = {
 		tag = SWT
+		NOT = { has_country_flag = atla_empire }
+		has_global_flag = avatar_frozen
 		SWT = {
 			SWT_katara = {
 				has_character_flag = character_born
@@ -136,15 +138,19 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
+			atla_thaw = yes
 			set_variable = { global.avatar_location = 85.id }
 
-			FIR = {
-				if = {
-					limit = {
-						has_idea = banished_prince
-					}
-					country_event = { id = season_1.zuko.1 days = 1 }
+			if = {
+				limit = {
+					country_exists = FIR
+					FIR = { has_idea = banished_prince }
 				}
+				FIR = { country_event = { id = season_1.zuko.1 days = 1 } }
+			}
+			else = {
+				# Nobody hunts him: he joins Katara and Sokka directly
+				SWT = { country_event = { id = atla_story.2 days = 2 } }
 			}
 		}
 	}
@@ -175,7 +181,7 @@ country_event = {
 	fire_only_once = yes
 	is_triggered_only = yes
 
-	timeout_days = 2
+	timeout_days = 15
 
 	immediate = {
 		hidden_effect = {
@@ -207,6 +213,13 @@ country_event = {
 			}
 		}
 
+		var:global.avatar_location = {
+			damage_building = {
+				type = infrastructure
+				damage = 10
+			}
+		}
+
 		clear_variable = global.avatar_location
 		set_global_flag = avatar_captured
 		set_global_flag = avatar_on_ship
@@ -214,13 +227,6 @@ country_event = {
 
 		SWT = {
 			country_event = { id = season_1.team.2 days = 1 }
-		}
-
-		var:global.avatar_location = {
-			damage_building = {
-				type = infrastructure
-				damage = 10
-			}
 		}
 
 		ai_chance = { 
@@ -239,7 +245,7 @@ country_event = {
 	fire_only_once = yes
 	is_triggered_only = yes
 
-	timeout_days = 2
+	timeout_days = 15
 
 	immediate = {
 		hidden_effect = {
@@ -301,7 +307,7 @@ country_event = {
 	fire_only_once = yes
 	is_triggered_only = yes
 
-	timeout_days = 2
+	timeout_days = 15
 
 	immediate = {
 		hidden_effect = {
@@ -376,8 +382,8 @@ country_event = {
 					has_global_flag = south_temple_fallen
 				}
 				add_to_array = { global.avatar_team = token:SAT_momo }
-				country_event = { id = avatar_hidden_news.1 days = 2 }
 			}
+			country_event = { id = avatar_hidden_news.1 days = 2 }
 		}
 	}
 }
@@ -478,13 +484,14 @@ country_event = {
 	fire_only_once = yes
 	is_triggered_only = yes
 
-	timeout_days = 2
+	timeout_days = 15
 
 	immediate = {
 		hidden_effect = {
 			clear_variable = global.avatar_destination
 			clr_global_flag = avatar_en_route
 			set_variable = { global.avatar_location = 347.id }
+			set_global_flag = atla_avatar_kyoshi
 		}
 	}
 
@@ -538,7 +545,7 @@ country_event = {
 	fire_only_once = yes
 	is_triggered_only = yes
 
-	timeout_days = 2
+	timeout_days = 15
 
 	immediate = {
 		hidden_effect = {
@@ -618,7 +625,7 @@ country_event = {
 	fire_only_once = yes
 	is_triggered_only = yes
 
-	timeout_days = 2
+	timeout_days = 15
 
 	immediate = {
 		hidden_effect = {

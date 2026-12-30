@@ -1,0 +1,29 @@
+# The day a colony is founded
+add_namespace = atla_colony
+
+country_event = {
+	id = atla_colony.1
+	title = atla_colony.1.t
+	desc = atla_colony.1.desc
+	picture = GFX_report_event_fir_colony_request
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_colony.1.a
+		ai_chance = { base = 50 }
+		add_political_power = -15
+		event_target:atla_new_colony = {
+			add_political_power = 50
+			add_stability = 0.1
+		}
+	}
+	option = {
+		name = atla_colony.1.b
+		ai_chance = { base = 50 }
+		army_experience = 5
+		event_target:atla_new_colony = {
+			add_manpower = 1000
+			add_war_support = 0.1
+		}
+	}
+}

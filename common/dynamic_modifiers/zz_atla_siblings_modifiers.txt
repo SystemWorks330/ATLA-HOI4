@@ -1,0 +1,49 @@
+atla_sibling_rivalry = {
+	enable = {
+		NOT = { has_country_flag = atla_siblings_reconciled }
+		atla_siblings_at_home = yes
+	}
+	icon = GFX_idea_war_weariness
+
+	stability_factor = -0.05
+	political_power_factor = -0.05
+	experience_gain_army_factor = 0.15
+}
+
+atla_siblings_united = {
+	enable = {
+		has_country_flag = atla_siblings_reconciled
+		atla_siblings_at_home = yes
+	}
+	icon = GFX_idea_national_prosperity
+
+	stability_factor = 0.05
+	war_support_factor = 0.05
+	political_power_factor = 0.05
+	army_attack_factor = 0.03
+}
+
+atla_azula_ty_lee = {
+	enable = {
+		has_country_flag = atla_azula_ty_lee_partners
+		has_country_leader = { character = FIR_azula ruling_only = yes }
+		has_character = FIR_ty_lee
+	}
+	icon = GFX_idea_promote_war_support
+
+	stability_factor = 0.05
+	war_support_factor = 0.03
+}
+
+# Only Ty Lee stayed (Mai followed Zuko)
+atla_ty_lee_loyalty = {
+	enable = {
+		has_country_flag = atla_ty_lee_stayed
+		has_country_leader = { character = FIR_azula ruling_only = yes }
+	}
+	icon = GFX_idea_promote_war_support
+
+	stability_factor = 0.05
+	political_power_factor = 0.08
+	army_attack_factor = 0.03
+}

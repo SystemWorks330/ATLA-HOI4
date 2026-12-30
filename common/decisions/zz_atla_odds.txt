@@ -1,0 +1,74 @@
+atla_comet_category = {
+
+	atla_comet_train_ozai = {
+		icon = fire_ozai_coronation
+		allowed = { tag = FIR }
+		visible = {
+			NOT = { has_country_leader = { character = FIR_iroh ruling_only = yes } }
+			has_character = FIR_ozai
+			FIR_ozai = {
+				NOT = { has_character_flag = FIR_character_death }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_train_max_tt
+				check_variable = { atla_tr_ozai < 3 }
+			}
+		}
+		cost = 40
+		days_re_enable = 30
+		complete_effect = {
+			add_to_variable = { atla_tr_ozai = 1 }
+			custom_effect_tooltip = atla_train_ozai_tt
+			hidden_effect = { atla_odds_calc = yes }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_comet_train_iroh = {
+		icon = fire_iroh_coronation
+		allowed = { tag = FIR }
+		visible = { has_country_leader = { character = FIR_iroh ruling_only = yes } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_train_max_tt
+				check_variable = { atla_tr_ozai < 3 }
+			}
+		}
+		cost = 40
+		days_re_enable = 30
+		complete_effect = {
+			add_to_variable = { atla_tr_ozai = 1 }
+			custom_effect_tooltip = atla_train_ozai_tt
+			hidden_effect = { atla_odds_calc = yes }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_comet_train_azula = {
+		icon = fire_violence
+		allowed = { tag = FIR }
+		visible = {
+			has_character = FIR_azula
+			FIR_azula = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = FIR_character_death }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_train_max_tt
+				check_variable = { atla_tr_azula < 3 }
+			}
+		}
+		cost = 30
+		days_re_enable = 30
+		complete_effect = {
+			add_to_variable = { atla_tr_azula = 1 }
+			custom_effect_tooltip = atla_train_azula_tt
+			hidden_effect = { atla_odds_calc = yes }
+		}
+		ai_will_do = { factor = 15 }
+	}
+}

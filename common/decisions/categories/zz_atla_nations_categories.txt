@@ -1,0 +1,196 @@
+# Fire Nation and Earth Kingdom: the story of the show
+atla_f1_category = {
+	icon = GFX_decision_category_atla_f1
+	picture = GFX_decision_cat_atla_f1
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		NOT = { has_country_flag = atla_fir_fallen }
+		date > 111.9.1
+		NOT = { has_country_flag = atla_hunt_over }
+		NOT = { has_global_flag = atla_finale_done }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 62
+	}
+}
+
+atla_f2_category = {
+	icon = GFX_decision_category_atla_f2
+	picture = GFX_decision_cat_atla_f2
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		NOT = { has_country_flag = atla_fir_fallen }
+		OR = {
+			date > 111.9.1
+			atla_y111_early = yes
+		}
+		date < 114.1.1
+		OR = {
+			NOT = { has_country_flag = atla_north_done }
+			has_idea = atla_fleet_lost_i
+		}
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 61
+	}
+}
+
+atla_f3_category = {
+	icon = GFX_decision_category_atla_f3
+	picture = GFX_decision_cat_atla_f3
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		NOT = { has_country_flag = atla_fir_fallen }
+		OR = {
+			date > 111.12.15
+			atla_y111_early = yes
+		}
+		has_character = FIR_azula
+		FIR_azula = {
+			has_character_flag = character_born
+		}
+		NOT = {
+			has_country_leader = { character = FIR_zuko ruling_only = yes }
+		}
+		NOT = {
+			AND = {
+				is_ai = yes
+				has_country_leader = { character = FIR_iroh ruling_only = yes }
+			}
+		}
+		NOT = { has_global_flag = atla_finale_done }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 60
+	}
+}
+
+atla_f4_category = {
+	icon = GFX_decision_category_atla_f4
+	picture = GFX_decision_cat_atla_f4
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		NOT = { has_country_flag = atla_fir_fallen }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 59
+	}
+}
+
+atla_f5_category = {
+	icon = GFX_decision_category_atla_f5
+	picture = GFX_decision_cat_atla_f5
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		NOT = { has_country_flag = atla_fir_fallen }
+		date > 111.12.1
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 58
+	}
+}
+
+atla_r1_category = {
+	icon = GFX_decision_category_atla_r1
+	picture = GFX_decision_cat_atla_r1
+	allowed = {
+		original_tag = EAR
+	}
+	visible = {
+		NOT = { has_country_flag = atla_bss_fallen }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 62
+	}
+}
+
+atla_r2_category = {
+	icon = GFX_decision_category_atla_r2
+	picture = GFX_decision_cat_atla_r2
+	allowed = {
+		original_tag = EAR
+	}
+	visible = {
+		NOT = { has_country_flag = atla_bss_fallen }
+		date > 105.1.1
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 61
+	}
+}
+
+atla_r3_category = {
+	icon = GFX_decision_category_atla_r3
+	picture = GFX_decision_cat_atla_r3
+	allowed = {
+		original_tag = EAR
+	}
+	visible = {
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 60
+	}
+}
+
+atla_r4_category = {
+	icon = GFX_decision_category_atla_r4
+	picture = GFX_decision_cat_atla_r4
+	allowed = {
+		original_tag = EAR
+	}
+	visible = {
+		NOT = { has_global_flag = atla_distorted }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 59
+	}
+}
+
+atla_r5_category = {
+	icon = GFX_decision_category_atla_r5
+	picture = GFX_decision_cat_atla_r5
+	allowed = {
+		original_tag = EAR
+	}
+	visible = {
+		NOT = { has_global_flag = atla_distorted }
+		OR = {
+			has_country_flag = atla_bss_fallen
+			has_country_flag = atla_returned
+			has_global_flag = atla_finale_done
+		}
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 63
+	}
+}

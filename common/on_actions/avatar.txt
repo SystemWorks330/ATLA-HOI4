@@ -36,6 +36,8 @@ on_actions = {
 				set_variable = { global.avatar = token:SAT_aang }
 				clear_variable = global.avatar_location
 				set_global_flag = avatar_born_air
+				# Later start dates: Aang is still asleep in the iceberg
+				set_global_flag = avatar_frozen
 
 				add_to_array = { global.avatar_team = token:SAT_aang }
 				
@@ -104,72 +106,8 @@ on_actions = {
 
 
 
-				###### team calculations
-
-				for_each_loop = {
-					array = global.avatar_team
-					value = curent_character
-					
-					if = {
-						limit = {
-							OR = {
-								check_variable = { curent_character = token:SWT_katara }
-							}
-						}
-						add_to_variable = {
-							var = global.avatar_waterbender_skill
-							value = 0.1
-						}
-					}
-				}
-				for_each_loop = {
-					array = global.avatar_team
-					value = curent_character
-					
-					if = {
-						limit = {
-							OR = {
-								#check_variable = { curent_character = token:SAT_monk_gyatso }
-							}
-						}
-						add_to_variable = {
-							var = global.avatar_earthbender_skill
-							value = 0.1
-						}
-					}
-				}
-				for_each_loop = {
-					array = global.avatar_team
-					value = curent_character
-					
-					if = {
-						limit = {
-							OR = {
-								#check_variable = { curent_character = token:SAT_monk_gyatso }
-							}
-						}
-						add_to_variable = {
-							var = global.avatar_firebender_skill
-							value = 0.1
-						}
-					}
-				}
-				for_each_loop = {
-					array = global.avatar_team
-					value = curent_character
-					
-					if = {
-						limit = {
-							OR = {
-								check_variable = { curent_character = token:SAT_monk_gyatso }
-							}
-						}
-						add_to_variable = {
-							var = global.avatar_airbender_skill
-							value = 0.1
-						}
-					}
-				}
+				###### freeze / thaw, training and story chapters
+				atla_avatar_daily = yes
 
 
 				clamp_variable = {

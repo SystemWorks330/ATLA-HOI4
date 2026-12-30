@@ -1,5 +1,6 @@
 generic_debug_view = {
 	start_war_and_conquest = {
+		ai_will_do = { factor = 0 }
 		allowed = {
 			tag = FIR
 		}
@@ -55,6 +56,7 @@ generic_debug_view = {
 	}
 
 	start_colony_debug = {
+		ai_will_do = { factor = 0 }
 		allowed = {
 			tag = FIR
 		}
@@ -72,6 +74,7 @@ generic_debug_view = {
 	}
 
 	colony_reset_debug = {
+		ai_will_do = { factor = 0 }
 		allowed = {
 			tag = FIR
 		}
@@ -214,83 +217,40 @@ FIR_colonies_category = {
 ############################################################################# pohuai #####################
 
 	pohuai_colony = {
-
 		icon = FIR_pohuai_colony
-
 		priority = 10
-
 		highlight_states = {
 			highlight_state_targets = {
 				state = 155
 				state = 154
 			}
 		}
-
 		allowed = {
 			tag = FIR
 		}
 		visible = {
-			NOT = {
-				country_exists = PFC
-				OR = {
-					has_decision = yu_dao_colony
-					has_decision = garsai_colony
-					has_decision = makapu_colony
-					has_decision = tienhai_colony
-					has_decision = han_tui_colony
-					has_decision = omashu_colony
+			NOT = { country_exists = PFC }
+			has_government = fire_culture
+			OR = {
+				has_war_with = EAR
+				AND = {
+					controls_state = 155
+					controls_state = 154
 				}
 			}
-			has_government = fire_culture
-			has_war_with = EAR
 		}
 		available = {
 			controls_state = 155
 			controls_state = 154
 		}
-
 		cost = 100
-		fire_only_once = yes
-
-		cancel_trigger = {
-			NOT = {
-				controls_state = 155
-				controls_state = 154
-			}
-		}
-
-		days_remove = -1
-
 		complete_effect = {
-			
-		}
-
-		remove_trigger = {
-			155 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-			154 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-		}
-
-		remove_effect = {
-
 			PFC = {
 				transfer_state = 155
 				transfer_state = 154
 				add_state_core = 155
 				add_state_core = 154
 			}
-
 			FIR = {
 				if = {
 					limit = {
@@ -301,9 +261,10 @@ FIR_colonies_category = {
 						disband = yes
 					}
 				}
-				
-				set_autonomy = { target = PFC autonomy_state = autonomy_imperial_colony }
-
+				set_autonomy = {
+					target = PFC
+					autonomy_state = autonomy_imperial_colony
+				}
 				if = {
 					limit = {
 						155 = {
@@ -316,13 +277,28 @@ FIR_colonies_category = {
 							is_locked = yes
 							priority = 0
 							regiments = {
-								spearmen = { x = 0 y = 0 }
-								spearmen = { x = 0 y = 1 }
-								spearmen = { x = 1 y = 0 }
-								spearmen = { x = 1 y = 1 }
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 1
+									y = 0
+								}
+								spearmen = {
+									x = 1
+									y = 1
+								}
 							}
 							support = {
-								infantry_guards = { x = 0 y = 0 }
+								infantry_guards = {
+									x = 0
+									y = 0
+								}
 							}
 						}
 						155 = {
@@ -334,14 +310,85 @@ FIR_colonies_category = {
 						}
 					}
 				}
-
 				country_event = { id = fir_colonies.3 days = 2 }
 			}
+			155 = {
+				atla_settle_colony_state = yes
+			}
+			154 = {
+				atla_settle_colony_state = yes
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_PFC
+				PFC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				155 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = PFC
+						count = 3
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						PFC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = PFC
+				}
+				if = {
+					limit = {
+						country_exists = EAR
+						has_war_with = EAR
+						NOT = {
+							PFC = {
+								has_war_with = EAR
+							}
+						}
+					}
+					PFC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = EAR
+						}
+					}
+				}
+			}
+			country_event = { id = atla_colony.1 hours = 4 }
 		}
-
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 	}
 
 	secure_pohuai_trade_route = {
@@ -358,7 +405,8 @@ FIR_colonies_category = {
 			tag = FIR
 		}
 		visible = {
-			has_decision = pohuai_colony
+			has_country_flag = atla_founded_PFC
+			country_exists = PFC
 		}
 		available = {
 			
@@ -375,7 +423,10 @@ FIR_colonies_category = {
 
 		cancel_trigger = {
 			NOT = {
-				controls_state = 155
+				OR = {
+					controls_state = 155
+					155 = { CONTROLLER = { is_subject_of = FIR } }
+				}
 			}
 		}
 
@@ -414,7 +465,7 @@ FIR_colonies_category = {
 		available = {
 			NOT = {
 				155 = {
-					is_controlled_by = PREV
+					OR = { is_controlled_by = FIR CONTROLLER = { is_subject_of = FIR } }
 				}
 			}
 		}
@@ -647,7 +698,8 @@ FIR_colonies_category = {
 			tag = FIR
 		}
 		visible = {
-			has_decision = pohuai_colony
+			has_country_flag = atla_founded_PFC
+			country_exists = PFC
 			154 = {
 				has_dynamic_modifier = { modifier = destroyed_city }
 			}
@@ -688,7 +740,8 @@ FIR_colonies_category = {
 			tag = FIR
 		}
 		visible = {
-			has_decision = pohuai_colony
+			has_country_flag = atla_founded_PFC
+			country_exists = PFC
 		}
 		available = {
 			
@@ -735,6 +788,35 @@ FIR_colonies_category = {
 			155 = {
 				add_dynamic_modifier = { modifier = colonial_guards }
 			}
+			if = {
+				limit = { country_exists = PFC }
+				PFC = {
+					if = {
+						limit = { NOT = { has_template = "Pohuai Guards" } }
+						division_template = {
+							name = "Pohuai Guards"
+							is_locked = yes
+							priority = 0
+							regiments = {
+								spearmen = { x = 0 y = 0 }
+								spearmen = { x = 0 y = 1 }
+								spearmen = { x = 1 y = 0 }
+								spearmen = { x = 1 y = 1 }
+							}
+							support = {
+								infantry_guards = { x = 0 y = 0 }
+							}
+						}
+					}
+				}
+				155 = {
+					create_unit = {
+						division = "name = \"Pohuai Guard Unit\" division_template = \"Pohuai Guards\" start_manpower_factor = 1 start_equipment_factor = 1 start_experience_factor = 0.6"
+						owner = PFC
+						count = 4
+					}
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -747,11 +829,8 @@ FIR_colonies_category = {
 ################################################################################## yu dao #################
 
 	yu_dao_colony = {
-
 		icon = fir_colony
-
 		priority = 10
-
 		highlight_states = {
 			highlight_state_targets = {
 				state = 230
@@ -759,74 +838,28 @@ FIR_colonies_category = {
 				state = 191
 			}
 		}
-
 		allowed = {
 			tag = FIR
 		}
 		visible = {
-			NOT = {
-				country_exists = YFC
-				OR = {
-					has_decision = pohuai_colony
-					has_decision = makapu_colony
-					has_decision = garsai_colony
-					has_decision = tienhai_colony
-					has_decision = han_tui_colony
-					has_decision = omashu_colony
+			NOT = { country_exists = YFC }
+			has_government = fire_culture
+			OR = {
+				has_war_with = EAR
+				AND = {
+					controls_state = 230
+					controls_state = 184
+					controls_state = 191
 				}
 			}
-			has_government = fire_culture
-			has_war_with = EAR
 		}
 		available = {
 			controls_state = 230
 			controls_state = 184
 			controls_state = 191
 		}
-
 		cost = 100
-		fire_only_once = yes
-
-		cancel_trigger = {
-			NOT = {
-				controls_state = 230
-				controls_state = 184
-				controls_state = 191
-			}
-		}
-
-		days_remove = -1
-
 		complete_effect = {
-			
-		}
-
-		remove_trigger = {
-			230 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-			184 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-			191 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-		}
-
-		remove_effect = {
-
 			YFC = {
 				transfer_state = 230
 				transfer_state = 184
@@ -835,15 +868,92 @@ FIR_colonies_category = {
 				add_state_core = 184
 				add_state_core = 191
 			}
-
 			FIR = {
-				set_autonomy = { target = YFC autonomy_state = autonomy_imperial_colony }
+				set_autonomy = {
+					target = YFC
+					autonomy_state = autonomy_imperial_colony
+				}
 			}
+			230 = {
+				atla_settle_colony_state = yes
+			}
+			184 = {
+				atla_settle_colony_state = yes
+			}
+			191 = {
+				atla_settle_colony_state = yes
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_YFC
+				YFC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				230 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = YFC
+						count = 3
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						YFC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = YFC
+				}
+				if = {
+					limit = {
+						country_exists = EAR
+						has_war_with = EAR
+						NOT = {
+							YFC = {
+								has_war_with = EAR
+							}
+						}
+					}
+					YFC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = EAR
+						}
+					}
+				}
+			}
+			country_event = { id = atla_colony.1 hours = 4 }
 		}
-
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 	}
 
 
@@ -851,11 +961,8 @@ FIR_colonies_category = {
 ################################################################################## makapu #################
 
 	makapu_colony = {
-
 		icon = fir_colony
-
 		priority = 10
-
 		highlight_states = {
 			highlight_state_targets = {
 				state = 227
@@ -863,75 +970,28 @@ FIR_colonies_category = {
 				state = 214
 			}
 		}
-
 		allowed = {
 			tag = FIR
 		}
 		visible = {
-			NOT = {
-				country_exists = MFC
-				OR = {
-					has_decision = pohuai_colony
-					has_decision = yu_dao_colony
-					has_decision = makapu_colony
-					has_decision = tienhai_colony
-					has_decision = garsai_colony
-					has_decision = han_tui_colony
-					has_decision = omashu_colony
+			NOT = { country_exists = MFC }
+			has_government = fire_culture
+			OR = {
+				has_war_with = EAR
+				AND = {
+					controls_state = 227
+					controls_state = 204
+					controls_state = 214
 				}
 			}
-			has_government = fire_culture
-			has_war_with = EAR
 		}
 		available = {
 			controls_state = 227
 			controls_state = 204
 			controls_state = 214
 		}
-
 		cost = 100
-		fire_only_once = yes
-
-		cancel_trigger = {
-			NOT = {
-				controls_state = 227
-				controls_state = 204
-				controls_state = 214
-			}
-		}
-
-		days_remove = -1
-
 		complete_effect = {
-			
-		}
-
-		remove_trigger = {
-			227 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-			204 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-			214 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-		}
-
-		remove_effect = {
-
 			MFC = {
 				transfer_state = 227
 				transfer_state = 204
@@ -940,106 +1000,215 @@ FIR_colonies_category = {
 				add_state_core = 204
 				add_state_core = 214
 			}
-
 			FIR = {
-				set_autonomy = { target = MFC autonomy_state = autonomy_imperial_colony }
+				set_autonomy = {
+					target = MFC
+					autonomy_state = autonomy_imperial_colony
+				}
 			}
+			227 = {
+				atla_settle_colony_state = yes
+			}
+			204 = {
+				atla_settle_colony_state = yes
+			}
+			214 = {
+				atla_settle_colony_state = yes
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_MFC
+				MFC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				227 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = MFC
+						count = 3
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						MFC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = MFC
+				}
+				if = {
+					limit = {
+						country_exists = EAR
+						has_war_with = EAR
+						NOT = {
+							MFC = {
+								has_war_with = EAR
+							}
+						}
+					}
+					MFC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = EAR
+						}
+					}
+				}
+			}
+			country_event = { id = atla_colony.1 hours = 4 }
 		}
-
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 	}
 
 
 ################################################################################## garsai #################
 
 	garsai_colony = {
-
 		icon = FIR_garsai_colony
-
 		priority = 10
-
 		highlight_states = {
 			highlight_state_targets = {
 				state = 124
 				state = 164
 			}
 		}
-
 		allowed = {
 			tag = FIR
 		}
 		visible = {
-			NOT = {
-				country_exists = MFC
-				OR = {
-					has_decision = pohuai_colony
-					has_decision = yu_dao_colony
-					has_decision = makapu_colony
-					has_decision = tienhai_colony
-					has_decision = han_tui_colony
-					has_decision = omashu_colony
+			NOT = { country_exists = GFC }
+			has_government = fire_culture
+			OR = {
+				has_war_with = EAR
+				AND = {
+					controls_state = 124
+					controls_state = 164
 				}
 			}
-			has_government = fire_culture
-			has_war_with = EAR
 		}
 		available = {
 			controls_state = 124
 			controls_state = 164
 		}
-
 		cost = 100
-		fire_only_once = yes
-
-		cancel_trigger = {
-			NOT = {
-				controls_state = 124
-				controls_state = 164
-			}
-		}
-
-		days_remove = -1
-
 		complete_effect = {
-			
-		}
-
-		remove_trigger = {
-			124 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-			164 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-		}
-
-		remove_effect = {
-
 			GFC = {
 				transfer_state = 124
 				transfer_state = 164
 				add_state_core = 124
 				add_state_core = 164
 			}
-
 			FIR = {
-				set_autonomy = { target = GFC autonomy_state = autonomy_imperial_colony }
+				set_autonomy = {
+					target = GFC
+					autonomy_state = autonomy_imperial_colony
+				}
 			}
+			124 = {
+				atla_settle_colony_state = yes
+			}
+			164 = {
+				atla_settle_colony_state = yes
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_GFC
+				GFC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				124 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = GFC
+						count = 3
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						GFC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = GFC
+				}
+				if = {
+					limit = {
+						country_exists = EAR
+						has_war_with = EAR
+						NOT = {
+							GFC = {
+								has_war_with = EAR
+							}
+						}
+					}
+					GFC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = EAR
+						}
+					}
+				}
+			}
+			country_event = { id = atla_colony.1 hours = 4 }
 		}
-
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 	}
 
 	garsai_farmland = {
@@ -1057,7 +1226,8 @@ FIR_colonies_category = {
 			tag = FIR
 		}
 		visible = {
-			has_decision = garsai_colony
+			has_country_flag = atla_founded_GFC
+			country_exists = GFC
 		}
 		available = {
 			
@@ -1072,7 +1242,10 @@ FIR_colonies_category = {
 
 		cancel_trigger = {
 			NOT = {
-				controls_state = 164
+				OR = {
+					controls_state = 164
+					164 = { CONTROLLER = { is_subject_of = FIR } }
+				}
 			}
 		}
 
@@ -1203,11 +1376,8 @@ FIR_colonies_category = {
 ################################################################################## tienhai #################
 
 	tienhai_colony = {
-
 		icon = fir_colony
-
 		priority = 10
-
 		highlight_states = {
 			highlight_state_targets = {
 				state = 171
@@ -1215,74 +1385,28 @@ FIR_colonies_category = {
 				state = 220
 			}
 		}
-
 		allowed = {
 			tag = FIR
 		}
 		visible = {
-			NOT = {
-				country_exists = HFC
-				OR = {
-					has_decision = pohuai_colony
-					has_decision = yu_dao_colony
-					has_decision = makapu_colony
-					has_decision = garsai_colony
-					has_decision = han_tui_colony
-					has_decision = omashu_colony
+			NOT = { country_exists = HFC }
+			has_government = fire_culture
+			OR = {
+				has_war_with = EAR
+				AND = {
+					controls_state = 171
+					controls_state = 165
+					controls_state = 220
 				}
 			}
-			has_government = fire_culture
-			has_war_with = EAR
 		}
 		available = {
 			controls_state = 171
 			controls_state = 165
 			controls_state = 220
 		}
-
 		cost = 100
-		fire_only_once = yes
-
-		cancel_trigger = {
-			NOT = {
-				controls_state = 171
-				controls_state = 165
-				controls_state = 220
-			}
-		}
-
-		days_remove = -1
-
 		complete_effect = {
-			
-		}
-
-		remove_trigger = {
-			124 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-			164 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-			220 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-		}
-
-		remove_effect = {
-
 			HFC = {
 				transfer_state = 171
 				transfer_state = 165
@@ -1291,26 +1415,100 @@ FIR_colonies_category = {
 				add_state_core = 165
 				add_state_core = 220
 			}
-
 			FIR = {
-				set_autonomy = { target = HFC autonomy_state = autonomy_imperial_colony }
+				set_autonomy = {
+					target = HFC
+					autonomy_state = autonomy_imperial_colony
+				}
 			}
+			171 = {
+				atla_settle_colony_state = yes
+			}
+			165 = {
+				atla_settle_colony_state = yes
+			}
+			220 = {
+				atla_settle_colony_state = yes
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_HFC
+				HFC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				171 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = HFC
+						count = 3
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						HFC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = HFC
+				}
+				if = {
+					limit = {
+						country_exists = EAR
+						has_war_with = EAR
+						NOT = {
+							HFC = {
+								has_war_with = EAR
+							}
+						}
+					}
+					HFC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = EAR
+						}
+					}
+				}
+			}
+			country_event = { id = atla_colony.1 hours = 4 }
 		}
-
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 	}
 
 
 ################################################################################## han tui #################
 
 	han_tui_colony = {
-
 		icon = FIR_han_tui_colony
-
 		priority = 10
-
 		highlight_states = {
 			highlight_state_targets = {
 				state = 280
@@ -1318,74 +1516,28 @@ FIR_colonies_category = {
 				state = 270
 			}
 		}
-
 		allowed = {
 			tag = FIR
 		}
 		visible = {
-			NOT = {
-				country_exists = KFC
-				OR = {
-					has_decision = pohuai_colony
-					has_decision = yu_dao_colony
-					has_decision = makapu_colony
-					has_decision = garsai_colony
-					has_decision = han_tui_colony
-					has_decision = omashu_colony
+			NOT = { country_exists = KFC }
+			has_government = fire_culture
+			OR = {
+				has_war_with = EAR
+				AND = {
+					controls_state = 280
+					controls_state = 244
+					controls_state = 270
 				}
 			}
-			has_government = fire_culture
-			has_war_with = EAR
 		}
 		available = {
 			controls_state = 280
 			controls_state = 244
 			controls_state = 270
 		}
-
 		cost = 100
-		fire_only_once = yes
-
-		cancel_trigger = {
-			NOT = {
-				controls_state = 280
-				controls_state = 244
-				controls_state = 270
-			}
-		}
-
-		days_remove = -1
-
 		complete_effect = {
-			
-		}
-
-		remove_trigger = {
-			280 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-			244 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-			270 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-		}
-
-		remove_effect = {
-
 			KFC = {
 				transfer_state = 280
 				transfer_state = 244
@@ -1394,124 +1546,232 @@ FIR_colonies_category = {
 				add_state_core = 244
 				add_state_core = 270
 			}
-
 			FIR = {
-				set_autonomy = { target = KFC autonomy_state = autonomy_imperial_colony }
+				set_autonomy = {
+					target = KFC
+					autonomy_state = autonomy_imperial_colony
+				}
 			}
+			280 = {
+				atla_settle_colony_state = yes
+			}
+			244 = {
+				atla_settle_colony_state = yes
+			}
+			270 = {
+				atla_settle_colony_state = yes
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_KFC
+				KFC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				280 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = KFC
+						count = 3
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						KFC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = KFC
+				}
+				if = {
+					limit = {
+						country_exists = EAR
+						has_war_with = EAR
+						NOT = {
+							KFC = {
+								has_war_with = EAR
+							}
+						}
+					}
+					KFC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = EAR
+						}
+					}
+				}
+			}
+			country_event = { id = atla_colony.1 hours = 4 }
 		}
-
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 	}
 
 ################################################################################## omashu #################
 
 	omashu_colony = {
-
 		icon = fir_colony
-
 		priority = 10
-
 		highlight_states = {
 			highlight_state_targets = {
 				state = 205
 				state = 335
 			}
 		}
-
 		allowed = {
 			tag = FIR
 		}
 		visible = {
-			NOT = {
-				country_exists = OMC
-				OR = {
-					has_decision = pohuai_colony
-					has_decision = yu_dao_colony
-					has_decision = makapu_colony
-					has_decision = garsai_colony
-					has_decision = han_tui_colony
-					has_decision = tienhai_colony
+			NOT = { country_exists = OMC }
+			has_government = fire_culture
+			OR = {
+				has_war_with = EAR
+				has_war_with = OMS
+				AND = {
+					controls_state = 205
+					controls_state = 335
 				}
 			}
-			has_government = fire_culture
-			has_war_with = EAR
 		}
 		available = {
 			controls_state = 205
 			controls_state = 335
 		}
-
 		cost = 100
-		fire_only_once = yes
-
-		cancel_trigger = {
-			NOT = {
-				controls_state = 205
-				controls_state = 335
-			}
-		}
-
-		days_remove = -1
-
 		complete_effect = {
-			
-		}
-
-		remove_trigger = {
-			205 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-			335 = {
-				compliance > 80
-				custom_trigger_tooltip = {
-					tooltip = fire_population_trigger
-					check_variable = { fire_pop > 50 }
-				}
-			}
-		}
-
-		remove_effect = {
-
-				if = {
-					limit = {
-						AND = {
-							has_country_leader = {
-								character = FIR_ozai
-								ruling_only = yes
-							}
-							FIR_azula = {
-								has_character_flag = character_born
-							}
+			if = {
+				limit = {
+					AND = {
+						has_country_leader = { character = FIR_ozai ruling_only = yes }
+						FIR_azula = {
+							has_character_flag = character_born
 						}
 					}
-					OMC = {
-						set_cosmetic_tag = OMC_new_ozai
-						set_province_name = { id = 8584 name = "New Ozai" }
+				}
+				OMC = {
+					set_cosmetic_tag = OMC_new_ozai
+					set_province_name = {
+						id = 8584
+						name = "New Ozai"
 					}
 				}
-
+			}
 			OMC = {
 				transfer_state = 205
 				transfer_state = 335
 				add_state_core = 205
 				add_state_core = 335
-
 			}
-
 			FIR = {
-				set_autonomy = { target = OMC autonomy_state = autonomy_imperial_colony }
+				set_autonomy = {
+					target = OMC
+					autonomy_state = autonomy_imperial_colony
+				}
 			}
+			205 = {
+				atla_settle_colony_state = yes
+			}
+			335 = {
+				atla_settle_colony_state = yes
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_OMC
+				OMC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				205 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = OMC
+						count = 3
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						OMC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = OMC
+				}
+				if = {
+					limit = {
+						country_exists = EAR
+						has_war_with = EAR
+						NOT = {
+							OMC = {
+								has_war_with = EAR
+							}
+						}
+					}
+					OMC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = EAR
+						}
+					}
+				}
+			}
+			country_event = { id = atla_colony.1 hours = 4 }
 		}
-
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 	}
 
 

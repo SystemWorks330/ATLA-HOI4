@@ -1,0 +1,128 @@
+# Zuko and Azula can mend their relationship while they are still children
+atla_sibling_category = {
+
+	atla_sibling_ember_island = {
+		icon = culture
+		allowed = { tag = FIR }
+		visible = {
+			check_variable = { mtth:zuko_age > 7 }
+			check_variable = { mtth:azula_age > 6 }
+		}
+		cost = 50
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_sibling_wait_tt
+				NOT = { has_country_flag = atla_sibling_busy }
+			}
+		}
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = { flag = atla_sibling_busy days = 180 value = 1 }
+			country_event = { id = atla_siblings.1 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	atla_sibling_take_blame = {
+		icon = general
+		allowed = { tag = FIR }
+		visible = {
+			check_variable = { mtth:zuko_age > 8 }
+			check_variable = { mtth:azula_age > 7 }
+		}
+		cost = 30
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_sibling_wait_tt
+				NOT = { has_country_flag = atla_sibling_busy }
+			}
+		}
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = { flag = atla_sibling_busy days = 180 value = 1 }
+			country_event = { id = atla_siblings.2 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	atla_sibling_train_together = {
+		icon = fire_violence
+		allowed = { tag = FIR }
+		visible = {
+			check_variable = { mtth:zuko_age > 9 }
+			check_variable = { mtth:azula_age > 8 }
+		}
+		cost = 60
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_sibling_wait_tt
+				NOT = { has_country_flag = atla_sibling_busy }
+			}
+		}
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = { flag = atla_sibling_busy days = 180 value = 1 }
+			country_event = { id = atla_siblings.3 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	atla_sibling_without_mother = {
+		icon = health
+		allowed = { tag = FIR }
+		visible = {
+			OR = {
+				NOT = { has_character = FIR_ursa }
+				AND = {
+					has_character = FIR_ursa
+					FIR_ursa = { has_character_flag = in_exile }
+				}
+			}
+		}
+		cost = 40
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_sibling_wait_tt
+				NOT = { has_country_flag = atla_sibling_busy }
+			}
+		}
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = { flag = atla_sibling_busy days = 180 value = 1 }
+			country_event = { id = atla_siblings.4 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+
+FIR_royal_family_category = {
+
+	atla_azula_hunts_zuko = {
+		icon = battle
+		allowed = { tag = FIR }
+		visible = {
+			date > 111.1.1
+			has_character = FIR_azula
+			FIR_azula = {
+				has_character_flag = character_born
+				NOT = {
+					has_character_flag = in_exile
+					has_character_flag = FIR_character_death
+				}
+			}
+			check_variable = { mtth:azula_age > 13 }
+			NOT = { has_country_flag = atla_siblings_reconciled }
+			NOT = { has_country_leader = { character = FIR_azula ruling_only = yes } }
+			OR = {
+				is_in_array = { global.avatar_team = token:FIR_zuko }
+				AND = {
+					has_character = FIR_zuko
+					FIR_zuko = { has_character_flag = in_exile }
+				}
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_siblings.20 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+}

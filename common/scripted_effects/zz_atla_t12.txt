@@ -1,0 +1,662 @@
+# The year 12: every nation before and after the first coming of the comet
+atla_t12_ear = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_start_date < 13.1.1
+				date < 104.12.1
+				NOT = { has_country_flag = atla_t_init }
+				NOT = { has_country_flag = atla_bss_fallen }
+			}
+			set_country_flag = atla_t_init
+			if = {
+				limit = {
+					NOT = {
+						has_power_balance = { id = atla_court_bop }
+					}
+				}
+				set_power_balance = {
+					id = atla_court_bop
+					left_side = atla_cop_king
+					right_side = atla_cop_daili
+					set_value = -0.5
+				}
+			}
+			if = {
+				limit = {
+					has_idea = the_dai_li
+				}
+				remove_ideas = the_dai_li
+			}
+			add_ideas = atla_t_dai_small
+		}
+		if = {
+			limit = {
+				has_country_flag = atla_t_init
+				date > 104.11.30
+				NOT = { has_country_flag = atla_t_over }
+			}
+			set_country_flag = atla_t_over
+			if = {
+				limit = {
+					has_power_balance = { id = atla_court_bop }
+				}
+				remove_power_balance = { id = atla_court_bop }
+			}
+			if = {
+				limit = {
+					has_idea = atla_t_king
+				}
+				remove_ideas = atla_t_king
+			}
+			if = {
+				limit = {
+					has_idea = atla_t_even
+				}
+				remove_ideas = atla_t_even
+			}
+			if = {
+				limit = {
+					has_idea = atla_t_daili
+				}
+				remove_ideas = atla_t_daili
+			}
+			if = {
+				limit = {
+					has_idea = atla_t_dai_small
+				}
+				remove_ideas = atla_t_dai_small
+			}
+			add_ideas = the_dai_li
+		}
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			if = {
+				limit = {
+					power_balance_value = { id = atla_court_bop value > 0.2 }
+				}
+				if = {
+					limit = {
+						has_idea = atla_t_king
+					}
+					remove_ideas = atla_t_king
+				}
+				if = {
+					limit = {
+						has_idea = atla_t_even
+					}
+					remove_ideas = atla_t_even
+				}
+				if = {
+					limit = {
+						NOT = { has_idea = atla_t_daili }
+					}
+					add_ideas = atla_t_daili
+				}
+			}
+			else_if = {
+				limit = {
+					power_balance_value = { id = atla_court_bop value > -0.2 }
+				}
+				if = {
+					limit = {
+						has_idea = atla_t_king
+					}
+					remove_ideas = atla_t_king
+				}
+				if = {
+					limit = {
+						has_idea = atla_t_daili
+					}
+					remove_ideas = atla_t_daili
+				}
+				if = {
+					limit = {
+						NOT = { has_idea = atla_t_even }
+					}
+					add_ideas = atla_t_even
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						has_idea = atla_t_even
+					}
+					remove_ideas = atla_t_even
+				}
+				if = {
+					limit = {
+						has_idea = atla_t_daili
+					}
+					remove_ideas = atla_t_daili
+				}
+				if = {
+					limit = {
+						NOT = { has_idea = atla_t_king }
+					}
+					add_ideas = atla_t_king
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { atla_t_west > 59 }
+				date < 60.1.1
+				NOT = { has_idea = atla_t_west_1 }
+			}
+			add_ideas = atla_t_west_1
+		}
+		else_if = {
+			limit = {
+				has_idea = atla_t_west_1
+				NOT = {
+					check_variable = { atla_t_west > 59 }
+					date < 60.1.1
+				}
+			}
+			remove_ideas = atla_t_west_1
+		}
+	}
+}
+
+atla_t12_nwt = {
+	hidden_effect = {
+		if = {
+			limit = {
+				check_variable = { atla_t_smoke > 59 }
+				date < 60.1.1
+				NOT = { has_idea = atla_t_smoke_i }
+			}
+			add_ideas = atla_t_smoke_i
+		}
+		else_if = {
+			limit = {
+				has_idea = atla_t_smoke_i
+				NOT = {
+					check_variable = { atla_t_smoke > 59 }
+					date < 60.1.1
+				}
+			}
+			remove_ideas = atla_t_smoke_i
+		}
+	}
+}
+
+atla_t12_swt = {
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { has_idea = water_raids_100 }
+				date < 40.1.1
+				NOT = { has_idea = atla_t_people }
+			}
+			add_ideas = atla_t_people
+		}
+		else_if = {
+			limit = {
+				has_idea = atla_t_people
+				NOT = {
+					NOT = { has_idea = water_raids_100 }
+					date < 40.1.1
+				}
+			}
+			remove_ideas = atla_t_people
+		}
+		if = {
+			limit = {
+				check_variable = { atla_t_wall > 59 }
+				date < 60.1.1
+				NOT = { has_idea = atla_t_wall_i }
+			}
+			add_ideas = atla_t_wall_i
+		}
+		else_if = {
+			limit = {
+				has_idea = atla_t_wall_i
+				NOT = {
+					check_variable = { atla_t_wall > 59 }
+					date < 60.1.1
+				}
+			}
+			remove_ideas = atla_t_wall_i
+		}
+	}
+}
+
+atla_t12_tl_ear = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tear_1 }
+			date > 12.1.20
+			date < 12.6.1
+		}
+		set_country_flag = atla_tl_tear_1
+		country_event = { id = atla_tear.1 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tear_2 }
+			date > 12.2.25
+			date < 12.8.1
+		}
+		set_country_flag = atla_tl_tear_2
+		country_event = { id = atla_tear.2 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tear_3 }
+			date > 12.5.1
+			date < 12.8.15
+			NOT = { has_global_flag = sozins_comet_first }
+		}
+		set_country_flag = atla_tl_tear_3
+		country_event = { id = atla_tear.3 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tear_4 }
+			has_global_flag = air_nomad_genocide
+			date < 14.1.1
+		}
+		set_country_flag = atla_tl_tear_4
+		country_event = { id = atla_tear.4 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tear_5 }
+			has_war_with = FIR
+			date < 25.1.1
+		}
+		set_country_flag = atla_tl_tear_5
+		country_event = { id = atla_tear.5 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tear_6 }
+			date > 14.3.1
+			date < 30.1.1
+		}
+		set_country_flag = atla_tl_tear_6
+		country_event = { id = atla_tear.6 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tear_7 }
+			has_power_balance = { id = atla_court_bop }
+			power_balance_value = { id = atla_court_bop value > 0.55 }
+		}
+		set_country_flag = atla_tl_tear_7
+		country_event = { id = atla_tear.7 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tear_20 }
+			179 = {
+				atla_fire_holds = yes
+			}
+			has_war_with = FIR
+		}
+		set_country_flag = atla_tl_tear_20
+		country_event = { id = atla_tear.20 days = 1 random_days = 5 }
+	}
+}
+
+atla_t12_pool_ear = {
+	random_list = {
+		14 = {
+			modifier = {
+				factor = 0
+				has_country_flag = atla_cd_atla_tear_12
+			}
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						date < 40.1.1
+					}
+				}
+			}
+			set_country_flag = { flag = atla_cd_atla_tear_12 days = 3000 value = 1 }
+			country_event = { id = atla_tear.12 days = 1 random_days = 24 }
+		}
+		12 = {
+			modifier = {
+				factor = 0
+				has_country_flag = atla_cd_atla_tear_13
+			}
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						date < 16.1.1
+					}
+				}
+			}
+			set_country_flag = { flag = atla_cd_atla_tear_13 days = 3000 value = 1 }
+			country_event = { id = atla_tear.13 days = 1 random_days = 24 }
+		}
+		60 = { }
+	}
+}
+
+atla_t12_tl_nwt = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tnwt_1 }
+			country_exists = FIR
+			date > 12.2.1
+			date < 12.8.1
+		}
+		set_country_flag = atla_tl_tnwt_1
+		country_event = { id = atla_tnwt.1 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tnwt_2 }
+			has_global_flag = sozins_comet_first
+			date < 13.6.1
+		}
+		set_country_flag = atla_tl_tnwt_2
+		country_event = { id = atla_tnwt.2 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tnwt_3 }
+			has_global_flag = air_nomad_genocide
+			date < 14.1.1
+		}
+		set_country_flag = atla_tl_tnwt_3
+		country_event = { id = atla_tnwt.3 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tnwt_4 }
+			country_exists = SWT
+			has_global_flag = sozins_comet_first
+			date > 13.2.1
+			date < 25.1.1
+		}
+		set_country_flag = atla_tl_tnwt_4
+		country_event = { id = atla_tnwt.4 days = 1 random_days = 5 }
+	}
+}
+
+atla_t12_pool_nwt = {
+	random_list = {
+		14 = {
+			modifier = {
+				factor = 0
+				has_country_flag = atla_cd_atla_tnwt_10
+			}
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						date < 30.1.1
+					}
+				}
+			}
+			set_country_flag = { flag = atla_cd_atla_tnwt_10 days = 3000 value = 1 }
+			country_event = { id = atla_tnwt.10 days = 1 random_days = 24 }
+		}
+		60 = { }
+	}
+}
+
+atla_t12_tl_swt = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tswt_1 }
+			date > 12.1.25
+			date < 12.6.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = avatar_iceberg }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			country_exists = SAT
+		}
+		set_country_flag = atla_tl_tswt_1
+		country_event = { id = atla_tswt.1 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tswt_2 }
+			has_global_flag = avatar_iceberg
+			date < 16.1.1
+		}
+		set_country_flag = atla_tl_tswt_2
+		country_event = { id = atla_tswt.2 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tswt_3 }
+			has_global_flag = air_nomad_genocide
+			date < 14.1.1
+		}
+		set_country_flag = atla_tl_tswt_3
+		country_event = { id = atla_tswt.3 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tswt_4 }
+			has_global_flag = sozins_comet_first
+			date > 13.1.10
+			date < 30.1.1
+			country_exists = FIR
+		}
+		set_country_flag = atla_tl_tswt_4
+		country_event = { id = atla_tswt.4 days = 1 random_days = 5 }
+	}
+}
+
+atla_t12_pool_swt = {
+	random_list = {
+		14 = {
+			modifier = {
+				factor = 0
+				has_country_flag = atla_cd_atla_tswt_10
+			}
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						date < 25.1.1
+					}
+				}
+			}
+			set_country_flag = { flag = atla_cd_atla_tswt_10 days = 3000 value = 1 }
+			country_event = { id = atla_tswt.10 days = 1 random_days = 24 }
+		}
+		60 = { }
+	}
+}
+
+atla_t12_tl_fir = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tfir_1 }
+			date > 12.1.15
+			date < 12.7.1
+		}
+		set_country_flag = atla_tl_tfir_1
+		country_event = { id = atla_tfir.1 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tfir_2 }
+			date > 12.4.10
+			date < 12.8.10
+			NOT = { has_global_flag = air_nomad_genocide }
+		}
+		set_country_flag = atla_tl_tfir_2
+		country_event = { id = atla_tfir.2 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tfir_3 }
+			has_global_flag = sozins_comet_first
+			date < 13.6.1
+		}
+		set_country_flag = atla_tl_tfir_3
+		country_event = { id = atla_tfir.3 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tfir_4 }
+			has_global_flag = air_nomad_genocide
+			date > 12.9.15
+			date < 14.1.1
+		}
+		set_country_flag = atla_tl_tfir_4
+		country_event = { id = atla_tfir.4 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tfir_5 }
+			has_global_flag = air_nomad_genocide
+			has_global_flag = aang_ran_away
+			date > 12.10.10
+			date < 20.1.1
+		}
+		set_country_flag = atla_tl_tfir_5
+		country_event = { id = atla_tfir.5 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tfir_6 }
+			date > 13.4.1
+			date < 30.1.1
+		}
+		set_country_flag = atla_tl_tfir_6
+		country_event = { id = atla_tfir.6 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_tfir_7 }
+			check_variable = { atla_t_doubt > 49 }
+		}
+		set_country_flag = atla_tl_tfir_7
+		country_event = { id = atla_tfir.7 days = 1 random_days = 5 }
+	}
+}
+
+atla_t12_pool_fir = {
+	random_list = {
+		14 = {
+			modifier = {
+				factor = 0
+				has_country_flag = atla_cd_atla_tfir_10
+			}
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						date < 40.1.1
+					}
+				}
+			}
+			set_country_flag = { flag = atla_cd_atla_tfir_10 days = 3000 value = 1 }
+			country_event = { id = atla_tfir.10 days = 1 random_days = 24 }
+		}
+		12 = {
+			modifier = {
+				factor = 0
+				has_country_flag = atla_cd_atla_tfir_11
+			}
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						date < 30.1.1
+						has_country_leader = { character = FIR_sozin ruling_only = yes }
+					}
+				}
+			}
+			set_country_flag = { flag = atla_cd_atla_tfir_11 days = 2000 value = 1 }
+			country_event = { id = atla_tfir.11 days = 1 random_days = 24 }
+		}
+		60 = { }
+	}
+}
+
+atla_t12_tl_oms = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_toms_1 }
+			date > 12.2.10
+			date < 12.7.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = avatar_iceberg }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+		}
+		set_country_flag = atla_tl_toms_1
+		country_event = { id = atla_toms.1 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_toms_2 }
+			has_global_flag = air_nomad_genocide
+			date > 12.9.10
+			date < 14.1.1
+		}
+		set_country_flag = atla_tl_toms_2
+		country_event = { id = atla_toms.2 days = 1 random_days = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_toms_3 }
+			check_variable = { atla_t_boy > 59 }
+		}
+		set_country_flag = atla_tl_toms_3
+		country_event = { id = atla_toms.3 days = 1 random_days = 5 }
+	}
+}
+
+atla_t12_tl_eat = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_t_east_1 }
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+			date > 12.5.10
+			date < 12.8.10
+		}
+		set_country_flag = atla_tl_t_east_1
+		country_event = { id = atla_t_east.1 days = 1 random_days = 5 }
+	}
+}
+
+atla_t12_tl_wat = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_t_west_1 }
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+			date > 12.4.20
+			date < 12.8.10
+		}
+		set_country_flag = atla_tl_t_west_1
+		country_event = { id = atla_t_west.1 days = 1 random_days = 5 }
+	}
+}
+
+atla_t12_tl_nat = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_tl_t_north_1 }
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+			date > 12.3.20
+			date < 12.8.10
+		}
+		set_country_flag = atla_tl_t_north_1
+		country_event = { id = atla_t_north.1 days = 1 random_days = 5 }
+	}
+}

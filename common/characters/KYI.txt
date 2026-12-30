@@ -30,6 +30,9 @@ characters={
 	KYI_suki={
 		name="Suki"
 		portraits={
+			civilian={
+				large="GFX_Portrait_Kyoshi_Suki"
+			}
 			army={
 				small="GFX_Portrait_Kyoshi_Suki_small"
 			}
@@ -38,12 +41,14 @@ characters={
 			}
 		}
 		field_marshal={
-			skill=6
-			attack_skill=5
-			defense_skill=4
-			planning_skill=4
-			logistics_skill=5
+			traits = { sneak_attack brave }
+			skill = 6
+			attack_skill = 5
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 5
 			legacy_id=800
+			visible = { has_character_flag = atla_suki_grown }
 		}
 	}
 	KYI_kyoshi_warrior={
@@ -63,6 +68,7 @@ characters={
 			planning_skill=1
 			logistics_skill=2
 			legacy_id=-1
+			visible = { has_character_flag = atla_kyi_captain }
 		}
 	}
 	KYI_generic={

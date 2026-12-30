@@ -1,0 +1,353 @@
+defined_text = {
+	name = GetAtlaEmpDesc
+	text = {
+		trigger = {
+			has_country_leader = { character = SWT_sokka ruling_only = yes }
+		}
+		localization_key = ATLA_EMP_DESC_S
+	}
+	text = {
+		trigger = {
+			has_country_leader = { character = SWT_katara ruling_only = yes }
+		}
+		localization_key = ATLA_EMP_DESC_K
+	}
+	text = {
+		localization_key = ATLA_EMP_DESC_H
+	}
+}
+
+defined_text = {
+	name = GetAtlaMood
+	text = {
+		trigger = {
+			has_power_balance = { id = atla_tide_bop }
+			power_balance_value = { id = atla_tide_bop value < -0.6 }
+		}
+		localization_key = ATLA_MOOD_l2
+	}
+	text = {
+		trigger = {
+			has_power_balance = { id = atla_tide_bop }
+			power_balance_value = { id = atla_tide_bop value < -0.2 }
+		}
+		localization_key = ATLA_MOOD_l1
+	}
+	text = {
+		trigger = {
+			has_power_balance = { id = atla_tide_bop }
+			power_balance_value = { id = atla_tide_bop value > 0.6 }
+		}
+		localization_key = ATLA_MOOD_f2
+	}
+	text = {
+		trigger = {
+			has_power_balance = { id = atla_tide_bop }
+			power_balance_value = { id = atla_tide_bop value > 0.2 }
+		}
+		localization_key = ATLA_MOOD_f1
+	}
+	text = {
+		localization_key = ATLA_MOOD_m
+	}
+}
+
+defined_text = {
+	name = GetAtlaHeirDesc
+	text = {
+		trigger = {
+			has_country_leader = { character = SWT_sokka ruling_only = yes }
+		}
+		localization_key = ATLA_HEIR_DESC_S
+	}
+	text = {
+		trigger = {
+			has_country_leader = { character = SWT_katara ruling_only = yes }
+		}
+		localization_key = ATLA_HEIR_DESC_K
+	}
+	text = {
+		localization_key = ATLA_HEIR_DESC_H
+	}
+}
+
+defined_text = {
+	name = GetAtlaPrince
+	text = {
+		trigger = {
+			has_country_leader = { character = SWT_sokka ruling_only = yes }
+		}
+		localization_key = ATLA_P_throne
+	}
+	text = {
+		trigger = {
+			has_country_flag = atla_prince_lost
+		}
+		localization_key = ATLA_P_lost
+	}
+	text = {
+		trigger = {
+			has_country_flag = atla_prince_exile
+		}
+		localization_key = ATLA_P_exile
+	}
+	text = {
+		trigger = {
+			SWT_sokka = {
+				has_character_flag = character_general
+			}
+		}
+		localization_key = ATLA_P_cmd
+	}
+	text = {
+		localization_key = ATLA_P_home
+	}
+}
+
+defined_text = {
+	name = GetAtlaPrincess
+	text = {
+		trigger = {
+			has_country_leader = { character = SWT_katara ruling_only = yes }
+		}
+		localization_key = ATLA_P_throne
+	}
+	text = {
+		trigger = {
+			has_country_flag = atla_k_witch
+		}
+		localization_key = ATLA_P_witch
+	}
+	text = {
+		trigger = {
+			has_country_flag = atla_k_heal
+		}
+		localization_key = ATLA_P_heal
+	}
+	text = {
+		trigger = {
+			SWT_katara = {
+				has_character_flag = character_general
+			}
+		}
+		localization_key = ATLA_P_cmd
+	}
+	text = {
+		localization_key = ATLA_P_home
+	}
+}
+
+defined_text = {
+	name = GetAtlaHeirName
+	text = {
+		trigger = {
+			has_country_flag = atla_heir_s
+		}
+		localization_key = ATLA_HN_s
+	}
+	text = {
+		trigger = {
+			has_country_flag = atla_heir_k
+		}
+		localization_key = ATLA_HN_k
+	}
+	text = {
+		localization_key = ATLA_HN_0
+	}
+}
+
+defined_text = {
+	name = GetAtlaSeaDesc
+	text = {
+		trigger = {
+			has_active_mission = atla_e3_truce
+		}
+		localization_key = ATLA_SEA_DESC_T
+	}
+	text = {
+		trigger = {
+			has_global_flag = atla_coalition
+		}
+		localization_key = ATLA_SEA_DESC_C
+	}
+	text = {
+		localization_key = ATLA_SEA_DESC
+	}
+}
+
+defined_text = {
+	name = GetAtlaW1
+	text = {
+		trigger = {
+			329 = {
+				OR = {
+					is_controlled_by = SWT
+					CONTROLLER = {
+						is_subject_of = SWT
+					}
+				}
+			}
+			105 = {
+				OR = {
+					is_controlled_by = SWT
+					CONTROLLER = {
+						is_subject_of = SWT
+					}
+				}
+			}
+		}
+		localization_key = ATLA_W_YES
+	}
+	text = {
+		localization_key = ATLA_W_NO
+	}
+}
+
+defined_text = {
+	name = GetAtlaW2
+	text = {
+		trigger = {
+			117 = {
+				OR = {
+					is_controlled_by = SWT
+					CONTROLLER = {
+						is_subject_of = SWT
+					}
+				}
+			}
+			426 = {
+				OR = {
+					is_controlled_by = SWT
+					CONTROLLER = {
+						is_subject_of = SWT
+					}
+				}
+			}
+		}
+		localization_key = ATLA_W_YES
+	}
+	text = {
+		localization_key = ATLA_W_NO
+	}
+}
+
+defined_text = {
+	name = GetAtlaW3
+	text = {
+		trigger = {
+			417 = {
+				OR = {
+					is_controlled_by = SWT
+					CONTROLLER = {
+						is_subject_of = SWT
+					}
+					CONTROLLER = {
+						tag = FIR
+						has_country_flag = atla_sm_pact
+					}
+				}
+			}
+		}
+		localization_key = ATLA_W_YES
+	}
+	text = {
+		localization_key = ATLA_W_NO
+	}
+}
+
+defined_text = {
+	name = GetAtlaW4
+	text = {
+		trigger = {
+			17 = {
+				OR = {
+					is_controlled_by = SWT
+					CONTROLLER = {
+						is_subject_of = SWT
+					}
+				}
+			}
+		}
+		localization_key = ATLA_W_YES
+	}
+	text = {
+		localization_key = ATLA_W_NO
+	}
+}
+
+defined_text = {
+	name = GetAtlaW5
+	text = {
+		trigger = {
+			179 = {
+				OR = {
+					is_controlled_by = SWT
+					CONTROLLER = {
+						is_subject_of = SWT
+					}
+				}
+			}
+		}
+		localization_key = ATLA_W_YES
+	}
+	text = {
+		localization_key = ATLA_W_NO
+	}
+}
+
+defined_text = {
+	name = GetAtlaNorthDesc
+	text = {
+		trigger = {
+			has_country_flag = atla_sm_pact
+		}
+		localization_key = ATLA_NORTH_DESC_2
+	}
+	text = {
+		trigger = {
+			has_country_flag = atla_yue_rules
+		}
+		localization_key = ATLA_NORTH_DESC_1
+	}
+	text = {
+		localization_key = ATLA_NORTH_DESC_0
+	}
+}
+
+defined_text = {
+	name = GetAtlaNorthQueen
+	text = {
+		trigger = {
+			NOT = { country_exists = NWT }
+		}
+		localization_key = ATLA_NQ_GONE
+	}
+	text = {
+		trigger = {
+			has_country_flag = atla_yue_rules
+		}
+		localization_key = ATLA_NQ_YES
+	}
+	text = {
+		localization_key = ATLA_NQ_NO
+	}
+}
+
+defined_text = {
+	name = GetAtlaSunMoon
+	text = {
+		trigger = {
+			has_country_flag = atla_sm_wed
+		}
+		localization_key = ATLA_SM_2
+	}
+	text = {
+		trigger = {
+			has_country_flag = atla_sm_pact
+		}
+		localization_key = ATLA_SM_1
+	}
+	text = {
+		localization_key = ATLA_SM_0
+	}
+}

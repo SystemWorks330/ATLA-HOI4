@@ -38,6 +38,7 @@ hunting_the_avatar_category = {
 		}
 		visible = {
 			has_global_flag = air_nomad_genocide
+			NOT = { atla_fire_keeps_peace = yes }
 			NOT = { 
 				AND = {
 					has_war_with = NWT
@@ -61,13 +62,16 @@ hunting_the_avatar_category = {
 		}
 
 		remove_effect = {
-			declare_war_on = {
-				target = NWT
-				type = annex_everything
-			}
-			declare_war_on = {
-				target = SWT
-				type = annex_everything
+			if = {
+				limit = { NOT = { atla_fire_keeps_peace = yes } }
+				declare_war_on = {
+					target = NWT
+					type = annex_everything
+				}
+				declare_war_on = {
+					target = SWT
+					type = annex_everything
+				}
 			}
 		}
 

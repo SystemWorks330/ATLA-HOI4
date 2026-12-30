@@ -61,15 +61,12 @@ THE_EARTHKINGDOM = {
 			has_war_with = FIR
 			is_neighbor_of = FIR
 			ba_sing_se_encircled = yes
+			hidden_trigger = { is_ai = no }
 		}
 		fire_only_once = yes
 		ai_will_do = {
+			# The AI never takes this: the freed states outside the faction fell out of the war without any peace score
 			base = 0
-			modifier = {
-				add = 200
-				
-				ROOT = { surrender_progress < 0.4 }
-			}
 		}
 		complete_effect = {
 			add_ideas = EAR_idea_abandoned_capital
@@ -77,16 +74,6 @@ THE_EARTHKINGDOM = {
 		days_remove = 30
 		remove_effect = {
 			custom_effect_tooltip = ear_release_states_tt
-			every_country = {
-				limit = {
-					is_subject_of = EAR
-				}
-				EAR = {
-					end_puppet = PREV
-				}
-				add_ideas = destroyed_morale_EAR
-				country_event = earthkingdom.2
-			}
 			every_country = {
 				limit = {
 					OR = {
@@ -104,6 +91,7 @@ THE_EARTHKINGDOM = {
 				}
 				set_major = yes
 			}
+			atla_mandate_release = yes
 		}
 	}
 }

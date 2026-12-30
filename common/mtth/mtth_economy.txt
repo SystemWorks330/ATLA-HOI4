@@ -212,6 +212,15 @@ farm_grain_gain = {
 			multiply_temp_variable = { local_resource = mtth:grain_throughput }
 		}
 
+		# ATLA: tahil uretimi x2
+		multiply_temp_variable = { local_resource = 2 }
+
+		# ATLA: Garsai and Ba Sing Se feed half the continent
+		if = {
+			limit = { atla_breadbasket = yes }
+			multiply_temp_variable = { local_resource = 2 }
+		}
+
 		add = local_resource
 	}
 }
@@ -233,6 +242,12 @@ farm_food_gain = {
 		multiply_temp_variable = { local_resource = mtth:food_throughput }
 		controller = {
 			multiply_temp_variable = { local_resource = mtth:food_throughput }
+		}
+
+		# ATLA: Garsai and Ba Sing Se feed half the continent
+		if = {
+			limit = { atla_breadbasket = yes }
+			multiply_temp_variable = { local_resource = 3 }
 		}
 
 		add = local_resource
@@ -281,6 +296,12 @@ fishing_stand_food_gain = {
 		multiply_temp_variable = { local_resource = mtth:food_throughput }
 		controller = {
 			multiply_temp_variable = { local_resource = mtth:food_throughput }
+		}
+
+		# ATLA: Garsai and Ba Sing Se feed half the continent
+		if = {
+			limit = { atla_breadbasket = yes }
+			multiply_temp_variable = { local_resource = 3 }
 		}
 
 		add = local_resource
@@ -511,6 +532,12 @@ mill_food_gain = {
 		multiply_temp_variable = { local_resource = mtth:food_throughput }
 		controller = {
 			multiply_temp_variable = { local_resource = mtth:food_throughput }
+		}
+
+		# ATLA: Garsai and Ba Sing Se feed half the continent
+		if = {
+			limit = { atla_breadbasket = yes }
+			multiply_temp_variable = { local_resource = 3 }
 		}
 
 		add = local_resource
@@ -1583,7 +1610,7 @@ self_employed_grain_supply = {
 			var = output
 			min = 0
 		}
-		multiply_temp_variable = { output = 0.5 }
+		multiply_temp_variable = { output = 1 }	# ATLA: tahil uretimi x2 (onceki 0.5)
 		round_temp_variable = output
 
 		add = output

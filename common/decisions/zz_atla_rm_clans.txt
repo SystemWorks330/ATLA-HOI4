@@ -1,0 +1,745 @@
+# Fire Nation roadmap: The Fire Clans
+atla_clan_category = {
+
+	atla_clan_summon = {
+		icon = appoint_minister
+		priority = 50
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = {
+				has_power_balance = { id = atla_fire_clans_bop }
+			}
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_clan.1 days = 5 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_clan_session = {
+		icon = rewriting
+		priority = 30
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		cost = 30
+		days_re_enable = 120
+		complete_effect = {
+			country_event = { id = atla_clan.10 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_clan_court_loyal = {
+		icon = fire_godlike_firelord
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		cost = 25
+		days_re_enable = 75
+		complete_effect = {
+			atla_clan_loyal_up = yes
+			add_to_variable = { var = atla_hs_cal value = 4 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = 3 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	atla_clan_court_reform = {
+		icon = research_boost
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		cost = 25
+		days_re_enable = 75
+		complete_effect = {
+			atla_clan_reform_up = yes
+			add_to_variable = { var = atla_hs_col value = 4 tooltip = atla_hs_col_tt }
+			clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sao value = 3 tooltip = atla_hs_sao_tt }
+			clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_clan_court_iso = {
+		icon = fir_colony
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		cost = 25
+		days_re_enable = 75
+		complete_effect = {
+			atla_clan_iso_up = yes
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = -3
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_keo value = 3 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_bha value = 3 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_clan_levy_keo = {
+		icon = fire_navy
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_idea = atla_levy_keo }
+		}
+		available = {
+			atla_levy_ready = yes
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_ideas = atla_levy_keo
+			hidden_effect = {
+				atla_clan_count_levies = yes
+			}
+			add_to_variable = {
+				var = atla_centralization
+				value = -5
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_fire_clans_bop }
+				}
+				add_power_balance_value = { id = atla_fire_clans_bop value = -0.05 }
+			}
+			add_to_variable = { var = atla_hs_keo value = 5 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_clan_dismiss_keo = {
+		icon = generic_no
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+			has_idea = atla_levy_keo
+		}
+		cost = 10
+		complete_effect = {
+			remove_ideas = atla_levy_keo
+			hidden_effect = {
+				atla_clan_count_levies = yes
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_fire_clans_bop }
+				}
+				add_power_balance_value = { id = atla_fire_clans_bop value = 0.03 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_clan_levy_sao = {
+		icon = trade_icon
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_idea = atla_levy_sao }
+		}
+		available = {
+			atla_levy_ready = yes
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_ideas = atla_levy_sao
+			hidden_effect = {
+				atla_clan_count_levies = yes
+			}
+			add_to_variable = {
+				var = atla_centralization
+				value = -5
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_fire_clans_bop }
+				}
+				add_power_balance_value = { id = atla_fire_clans_bop value = -0.05 }
+			}
+			add_to_variable = { var = atla_hs_sao value = 5 tooltip = atla_hs_sao_tt }
+			clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_clan_dismiss_sao = {
+		icon = generic_no
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+			has_idea = atla_levy_sao
+		}
+		cost = 10
+		complete_effect = {
+			remove_ideas = atla_levy_sao
+			hidden_effect = {
+				atla_clan_count_levies = yes
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_fire_clans_bop }
+				}
+				add_power_balance_value = { id = atla_fire_clans_bop value = 0.03 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_clan_levy_sei = {
+		icon = fire_violence
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_idea = atla_levy_sei }
+		}
+		available = {
+			atla_levy_ready = yes
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_ideas = atla_levy_sei
+			hidden_effect = {
+				atla_clan_count_levies = yes
+			}
+			add_to_variable = {
+				var = atla_centralization
+				value = -5
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_fire_clans_bop }
+				}
+				add_power_balance_value = { id = atla_fire_clans_bop value = -0.05 }
+			}
+			add_to_variable = { var = atla_hs_sei value = 5 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_clan_dismiss_sei = {
+		icon = generic_no
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+			has_idea = atla_levy_sei
+		}
+		cost = 10
+		complete_effect = {
+			remove_ideas = atla_levy_sei
+			hidden_effect = {
+				atla_clan_count_levies = yes
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_fire_clans_bop }
+				}
+				add_power_balance_value = { id = atla_fire_clans_bop value = 0.03 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_clan_levy_bha = {
+		icon = health
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_idea = atla_levy_bha }
+		}
+		available = {
+			atla_levy_ready = yes
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_ideas = atla_levy_bha
+			hidden_effect = {
+				atla_clan_count_levies = yes
+			}
+			add_to_variable = {
+				var = atla_centralization
+				value = -5
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_fire_clans_bop }
+				}
+				add_power_balance_value = { id = atla_fire_clans_bop value = -0.05 }
+			}
+			add_to_variable = { var = atla_hs_bha value = 5 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_clan_dismiss_bha = {
+		icon = generic_no
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+			has_idea = atla_levy_bha
+		}
+		cost = 10
+		complete_effect = {
+			remove_ideas = atla_levy_bha
+			hidden_effect = {
+				atla_clan_count_levies = yes
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_fire_clans_bop }
+				}
+				add_power_balance_value = { id = atla_fire_clans_bop value = 0.03 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_clan_host_duel = {
+		icon = fire_defense
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+			hidden_effect = {
+				atla_clan_pick_two = yes
+			}
+			country_event = { id = atla_clan.20 days = 2 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_clan_brink = {
+		icon = generic_prepare_civil_war
+		allowed = {
+			tag = FIR
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			power_balance_value = { id = atla_fire_clans_bop value > -0.6 }
+		}
+		selectable_mission = no
+		days_mission_timeout = 120
+		is_good = no
+		complete_effect = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+		timeout_effect = {
+			country_event = { id = atla_clan.31 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_clan_blockade = {
+		icon = coastline
+		allowed = {
+			tag = FIR
+		}
+		targets = {
+			KEO
+			SAO
+			SEI
+			BHA
+		}
+		target_trigger = {
+			FROM = {
+				exists = yes
+				has_war_with = ROOT
+			}
+		}
+		visible = {
+			has_country_flag = atla_clan_war
+			FROM = {
+				has_war_with = ROOT
+			}
+		}
+		cost = 25
+		days_remove = 30
+		days_re_enable = 30
+		complete_effect = { }
+		remove_effect = {
+			custom_effect_tooltip = atla_will_15_tt
+			hidden_effect = {
+				set_variable = { atla_clan_target = FROM.id }
+				set_variable = { atla_will_change = -15 }
+				atla_clan_will_hit = yes
+				atla_clan_surrender_check = yes
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_clan_bribe = {
+		icon = trade_icon
+		allowed = {
+			tag = FIR
+		}
+		targets = {
+			KEO
+			SAO
+			SEI
+			BHA
+		}
+		target_trigger = {
+			FROM = {
+				exists = yes
+				has_war_with = ROOT
+			}
+		}
+		visible = {
+			has_country_flag = atla_clan_war
+			FROM = {
+				has_war_with = ROOT
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			custom_effect_tooltip = atla_will_20_tt
+			hidden_effect = {
+				set_variable = { atla_clan_target = FROM.id }
+				set_variable = { atla_will_change = -20 }
+				atla_clan_will_hit = yes
+				atla_clan_surrender_check = yes
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_clan_letters = {
+		icon = green_scroll
+		allowed = {
+			tag = FIR
+		}
+		targets = {
+			KEO
+			SAO
+			SEI
+			BHA
+		}
+		target_trigger = {
+			FROM = {
+				exists = yes
+				has_war_with = ROOT
+			}
+		}
+		visible = {
+			has_country_flag = atla_clan_war
+			FROM = {
+				has_war_with = ROOT
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			custom_effect_tooltip = atla_will_12_tt
+			hidden_effect = {
+				set_variable = { atla_clan_target = FROM.id }
+				set_variable = { atla_will_change = -12 }
+				atla_clan_will_hit = yes
+				atla_clan_surrender_check = yes
+			}
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_clan_accord = {
+		icon = rewriting
+		priority = 40
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		available = {
+			check_variable = { atla_bills_passed > 2 }
+			is_power_balance_in_range = {
+				id = atla_fire_clans_bop
+				range = atla_bop_reform_range
+			}
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_clans_settled
+			hidden_effect = {
+				if = {
+					limit = {
+						has_active_mission = atla_clan_brink
+					}
+					remove_mission = atla_clan_brink
+				}
+				remove_power_balance = { id = atla_fire_clans_bop }
+			}
+			add_ideas = atla_united_fire_nation
+			hidden_effect = {
+				news_event = { id = atla_clan.40 days = 1 }
+			}
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = -12
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	atla_clan_sword = {
+		icon = fire_godlike_firelord
+		priority = 39
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		available = {
+			OR = {
+				has_country_flag = atla_clan_war_won
+				is_power_balance_in_range = {
+					id = atla_fire_clans_bop
+					range = atla_bop_throne_range
+				}
+			}
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_clans_settled
+			hidden_effect = {
+				if = {
+					limit = {
+						has_active_mission = atla_clan_brink
+					}
+					remove_mission = atla_clan_brink
+				}
+				remove_power_balance = { id = atla_fire_clans_bop }
+			}
+			remove_ideas = atla_levy_keo
+			remove_ideas = atla_levy_sao
+			remove_ideas = atla_levy_sei
+			remove_ideas = atla_levy_bha
+			add_ideas = atla_one_throne
+			hidden_effect = {
+				news_event = { id = atla_clan.41 days = 1 }
+			}
+			add_to_variable = {
+				var = atla_centralization
+				value = 30
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = 6
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_clan_nation = {
+		icon = fir_colony
+		priority = 38
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_power_balance = { id = atla_fire_clans_bop }
+			NOT = { has_country_flag = atla_clans_settled }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		available = {
+			is_power_balance_side_active = {
+				id = atla_fire_clans_bop
+				side = atla_bop_isolationists
+			}
+			check_variable = { atla_bills_passed > 1 }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_clans_settled
+			hidden_effect = {
+				if = {
+					limit = {
+						has_active_mission = atla_clan_brink
+					}
+					remove_mission = atla_clan_brink
+				}
+				remove_power_balance = { id = atla_fire_clans_bop }
+			}
+			add_ideas = atla_nation_of_clans
+			hidden_effect = {
+				news_event = { id = atla_clan.42 days = 1 }
+			}
+			add_to_variable = {
+				var = atla_centralization
+				value = -30
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = -12
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+}

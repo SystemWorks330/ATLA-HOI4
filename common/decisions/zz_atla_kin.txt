@@ -1,0 +1,311 @@
+# Zuko on the throne: his generals, his sister, their mother, and the end of the great houses
+atla_kin_category = {
+
+	atla_kin_search = {
+		icon = avatar_hunt
+		priority = 99
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_azula_captive }
+		}
+		cost = 40
+		days_remove = 30
+		complete_effect = {
+			custom_effect_tooltip = atla_kin_search_tt
+		}
+		remove_effect = {
+			hidden_effect = {
+				random_list = {
+					75 = {
+						atla_kin_capture = yes
+						country_event = { id = atla_kin.1 hours = 6 }
+						news_event = { id = atla_kin.5 days = 2 }
+					}
+					25 = {
+						country_event = { id = atla_kin.4 hours = 6 }
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_kin_visit = {
+		icon = close_to_the_people_1
+		priority = 90
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_azula_captive
+			NOT = { has_country_flag = atla_kin_journey }
+		}
+		cost = 15
+		days_re_enable = 30
+		complete_effect = {
+			add_to_variable = { var = atla_kin_trust value = 9 tooltip = atla_kin_trust_tt }
+			clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_kin_healers = {
+		icon = health
+		priority = 89
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_azula_captive
+			NOT = { has_country_flag = atla_kin_journey }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_kin_trust value = 12 tooltip = atla_kin_trust_tt }
+			clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 35 }
+	}
+
+	atla_kin_friend = {
+		icon = generic_civil_support
+		priority = 88
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_azula_captive
+			NOT = { has_country_flag = atla_kin_journey }
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_kin_trust value = 14 tooltip = atla_kin_trust_tt }
+			clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+			country_event = { id = atla_kin.12 days = 2 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+
+	atla_kin_tea = {
+		icon = culture
+		priority = 87
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_azula_captive
+			NOT = { has_country_flag = atla_kin_journey }
+			has_character = FIR_iroh
+			FIR_iroh = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = FIR_character_death }
+			}
+		}
+		cost = 15
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = { var = atla_kin_trust value = 8 tooltip = atla_kin_trust_tt }
+			clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_kin_papers = {
+		icon = green_scroll
+		priority = 86
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_azula_captive
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_kin_trail value = 15 tooltip = atla_kin_trail_tt }
+			clamp_variable = { var = atla_kin_trail min = 0 max = 100 }
+			country_event = { id = atla_kin.13 days = 3 }
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_kin_offer = {
+		icon = rewriting
+		priority = 98
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_azula_captive
+			NOT = { has_country_flag = atla_kin_journey }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_kin_t45
+				check_variable = { atla_kin_trust > 44.9 }
+			}
+		}
+		cost = 30
+		days_re_enable = 60
+		complete_effect = {
+			country_event = { id = atla_kin.20 days = 1 }
+		}
+		ai_will_do = { factor = 90 }
+	}
+
+	atla_kin_harbour = {
+		icon = coastline
+		priority = 80
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_kin_journey
+			NOT = { has_country_flag = atla_kin_found }
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_kin_trail value = 20 tooltip = atla_kin_trail_tt }
+			clamp_variable = { var = atla_kin_trail min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_kin_nurse = {
+		icon = generic_construction
+		priority = 79
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_kin_journey
+			NOT = { has_country_flag = atla_kin_found }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 25
+			}
+		}
+		custom_cost_text = expenses_25
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 25
+			}
+			add_to_variable = { var = atla_kin_trail value = 20 tooltip = atla_kin_trail_tt }
+			clamp_variable = { var = atla_kin_trail min = 0 max = 100 }
+			add_to_variable = { var = atla_kin_trust value = 4 tooltip = atla_kin_trust_tt }
+			clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 40
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 75 }
+			}
+		}
+	}
+
+	atla_kin_valley = {
+		icon = general
+		priority = 78
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_kin_journey
+			NOT = { has_country_flag = atla_kin_found }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_kin_trail value = 25 tooltip = atla_kin_trail_tt }
+			clamp_variable = { var = atla_kin_trail min = 0 max = 100 }
+			country_event = { id = atla_kin.32 days = 3 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_kin_fire = {
+		icon = fire_violence
+		priority = 77
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_kin_journey
+			NOT = { has_country_flag = atla_kin_found }
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			add_to_variable = { var = atla_kin_trust value = 8 tooltip = atla_kin_trust_tt }
+			clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+			add_to_variable = { var = atla_kin_trail value = 6 tooltip = atla_kin_trail_tt }
+			clamp_variable = { var = atla_kin_trail min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_kin_door = {
+		icon = castle_construction
+		priority = 98
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_kin_journey
+			NOT = { has_country_flag = atla_kin_found }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_kin_t100
+				check_variable = { atla_kin_trail > 99.9 }
+			}
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_kin_found
+			country_event = { id = atla_kin.40 days = 2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	atla_kin_letter = {
+		icon = rewriting
+		priority = 97
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_kin_apart
+		}
+		cost = 20
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = { var = atla_kin_trust value = 12 tooltip = atla_kin_trust_tt }
+			clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+			country_event = { id = atla_kin.44 days = 4 }
+		}
+		ai_will_do = { factor = 90 }
+	}
+}

@@ -1,0 +1,451 @@
+# Water Tribe roadmap: Custom and Council
+atla_n3_category = {
+
+	atla_n3_session = {
+		icon = rewriting
+		priority = 60
+		allowed = {
+			tag = NWT
+		}
+		available = {
+			NOT = { has_country_flag = atla_motion_open }
+		}
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			country_event = { id = atla_ncouncil.10 hours = 12 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n3_charter = {
+		icon = green_scroll
+		priority = 55
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_idea = atla_charter }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_charter_tt
+				check_variable = { atla_motions > 3 }
+			}
+		}
+		cost = 75
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			add_ideas = atla_charter
+			NWT_unity_large_support = yes
+			country_event = { id = atla_ncouncil.13 days = 1 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_n3_old = {
+		icon = culture
+		allowed = {
+			tag = NWT
+		}
+		cost = 15
+		days_re_enable = 75
+		complete_effect = {
+			atla_seat_old = yes
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	atla_n3_ref = {
+		icon = research_boost
+		allowed = {
+			tag = NWT
+		}
+		cost = 15
+		days_re_enable = 75
+		complete_effect = {
+			atla_seat_ref = yes
+			add_to_variable = {
+				var = knowledge_variable
+				value = 3
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	atla_n3_yng = {
+		icon = war
+		allowed = {
+			tag = NWT
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 75
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			atla_seat_yng = yes
+			army_experience = 5
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	atla_n3_girls_1 = {
+		icon = book
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_country_flag = atla_girls_1 }
+		}
+		cost = 25
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = { }
+		remove_effect = {
+			set_country_flag = atla_girls_1
+			country_event = { id = atla_ncouncil.20 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n3_girls_2 = {
+		icon = rewriting
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_country_flag = atla_girls_1
+			NOT = { has_country_flag = atla_girls_2 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_girls_2_tt
+				check_variable = { atla_se_ref > 7 }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			set_country_flag = atla_girls_2
+			country_event = { id = atla_ncouncil.21 days = 1 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_n3_girls_3 = {
+		icon = weapon_stand
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_country_flag = atla_girls_2
+			NOT = { has_country_flag = atla_girls_3 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_girls_3_tt
+				OR = {
+					check_variable = { atla_se_ref > 9 }
+					has_war_with = FIR
+				}
+			}
+		}
+		custom_cost_trigger = {
+			has_army_experience > 29
+		}
+		custom_cost_text = atla_axp_30
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			army_experience = -30
+		}
+		remove_effect = {
+			set_country_flag = atla_girls_3
+			country_event = { id = atla_ncouncil.22 days = 1 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_n3_lodge_1 = {
+		icon = health
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_idea = atla_lodge_1 }
+			NOT = { has_idea = atla_lodge_2 }
+			NOT = { has_idea = atla_lodge_3 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+		}
+		remove_effect = {
+			add_ideas = atla_lodge_1
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n3_lodge_2 = {
+		icon = health
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_idea = atla_lodge_1
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 75
+			}
+		}
+		custom_cost_text = expenses_75
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 75
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				remove_ideas = atla_lodge_1
+			}
+			add_ideas = atla_lodge_2
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n3_lodge_3 = {
+		icon = health
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_idea = atla_lodge_2
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				remove_ideas = atla_lodge_2
+			}
+			add_ideas = atla_lodge_3
+			country_event = { id = atla_ncouncil.30 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n3_trial = {
+		icon = general
+		allowed = {
+			tag = NWT
+		}
+		available = {
+			any_army_leader = {
+				NOT = { has_trait = atla_moonwater }
+				NOT = { has_trait = waterbender_trait }
+			}
+		}
+		custom_cost_trigger = {
+			has_army_experience > 19
+		}
+		custom_cost_text = atla_axp_20
+		days_re_enable = 150
+		complete_effect = {
+			army_experience = -20
+			hidden_effect = {
+				random_army_leader = {
+					limit = {
+						NOT = { has_trait = atla_moonwater }
+						NOT = { has_trait = waterbender_trait }
+					}
+					save_global_event_target_as = atla_trial_n
+				}
+				set_variable = { atla_trial_score = 0 }
+			}
+			country_event = { id = atla_ncouncil.40 days = 2 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_n3_heir = {
+		icon = appoint_minister
+		allowed = {
+			tag = NWT
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			OR = {
+				has_idea = atla_heir_daughter
+				has_idea = atla_heir_council
+				has_idea = atla_heir_warrior
+				has_idea = atla_heir_regent
+			}
+		}
+		selectable_mission = no
+		days_mission_timeout = 150
+		is_good = no
+		complete_effect = {
+			add_political_power = 25
+		}
+		timeout_effect = {
+			country_event = { id = atla_ncouncil.51 hours = 6 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_n3_heir_daughter = {
+		icon = spare_the_nomads
+		priority = 95
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			OR = {
+				has_active_mission = atla_n3_heir
+				has_idea = atla_heirless
+			}
+			date > 100.1.1
+			NOT = { has_country_flag = atla_moon_yue_gone }
+		}
+		cost = 50
+		complete_effect = {
+			hidden_effect = {
+				remove_ideas = atla_heirless
+			}
+			add_ideas = atla_heir_daughter
+			atla_seat_ref = yes
+			country_event = { id = atla_ncouncil.53 days = 1 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_n3_heir_council = {
+		icon = rewriting
+		priority = 95
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			OR = {
+				has_active_mission = atla_n3_heir
+				has_idea = atla_heirless
+			}
+		}
+		cost = 35
+		complete_effect = {
+			hidden_effect = {
+				remove_ideas = atla_heirless
+			}
+			add_ideas = atla_heir_council
+			atla_seat_ref = yes
+			country_event = { id = atla_ncouncil.54 days = 1 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_n3_heir_warrior = {
+		icon = war
+		priority = 95
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			OR = {
+				has_active_mission = atla_n3_heir
+				has_idea = atla_heirless
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = atla_cp_25
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+			hidden_effect = {
+				remove_ideas = atla_heirless
+			}
+			add_ideas = atla_heir_warrior
+			atla_seat_yng = yes
+			country_event = { id = atla_ncouncil.55 days = 1 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_n3_heir_regent = {
+		icon = culture
+		priority = 95
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			OR = {
+				has_active_mission = atla_n3_heir
+				has_idea = atla_heirless
+			}
+		}
+		cost = 20
+		complete_effect = {
+			hidden_effect = {
+				remove_ideas = atla_heirless
+			}
+			add_ideas = atla_heir_regent
+			atla_seat_old = yes
+			country_event = { id = atla_ncouncil.56 days = 1 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+}

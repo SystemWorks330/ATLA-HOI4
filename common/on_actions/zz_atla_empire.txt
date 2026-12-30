@@ -1,0 +1,100 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			SWT = {
+				if = {
+					limit = {
+						exists = yes
+						NOT = { has_country_flag = atla_emp_checked }
+						NOT = { has_country_flag = atla_empire }
+					}
+					set_country_flag = atla_emp_checked
+					set_country_flag = { flag = atla_emp_early days = 60 value = 1 }
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = atla_water_empire
+								option = ALWAYS
+							}
+						}
+						set_variable = { atla_emp_mode = 2 }
+						set_variable = { atla_emp_fire = 1 }
+						country_event = { id = atla_emp.3 hours = 20 }
+					}
+					else_if = {
+						limit = {
+							has_game_rule = {
+								rule = atla_water_empire
+								option = ALWAYS_TWO
+							}
+						}
+						set_variable = { atla_emp_mode = 2 }
+						set_variable = { atla_emp_fire = 0 }
+						country_event = { id = atla_emp.3 hours = 20 }
+					}
+					else_if = {
+						limit = {
+							is_ai = no
+							NOT = {
+								has_game_rule = {
+									rule = atla_water_empire
+									option = NEVER
+								}
+							}
+						}
+						country_event = { id = atla_emp.1 hours = 20 }
+					}
+					else_if = {
+						limit = {
+							is_ai = yes
+							NOT = {
+								has_game_rule = {
+									rule = atla_water_empire
+									option = NEVER
+								}
+							}
+						}
+						random_country = {
+							limit = {
+								is_ai = no
+								exists = yes
+							}
+							country_event = { id = atla_emp.50 hours = 20 }
+						}
+					}
+				}
+			}
+		}
+	}
+	on_monthly_SWT = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = atla_empire
+				}
+				atla_emp_monthly = yes
+			}
+		}
+	}
+	on_weekly_SWT = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = atla_empire
+				}
+				atla_emp_refresh = yes
+			}
+		}
+	}
+	on_daily_SWT = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = atla_empire
+					NOT = { has_cosmetic_tag = SWT_empire }
+				}
+				set_cosmetic_tag = SWT_empire
+			}
+		}
+	}
+}

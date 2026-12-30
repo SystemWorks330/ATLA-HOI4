@@ -1,0 +1,31 @@
+# Zuko on the throne: his generals, his sister, their mother, and the end of the great houses
+atla_zuko_rules = {
+	original_tag = FIR
+	NOT = { has_country_flag = atla_moot_queen }
+	NOT = {
+		has_country_leader = { character = FIR_azula ruling_only = yes }
+	}
+	OR = {
+		has_country_leader = { character = FIR_zuko ruling_only = yes }
+		has_country_flag = atla_zuko_lord
+	}
+}
+
+atla_kin_open = {
+	atla_zuko_rules = yes
+	NOT = { has_country_flag = atla_kin_peace }
+	NOT = { has_country_flag = atla_total_war }
+	OR = {
+		has_country_flag = atla_azula_captive
+		AND = {
+			NOT = { has_country_flag = atla_siblings_reconciled }
+			OR = {
+				NOT = { has_character = FIR_azula }
+				FIR_azula = {
+					has_character_flag = in_exile
+					NOT = { has_character_flag = FIR_character_death }
+				}
+			}
+		}
+	}
+}

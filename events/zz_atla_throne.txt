@@ -1,0 +1,288 @@
+add_namespace = atla_throne
+
+country_event = {
+	id = atla_throne.1
+	title = atla_throne.1.t
+	desc = atla_throne.1.d
+	picture = GFX_report_event_fire_supremacy
+	is_triggered_only = yes
+	option = {
+		name = atla_throne.1.a
+		ai_chance = { factor = 50 }
+		add_war_support = 0.1
+		add_stability = -0.05
+		atla_crown_azula_effect = yes
+	}
+	option = {
+		name = atla_throne.1.b
+		ai_chance = { factor = 50 }
+		add_stability = 0.05
+		add_political_power = 50
+		atla_crown_azula_effect = yes
+	}
+}
+
+country_event = {
+	id = atla_throne.2
+	title = atla_throne.2.t
+	desc = atla_throne.2.d
+	picture = GFX_report_event_fire_supremacy
+	is_triggered_only = yes
+	option = {
+		name = atla_throne.2.a
+		ai_chance = { factor = 50 }
+		add_stability = 0.1
+		atla_crown_zuko_effect = yes
+	}
+	option = {
+		name = atla_throne.2.b
+		ai_chance = { factor = 50 }
+		add_war_support = 0.1
+		atla_crown_zuko_effect = yes
+	}
+}
+
+country_event = {
+	id = atla_throne.3
+	title = atla_throne.3.t
+	desc = atla_throne.3.d
+	picture = GFX_report_event_ursas_conspiracy
+	is_triggered_only = yes
+	option = {
+		name = atla_throne.3.a
+		ai_chance = { factor = 100 }
+		random_list = {
+			15 = {
+				modifier = { add = 10 check_variable = { mtth:azula_age > 15 } }
+				modifier = { add = 10 check_variable = { mtth:azula_age > 17 } }
+				modifier = { add = 10 check_variable = { mtth:azula_age > 19 } }
+				modifier = { add = 10 FIR_azula = { has_character_flag = firebending_training } }
+				modifier = { add = 5 FIR_azula = { has_character_flag = literate } }
+				modifier = { add = 10 FIR_azula = { has_character_flag = FIR_character_general } }
+				modifier = { add = 10 has_war_support > 0.7 }
+				modifier = { add = 10 has_country_flag = atla_azula_ty_lee_partners }
+				set_country_flag = atla_azula_took_throne
+				country_event = { id = atla_throne.1 days = 1 }
+			}
+			85 = {
+				modifier = { add = -10 check_variable = { mtth:azula_age > 15 } }
+				modifier = { add = -10 check_variable = { mtth:azula_age > 17 } }
+				modifier = { add = -10 check_variable = { mtth:azula_age > 19 } }
+				modifier = { add = -10 FIR_azula = { has_character_flag = firebending_training } }
+				modifier = { add = -5 FIR_azula = { has_character_flag = literate } }
+				modifier = { add = -10 FIR_azula = { has_character_flag = FIR_character_general } }
+				modifier = { add = -10 has_war_support > 0.7 }
+				modifier = { add = -10 has_country_flag = atla_azula_ty_lee_partners }
+				add_stability = -0.15
+				add_war_support = -0.05
+				country_event = { id = atla_throne.6 days = 1 }
+			}
+		}
+	}
+	option = {
+		name = atla_throne.3.b
+		ai_chance = { factor = 0 }
+		add_political_power = 100
+	}
+}
+
+country_event = {
+	id = atla_throne.4
+	title = atla_throne.4.t
+	desc = atla_throne.4.d
+	picture = GFX_report_event_zukos_agni_kai
+	is_triggered_only = yes
+	option = {
+		name = atla_throne.4.a
+		ai_chance = { factor = 100 }
+		random_list = {
+			60 = {
+				modifier = { add = 25 has_country_flag = atla_zuko_won_agni_kai }
+				set_country_flag = atla_zuko_took_throne
+				country_event = { id = atla_throne.2 days = 1 }
+			}
+			40 = {
+				modifier = { add = -25 has_country_flag = atla_zuko_won_agni_kai }
+				add_stability = -0.1
+				FIR_zuko = {
+					set_character_flag = in_exile
+					clr_character_flag = FIR_character_general
+				}
+				add_ideas = banished_prince
+				country_event = { id = atla_throne.7 days = 1 }
+				country_event = { id = atla_throne.8 days = 365 }
+			}
+		}
+	}
+	option = {
+		name = atla_throne.4.b
+		ai_chance = { factor = 0 }
+		add_political_power = 100
+	}
+}
+
+country_event = {
+	id = atla_throne.5
+	title = atla_throne.5.t
+	desc = atla_throne.5.d
+	picture = GFX_report_event_fire_supremacy
+	is_triggered_only = yes
+	option = {
+		name = atla_throne.5.a
+		ai_chance = { factor = 100 }
+		atla_phoenix_effect = yes
+	}
+	option = {
+		name = atla_throne.5.b
+		ai_chance = { factor = 0 }
+		add_political_power = 150
+	}
+}
+
+country_event = {
+	id = atla_throne.6
+	title = atla_throne.6.t
+	desc = atla_throne.6.d
+	picture = GFX_report_event_fire_death
+	is_triggered_only = yes
+	option = {
+		name = atla_throne.6.a
+		ai_chance = { factor = 1 }
+		add_command_power = -25
+	}
+}
+
+country_event = {
+	id = atla_throne.7
+	title = atla_throne.7.t
+	desc = atla_throne.7.d
+	picture = GFX_report_event_zukos_agni_kai
+	is_triggered_only = yes
+	option = {
+		name = atla_throne.7.a
+		ai_chance = { factor = 1 }
+		add_command_power = -25
+	}
+}
+
+country_event = {
+	id = atla_throne.8
+	title = atla_throne.8.t
+	desc = atla_throne.8.d
+	picture = GFX_report_event_fire_garden_walk
+	is_triggered_only = yes
+	option = {
+		name = atla_throne.8.a
+		ai_chance = { factor = 1 }
+		if = {
+			limit = { has_character = FIR_zuko }
+			FIR_zuko = { clr_character_flag = in_exile set_character_flag = atla_zuko_returned }
+		}
+		if = {
+			limit = { has_idea = banished_prince }
+			remove_ideas = banished_prince
+		}
+	}
+}
+
+news_event = {
+	id = atla_throne.10
+	title = atla_throne.10.t
+	desc = atla_throne.10.d
+	picture = GFX_avatar_news_event_006
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_throne.10.a
+		trigger = { TAG = FIR }
+	}
+	option = {
+		name = atla_throne.10.b
+		trigger = { NOT = { TAG = FIR } }
+	}
+}
+
+news_event = {
+	id = atla_throne.11
+	title = atla_throne.11.t
+	desc = atla_throne.11.d
+	picture = GFX_avatar_news_event_006
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_throne.11.a
+		trigger = { TAG = FIR }
+	}
+	option = {
+		name = atla_throne.11.b
+		trigger = { NOT = { TAG = FIR } }
+	}
+}
+
+news_event = {
+	id = atla_throne.12
+	title = atla_throne.12.t
+	desc = atla_throne.12.d
+	picture = GFX_avatar_news_event_015
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_throne.12.a
+		trigger = { TAG = FIR }
+	}
+	option = {
+		name = atla_throne.12.b
+		trigger = { NOT = { TAG = FIR } }
+	}
+}
+
+news_event = {
+	id = atla_throne.13
+	title = atla_throne.13.t
+	desc = atla_throne.13.d
+	picture = GFX_avatar_news_event_015
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_throne.13.a
+		trigger = { TAG = FIR }
+	}
+	option = {
+		name = atla_throne.13.b
+		trigger = { NOT = { TAG = FIR } }
+	}
+}
+
+news_event = {
+	id = atla_throne.14
+	title = atla_throne.14.t
+	desc = atla_throne.14.d
+	picture = GFX_avatar_news_event_015
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_throne.14.a
+		trigger = { TAG = FIR }
+	}
+	option = {
+		name = atla_throne.14.b
+		trigger = { NOT = { TAG = FIR } }
+	}
+}
+
+news_event = {
+	id = atla_throne.15
+	title = atla_throne.15.t
+	desc = atla_throne.15.d
+	picture = GFX_avatar_news_event_015
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_throne.15.a
+		trigger = { TAG = FIR }
+	}
+	option = {
+		name = atla_throne.15.b
+		trigger = { NOT = { TAG = FIR } }
+	}
+}

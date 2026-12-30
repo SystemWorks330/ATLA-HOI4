@@ -1,0 +1,68 @@
+# The Moon Spirit and the Ocean Spirit: Zhao, the pond of Agna Qel'a and the host of the Spirit World
+on_actions = {
+	on_weekly_FIR = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					atla_sp_zhao = yes
+					NOT = { has_country_flag = atla_sp_ai_rolled }
+				}
+				set_country_flag = atla_sp_ai_rolled
+				random_list = {
+					95 = {
+						set_country_flag = atla_sp_ai_will
+					}
+					5 = { }
+				}
+				random_list = {
+					5 = {
+						set_country_flag = atla_sp_sea_will
+					}
+					95 = { }
+				}
+			}
+			if = {
+				limit = {
+					atla_sp_zhao = yes
+					FIR_zhao = {
+						NOT = { has_trait = atla_forbidden_knowledge }
+					}
+				}
+				FIR_zhao = {
+					add_unit_leader_trait = atla_forbidden_knowledge
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = atla_spirits_active
+					NOT = { country_exists = SPI }
+				}
+				atla_sp_beaten = yes
+			}
+		}
+	}
+	on_weekly_SPI = {
+		effect = {
+			atla_sp_weekly = yes
+		}
+	}
+	on_daily_SPI = {
+		effect = {
+			atla_sp_daily = yes
+		}
+	}
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = atla_moon_dead
+						has_global_flag = atla_ocean_dead
+					}
+				}
+				atla_sp_apply = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,623 @@
+# Fire Nation roadmap: Source of Fire
+atla_src_category = {
+
+	atla_src_lf_1 = {
+		icon = xp_change
+		priority = 25
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_idea = atla_lf_1 }
+			NOT = { has_idea = atla_lf_2a }
+			NOT = { has_idea = atla_lf_2b }
+			NOT = { has_idea = atla_lf_2c }
+			NOT = { has_idea = atla_lf_3a }
+			NOT = { has_idea = atla_lf_3b }
+			NOT = { has_idea = atla_lf_3c }
+		}
+		custom_cost_trigger = {
+			has_army_experience > 19
+		}
+		custom_cost_text = atla_axp_20
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			army_experience = -20
+		}
+		remove_effect = {
+			add_ideas = atla_lf_1
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_src_lf_2a = {
+		icon = xp_change
+		priority = 25
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_idea = atla_lf_1
+			NOT = { has_decision = atla_src_lf_2a }
+			NOT = { has_decision = atla_src_lf_2b }
+			NOT = { has_decision = atla_src_lf_2c }
+		}
+		available = {
+			check_variable = { atla_spirituality > 39 }
+		}
+		custom_cost_trigger = {
+			has_army_experience > 39
+		}
+		custom_cost_text = atla_axp_40
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			army_experience = -40
+		}
+		remove_effect = {
+			swap_ideas = {
+				remove_idea = atla_lf_1
+				add_idea = atla_lf_2a
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_src_lf_2b = {
+		icon = xp_change
+		priority = 25
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_idea = atla_lf_1
+			NOT = { has_decision = atla_src_lf_2a }
+			NOT = { has_decision = atla_src_lf_2b }
+			NOT = { has_decision = atla_src_lf_2c }
+		}
+		available = {
+			check_variable = { atla_fire_influence > 49 }
+		}
+		custom_cost_trigger = {
+			has_army_experience > 39
+		}
+		custom_cost_text = atla_axp_40
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			army_experience = -40
+		}
+		remove_effect = {
+			swap_ideas = {
+				remove_idea = atla_lf_1
+				add_idea = atla_lf_2b
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_src_lf_2c = {
+		icon = xp_change
+		priority = 25
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_idea = atla_lf_1
+			NOT = { has_decision = atla_src_lf_2a }
+			NOT = { has_decision = atla_src_lf_2b }
+			NOT = { has_decision = atla_src_lf_2c }
+		}
+		custom_cost_trigger = {
+			has_army_experience > 39
+		}
+		custom_cost_text = atla_axp_40
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			army_experience = -40
+		}
+		remove_effect = {
+			swap_ideas = {
+				remove_idea = atla_lf_1
+				add_idea = atla_lf_2c
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_src_lf_3a = {
+		icon = xp_change
+		priority = 25
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_idea = atla_lf_2a
+		}
+		available = {
+			check_variable = { atla_spirituality > 59 }
+			OR = {
+				has_country_flag = atla_pilgrim_returned
+				has_country_flag = atla_ancient_fire
+				has_global_flag = atla_sun_trial_passed
+			}
+		}
+		custom_cost_trigger = {
+			has_army_experience > 59
+		}
+		custom_cost_text = atla_axp_60
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			army_experience = -60
+		}
+		remove_effect = {
+			swap_ideas = {
+				remove_idea = atla_lf_2a
+				add_idea = atla_lf_3a
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_src_lf_3b = {
+		icon = xp_change
+		priority = 25
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_idea = atla_lf_2b
+		}
+		available = {
+			check_variable = { atla_fire_influence > 69 }
+		}
+		custom_cost_trigger = {
+			has_army_experience > 59
+		}
+		custom_cost_text = atla_axp_60
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			army_experience = -60
+		}
+		remove_effect = {
+			swap_ideas = {
+				remove_idea = atla_lf_2b
+				add_idea = atla_lf_3b
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_src_lf_3c = {
+		icon = xp_change
+		priority = 25
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_idea = atla_lf_2c
+		}
+		available = {
+			check_variable = { atla_officer_loyalty > 49 }
+		}
+		custom_cost_trigger = {
+			has_army_experience > 59
+		}
+		custom_cost_text = atla_axp_60
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			army_experience = -60
+		}
+		remove_effect = {
+			swap_ideas = {
+				remove_idea = atla_lf_2c
+				add_idea = atla_lf_3c
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_src_festival = {
+		icon = fire_expansion
+		allowed = {
+			tag = FIR
+		}
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = {
+				var = atla_spirituality
+				value = 8
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+			add_stability = 0.02
+			add_to_variable = { var = atla_unrest value = -5 tooltip = atla_unrest_tt }
+			clamp_variable = { var = atla_unrest min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_src_shrines = {
+		icon = fire_defense
+		allowed = {
+			tag = FIR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_remove = 60
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+		}
+		remove_effect = {
+			add_to_variable = {
+				var = atla_spirituality
+				value = 12
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_sage_influence
+				value = 5
+				tooltip = atla_sage_influence_tt
+			}
+			clamp_variable = { var = atla_sage_influence min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_src_schools = {
+		icon = fir_propaganda
+		allowed = {
+			tag = FIR
+		}
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = {
+				var = atla_fire_influence
+				value = 8
+				tooltip = atla_fire_influence_tt
+			}
+			clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+			army_experience = 10
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_src_forbid = {
+		icon = fire_godlike_firelord
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			check_variable = { atla_spirituality > 15 }
+		}
+		cost = 40
+		days_re_enable = 240
+		complete_effect = {
+			add_to_variable = {
+				var = atla_fire_influence
+				value = 15
+				tooltip = atla_fire_influence_tt
+			}
+			clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_spirituality
+				value = -15
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_sage_influence
+				value = -10
+				tooltip = atla_sage_influence_tt
+			}
+			clamp_variable = { var = atla_sage_influence min = 0 max = 100 }
+			add_stability = -0.03
+			add_war_support = 0.05
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_src_expedition = {
+		icon = book
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_ancient_fire }
+		}
+		available = {
+			country_exists = SNW
+			NOT = { has_war_with = SNW }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_remove = 45
+		days_re_enable = 30
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+		}
+		remove_effect = {
+			add_to_variable = { atla_ancient = 1 }
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { atla_ancient = 1 }
+					}
+					country_event = { id = atla_src.10 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { atla_ancient = 2 }
+					}
+					country_event = { id = atla_src.11 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { atla_ancient = 3 }
+					}
+					country_event = { id = atla_src.12 }
+				}
+				else = {
+					country_event = { id = atla_src.13 }
+				}
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_src_origins = {
+		icon = fire_sphere
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_ancient_fire
+			has_country_flag = befriend_dragons
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			add_dynamic_modifier = {
+				modifier = Firebending_Origins
+			}
+			add_to_variable = {
+				var = atla_spirituality
+				value = 10
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_src_dragon_duel = {
+		icon = hunt_dragons
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = befriend_dragons }
+			NOT = { has_country_flag = atla_roku_path }
+		}
+		available = {
+			atla_dragons_alive = yes
+			atla_duel_ready = yes
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 150
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			set_variable = { atla_duel_type = 4 }
+			hidden_effect = {
+				atla_duel_begin = yes
+			}
+			country_event = { id = atla_imp.51 days = 2 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_src_pilgrimage = {
+		icon = general
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = SNW
+		}
+		available = {
+			NOT = { has_war_with = SNW }
+			OR = {
+				has_global_flag = sun_warriors_revealed
+				has_country_flag = atla_roku_path
+				has_country_flag = atla_iroh_secret
+				has_idea = atla_sun_pact
+			}
+			any_army_leader = {
+				NOT = { has_trait = atla_sun_pilgrim }
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_remove = 60
+		days_re_enable = 30
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			custom_effect_tooltip = atla_pilgrim_tt
+		}
+		remove_effect = {
+			hidden_effect = {
+				random_army_leader = {
+					limit = {
+						NOT = { has_trait = atla_sun_pilgrim }
+					}
+					add_unit_leader_trait = atla_sun_pilgrim
+				}
+				set_country_flag = atla_pilgrim_returned
+			}
+			add_to_variable = {
+				var = atla_spirituality
+				value = 5
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+			country_event = { id = atla_src.20 days = 2 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_src_hunt_poachers = {
+		icon = hunt_bandits
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			check_variable = { atla_poaching > 9 }
+		}
+		cost = 20
+		days_remove = 20
+		days_re_enable = 30
+		complete_effect = {
+			add_manpower = -300
+		}
+		remove_effect = {
+			add_to_variable = { var = atla_poaching value = -20 tooltip = atla_poaching_tt }
+			clamp_variable = { var = atla_poaching min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_src_reward = {
+		icon = bread
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			check_variable = { atla_poaching > 9 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+			add_to_variable = { var = atla_poaching value = -15 tooltip = atla_poaching_tt }
+			clamp_variable = { var = atla_poaching min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_spirituality
+				value = 2
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_src_ban = {
+		icon = generic_no
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			check_variable = { atla_poaching > 19 }
+			NOT = { has_idea = banned_poaching }
+			NOT = { has_country_flag = hunting_dragons }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = banned_poaching
+			add_to_variable = { var = atla_poaching value = -30 tooltip = atla_poaching_tt }
+			clamp_variable = { var = atla_poaching min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = 2
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_src_poach_crisis = {
+		icon = poacher_dragon_hunt
+		allowed = {
+			tag = FIR
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			check_variable = { atla_poaching < 40 }
+		}
+		selectable_mission = no
+		days_mission_timeout = 150
+		is_good = no
+		complete_effect = {
+			add_stability = 0.03
+			add_to_variable = {
+				var = atla_spirituality
+				value = 10
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+		}
+		timeout_effect = {
+			country_event = { id = atla_src.33 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

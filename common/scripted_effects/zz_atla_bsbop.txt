@@ -1,0 +1,580 @@
+# Ba Sing Se: the balance of power decides on the coup, the king and the spirits
+atla_king_is_free = {
+	hidden_effect = {
+		set_country_flag = atla_king_freed
+		if = {
+			limit = {
+				has_idea = weak_legitimacy
+			}
+			remove_ideas = weak_legitimacy
+		}
+		if = {
+			limit = {
+				has_idea = corrupt_bureaucracy
+			}
+			remove_ideas = corrupt_bureaucracy
+		}
+		if = {
+			limit = {
+				has_idea = the_dai_li
+			}
+			remove_ideas = the_dai_li
+		}
+		if = {
+			limit = {
+				has_idea = dai_li_government
+			}
+			remove_ideas = dai_li_government
+		}
+		if = {
+			limit = {
+				has_idea = dai_li_jo_dee
+			}
+			remove_ideas = dai_li_jo_dee
+		}
+		if = {
+			limit = {
+				has_idea = dai_li_surveillance
+			}
+			remove_ideas = dai_li_surveillance
+		}
+		if = {
+			limit = {
+				has_idea = dai_li_brainwashing_room
+			}
+			remove_ideas = dai_li_brainwashing_room
+		}
+		if = {
+			limit = {
+				has_idea = dai_li_politics_department
+			}
+			remove_ideas = dai_li_politics_department
+		}
+		if = {
+			limit = {
+				has_idea = dai_li_grand_secretary_office
+			}
+			remove_ideas = dai_li_grand_secretary_office
+		}
+		if = {
+			limit = {
+				has_idea = brainwashed_nobles
+			}
+			remove_ideas = brainwashed_nobles
+		}
+		if = {
+			limit = {
+				has_idea = brainwashed_academics
+			}
+			remove_ideas = brainwashed_academics
+		}
+		if = {
+			limit = {
+				has_idea = atla_glove_high
+			}
+			remove_ideas = atla_glove_high
+		}
+		country_event = { id = atla_bcourt.23 days = 1 }
+	}
+}
+
+atla_king_is_bound = {
+	hidden_effect = {
+		clr_country_flag = atla_king_freed
+		if = {
+			limit = {
+				NOT = { has_idea = weak_legitimacy }
+			}
+			add_ideas = weak_legitimacy
+		}
+		if = {
+			limit = {
+				NOT = { has_idea = dai_li_government }
+				NOT = { has_idea = the_dai_li }
+			}
+			add_ideas = dai_li_government
+		}
+	}
+}
+
+atla_coup_averted = {
+	hidden_effect = {
+		set_country_flag = { flag = atla_coup_cd days = 60 value = 1 }
+		country_event = { id = atla_bcourt.21 hours = 6 }
+	}
+}
+
+atla_coup_auto = {
+	hidden_effect = {
+		atla_b_takeover = yes
+		atla_king_is_bound = yes
+		country_event = { id = atla_bcourt.22 hours = 6 }
+		atla_bsbop_refresh = yes
+	}
+}
+
+atla_king_auto = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+				power_balance_value = { id = atla_throne_bop value < -0.1 }
+			}
+			atla_b_giveback = yes
+		}
+	}
+}
+
+atla_bsbop_refresh = {
+	hidden_effect = {
+		if = {
+			limit = {
+				date > 105.1.1
+				NOT = { has_country_flag = atla_bss_fallen }
+				has_power_balance = { id = atla_throne_bop }
+			}
+			if = {
+				limit = {
+					has_country_flag = atla_king_freed
+					OR = {
+						has_country_flag = atla_b_state
+						has_country_flag = atla_lf_rules
+					}
+				}
+				atla_king_is_bound = yes
+			}
+			else_if = {
+				limit = {
+					has_country_flag = atla_king_freed
+					NOT = { has_country_flag = atla_b_crowned }
+					has_power_balance = { id = atla_throne_bop }
+					power_balance_value = { id = atla_throne_bop value > 0.2 }
+				}
+				atla_king_is_bound = yes
+			}
+			else_if = {
+				limit = {
+					NOT = { has_country_flag = atla_king_freed }
+					NOT = {
+						OR = {
+							has_country_flag = atla_b_state
+							has_country_flag = atla_lf_rules
+						}
+					}
+					OR = {
+						has_country_flag = atla_b_crowned
+						has_country_flag = atla_king_freed
+						AND = {
+							has_power_balance = { id = atla_throne_bop }
+							power_balance_value = { id = atla_throne_bop value < -0.6 }
+						}
+					}
+				}
+				atla_king_is_free = yes
+			}
+			# whoever rules through the Dai Li does not need the king's legitimacy
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = atla_b_state
+						has_country_flag = atla_lf_rules
+					}
+					has_idea = weak_legitimacy
+				}
+				remove_ideas = weak_legitimacy
+			}
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = atla_b_state
+						has_country_flag = atla_lf_rules
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_idea = atla_k_locked }
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_puppet
+						}
+						remove_ideas = atla_k_puppet
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_even
+						}
+						remove_ideas = atla_k_even
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_awake
+						}
+						remove_ideas = atla_k_awake
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_free
+						}
+						remove_ideas = atla_k_free
+					}
+					add_ideas = atla_k_locked
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_country_flag = atla_king_freed
+						has_country_flag = atla_b_crowned
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_idea = atla_k_free }
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_puppet
+						}
+						remove_ideas = atla_k_puppet
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_locked
+						}
+						remove_ideas = atla_k_locked
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_even
+						}
+						remove_ideas = atla_k_even
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_awake
+						}
+						remove_ideas = atla_k_awake
+					}
+					add_ideas = atla_k_free
+				}
+			}
+			else_if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+					power_balance_value = { id = atla_throne_bop value > 0.2 }
+				}
+				if = {
+					limit = {
+						NOT = { has_idea = atla_k_puppet }
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_locked
+						}
+						remove_ideas = atla_k_locked
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_even
+						}
+						remove_ideas = atla_k_even
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_awake
+						}
+						remove_ideas = atla_k_awake
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_free
+						}
+						remove_ideas = atla_k_free
+					}
+					add_ideas = atla_k_puppet
+				}
+			}
+			else_if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+					power_balance_value = { id = atla_throne_bop value > -0.2 }
+				}
+				if = {
+					limit = {
+						NOT = { has_idea = atla_k_even }
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_puppet
+						}
+						remove_ideas = atla_k_puppet
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_locked
+						}
+						remove_ideas = atla_k_locked
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_awake
+						}
+						remove_ideas = atla_k_awake
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_free
+						}
+						remove_ideas = atla_k_free
+					}
+					add_ideas = atla_k_even
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = { has_idea = atla_k_awake }
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_puppet
+						}
+						remove_ideas = atla_k_puppet
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_locked
+						}
+						remove_ideas = atla_k_locked
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_even
+						}
+						remove_ideas = atla_k_even
+					}
+					if = {
+						limit = {
+							has_idea = atla_k_free
+						}
+						remove_ideas = atla_k_free
+					}
+					add_ideas = atla_k_awake
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = atla_raised_set }
+					has_character = EAR_kuei
+					EAR_kuei = {
+						is_country_leader = yes
+					}
+				}
+				set_country_flag = atla_raised_set
+				if = {
+					limit = {
+						NOT = { has_country_flag = atla_king_knows }
+						NOT = { has_country_flag = atla_king_freed }
+						NOT = { has_country_flag = atla_b_crowned }
+					}
+					add_ideas = atla_k_raised
+				}
+				if = {
+					limit = {
+						date < 111.6.1
+					}
+					if = {
+						limit = {
+							has_power_balance = { id = atla_throne_bop }
+						}
+						add_power_balance_value = { id = atla_throne_bop value = 0.15 }
+					}
+				}
+				if = {
+					limit = {
+						is_ai = no
+						date < 111.6.1
+					}
+					country_event = { id = atla_bcourt.24 days = 4 }
+				}
+			}
+			if = {
+				limit = {
+					has_idea = atla_k_raised
+					OR = {
+						has_country_flag = atla_king_knows
+						has_country_flag = atla_king_freed
+						has_country_flag = atla_b_crowned
+					}
+				}
+				remove_ideas = atla_k_raised
+			}
+			if = {
+				limit = {
+					is_ai = no
+					has_power_balance = { id = atla_throne_bop }
+					power_balance_value = { id = atla_throne_bop value > 0.75 }
+					NOT = { has_country_flag = atla_b_crowned }
+					NOT = { has_country_flag = atla_b_daili_king }
+					NOT = { has_country_flag = atla_coup_cd }
+					NOT = {
+						OR = {
+							has_country_flag = atla_b_state
+							has_country_flag = atla_lf_rules
+						}
+					}
+					NOT = { has_active_mission = atla_coup_run }
+				}
+				activate_mission = atla_coup_run
+				country_event = { id = atla_bcourt.20 hours = 6 }
+			}
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = atla_b_state
+						has_country_flag = atla_lf_rules
+					}
+					has_power_balance = { id = atla_throne_bop }
+					power_balance_value = { id = atla_throne_bop value < -0.2 }
+					NOT = { has_country_flag = atla_b_vassal }
+					NOT = { has_active_mission = atla_king_run }
+				}
+				activate_mission = atla_king_run
+			}
+			if = {
+				limit = {
+					has_active_mission = atla_king_run
+					OR = {
+						NOT = {
+							OR = {
+								has_country_flag = atla_b_state
+								has_country_flag = atla_lf_rules
+							}
+						}
+						AND = {
+							has_power_balance = { id = atla_throne_bop }
+							power_balance_value = { id = atla_throne_bop value > -0.1 }
+						}
+					}
+				}
+				remove_mission = atla_king_run
+			}
+			if = {
+				limit = {
+					has_active_mission = atla_coup_run
+					OR = {
+						has_country_flag = atla_b_state
+						has_country_flag = atla_lf_rules
+						has_country_flag = atla_b_crowned
+						has_country_flag = atla_b_daili_king
+					}
+				}
+				remove_mission = atla_coup_run
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					has_idea = atla_k_puppet
+				}
+				remove_ideas = atla_k_puppet
+			}
+			if = {
+				limit = {
+					has_idea = atla_k_locked
+				}
+				remove_ideas = atla_k_locked
+			}
+			if = {
+				limit = {
+					has_idea = atla_k_even
+				}
+				remove_ideas = atla_k_even
+			}
+			if = {
+				limit = {
+					has_idea = atla_k_awake
+				}
+				remove_ideas = atla_k_awake
+			}
+			if = {
+				limit = {
+					has_idea = atla_k_free
+				}
+				remove_ideas = atla_k_free
+			}
+			if = {
+				limit = {
+					has_idea = atla_k_raised
+				}
+				remove_ideas = atla_k_raised
+			}
+			if = {
+				limit = {
+					has_idea = atla_k_avatar
+				}
+				remove_ideas = atla_k_avatar
+			}
+			if = {
+				limit = {
+					has_active_mission = atla_coup_run
+				}
+				remove_mission = atla_coup_run
+			}
+			if = {
+				limit = {
+					has_active_mission = atla_king_run
+				}
+				remove_mission = atla_king_run
+			}
+		}
+	}
+}
+
+atla_bs_avatar = {
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = atla_av_came }
+				NOT = { has_country_flag = atla_bss_fallen }
+				has_global_flag = atla_ch_toph
+				NOT = { has_global_flag = atla_finale_done }
+				NOT = { has_global_flag = avatar_captured }
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_to_variable = { atla_av_wait = 1 }
+			if = {
+				limit = {
+					OR = {
+						check_variable = { atla_av_wait > 3 }
+						date > 112.3.20
+					}
+				}
+				set_country_flag = atla_av_came
+				atla_clear_travel_flags = yes
+				set_variable = { global.avatar_location = 179.id }
+				country_event = { id = atla_bcourt.25 hours = 6 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = atla_k_avatar
+			}
+			if = {
+				limit = {
+					check_variable = { global.avatar_location = 179.id }
+				}
+				if = {
+					limit = {
+						has_power_balance = { id = atla_throne_bop }
+					}
+					add_power_balance_value = { id = atla_throne_bop value = -0.01 }
+				}
+			}
+			else = {
+				remove_ideas = atla_k_avatar
+			}
+		}
+	}
+}

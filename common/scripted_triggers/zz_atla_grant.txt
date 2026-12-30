@@ -1,0 +1,399 @@
+# The Fire Lord gives conquered land to his colonies
+atla_gr_free = {
+	is_controlled_by = FIR
+	NOT = { is_core_of = FIR }
+	OR = {
+		is_owned_by = FIR
+		OWNER = {
+			has_war_with = FIR
+		}
+	}
+}
+
+atla_gr_any_colony = {
+	OR = {
+		AND = {
+			country_exists = FBC
+			FBC = {
+				is_subject_of = FIR
+			}
+		}
+		AND = {
+			country_exists = OMC
+			OMC = {
+				is_subject_of = FIR
+			}
+		}
+		AND = {
+			country_exists = FGC
+			FGC = {
+				is_subject_of = FIR
+			}
+		}
+		AND = {
+			country_exists = FTC
+			FTC = {
+				is_subject_of = FIR
+			}
+		}
+		AND = {
+			country_exists = FMC
+			FMC = {
+				is_subject_of = FIR
+			}
+		}
+		AND = {
+			country_exists = FCC
+			FCC = {
+				is_subject_of = FIR
+			}
+		}
+		AND = {
+			country_exists = FNC
+			FNC = {
+				is_subject_of = FIR
+			}
+		}
+		AND = {
+			country_exists = FSC
+			FSC = {
+				is_subject_of = FIR
+			}
+		}
+		AND = {
+			country_exists = YFC
+			YFC = {
+				is_subject_of = FIR
+			}
+		}
+		AND = {
+			country_exists = KFC
+			KFC = {
+				is_subject_of = FIR
+			}
+		}
+		AND = {
+			country_exists = PFC
+			PFC = {
+				is_subject_of = FIR
+			}
+		}
+		AND = {
+			country_exists = HFC
+			HFC = {
+				is_subject_of = FIR
+			}
+		}
+		AND = {
+			country_exists = MFC
+			MFC = {
+				is_subject_of = FIR
+			}
+		}
+		AND = {
+			country_exists = GFC
+			GFC = {
+				is_subject_of = FIR
+			}
+		}
+	}
+}
+
+atla_gr_fit = {
+	OR = {
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_FBC
+				country_exists = FBC
+				FBC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_FBC = yes
+		}
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_OMC
+				country_exists = OMC
+				OMC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_OMC = yes
+		}
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_FGC
+				country_exists = FGC
+				FGC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_FGC = yes
+		}
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_FTC
+				country_exists = FTC
+				FTC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_FTC = yes
+		}
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_FMC
+				country_exists = FMC
+				FMC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_FMC = yes
+		}
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_FCC
+				country_exists = FCC
+				FCC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_FCC = yes
+		}
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_FNC
+				country_exists = FNC
+				FNC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_FNC = yes
+		}
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_FSC
+				country_exists = FSC
+				FSC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_FSC = yes
+		}
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_YFC
+				country_exists = YFC
+				YFC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_YFC = yes
+		}
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_KFC
+				country_exists = KFC
+				KFC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_KFC = yes
+		}
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_PFC
+				country_exists = PFC
+				PFC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_PFC = yes
+		}
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_HFC
+				country_exists = HFC
+				HFC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_HFC = yes
+		}
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_MFC
+				country_exists = MFC
+				MFC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_MFC = yes
+		}
+		AND = {
+			FIR = {
+				has_country_flag = atla_gr_GFC
+				country_exists = GFC
+				GFC = {
+					is_subject_of = FIR
+				}
+			}
+			atla_gr_fit_GFC = yes
+		}
+	}
+}
+
+# FBC: the rest of its own region, and whatever borders on it
+atla_gr_fit_FBC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = EAR
+		any_neighbor_state = {
+			is_owned_by = FBC
+		}
+	}
+}
+
+# OMC: the rest of its own region, and whatever borders on it
+atla_gr_fit_OMC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = OMS
+		any_neighbor_state = {
+			is_owned_by = OMC
+		}
+	}
+}
+
+# FGC: the rest of its own region, and whatever borders on it
+atla_gr_fit_FGC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = GAO
+		any_neighbor_state = {
+			is_owned_by = FGC
+		}
+	}
+}
+
+# FTC: the rest of its own region, and whatever borders on it
+atla_gr_fit_FTC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = TAK
+		any_neighbor_state = {
+			is_owned_by = FTC
+		}
+	}
+}
+
+# FMC: the rest of its own region, and whatever borders on it
+atla_gr_fit_FMC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = FMB
+		any_neighbor_state = {
+			is_owned_by = FMC
+		}
+	}
+}
+
+# FCC: the rest of its own region, and whatever borders on it
+atla_gr_fit_FCC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = NCB
+		any_neighbor_state = {
+			is_owned_by = FCC
+		}
+	}
+}
+
+# FNC: the rest of its own region, and whatever borders on it
+atla_gr_fit_FNC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = NWT
+		any_neighbor_state = {
+			is_owned_by = FNC
+		}
+	}
+}
+
+# FSC: the rest of its own region, and whatever borders on it
+atla_gr_fit_FSC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = SWT
+		any_neighbor_state = {
+			is_owned_by = FSC
+		}
+	}
+}
+
+# YFC: the rest of its own region, and whatever borders on it
+atla_gr_fit_YFC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = WUL
+		any_neighbor_state = {
+			is_owned_by = YFC
+		}
+	}
+}
+
+# KFC: the rest of its own region, and whatever borders on it
+atla_gr_fit_KFC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = HAN
+		any_neighbor_state = {
+			is_owned_by = KFC
+		}
+	}
+}
+
+# PFC: the rest of its own region, and whatever borders on it
+atla_gr_fit_PFC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = POH
+		any_neighbor_state = {
+			is_owned_by = PFC
+		}
+	}
+}
+
+# HFC: the rest of its own region, and whatever borders on it
+atla_gr_fit_HFC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = YUE
+		any_neighbor_state = {
+			is_owned_by = HFC
+		}
+	}
+}
+
+# MFC: the rest of its own region, and whatever borders on it
+atla_gr_fit_MFC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = MAK
+		any_neighbor_state = {
+			is_owned_by = MFC
+		}
+	}
+}
+
+# GFC: the rest of its own region, and whatever borders on it
+atla_gr_fit_GFC = {
+	atla_gr_free = yes
+	OR = {
+		is_core_of = XIN
+		any_neighbor_state = {
+			is_owned_by = GFC
+		}
+	}
+}

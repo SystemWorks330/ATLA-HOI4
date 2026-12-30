@@ -1,0 +1,263 @@
+# The Air Nomads: the story of the show
+atla_an_a5_category = {
+
+	atla_a5_search = {
+		icon = hunt_bandits
+		priority = 95
+		allowed = {
+			tag = SAT
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 40
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			add_to_variable = { var = atla_found value = 9 tooltip = atla_found_tt }
+			clamp_variable = { var = atla_found min = 0 max = 100 }
+			add_manpower = 80
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_a5_whistle = {
+		icon = wood_and_planks
+		priority = 93
+		allowed = {
+			tag = SAT
+		}
+		cost = 10
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = { var = atla_bison value = 3 tooltip = atla_bison_tt }
+			clamp_variable = { var = atla_bison min = 0 max = 60 }
+			add_to_variable = { var = atla_found value = 3 tooltip = atla_found_tt }
+			clamp_variable = { var = atla_found min = 0 max = 100 }
+			add_equipment_to_stockpile = {
+				type = bison_equipment_1
+				amount = 4
+				producer = ROOT
+			}
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	atla_a5_robes = {
+		icon = reveal_ourselves
+		priority = 90
+		allowed = {
+			tag = SAT
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = atla_hidden
+			add_to_variable = { var = atla_found value = 12 tooltip = atla_found_tt }
+			clamp_variable = { var = atla_found min = 0 max = 100 }
+			add_to_variable = { var = atla_spirit value = -5 tooltip = atla_spirit_tt }
+			clamp_variable = { var = atla_spirit min = 0 max = 100 }
+			country_event = { id = atla_aafter.1 days = 8 }
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	atla_a5_names = {
+		icon = rewriting
+		priority = 88
+		allowed = {
+			tag = SAT
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = atla_names
+			add_to_variable = { var = atla_spirit value = 10 tooltip = atla_spirit_tt }
+			clamp_variable = { var = atla_spirit min = 0 max = 100 }
+			add_stability = 0.05
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_a5_teach = {
+		icon = generic_army_support
+		priority = 86
+		allowed = {
+			tag = SAT
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			add_to_variable = { var = atla_training value = 3 tooltip = atla_training_tt }
+			clamp_variable = { var = atla_training min = 0 max = 100 }
+			army_experience = 8
+			add_manpower = 60
+			add_equipment_to_stockpile = {
+				type = airbender_equipment_1
+				amount = 50
+				producer = ROOT
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_a5_relics = {
+		icon = avatar_hunt_trap
+		priority = 96
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_relics
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_to_variable = { var = atla_found value = 15 tooltip = atla_found_tt }
+			clamp_variable = { var = atla_found min = 0 max = 100 }
+			add_to_variable = { var = atla_vigil value = 10 tooltip = atla_vigil_tt }
+			clamp_variable = { var = atla_vigil min = 0 max = 100 }
+			add_stability = 0.03
+			clr_country_flag = atla_relics
+			country_event = { id = atla_aafter.3 days = 6 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_a5_lamp = {
+		icon = generic_civil_support
+		priority = 84
+		allowed = {
+			tag = SAT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 5
+			}
+		}
+		custom_cost_text = expenses_5
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 5
+			}
+			add_to_variable = { var = atla_spirit value = 6 tooltip = atla_spirit_tt }
+			clamp_variable = { var = atla_spirit min = 0 max = 100 }
+			add_stability = 0.02
+			add_to_variable = { global.base_avatar_opinion = 3 }
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 15 }
+			}
+		}
+	}
+
+	atla_a5_villages = {
+		icon = farmland
+		priority = 82
+		allowed = {
+			tag = SAT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 30
+			}
+		}
+		custom_cost_text = expenses_30
+		days_re_enable = 100
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 30
+			}
+			add_to_variable = { var = atla_found value = 5 tooltip = atla_found_tt }
+			clamp_variable = { var = atla_found min = 0 max = 100 }
+			add_to_variable = { var = money_variable value = 10 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			if = {
+				limit = {
+					country_exists = OMS
+				}
+				OMS = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_guests
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_exists = KYI
+				}
+				KYI = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_guests
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 90 }
+			}
+		}
+	}
+
+	atla_a5_temples = {
+		icon = western_air_temple
+		priority = 80
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_found60
+				check_variable = { atla_found > 59 }
+			}
+			OR = {
+				has_global_flag = east_temple_fallen
+				has_global_flag = west_temple_fallen
+				has_global_flag = north_temple_fallen
+			}
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			atla_a_sweep = yes
+			add_to_variable = { var = atla_spirit value = 5 tooltip = atla_spirit_tt }
+			clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 30 }
+	}
+}

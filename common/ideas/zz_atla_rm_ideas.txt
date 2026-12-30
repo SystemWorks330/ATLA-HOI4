@@ -1,0 +1,926 @@
+ideas = {
+	country = {
+		atla_command_clan = {
+			picture = victories_western_ek
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				max_planning_factor = -0.05
+				command_power_gain_mult = -0.05
+				army_core_defence_factor = 0.05
+			}
+		}
+
+		atla_command_central = {
+			picture = FIR_army_strengthened
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				max_planning_factor = 0.05
+				command_power_gain_mult = 0.1
+			}
+		}
+
+		atla_command_absolute = {
+			picture = FIR_army_superior
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				max_planning_factor = 0.1
+				command_power_gain_mult = 0.15
+				army_org_factor = -0.05
+				experience_gain_army_factor = -0.05
+			}
+		}
+
+		atla_paranoia_1 = {
+			picture = corrupt_bureaucracy
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.03
+				political_power_factor = -0.05
+				enemy_operative_detection_chance_factor = 0.1
+			}
+		}
+
+		atla_paranoia_2 = {
+			picture = dai_li_government
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.07
+				political_power_factor = -0.1
+				enemy_operative_detection_chance_factor = 0.25
+			}
+		}
+
+		atla_purged_officers = {
+			picture = no_ruler
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.08
+				planning_speed = -0.15
+				experience_loss_factor = 0.1
+			}
+		}
+
+		atla_mutiny = {
+			picture = peasant_strikes
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.1
+				stability_factor = -0.05
+				conscription_factor = -0.1
+			}
+		}
+
+		atla_plan_walls = {
+			picture = FIR_first_invasion
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.08
+				breakthrough_factor = 0.05
+			}
+		}
+
+		atla_plan_coast = {
+			picture = FIR_navy_strengthened
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				amphibious_invasion = 0.15
+				naval_speed_factor = 0.1
+				naval_invasion_prep_speed = 0.2
+			}
+		}
+
+		atla_plan_roads = {
+			picture = earthkingdom_operation_bases
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.1
+				army_speed_factor = 0.1
+			}
+		}
+
+		atla_plan_dispatches = {
+			picture = swt_research_bonus
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.1
+				planning_speed = 0.1
+			}
+		}
+
+		atla_plan_bait = {
+			picture = humiliated_in_battle
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.12
+				army_org_factor = -0.03
+			}
+		}
+
+		atla_burned_leader = {
+			picture = humiliated_in_battle
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.15
+				stability_factor = -0.05
+				war_support_factor = -0.05
+			}
+		}
+
+		atla_agni_kai_glory = {
+			picture = fire_supremacy_idea
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.1
+				war_support_factor = 0.05
+				command_power_gain_mult = 0.1
+			}
+		}
+
+		atla_nomad_drill = {
+			picture = training_grounds
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				modifier_army_sub_unit_firebender_attack_factor = 0.05
+			}
+		}
+
+		atla_nomad_guilt = {
+			picture = war_weariness
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				war_support_factor = -0.05
+				stability_factor = -0.03
+			}
+		}
+
+		atla_gov_iron = {
+			picture = FIR_colonial_administration
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.25
+				mic_to_overlord_factor = 0.2
+				stability_factor = -0.1
+				army_core_defence_factor = 0.1
+			}
+		}
+
+		atla_gov_merchant = {
+			picture = FIR_private_investors
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.15
+				cic_to_overlord_factor = 0.2
+				political_power_factor = -0.05
+			}
+		}
+
+		atla_gov_reform = {
+			picture = a_strong_national_economy
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.1
+				autonomy_gain_global_factor = 0.1
+				army_core_defence_factor = 0.05
+				research_speed_factor = 0.03
+			}
+		}
+
+		atla_rokus_legacy = {
+			picture = legacy_of_roku_and_sozin
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = -0.03
+				opinion_of_avatar_modifier = 20
+				avatar_opinion_modifier = 15
+			}
+		}
+
+		atla_avatars_home = {
+			picture = home_of_the_avatar
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.1
+				political_power_factor = 0.1
+				avatar_opinion_modifier = 20
+			}
+		}
+
+		atla_avatar_student = {
+			picture = protecting_the_avatar
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				modifier_army_sub_unit_firebender_defence_factor = 0.1
+				army_org_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+
+		atla_sages_strong = {
+			picture = fir_clergy_1
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = -0.03
+				clergy_opinion = 10
+			}
+		}
+
+		atla_nobles_angry = {
+			picture = nobility_joined_revolt
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.1
+				conscription_factor = -0.05
+				nobility_opinion = -10
+			}
+		}
+
+		atla_sun_pact = {
+			picture = ran_and_shaw
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				modifier_army_sub_unit_firebender_attack_factor = 0.05
+				stability_factor = 0.03
+			}
+		}
+
+		atla_dragon_riders = {
+			picture = dragon_army
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				war_support_factor = 0.05
+				army_org_factor = 0.03
+			}
+		}
+
+		atla_balance_keeper = {
+			picture = FIR_guiding_wind_opposition
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				justify_war_goal_time = -0.25
+				political_power_factor = 0.05
+			}
+		}
+
+		atla_bill_war_tax = {
+			picture = tax_spending
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				taxation_efficiency = 0.1
+				stability_factor = -0.03
+			}
+		}
+
+		atla_bill_levy = {
+			picture = fire_volunteers
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.1
+				training_time_factor = -0.05
+			}
+		}
+
+		atla_bill_rights = {
+			picture = council_support
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.08
+				political_power_factor = -0.05
+			}
+		}
+
+		atla_bill_harbour = {
+			picture = merchant_tradition
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.1
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+
+		atla_levy_keo = {
+			picture = large_shipyards
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				navy_org_factor = 0.1
+				naval_speed_factor = 0.05
+				experience_gain_navy = 0.05
+			}
+		}
+
+		atla_levy_sao = {
+			picture = tax_relief
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				taxation_efficiency = 0.05
+				supply_consumption_factor = -0.05
+				political_power_factor = 0.05
+			}
+		}
+
+		atla_levy_sei = {
+			picture = fire_exceptional
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				modifier_army_sub_unit_firebender_attack_factor = 0.08
+				experience_gain_army_factor = 0.05
+			}
+		}
+
+		atla_levy_bha = {
+			picture = pacifist_detachment
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				experience_loss_factor = -0.1
+				army_org_regain = 0.1
+			}
+		}
+
+		atla_united_fire_nation = {
+			picture = fire_supremacy_idea
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.1
+				political_power_factor = 0.1
+				research_speed_factor = 0.05
+			}
+		}
+
+		atla_one_throne = {
+			picture = ruthless_expansionism
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.1
+				conscription_factor = 0.1
+				command_power_gain_mult = 0.1
+				stability_factor = -0.03
+			}
+		}
+
+		atla_nation_of_clans = {
+			picture = council_substancial_support
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.15
+				stability_factor = 0.08
+				experience_gain_army_factor = 0.05
+				political_power_factor = -0.05
+			}
+		}
+
+		atla_dragon_spirit_rage = {
+			picture = FIR_dragon_hunt_noble
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				modifier_army_sub_unit_firebender_attack_factor = 0.08
+				stability_factor = -0.04
+			}
+		}
+
+		atla_dragon_spirit_dim = {
+			picture = FIR_dragon_hunt_neutral
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				modifier_army_sub_unit_firebender_attack_factor = 0.03
+			}
+		}
+
+		atla_dragon_spirit_awake = {
+			picture = dragon_army
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				modifier_army_sub_unit_firebender_defence_factor = 0.05
+				army_org_factor = 0.03
+				stability_factor = 0.03
+			}
+		}
+
+		atla_dragon_spirit_living = {
+			picture = ran_and_shaw
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				modifier_army_sub_unit_firebender_attack_factor = 0.08
+				modifier_army_sub_unit_firebender_defence_factor = 0.08
+				army_org_factor = 0.05
+				stability_factor = 0.06
+				avatar_opinion_modifier = 10
+			}
+		}
+
+		atla_lf_1 = {
+			picture = FIR_firebending_origins
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.04
+				winter_attrition_factor = -0.2
+			}
+		}
+
+		atla_lf_2a = {
+			picture = FIR_firebending_origins
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				winter_attrition_factor = -0.2
+				modifier_army_sub_unit_firebender_attack_factor = 0.08
+				modifier_army_sub_unit_firebender_defence_factor = 0.04
+			}
+		}
+
+		atla_lf_2b = {
+			picture = FIR_firebending_origins
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.03
+				winter_attrition_factor = -0.2
+				modifier_army_sub_unit_firebender_attack_factor = 0.12
+				breakthrough_factor = 0.05
+			}
+		}
+
+		atla_lf_2c = {
+			picture = FIR_firebending_origins
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				winter_attrition_factor = -0.2
+				modifier_army_sub_unit_firebender_defence_factor = 0.12
+				army_core_defence_factor = 0.05
+			}
+		}
+
+		atla_lf_3a = {
+			picture = FIR_firebending_origins
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.08
+				winter_attrition_factor = -0.3
+				modifier_army_sub_unit_firebender_attack_factor = 0.12
+				modifier_army_sub_unit_firebender_defence_factor = 0.1
+				stability_factor = 0.03
+			}
+		}
+
+		atla_lf_3b = {
+			picture = FIR_firebending_origins
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.04
+				winter_attrition_factor = -0.2
+				modifier_army_sub_unit_firebender_attack_factor = 0.2
+				breakthrough_factor = 0.1
+				experience_loss_factor = 0.05
+			}
+		}
+
+		atla_lf_3c = {
+			picture = FIR_firebending_origins
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.08
+				winter_attrition_factor = -0.3
+				modifier_army_sub_unit_firebender_defence_factor = 0.2
+				army_core_defence_factor = 0.1
+			}
+		}
+
+		atla_unrest_1 = {
+			picture = peasant_unrest
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.05
+				industrial_capacity_dockyard = -0.05
+			}
+		}
+
+		atla_unrest_2 = {
+			picture = peasant_strikes
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.15
+				industrial_capacity_dockyard = -0.15
+				stability_factor = -0.05
+			}
+		}
+
+		atla_steel_fleet = {
+			picture = FIR_navy_superior
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.1
+				navy_capital_ship_attack_factor = 0.05
+				navy_screen_attack_factor = 0.05
+				naval_speed_factor = 0.05
+			}
+		}
+
+		atla_sea_trials = {
+			picture = large_shipyards
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				naval_speed_factor = 0.1
+				experience_gain_navy = 0.1
+				navy_org_factor = 0.05
+			}
+		}
+
+		atla_storm_run = {
+			picture = FIR_navy_strengthened
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				naval_speed_factor = 0.15
+				naval_invasion_prep_speed = 0.25
+				naval_coordination = 0.1
+			}
+		}
+
+		atla_workers_halls = {
+			picture = appeased_peasants
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.04
+				industrial_capacity_factory = 0.03
+				labourers_opinion = 10
+			}
+		}
+
+		atla_company_towns = {
+			picture = FIR_industrial_nation
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.08
+				production_speed_buildings_factor = 0.05
+				labourers_opinion = -10
+			}
+		}
+
+		atla_stolen_designs = {
+			picture = wt_research_bonus
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+
+		atla_clan_free = {
+			picture = victories_western_ek
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				surrender_limit = 0.5
+				army_core_defence_factor = 0.1
+				conscription_factor = 0.2
+			}
+		}
+	}
+}

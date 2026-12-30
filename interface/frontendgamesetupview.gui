@@ -171,7 +171,15 @@ guiTypes = {
 			format = center
 			Orientation = "UPPER_LEFT"
 		}
-	}
+	
+	# 1.20 uyumu: eklendi
+	iconType = {
+			name = "new_content"
+			position = { x = 110 y = 180 }
+			spriteType = "GFX_unplayed_content_notification"
+			alwaystransparent = yes
+		}
+}
 	
 	### country entry
 	containerWindowType = {
@@ -192,7 +200,15 @@ guiTypes = {
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}	
-	}
+	
+	# 1.20 uyumu: eklendi
+	iconType = {
+			name = "new_content"
+			position = { x = 100 y = 15 }
+			spriteType = "GFX_unplayed_content_notification"
+			alwaystransparent = yes
+		}
+}
 	
 	### country entry
 	containerWindowType = {
@@ -219,7 +235,15 @@ guiTypes = {
 			position = { x=0 y =0 }
 			clicksound = click_checkbox
 		}
-	}
+	
+	# 1.20 uyumu: eklendi
+	iconType = {
+			name = "new_content"
+			position = { x = 42 y = 0 }
+			spriteType = "GFX_unplayed_content_notification"
+			alwaystransparent = yes
+		}
+}
 	
 	
 	### LOAD GAME
@@ -919,7 +943,58 @@ guiTypes = {
 			maxHeight = 30	
 			format = left
 		}
-	}
+	
+	# 1.20 uyumu: eklendi
+	OverlappingElementsBoxType = {
+			name = "filters"
+			position = { x = 22 y = 321 }
+			size = { x = 1181 y = 32 }
+			format = center
+			spacing = 14.0
+		}
+
+	# 1.20 uyumu: eklendi
+	dropDownBoxType = {
+			name = "more_countries"
+			position = { x = 10 y = 412 }
+
+			expandButton = {
+				name = "expand_button"
+				position = { x = 1168 y = -4 }
+				quadTextureSprite = "GFX_peace_drop_down_button"
+				clicksound = click_default
+			}
+
+			expandedWindow = {
+				name = "expanded_window"
+				position = { x=0 y= -300 }
+				show_position = { x = 0 y = 25 }
+				show_animation_type = decelerated
+				hide_animation_type = accelerated
+				animation_time = 300
+				size = { width=1205 height=58 }	# dynamically resized in code using countries_mini_expanded's slot size
+				verticalScrollbar = "right_vertical_slider"
+				scroll_wheel_factor = 50
+				smooth_scrolling = yes
+				margin = { top = 7 bottom = 7 right = 6 }
+
+				background = {
+					name = "Background"
+					quadTextureSprite ="GFX_tiled_window_1b_thin_border"
+				}
+
+				gridBoxType = {
+					name = "countries_mini_expanded"
+					position = { x = 8 y = 0 }
+					size = { width = 199 height = 100%% }
+					slotsize = { width = 52 height = 38 }
+					add_horizontal = yes
+					max_slots_horizontal = 22
+					format = "UPPER_LEFT"
+				}
+			}
+		}
+}
 
 	containerWindowType = {
 		name ="gamesetup_important_message_window"
@@ -2139,7 +2214,19 @@ guiTypes = {
 				Orientation = "UPPER_RIGHT"
 			}			
 			
-		}
+		
+	# 1.20 uyumu: eklendi
+	containerWindowType = {
+                name = background
+                size = { width=102% height=100% }
+                Background =
+                {
+                    name ="top_bg"
+                    spriteType = "GFX_tiled_frontend_upper_bar"
+                    position = { x=-10 y=0 }
+                }
+			}
+}
 			
 		containerWindowType = {
 			name ="bottom"
@@ -2231,6 +2318,33 @@ guiTypes = {
 				alwaystransparent = yes
 			}			
 			
+		
+	# 1.20 uyumu: eklendi
+	containerWindowType = {
+                name = background
+                size = { width=102% height=100% }
+                Background ={
+                    name ="bottom_win"
+                    spriteType = "GFX_tiled_frontend_lower_bar"
+                    position = { x=-10 y =0}
+                }
+			}
+}
+	}
+
+	# 1.20 uyumu: eklendi
+	containerWindowType = {
+		name = "country_filter"
+		size = { width = 149 height = 33 }
+
+		buttonType = {
+			name = "button"
+			quadTextureSprite = "GFX_country_filter_entry"
+			buttonText = "FILTER"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			oversound = ui_menu_over
+			frame = 2
 		}
 	}
 }

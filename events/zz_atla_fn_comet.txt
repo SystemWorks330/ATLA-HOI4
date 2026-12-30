@@ -1,0 +1,522 @@
+# Fire Nation and Earth Kingdom: the story of the show
+add_namespace = atla_fcomet
+
+country_event = {
+	id = atla_fcomet.1
+	title = atla_fcomet.1.t
+	desc = atla_fcomet.1.desc
+	picture = GFX_report_event_quest_002
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.1.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_airships value = 1 tooltip = atla_airships_tt }
+		clamp_variable = { var = atla_airships min = 0 max = 60 }
+	}
+	option = {
+		name = atla_fcomet.1.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_airships value = 1 tooltip = atla_airships_tt }
+		clamp_variable = { var = atla_airships min = 0 max = 60 }
+		add_stability = 0.02
+		add_political_power = -10
+	}
+}
+
+country_event = {
+	id = atla_fcomet.2
+	title = atla_fcomet.2.t
+	desc = atla_fcomet.2.desc
+	picture = GFX_invention_event_016
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.2.a
+		ai_chance = { base = 60 }
+		add_political_power = 25
+	}
+	option = {
+		name = atla_fcomet.2.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+		add_to_variable = {
+			var = knowledge_variable
+			value = 3
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_fcomet.3
+	title = atla_fcomet.3.t
+	desc = atla_fcomet.3.desc
+	picture = GFX_report_event_zukos_war_meeting
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.3.a
+		ai_chance = { base = 70 }
+		set_country_flag = atla_burn
+		add_ideas = atla_burn_i
+		custom_effect_tooltip = atla_burn_tt
+	}
+	option = {
+		name = atla_fcomet.3.b
+		ai_chance = { base = 30 }
+		add_stability = 0.03
+		add_political_power = -40
+		set_country_flag = atla_no_burn
+	}
+}
+
+country_event = {
+	id = atla_fcomet.4
+	title = atla_fcomet.4.t
+	desc = atla_fcomet.4.desc
+	picture = GFX_report_event_fire_supremacy
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.4.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.05
+		add_command_power = 20
+	}
+	option = {
+		name = atla_fcomet.4.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_fcomet.5
+	title = atla_fcomet.5.t
+	desc = atla_fcomet.5.desc
+	picture = GFX_report_event_atla_fe_airship
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.5.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_airships value = -3 tooltip = atla_airships_tt }
+		clamp_variable = { var = atla_airships min = 0 max = 60 }
+		add_stability = -0.01
+	}
+	option = {
+		name = atla_fcomet.5.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_airships value = -3 tooltip = atla_airships_tt }
+		clamp_variable = { var = atla_airships min = 0 max = 60 }
+		add_stability = 0.02
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+}
+
+country_event = {
+	id = atla_fcomet.6
+	title = atla_fcomet.6.t
+	desc = atla_fcomet.6.desc
+	picture = GFX_report_event_atla_fe_azula
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.6.a
+		ai_chance = { base = 70 }
+		add_stability = -0.03
+		custom_effect_tooltip = atla_quiet_tt
+	}
+	option = {
+		name = atla_fcomet.6.b
+		ai_chance = { base = 30 }
+		add_political_power = -30
+		custom_effect_tooltip = atla_quiet_tt
+	}
+}
+
+country_event = {
+	id = atla_fcomet.7
+	title = atla_fcomet.7.t
+	desc = atla_fcomet.7.desc
+	picture = GFX_report_event_fir_uprising
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.7.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = money_variable value = -40 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.06
+		add_manpower = 1500
+	}
+	option = {
+		name = atla_fcomet.7.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		add_manpower = 1500
+	}
+}
+
+country_event = {
+	id = atla_fcomet.10
+	title = atla_fcomet.10.t
+	desc = atla_fcomet.10.desc
+	picture = GFX_report_event_atla_fe_cell
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.10.a
+		ai_chance = { base = 100 }
+		set_country_flag = atla_mother_1
+	}
+}
+
+country_event = {
+	id = atla_fcomet.11
+	title = atla_fcomet.11.t
+	desc = atla_fcomet.11.desc
+	picture = GFX_report_event_atla_fe_players
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.11.a
+		ai_chance = { base = 100 }
+		set_country_flag = atla_mother_2
+	}
+}
+
+country_event = {
+	id = atla_fcomet.12
+	title = atla_fcomet.12.t
+	desc = atla_fcomet.12.desc
+	picture = GFX_report_event_atla_fe_valley
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.12.a
+		ai_chance = { base = 70 }
+		add_ideas = atla_mother
+		add_stability = 0.08
+		set_country_flag = atla_mother_found
+	}
+	option = {
+		name = atla_fcomet.12.b
+		ai_chance = { base = 30 }
+		add_ideas = atla_mother
+		add_political_power = 50
+		add_stability = 0.05
+		set_country_flag = atla_mother_found
+	}
+}
+
+country_event = {
+	id = atla_fcomet.13
+	title = atla_fcomet.13.t
+	desc = atla_fcomet.13.desc
+	picture = GFX_report_event_rebells
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.13.a
+		ai_chance = { base = 60 }
+		set_country_flag = atla_society
+		add_ideas = atla_society_i
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_fcomet.13.b
+		ai_chance = { base = 40 }
+		set_country_flag = atla_society
+		add_ideas = atla_society_i
+		add_political_power = 20
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = atla_fcomet.14
+	title = atla_fcomet.14.t
+	desc = atla_fcomet.14.desc
+	picture = GFX_report_event_fir_colony_compromise
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.14.a
+		ai_chance = { base = 50 }
+		add_stability = 0.03
+		if = {
+			limit = {
+				country_exists = EAR
+			}
+			EAR = {
+				add_opinion_modifier = {
+					target = FIR
+					modifier = atla_fe_harmony_bad
+				}
+			}
+		}
+		add_political_power = 20
+	}
+	option = {
+		name = atla_fcomet.14.b
+		ai_chance = { base = 25 }
+		add_stability = -0.05
+		if = {
+			limit = {
+				country_exists = EAR
+			}
+			EAR = {
+				add_opinion_modifier = {
+					target = FIR
+					modifier = atla_fe_harmony
+				}
+			}
+		}
+		add_to_variable = { var = money_variable value = -30 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_fcomet.14.c
+		ai_chance = { base = 25 }
+		add_stability = 0.05
+		add_political_power = -30
+		if = {
+			limit = {
+				country_exists = EAR
+			}
+			EAR = {
+				add_opinion_modifier = {
+					target = FIR
+					modifier = atla_fe_harmony
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_fcomet.15
+	title = atla_fcomet.15.t
+	desc = atla_fcomet.15.desc
+	picture = GFX_report_event_atla_fe_flowers
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.15.a
+		ai_chance = { base = 70 }
+		add_stability = 0.04
+	}
+	option = {
+		name = atla_fcomet.15.b
+		ai_chance = { base = 30 }
+		add_political_power = 25
+		add_stability = -0.01
+	}
+}
+
+country_event = {
+	id = atla_fcomet.16
+	title = atla_fcomet.16.t
+	desc = atla_fcomet.16.desc
+	picture = GFX_report_event_fire_training
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.16.a
+		ai_chance = { base = 60 }
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_fcomet.16.b
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_fcomet.17
+	title = atla_fcomet.17.t
+	desc = atla_fcomet.17.desc
+	picture = GFX_report_event_atla_fe_teashop
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.17.a
+		ai_chance = { base = 70 }
+		add_stability = 0.04
+	}
+	option = {
+		name = atla_fcomet.17.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = money_variable value = 5 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = atla_fcomet.18
+	title = atla_fcomet.18.t
+	desc = atla_fcomet.18.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.18.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_youth value = 5 tooltip = atla_youth_tt }
+		clamp_variable = { var = atla_youth min = 0 max = 100 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_fcomet.20
+	title = atla_fcomet.20.t
+	desc = atla_fcomet.20.desc
+	picture = GFX_report_event_dragon_attack
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.20.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.06
+		add_stability = -0.05
+		add_political_power = -25
+	}
+	option = {
+		name = atla_fcomet.20.b
+		ai_chance = { base = 40 }
+		army_experience = 15
+		add_stability = -0.06
+		hidden_effect = {
+			FIR = {
+				add_to_variable = { atla_airships = -1 }
+				clamp_variable = { var = atla_airships min = 0 max = 60 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_fcomet.21
+	title = atla_fcomet.21.t
+	desc = atla_fcomet.21.desc
+	picture = GFX_invention_event_016
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.21.a
+		ai_chance = { base = 55 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_fcomet.21.b
+		ai_chance = { base = 45 }
+		add_to_variable = { var = atla_airships value = 1 tooltip = atla_airships_tt }
+		clamp_variable = { var = atla_airships min = 0 max = 60 }
+		add_stability = -0.01
+	}
+}
+
+country_event = {
+	id = atla_fcomet.22
+	title = atla_fcomet.22.t
+	desc = atla_fcomet.22.desc
+	picture = GFX_report_event_fir_colony_request
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.22.a
+		ai_chance = { base = 60 }
+		add_political_power = 25
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_fcomet.22.b
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_fcomet.23
+	title = atla_fcomet.23.t
+	desc = atla_fcomet.23.desc
+	picture = GFX_report_event_refugees
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.23.a
+		ai_chance = { base = 70 }
+		add_stability = 0.03
+		add_to_variable = { var = money_variable value = 20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_fcomet.23.b
+		ai_chance = { base = 30 }
+		navy_experience = 10
+		add_to_variable = { var = atla_youth value = -3 tooltip = atla_youth_tt }
+		clamp_variable = { var = atla_youth min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_fcomet.24
+	title = atla_fcomet.24.t
+	desc = atla_fcomet.24.desc
+	picture = GFX_report_event_atla_fe_valley
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fcomet.24.a
+		ai_chance = { base = 80 }
+		add_stability = 0.03
+		add_political_power = 15
+	}
+	option = {
+		name = atla_fcomet.24.b
+		ai_chance = { base = 20 }
+		add_stability = 0.02
+		add_to_variable = {
+			var = knowledge_variable
+			value = 2
+			tooltip = atla_knowledge_tt
+		}
+	}
+}

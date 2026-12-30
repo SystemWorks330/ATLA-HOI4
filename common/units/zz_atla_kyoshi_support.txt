@@ -1,0 +1,343 @@
+# Support companies of the Kyoshi Warriors: they need nothing but Kyoshi equipment, do not exclude each other and do not slow the division down
+sub_units = {
+
+	kyoshi_fan_masters = {
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 100
+		ai_priority = 100
+		active = no
+		affects_speed = no
+		type = {
+			infantry
+			support
+		}
+		group = support
+		categories = {
+			category_all_foot
+			category_support
+			category_support_offensive
+		}
+		combat_width = 0
+		max_strength = 25
+		max_organisation = 150
+		default_morale = 1.5
+		manpower = 5
+		training_time = 150
+		weight = 0.1
+		supply_consumption = 0.01
+		can_be_parachuted = no
+		soft_attack = 0.25
+		hard_attack = 0.25
+		breakthrough = 0.5
+		initiative = 0.25
+		battalion_mult = {
+			category = category_melee
+			soft_attack = 0.2
+			hard_attack = 0.2
+			breakthrough = 0.2
+			ap_attack = 0.5
+		}
+		need = {
+			kyoshi_equipment = 10
+		}
+		forest = {
+			attack = 0.1
+		}
+		jungle = {
+			attack = 0.1
+		}
+		marsh = {
+			attack = 0.1
+		}
+		swamp = {
+			attack = 0.1
+		}
+		hills = {
+			attack = 0.1
+		}
+		cliff = {
+			attack = 0.1
+		}
+		canyon = {
+			attack = 0.1
+		}
+		mountain = {
+			attack = 0.1
+		}
+		high_mountain = {
+			attack = 0.1
+		}
+		village = {
+			attack = 0.1
+		}
+		urban = {
+			attack = 0.1
+		}
+		plains = {
+			attack = 0.1
+		}
+		desert = {
+			attack = 0.1
+		}
+	}
+
+	kyoshi_island_builders = {
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 100
+		ai_priority = 100
+		active = no
+		affects_speed = no
+		type = {
+			infantry
+			support
+		}
+		group = support
+		categories = {
+			category_all_foot
+			category_support
+			category_support_defensive
+		}
+		combat_width = 0
+		max_strength = 25
+		max_organisation = 150
+		default_morale = 1.5
+		manpower = 5
+		training_time = 150
+		weight = 0.1
+		supply_consumption = 0.01
+		can_be_parachuted = no
+		entrenchment = 10
+		defense = 0.5
+		equipment_capture_factor = 0.1
+		reliability_factor = 0.06
+		battalion_mult = {
+			category = category_melee
+			defense = 0.25
+		}
+		need = {
+			kyoshi_equipment = 10
+		}
+		forest = {
+			defence = 0.1
+		}
+		jungle = {
+			defence = 0.1
+		}
+		marsh = {
+			defence = 0.1
+		}
+		swamp = {
+			defence = 0.1
+		}
+		hills = {
+			defence = 0.1
+		}
+		cliff = {
+			defence = 0.1
+		}
+		canyon = {
+			defence = 0.1
+		}
+		mountain = {
+			defence = 0.1
+		}
+		high_mountain = {
+			defence = 0.1
+		}
+		village = {
+			defence = 0.1
+		}
+		urban = {
+			defence = 0.1
+		}
+		plains = {
+			defence = 0.1
+		}
+		desert = {
+			defence = 0.1
+		}
+		river = {
+			movement = 0.5
+			attack = 0.2
+		}
+		fort = {
+			defence = 0.2
+		}
+	}
+
+	kyoshi_silent_steps = {
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 100
+		ai_priority = 100
+		active = no
+		affects_speed = no
+		type = {
+			infantry
+			support
+		}
+		group = support
+		categories = {
+			category_all_foot
+			category_support
+			category_scout
+		}
+		combat_width = 0
+		max_strength = 25
+		max_organisation = 150
+		default_morale = 1.5
+		manpower = 5
+		training_time = 150
+		weight = 0.1
+		supply_consumption = 0.01
+		can_be_parachuted = no
+		recon = 8
+		initiative = 0.1
+		need = {
+			kyoshi_equipment = 10
+		}
+		forest = {
+			movement = 0.2
+		}
+		jungle = {
+			movement = 0.2
+		}
+		marsh = {
+			movement = 0.2
+		}
+		swamp = {
+			movement = 0.2
+		}
+		hills = {
+			movement = 0.2
+		}
+		cliff = {
+			movement = 0.2
+		}
+		canyon = {
+			movement = 0.2
+		}
+		mountain = {
+			movement = 0.2
+		}
+		high_mountain = {
+			movement = 0.2
+		}
+		village = {
+			movement = 0.2
+		}
+		urban = {
+			movement = 0.2
+		}
+		plains = {
+			movement = 0.2
+		}
+		desert = {
+			movement = 0.2
+		}
+		night = {
+			attack = 0.2
+			defence = 0.2
+		}
+	}
+
+	kyoshi_healers = {
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 100
+		ai_priority = 100
+		active = no
+		affects_speed = no
+		type = {
+			infantry
+			support
+		}
+		group = support
+		categories = {
+			category_all_foot
+			category_support
+			category_healer
+		}
+		combat_width = 0
+		max_strength = 25
+		max_organisation = 150
+		default_morale = 1.5
+		manpower = 5
+		training_time = 150
+		weight = 0.1
+		supply_consumption = 0.01
+		can_be_parachuted = no
+		casualty_trickleback = 0.4
+		experience_loss_factor = -0.4
+		supply_consumption_factor = -0.3
+		battalion_mult = {
+			category = category_melee
+			defense = 0.1
+			breakthrough = 0.1
+		}
+		need = {
+			kyoshi_equipment = 10
+		}
+	}
+
+	kyoshi_wall_climbers = {
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 100
+		ai_priority = 100
+		active = no
+		affects_speed = no
+		type = {
+			infantry
+			support
+		}
+		group = support
+		categories = {
+			category_all_foot
+			category_support
+			category_siege
+		}
+		combat_width = 0
+		max_strength = 25
+		max_organisation = 150
+		default_morale = 1.5
+		manpower = 5
+		training_time = 150
+		weight = 0.1
+		supply_consumption = 0.01
+		can_be_parachuted = no
+		recon = 1
+		hard_attack = 0.25
+		need = {
+			kyoshi_equipment = 10
+		}
+		fort = {
+			attack = 0.6
+		}
+		urban = {
+			attack = 0.2
+			movement = 0.1
+		}
+		village = {
+			attack = 0.2
+			movement = 0.1
+		}
+		mountain = {
+			attack = 0.1
+			movement = 0.2
+		}
+		high_mountain = {
+			attack = 0.1
+			movement = 0.2
+		}
+		cliff = {
+			attack = 0.1
+			movement = 0.2
+		}
+		amphibious = {
+			attack = 0.25
+		}
+	}
+}

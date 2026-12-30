@@ -1,0 +1,861 @@
+# Story events: Fire Nation, Ba Sing Se, Water Tribes. Fired by zz_atla_stories scripted effects.
+add_namespace = atla_fire
+add_namespace = atla_bss
+add_namespace = atla_water
+
+country_event = {
+	id = atla_fire.1
+	title = atla_fire.1.t
+	desc = atla_fire.1.d
+	picture = GFX_report_event_fir_colony_request
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.1.a
+		ai_chance = { factor = 70 }
+		add_political_power = -25
+		add_manpower = 4000
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_fire.1.b
+		ai_chance = { factor = 30 }
+		add_political_power = 30
+	}
+}
+
+country_event = {
+	id = atla_fire.2
+	title = atla_fire.2.t
+	desc = atla_fire.2.d
+	picture = GFX_report_event_fire_training
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.2.a
+		ai_chance = { factor = 50 }
+		add_political_power = -20
+		add_war_support = 0.05
+	}
+	option = {
+		name = atla_fire.2.b
+		ai_chance = { factor = 50 }
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = atla_fire.10
+	title = atla_fire.10.t
+	desc = atla_fire.10.d
+	picture = GFX_report_event_people_concerned
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.10.a
+		ai_chance = { factor = 40 }
+		add_political_power = 60
+		add_stability = -0.03
+	}
+	option = {
+		name = atla_fire.10.b
+		ai_chance = { factor = 60 }
+		add_political_power = -25
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = atla_fire.11
+	title = atla_fire.11.t
+	desc = atla_fire.11.d
+	picture = GFX_report_event_ursas_conspiracy
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.11.a
+		ai_chance = { factor = 60 }
+		add_war_support = 0.05
+		add_political_power = -25
+	}
+	option = {
+		name = atla_fire.11.b
+		ai_chance = { factor = 40 }
+		add_political_power = 50
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = atla_fire.12
+	title = atla_fire.12.t
+	desc = atla_fire.12.d
+	picture = GFX_report_event_fir_colony_compromise
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.12.a
+		ai_chance = { factor = 60 }
+		add_political_power = -40
+		add_stability = 0.05
+		add_manpower = 5000
+	}
+	option = {
+		name = atla_fire.12.b
+		ai_chance = { factor = 40 }
+		add_political_power = 25
+		add_stability = -0.05
+		add_timed_idea = { idea = atla_s_unrest days = 180 }
+	}
+}
+
+country_event = {
+	id = atla_fire.13
+	title = atla_fire.13.t
+	desc = atla_fire.13.d
+	picture = GFX_report_event_occupation
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.13.a
+		ai_chance = { factor = 55 }
+		add_stability = 0.03
+		add_war_support = -0.03
+		add_manpower = 3000
+	}
+	option = {
+		name = atla_fire.13.b
+		ai_chance = { factor = 45 }
+		add_war_support = 0.05
+		add_timed_idea = { idea = atla_s_unrest days = 180 }
+	}
+}
+
+country_event = {
+	id = atla_fire.14
+	title = atla_fire.14.t
+	desc = atla_fire.14.d
+	picture = GFX_report_event_fir_ambassador
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.14.a
+		ai_chance = { factor = 50 }
+		add_timed_idea = { idea = atla_s_tribute days = 365 }
+		add_stability = -0.03
+	}
+	option = {
+		name = atla_fire.14.b
+		ai_chance = { factor = 50 }
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = atla_fire.15
+	title = atla_fire.15.t
+	desc = atla_fire.15.d
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.15.a
+		ai_chance = { factor = 65 }
+		add_political_power = -50
+		add_war_support = 0.05
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_fire.15.b
+		ai_chance = { factor = 35 }
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = atla_fire.16
+	title = atla_fire.16.t
+	desc = atla_fire.16.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.16.a
+		ai_chance = { factor = 60 }
+		add_political_power = -30
+		add_stability = 0.04
+	}
+	option = {
+		name = atla_fire.16.b
+		ai_chance = { factor = 40 }
+		add_political_power = 75
+		add_stability = -0.05
+	}
+}
+
+country_event = {
+	id = atla_fire.20
+	title = atla_fire.20.t
+	desc = atla_fire.20.d
+	picture = GFX_report_event_zukos_war_meeting
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.20.a
+		ai_chance = { factor = 55 }
+		add_timed_idea = { idea = atla_s_court_purge days = 365 }
+		add_stability = -0.05
+	}
+	option = {
+		name = atla_fire.20.b
+		ai_chance = { factor = 45 }
+		add_political_power = -30
+		army_experience = 25
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_fire.21
+	title = atla_fire.21.t
+	desc = atla_fire.21.d
+	picture = GFX_report_event_zukos_agni_kai
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.21.a
+		ai_chance = { factor = 45 }
+		add_political_power = -30
+		add_war_support = 0.03
+	}
+	option = {
+		name = atla_fire.21.b
+		ai_chance = { factor = 55 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_fire.22
+	title = atla_fire.22.t
+	desc = atla_fire.22.d
+	picture = GFX_report_event_fir_uprising
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.22.a
+		ai_chance = { factor = 60 }
+		add_manpower = 15000
+		add_timed_idea = { idea = atla_s_unrest days = 270 }
+	}
+	option = {
+		name = atla_fire.22.b
+		ai_chance = { factor = 40 }
+		add_stability = 0.02
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = atla_fire.23
+	title = atla_fire.23.t
+	desc = atla_fire.23.d
+	picture = GFX_report_event_volcano
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.23.a
+		ai_chance = { factor = 55 }
+		add_timed_idea = { idea = atla_s_war_industry days = 365 }
+	}
+	option = {
+		name = atla_fire.23.b
+		ai_chance = { factor = 45 }
+		add_political_power = -30
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = atla_fire.24
+	title = atla_fire.24.t
+	desc = atla_fire.24.d
+	picture = GFX_report_event_rebells
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.24.a
+		ai_chance = { factor = 65 }
+		add_political_power = -35
+		add_timed_idea = { idea = atla_s_garrisons days = 365 }
+	}
+	option = {
+		name = atla_fire.24.b
+		ai_chance = { factor = 35 }
+		add_war_support = 0.05
+		add_stability = -0.05
+	}
+}
+
+country_event = {
+	id = atla_fire.25
+	title = atla_fire.25.t
+	desc = atla_fire.25.d
+	picture = GFX_report_event_fire_garden_walk
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.25.a
+		ai_chance = { factor = 60 }
+		add_political_power = 50
+		add_stability = -0.02
+	}
+	option = {
+		name = atla_fire.25.b
+		ai_chance = { factor = 40 }
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = atla_fire.26
+	title = atla_fire.26.t
+	desc = atla_fire.26.d
+	picture = GFX_report_event_dragon_attack
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.26.a
+		ai_chance = { factor = 80 }
+		add_political_power = -40
+		add_timed_idea = { idea = atla_s_avatar_hunt days = 365 }
+	}
+	option = {
+		name = atla_fire.26.b
+		ai_chance = { factor = 20 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_fire.27
+	title = atla_fire.27.t
+	desc = atla_fire.27.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_fire.27.a
+		ai_chance = { factor = 55 }
+		add_timed_idea = { idea = atla_s_war_industry days = 365 }
+		army_experience = 20
+	}
+	option = {
+		name = atla_fire.27.b
+		ai_chance = { factor = 45 }
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = atla_bss.1
+	title = atla_bss.1.t
+	desc = atla_bss.1.d
+	picture = GFX_report_event_refugees
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_bss.1.a
+		ai_chance = { factor = 55 }
+		add_manpower = 8000
+		add_stability = -0.03
+		add_war_support = 0.03
+	}
+	option = {
+		name = atla_bss.1.b
+		ai_chance = { factor = 45 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_bss.2
+	title = atla_bss.2.t
+	desc = atla_bss.2.d
+	picture = GFX_report_event_people_concerned
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_bss.2.a
+		ai_chance = { factor = 55 }
+		add_political_power = -40
+		add_timed_idea = { idea = atla_s_refugee_labor days = 365 }
+	}
+	option = {
+		name = atla_bss.2.b
+		ai_chance = { factor = 45 }
+		add_political_power = 30
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = atla_bss.10
+	title = atla_bss.10.t
+	desc = atla_bss.10.d
+	picture = GFX_report_event_occupation
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_bss.10.a
+		ai_chance = { factor = 65 }
+		add_political_power = -30
+		add_timed_idea = { idea = atla_s_walls days = 365 }
+	}
+	option = {
+		name = atla_bss.10.b
+		ai_chance = { factor = 35 }
+		add_stability = 0.03
+		add_war_support = -0.03
+	}
+}
+
+country_event = {
+	id = atla_bss.11
+	title = atla_bss.11.t
+	desc = atla_bss.11.d
+	picture = GFX_report_event_refugees
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_bss.11.a
+		ai_chance = { factor = 45 }
+		add_stability = -0.04
+		add_political_power = 30
+	}
+	option = {
+		name = atla_bss.11.b
+		ai_chance = { factor = 55 }
+		add_political_power = -60
+		add_stability = 0.04
+	}
+}
+
+country_event = {
+	id = atla_bss.12
+	title = atla_bss.12.t
+	desc = atla_bss.12.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_bss.12.a
+		ai_chance = { factor = 50 }
+		add_political_power = -40
+		army_experience = 30
+		add_war_support = 0.03
+	}
+	option = {
+		name = atla_bss.12.b
+		ai_chance = { factor = 50 }
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = atla_bss.20
+	title = atla_bss.20.t
+	desc = atla_bss.20.d
+	picture = GFX_report_event_dai_li_proposal
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_bss.20.a
+		ai_chance = { factor = 60 }
+		add_timed_idea = { idea = atla_s_no_war days = 365 }
+	}
+	option = {
+		name = atla_bss.20.b
+		ai_chance = { factor = 40 }
+		add_timed_idea = { idea = atla_s_truth days = 365 }
+	}
+}
+
+country_event = {
+	id = atla_bss.21
+	title = atla_bss.21.t
+	desc = atla_bss.21.d
+	picture = GFX_report_event_refugees
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_bss.21.a
+		ai_chance = { factor = 60 }
+		add_manpower = 10000
+		add_timed_idea = { idea = atla_s_refugee_labor days = 365 }
+		add_stability = -0.03
+	}
+	option = {
+		name = atla_bss.21.b
+		ai_chance = { factor = 40 }
+		add_stability = 0.03
+		add_war_support = -0.04
+	}
+}
+
+country_event = {
+	id = atla_bss.22
+	title = atla_bss.22.t
+	desc = atla_bss.22.d
+	picture = GFX_report_event_dai_li_proposal
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_bss.22.a
+		ai_chance = { factor = 55 }
+		add_political_power = 50
+		add_war_support = -0.03
+	}
+	option = {
+		name = atla_bss.22.b
+		ai_chance = { factor = 45 }
+		add_political_power = -50
+		add_stability = 0.04
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = atla_bss.23
+	title = atla_bss.23.t
+	desc = atla_bss.23.d
+	picture = GFX_report_event_ear_feast
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_bss.23.a
+		ai_chance = { factor = 50 }
+		add_political_power = -25
+		add_stability = 0.05
+	}
+	option = {
+		name = atla_bss.23.b
+		ai_chance = { factor = 50 }
+		add_political_power = 30
+	}
+}
+
+country_event = {
+	id = atla_bss.24
+	title = atla_bss.24.t
+	desc = atla_bss.24.d
+	picture = GFX_report_event_rebells
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_bss.24.a
+		ai_chance = { factor = 50 }
+		add_political_power = -30
+		add_stability = 0.04
+	}
+	option = {
+		name = atla_bss.24.b
+		ai_chance = { factor = 50 }
+		add_manpower = 6000
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = atla_bss.25
+	title = atla_bss.25.t
+	desc = atla_bss.25.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_bss.25.a
+		ai_chance = { factor = 80 }
+		add_political_power = -40
+		add_timed_idea = { idea = atla_s_walls days = 365 }
+		army_experience = 25
+	}
+	option = {
+		name = atla_bss.25.b
+		ai_chance = { factor = 20 }
+		add_stability = -0.05
+	}
+}
+
+country_event = {
+	id = atla_bss.26
+	title = atla_bss.26.t
+	desc = atla_bss.26.d
+	picture = GFX_report_event_ear_feast
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_bss.26.a
+		ai_chance = { factor = 50 }
+		add_political_power = -10
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_bss.26.b
+		ai_chance = { factor = 50 }
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = atla_water.1
+	title = atla_water.1.t
+	desc = atla_water.1.d
+	picture = GFX_report_event_water_birth
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_water.1.a
+		ai_chance = { factor = 60 }
+		add_timed_idea = { idea = atla_s_vigil days = 365 }
+		add_war_support = -0.03
+	}
+	option = {
+		name = atla_water.1.b
+		ai_chance = { factor = 40 }
+		add_political_power = -30
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = atla_water.10
+	title = atla_water.10.t
+	desc = atla_water.10.d
+	picture = GFX_report_event_nwt_support
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_water.10.a
+		ai_chance = { factor = 50 }
+		NWT_unity_small_support = yes
+		add_political_power = -20
+	}
+	option = {
+		name = atla_water.10.b
+		ai_chance = { factor = 50 }
+		NWT_unity_small_opposition = yes
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_water.11
+	title = atla_water.11.t
+	desc = atla_water.11.d
+	picture = GFX_report_event_nwt_riots
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_water.11.a
+		ai_chance = { factor = 45 }
+		NWT_unity_small_opposition = yes
+		add_timed_idea = { idea = atla_s_training days = 365 }
+	}
+	option = {
+		name = atla_water.11.b
+		ai_chance = { factor = 55 }
+		NWT_unity_small_support = yes
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_water.12
+	title = atla_water.12.t
+	desc = atla_water.12.d
+	picture = GFX_report_event_water_birth
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_water.12.a
+		ai_chance = { factor = 55 }
+		add_political_power = -40
+		SWT = { add_stability = 0.05 add_manpower = 2000 }
+		NWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_water.12.b
+		ai_chance = { factor = 45 }
+		add_stability = 0.03
+		add_war_support = -0.03
+	}
+}
+
+country_event = {
+	id = atla_water.13
+	title = atla_water.13.t
+	desc = atla_water.13.d
+	picture = GFX_report_event_tribe_unification
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_water.13.a
+		ai_chance = { factor = 60 }
+		add_stability = 0.05
+		NWT_unity_medium_support = yes
+	}
+	option = {
+		name = atla_water.13.b
+		ai_chance = { factor = 40 }
+		add_timed_idea = { idea = atla_s_vigil days = 365 }
+	}
+}
+
+country_event = {
+	id = atla_water.14
+	title = atla_water.14.t
+	desc = atla_water.14.d
+	picture = GFX_report_event_nwt_support
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_water.14.a
+		ai_chance = { factor = 60 }
+		add_political_power = -30
+		add_timed_idea = { idea = atla_s_vigil days = 365 }
+		add_war_support = 0.05
+	}
+	option = {
+		name = atla_water.14.b
+		ai_chance = { factor = 40 }
+		add_timed_idea = { idea = atla_s_sails days = 365 }
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = atla_water.20
+	title = atla_water.20.t
+	desc = atla_water.20.d
+	picture = GFX_report_event_water_birth
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_water.20.a
+		ai_chance = { factor = 65 }
+		add_timed_idea = { idea = atla_s_vigil days = 365 }
+	}
+	option = {
+		name = atla_water.20.b
+		ai_chance = { factor = 35 }
+		add_stability = 0.03
+		add_political_power = -20
+	}
+}
+
+country_event = {
+	id = atla_water.21
+	title = atla_water.21.t
+	desc = atla_water.21.d
+	picture = GFX_report_event_refugees
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_water.21.a
+		ai_chance = { factor = 50 }
+		add_stability = 0.05
+		add_war_support = -0.03
+	}
+	option = {
+		name = atla_water.21.b
+		ai_chance = { factor = 50 }
+		add_war_support = 0.08
+		add_stability = -0.03
+		SWT_unity_small_support = yes
+	}
+}
+
+country_event = {
+	id = atla_water.22
+	title = atla_water.22.t
+	desc = atla_water.22.d
+	picture = GFX_report_event_water_birth
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_water.22.a
+		ai_chance = { factor = 60 }
+		add_stability = 0.04
+	}
+	option = {
+		name = atla_water.22.b
+		ai_chance = { factor = 40 }
+		add_political_power = -25
+		SWT_unity_small_opposition = yes
+		add_timed_idea = { idea = atla_s_training days = 365 }
+	}
+}
+
+country_event = {
+	id = atla_water.23
+	title = atla_water.23.t
+	desc = atla_water.23.d
+	picture = GFX_report_event_tribe_unification
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_water.23.a
+		ai_chance = { factor = 60 }
+		add_timed_idea = { idea = atla_s_sails days = 365 }
+		add_war_support = 0.08
+		SWT_unity_medium_support = yes
+	}
+	option = {
+		name = atla_water.23.b
+		ai_chance = { factor = 40 }
+		add_stability = 0.06
+	}
+}
+
+country_event = {
+	id = atla_water.24
+	title = atla_water.24.t
+	desc = atla_water.24.d
+	picture = GFX_report_event_water_birth
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_water.24.a
+		ai_chance = { factor = 60 }
+		add_timed_idea = { idea = atla_s_training days = 365 }
+		add_stability = -0.02
+	}
+	option = {
+		name = atla_water.24.b
+		ai_chance = { factor = 40 }
+		add_stability = 0.04
+	}
+}
+
+country_event = {
+	id = atla_water.25
+	title = atla_water.25.t
+	desc = atla_water.25.d
+	picture = GFX_report_event_nwt_support
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = atla_water.25.a
+		ai_chance = { factor = 70 }
+		add_war_support = 0.1
+		SWT_unity_medium_support = yes
+	}
+	option = {
+		name = atla_water.25.b
+		ai_chance = { factor = 30 }
+		add_stability = 0.05
+		add_political_power = 30
+	}
+}

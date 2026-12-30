@@ -1,0 +1,40 @@
+atla_fire_sovereign = {
+	OR = {
+		has_country_leader_with_trait = firelord
+		has_country_leader_with_trait = phoenixking
+		has_country_leader_with_trait = atla_firequeen
+		has_country_leader_with_trait = atla_phoenixqueen
+	}
+}
+
+# Phoenix King / Queen: the whole Earth Kingdom side has to be beaten (ROOT = FIR)
+atla_earth_kingdom_defeated = {
+	custom_trigger_tooltip = {
+		tooltip = atla_earth_defeated_tt
+		NOT = {
+			any_country = {
+				exists = yes
+				has_capitulated = no
+				NOT = { tag = ROOT }
+				NOT = { is_subject_of = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				OR = {
+					has_earth_start_tag = yes
+					AND = {
+						country_exists = EAR
+						is_in_faction_with = EAR
+					}
+				}
+			}
+		}
+	}
+	custom_trigger_tooltip = {
+		tooltip = atla_ba_sing_se_tt
+		179 = {
+			OR = {
+				is_controlled_by = ROOT
+				CONTROLLER = { is_subject_of = ROOT }
+			}
+		}
+	}
+}

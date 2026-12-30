@@ -18,11 +18,26 @@ characters = {
 			civilian = {
 				large = "gfx/leaders/NWT/Portrait_Northernwatertribe_Arnook.dds"
 			}
+			army = { large = "gfx/leaders/NWT/Portrait_Northernwatertribe_Arnook.dds" }
 		}
 		country_leader = {
 			ideology = martial_chiefdom
 			expire = "151.3.24"
 			id = -1
+		}
+		field_marshal = {
+			visible = {
+				OR = {
+					has_start_date > 13.1.1
+					date > 80.1.1
+				}
+			}
+			traits = { resolute_defender calm }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
 		}
 	}
 	NWT_buthaka = {
@@ -112,15 +127,18 @@ characters = {
 			}
 		}
 		field_marshal = {
-			traits = {
-				winter_specialist
-				winter_expert
+			visible = {
+				OR = {
+					has_start_date > 13.1.1
+					date > 60.1.1
+				}
 			}
-			skill = 4
-			attack_skill = 4
-			defense_skill = 4
+			traits = { winter_specialist winter_expert resolute_defender waterbender_trait }
+			skill = 6
+			attack_skill = 5
+			defense_skill = 6
 			planning_skill = 3
-			logistics_skill = 2
+			logistics_skill = 3
 		}
 	}
 	NWT_generic = {

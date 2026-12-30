@@ -81,6 +81,8 @@ on_actions = {
 						array = global.earth_kingdom
 						value = FROM.id
 					}
+					# the spirits attack everybody one by one: the kingdom does not have to be called together each time
+					NOT = { ROOT = { tag = SPI } }
 					NOT = {
 						is_in_array = {
 							array = global.earth_kingdom

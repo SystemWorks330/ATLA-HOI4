@@ -1,0 +1,523 @@
+# The Moon Spirit and the Ocean Spirit: Zhao, the pond of Agna Qel'a and the host of the Spirit World
+add_namespace = atla_spw
+
+country_event = {
+	id = atla_spw.1
+	title = atla_spw.1.t
+	desc = atla_spw.1.desc
+	picture = GFX_report_event_atla_fe_zhao
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.1.a
+		ai_chance = { base = 70 }
+		add_war_support = 0.02
+	}
+	option = {
+		name = atla_spw.1.b
+		ai_chance = { base = 30 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_spw.2
+	title = atla_spw.2.t
+	desc = atla_spw.2.desc
+	picture = GFX_report_event_atla_sp_pond
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.2.a
+		ai_chance = { base = 0 }
+		add_stability = 0.05
+		add_to_variable = {
+			var = knowledge_variable
+			value = 10
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_spw.2.b
+		ai_chance = { base = 90 }
+		atla_sp_kill_moon = yes
+	}
+}
+
+country_event = {
+	id = atla_spw.3
+	title = atla_spw.3.t
+	desc = atla_spw.3.desc
+	picture = GFX_report_event_atla_wt_wall
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.3.a
+		ai_chance = { base = 100 }
+		army_experience = 5
+	}
+}
+
+country_event = {
+	id = atla_spw.4
+	title = atla_spw.4.t
+	desc = atla_spw.4.desc
+	picture = GFX_report_event_atla_wt_snowfield
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.4.a
+		ai_chance = { base = 100 }
+		atla_sp_zhao_dies = yes
+		add_war_support = -0.02
+	}
+}
+
+country_event = {
+	id = atla_spw.5
+	title = atla_spw.5.t
+	desc = atla_spw.5.desc
+	picture = GFX_report_event_atla_wt_icewave
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.5.a
+		ai_chance = { base = 60 }
+		hidden_effect = {
+			destroy_ships = {
+				type = firenation_cruiser
+				count = 6
+			}
+		}
+		custom_effect_tooltip = atla_sp_ships_tt
+		random_list = {
+			80 = {
+				country_event = { id = atla_spw.7 hours = 20 }
+			}
+			20 = {
+				country_event = { id = atla_spw.8 hours = 20 }
+			}
+		}
+	}
+	option = {
+		name = atla_spw.5.b
+		ai_chance = { base = 40 }
+		random_list = {
+			35 = {
+				country_event = { id = atla_spw.7 hours = 20 }
+			}
+			65 = {
+				country_event = { id = atla_spw.8 hours = 20 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_spw.7
+	title = atla_spw.7.t
+	desc = atla_spw.7.desc
+	picture = GFX_report_event_atla_fe_harbour_f
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.7.a
+		ai_chance = { base = 100 }
+		set_country_flag = { flag = atla_sp_at_pond days = 120 value = 1 }
+	}
+}
+
+country_event = {
+	id = atla_spw.8
+	title = atla_spw.8.t
+	desc = atla_spw.8.desc
+	picture = GFX_report_event_atla_wt_canal
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.8.a
+		ai_chance = { base = 100 }
+		atla_sp_zhao_dies = yes
+	}
+}
+
+country_event = {
+	id = atla_spw.6
+	title = atla_spw.6.t
+	desc = atla_spw.6.desc
+	picture = GFX_report_event_atla_sp_redpond
+	is_triggered_only = yes
+	trigger = {
+		atla_sp_zhao = yes
+		NOT = { has_global_flag = atla_ocean_dead }
+	}
+	timeout_days = 15
+	option = {
+		name = atla_spw.6.a
+		ai_chance = { base = 0 }
+		add_stability = 0.05
+		add_to_variable = {
+			var = knowledge_variable
+			value = 10
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_spw.6.b
+		ai_chance = { base = 90 }
+		atla_sp_kill_ocean = yes
+	}
+}
+
+news_event = {
+	id = atla_spw.20
+	title = atla_spw.20.t
+	desc = atla_spw.20.desc
+	picture = GFX_far_news_event_atla_sp_moon
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_spw.20.a
+		trigger = {
+			tag = FIR
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = atla_spw.20.b
+		trigger = {
+			NOT = { tag = FIR }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+news_event = {
+	id = atla_spw.21
+	title = atla_spw.21.t
+	desc = atla_spw.21.desc
+	picture = GFX_far_news_event_atla_sp_basin
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_spw.21.a
+		trigger = {
+			tag = FIR
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = atla_spw.21.b
+		trigger = {
+			NOT = { tag = FIR }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+news_event = {
+	id = atla_spw.22
+	title = atla_spw.22.t
+	desc = atla_spw.22.desc
+	picture = GFX_far_news_event_atla_sp_host
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_spw.22.a
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = atla_spw.23
+	title = atla_spw.23.t
+	desc = {
+		text = atla_spw.23.desc1
+		trigger = {
+			has_global_flag = atla_sp_avatar_wins
+		}
+	}
+	desc = {
+		text = atla_spw.23.desc2
+		trigger = { }
+	}
+	picture = GFX_avatar_news_event_006
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_spw.23.a
+		ai_chance = { base = 100 }
+		add_stability = 0.1
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = atla_spw.10
+	title = atla_spw.10.t
+	desc = atla_spw.10.desc
+	picture = GFX_report_event_atla_wt_crowd
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.10.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.1
+	}
+	option = {
+		name = atla_spw.10.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.15
+		add_stability = -0.05
+	}
+}
+
+country_event = {
+	id = atla_spw.11
+	title = atla_spw.11.t
+	desc = atla_spw.11.desc
+	picture = GFX_report_event_atla_fe_iroh
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.11.a
+		ai_chance = { base = 60 }
+		add_stability = -0.04
+	}
+	option = {
+		name = atla_spw.11.b
+		ai_chance = { base = 40 }
+		add_political_power = 25
+		add_stability = -0.06
+	}
+}
+
+country_event = {
+	id = atla_spw.12
+	title = atla_spw.12.t
+	desc = atla_spw.12.desc
+	picture = GFX_report_event_atla_sp_host
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.12.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = atla_spw.13
+	title = atla_spw.13.t
+	desc = atla_spw.13.desc
+	picture = GFX_report_event_atla_sp_host
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.13.a
+		ai_chance = { base = 100 }
+		atla_sp_zhao_dies = yes
+		add_manpower = 5000
+		add_war_support = 0.1
+	}
+}
+
+country_event = {
+	id = atla_spw.14
+	title = atla_spw.14.t
+	desc = atla_spw.14.desc
+	picture = GFX_report_event_atla_wt_aurora_red
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.14.a
+		ai_chance = { base = 100 }
+		add_stability = -0.05
+	}
+}
+
+news_event = {
+	id = atla_spw.16
+	title = atla_spw.16.t
+	desc = {
+		text = atla_spw.16.desc1
+		trigger = {
+			NWT = {
+				has_country_flag = atla_yue_rules
+			}
+		}
+	}
+	desc = {
+		text = atla_spw.16.desc2
+		trigger = { }
+	}
+	picture = GFX_far_news_event_atla_emp
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_spw.16.a
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = atla_spw.17
+	title = atla_spw.17.t
+	desc = {
+		text = atla_spw.17.desc1
+		trigger = {
+			has_country_flag = atla_yue_rules
+		}
+	}
+	desc = {
+		text = atla_spw.17.desc2
+		trigger = { }
+	}
+	picture = GFX_report_event_atla_wt_moon
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.17.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.05
+	}
+}
+
+news_event = {
+	id = atla_spw.24
+	title = atla_spw.24.t
+	desc = atla_spw.24.desc
+	picture = GFX_far_news_event_atla_emp
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_spw.24.a
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = atla_spw.25
+	title = atla_spw.25.t
+	desc = atla_spw.25.desc
+	picture = GFX_report_event_atla_wt_coast
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.25.a
+		ai_chance = { base = 100 }
+		atla_sp_cost = yes
+	}
+}
+
+country_event = {
+	id = atla_spw.26
+	title = atla_spw.26.t
+	desc = atla_spw.26.desc
+	picture = GFX_report_event_atla_sp_host
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_spw.26.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.02
+	}
+}
+
+news_event = {
+	id = atla_spw.27
+	title = atla_spw.27.t
+	desc = atla_spw.27.desc
+	picture = GFX_far_news_event_atla_emp
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_spw.27.a
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = atla_spw.28
+	title = atla_spw.28.t
+	desc = atla_spw.28.desc
+	picture = GFX_far_news_event_atla_emp
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_spw.28.a
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = atla_spw.15
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					country_exists = SPI
+				}
+				if = {
+					limit = {
+						has_global_flag = atla_lotus_active
+					}
+					atla_lotus_pack_up = yes
+				}
+				country_event = { id = atla_spw.15 days = 7 }
+			}
+			else = {
+				atla_sp_rise = yes
+			}
+		}
+	}
+	option = {
+		name = atla_spw.14.a
+	}
+}
+
+country_event = {
+	id = atla_spw.18
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		has_global_flag = atla_moon_dead
+		NOT = { has_global_flag = atla_sp_doom }
+	}
+	immediate = {
+		atla_sp_moon_back = yes
+	}
+	option = {
+		name = atla_spw.14.a
+	}
+}
+
+country_event = {
+	id = atla_spw.19
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		has_global_flag = atla_ocean_dead
+	}
+	immediate = {
+		atla_sp_sea_back = yes
+	}
+	option = {
+		name = atla_spw.14.a
+	}
+}

@@ -1,0 +1,111 @@
+# Zuko restores the honor of the Fire Nation (scope: FIR)
+atla_restore_honor_effect = {
+	set_country_flag = atla_honor_restored
+	set_global_flag = atla_zuko_restored_honor
+
+	# Colonial land and the Republic City region (165, 171, 220) are not handed back
+	every_state = {
+		limit = {
+			CONTROLLER = { OR = { tag = FIR is_subject_of = FIR } }
+			NOT = { OWNER = { OR = { tag = FIR is_subject_of = FIR } } }
+		}
+		if = {
+			limit = { OR = { state = 165 state = 171 state = 220 } }
+			if = {
+				limit = { HFC = { is_subject_of = FIR } }
+				HFC = { transfer_state = PREV }
+			}
+			else = {
+				FIR = { transfer_state = PREV }
+			}
+		}
+			else_if = {
+				limit = { is_core_of = PFC PFC = { is_subject_of = FIR } }
+				PFC = { transfer_state = PREV }
+			}
+			else_if = {
+				limit = { is_core_of = YFC YFC = { is_subject_of = FIR } }
+				YFC = { transfer_state = PREV }
+			}
+			else_if = {
+				limit = { is_core_of = MFC MFC = { is_subject_of = FIR } }
+				MFC = { transfer_state = PREV }
+			}
+			else_if = {
+				limit = { is_core_of = GFC GFC = { is_subject_of = FIR } }
+				GFC = { transfer_state = PREV }
+			}
+			else_if = {
+				limit = { is_core_of = HFC HFC = { is_subject_of = FIR } }
+				HFC = { transfer_state = PREV }
+			}
+			else_if = {
+				limit = { is_core_of = KFC KFC = { is_subject_of = FIR } }
+				KFC = { transfer_state = PREV }
+			}
+			else_if = {
+				limit = { is_core_of = OMC OMC = { is_subject_of = FIR } }
+				OMC = { transfer_state = PREV }
+			}
+			else_if = {
+				limit = { is_core_of = FGC FGC = { is_subject_of = FIR } }
+				FGC = { transfer_state = PREV }
+			}
+			else_if = {
+				limit = { is_core_of = FMC FMC = { is_subject_of = FIR } }
+				FMC = { transfer_state = PREV }
+			}
+			else_if = {
+				limit = { is_core_of = FCC FCC = { is_subject_of = FIR } }
+				FCC = { transfer_state = PREV }
+			}
+			else_if = {
+				limit = { is_core_of = FTC FTC = { is_subject_of = FIR } }
+				FTC = { transfer_state = PREV }
+			}
+			# Taku, Baiyin, Lingnag, Yang, Liandu and Han Tui stay, if we hold them
+			else_if = {
+				limit = { atla_republic_land = yes }
+				FIR = { transfer_state = PREV }
+			}
+	}
+
+	# Peace with everyone, for the Fire Nation and for its colonies
+	every_possible_country = {
+		limit = { OR = { tag = FIR is_subject_of = FIR } }
+		every_enemy_country = {
+			# nobody can make peace with the host of the Spirit World
+			limit = {
+				NOT = { original_tag = FIR }
+				NOT = { atla_sp_is_host = yes }
+			}
+			white_peace = PREV
+			if = {
+				limit = { PREV = { tag = FIR } }
+				set_truce = { target = FIR days = 1825 }
+				diplomatic_relation = { country = FIR relation = non_aggression_pact active = yes }
+				add_opinion_modifier = { target = FIR modifier = atla_honor_peace }
+				FIR = { add_opinion_modifier = { target = PREV modifier = atla_honor_peace } }
+			}
+		}
+	}
+
+	# Zuko keeps his crown and helps the Avatar
+	if = {
+		limit = {
+			NOT = { has_global_flag = avatar_cycle_broken }
+			NOT = { is_in_array = { global.avatar_team = token:FIR_zuko } }
+		}
+		add_to_array = { global.avatar_team = token:FIR_zuko }
+	}
+
+	if = {
+		limit = { has_idea = banished_prince }
+		remove_ideas = banished_prince
+	}
+	clr_country_flag = hunting_the_avatar
+	add_ideas = atla_restored_honor
+	atla_colonies_go_home = yes
+	atla_cities_go_home = yes
+	news_event = { id = atla_honor.2 }
+}

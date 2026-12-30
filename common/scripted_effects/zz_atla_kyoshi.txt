@@ -1,0 +1,140 @@
+atla_story_KYI = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_20 }
+			date > 111.1.1
+		}
+		set_country_flag = atla_story_kyoshi_20
+		country_event = { id = atla_kyoshi.20 days = 1 random_days = 20 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_21 }
+			has_global_flag = avatar_thawed
+			date > 111.10.1
+		}
+		set_country_flag = atla_story_kyoshi_21
+		country_event = { id = atla_kyoshi.21 days = 1 random_days = 20 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_25 }
+			date > 111.10.1
+			has_war_with = FIR
+		}
+		set_country_flag = atla_story_kyoshi_25
+		country_event = { id = atla_kyoshi.25 days = 1 random_days = 20 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_23 }
+			date > 112.4.1
+			has_global_flag = avatar_thawed
+			atla_suki_here = yes
+			NOT = { is_in_array = { global.avatar_team = token:KYI_suki } }
+			check_variable = { global.avatar_team^num < 10 }
+		}
+		set_country_flag = atla_story_kyoshi_23
+		country_event = { id = atla_kyoshi.23 days = 1 random_days = 20 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_27 }
+			date > 112.8.20
+			date < 112.9.20
+		}
+		set_country_flag = atla_story_kyoshi_27
+		country_event = { id = atla_kyoshi.27 days = 1 random_days = 20 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_28 }
+			date > 112.9.1
+			has_global_flag = atla_avatar_victorious
+		}
+		set_country_flag = atla_story_kyoshi_28
+		country_event = { id = atla_kyoshi.28 days = 1 random_days = 20 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_26 }
+			date > 112.6.1
+			has_war_with = FIR
+		}
+		set_country_flag = atla_story_kyoshi_26
+		country_event = { id = atla_kyoshi.26 days = 1 random_days = 20 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_24 }
+			date > 112.2.1
+		}
+		set_country_flag = atla_story_kyoshi_24
+		country_event = { id = atla_kyoshi.24 days = 1 random_days = 20 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_29 }
+			date > 111.11.1
+		}
+		set_country_flag = atla_story_kyoshi_29
+		country_event = { id = atla_kyoshi.29 days = 1 random_days = 20 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_10 }
+			date > 106.3.1
+			date < 111.1.1
+		}
+		set_country_flag = atla_story_kyoshi_10
+		country_event = { id = atla_kyoshi.10 days = 1 random_days = 20 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_11 }
+			date > 107.1.1
+			date < 111.1.1
+		}
+		set_country_flag = atla_story_kyoshi_11
+		country_event = { id = atla_kyoshi.11 days = 1 random_days = 20 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_1 }
+			date > 12.2.1
+			date < 111.1.1
+		}
+		set_country_flag = atla_story_kyoshi_1
+		country_event = { id = atla_kyoshi.1 days = 1 random_days = 20 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_2 }
+			date > 13.1.1
+			date < 106.1.1
+		}
+		set_country_flag = atla_story_kyoshi_2
+		country_event = { id = atla_kyoshi.2 days = 1 random_days = 20 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = atla_story_kyoshi_3 }
+			date > 52.6.1
+			date < 106.1.1
+		}
+		set_country_flag = atla_story_kyoshi_3
+		country_event = { id = atla_kyoshi.3 days = 1 random_days = 20 }
+	}
+}
+
+atla_kyi_suki_join = {
+	if = {
+		limit = { NOT = { is_in_array = { global.avatar_team = token:KYI_suki } } }
+		add_to_array = { global.avatar_team = token:KYI_suki }
+		if = {
+			limit = { NOT = { has_global_flag = atla_suki_news } }
+			set_global_flag = atla_suki_news
+			news_event = { id = atla_kyoshi.40 }
+		}
+	}
+}

@@ -1,0 +1,28 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			random_country = {
+				atla_calendar_setup = yes
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			# on_daily runs for every country: do the work only once a day
+			if = {
+				limit = {
+					NOT = {
+						check_variable = { global.cal_last_day = global.num_days }
+					}
+				}
+				set_variable = { global.cal_last_day = global.num_days }
+				atla_calendar_daily = yes
+				if = {
+					limit = { country_exists = FIR }
+					FIR = { atla_iroh_exile_check = yes }
+				}
+			}
+		}
+	}
+}

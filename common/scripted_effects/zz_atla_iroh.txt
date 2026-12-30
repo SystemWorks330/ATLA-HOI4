@@ -1,0 +1,31 @@
+# Iroh comes home when Zuko's exile ends (or Zuko dies)
+atla_iroh_exile_check = {
+	if = {
+		limit = {
+			has_character = FIR_iroh
+			FIR_iroh = { has_character_flag = atla_iroh_with_zuko }
+			# He does not go home just because Zuko has joined the Avatar
+			NOT = { is_in_array = { global.avatar_team = token:FIR_zuko } }
+			OR = {
+				NOT = { has_character = FIR_zuko }
+				FIR_zuko = {
+					OR = {
+						NOT = { has_character_flag = in_exile }
+						has_character_flag = FIR_character_death
+					}
+				}
+			}
+		}
+		FIR_iroh = {
+			clr_character_flag = atla_iroh_with_zuko
+			clr_character_flag = in_exile
+		}
+		if = {
+			limit = { FIR_iroh = { has_character_flag = atla_iroh_was_general } }
+			FIR_iroh = {
+				clr_character_flag = atla_iroh_was_general
+				set_character_flag = FIR_character_general
+			}
+		}
+	}
+}

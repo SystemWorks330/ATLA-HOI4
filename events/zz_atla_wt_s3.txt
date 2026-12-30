@@ -1,0 +1,785 @@
+# Water Tribe roadmap: Hakoda's Fleet
+add_namespace = atla_sfleet
+
+country_event = {
+	id = atla_sfleet.1
+	title = atla_sfleet.1.t
+	desc = atla_sfleet.1.desc
+	picture = GFX_report_event_quest_003
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.1.a
+		ai_chance = { base = 70 }
+		add_war_support = 0.05
+		add_stability = 0.02
+		SWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_sfleet.1.b
+		ai_chance = { base = 30 }
+		add_war_support = 0.03
+		army_experience = 5
+	}
+}
+
+country_event = {
+	id = atla_sfleet.2
+	title = atla_sfleet.2.t
+	desc = atla_sfleet.2.desc
+	picture = GFX_report_event_child_labour
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.2.a
+		ai_chance = { base = 60 }
+		add_stability = 0.05
+	}
+	option = {
+		name = atla_sfleet.2.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+		add_to_variable = {
+			var = atla_raid_ready
+			value = 10
+			tooltip = atla_raid_ready_tt
+		}
+		clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_sfleet.10
+	title = atla_sfleet.10.t
+	desc = atla_sfleet.10.desc
+	picture = GFX_report_event_anti_sozin_pact
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.10.a
+		ai_chance = { base = 70 }
+		set_variable = { atla_cb = 1 }
+		add_to_variable = { atla_cb_luck = 1 }
+		hidden_effect = {
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					add_opinion_modifier = {
+						target = SWT
+						modifier = atla_wt_relief
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_sfleet.10.b
+		ai_chance = { base = 30 }
+		set_variable = { atla_cb = 1 }
+		navy_experience = 10
+	}
+}
+
+country_event = {
+	id = atla_sfleet.11
+	title = atla_sfleet.11.t
+	desc = atla_sfleet.11.desc
+	picture = GFX_report_event_atla_wt_nightfleet
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.11.a
+		ai_chance = { base = 45 }
+		set_variable = { atla_cb = 2 }
+		add_to_variable = { atla_cb_luck = 1 }
+		add_to_variable = { var = atla_heat value = 2 tooltip = atla_heat_tt }
+		clamp_variable = { var = atla_heat min = 0 max = 60 }
+		add_to_variable = { var = money_variable value = 30 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_sfleet.11.b
+		ai_chance = { base = 55 }
+		set_variable = { atla_cb = 2 }
+		navy_experience = 10
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = atla_sfleet.12
+	title = atla_sfleet.12.t
+	desc = atla_sfleet.12.desc
+	picture = GFX_report_event_anti_sozin_pact
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.12.a
+		ai_chance = { base = 60 }
+		set_variable = { atla_cb = 3 }
+		add_ideas = atla_chameleon
+		add_stability = 0.05
+		navy_experience = 20
+		SWT_unity_medium_support = yes
+		hidden_effect = {
+			damage_units = {
+				region = 39
+				limit = {
+					tag = FIR
+				}
+				damage = 0.4
+				ratio = yes
+				navy = yes
+			}
+			damage_units = {
+				region = 25
+				limit = {
+					tag = FIR
+				}
+				damage = 0.4
+				ratio = yes
+				navy = yes
+			}
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					country_event = { id = atla_sfleet.14 days = 2 }
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_sfleet.12.b
+		ai_chance = { base = 40 }
+		set_variable = { atla_cb = 3 }
+		add_ideas = atla_chameleon
+		add_war_support = 0.08
+		add_to_variable = { var = atla_prizes value = 2 tooltip = atla_prizes_tt }
+		clamp_variable = { var = atla_prizes min = 0 max = 60 }
+		set_country_flag = atla_red_ship
+		custom_effect_tooltip = atla_red_ship_tt
+		hidden_effect = {
+			damage_units = {
+				region = 39
+				limit = {
+					tag = FIR
+				}
+				damage = 0.3
+				ratio = yes
+				navy = yes
+			}
+			damage_units = {
+				region = 25
+				limit = {
+					tag = FIR
+				}
+				damage = 0.3
+				ratio = yes
+				navy = yes
+			}
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					country_event = { id = atla_sfleet.14 days = 2 }
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_sfleet.13
+	title = atla_sfleet.13.t
+	desc = atla_sfleet.13.desc
+	picture = GFX_report_event_atla_wt_nightfleet
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.13.a
+		ai_chance = { base = 70 }
+		set_variable = { atla_cb = 1 }
+		add_manpower = -600
+		navy_experience = 10
+		add_to_variable = { var = atla_heat value = 3 tooltip = atla_heat_tt }
+		clamp_variable = { var = atla_heat min = 0 max = 60 }
+	}
+	option = {
+		name = atla_sfleet.13.b
+		ai_chance = { base = 30 }
+		set_variable = { atla_cb = 1 }
+		add_manpower = -900
+		add_war_support = 0.06
+		navy_experience = 15
+	}
+}
+
+country_event = {
+	id = atla_sfleet.14
+	title = atla_sfleet.14.t
+	desc = atla_sfleet.14.desc
+	picture = GFX_report_event_anti_sozin_pact
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.14.a
+		ai_chance = { base = 70 }
+		add_opinion_modifier = {
+			target = SWT
+			modifier = atla_wt_relief
+		}
+		add_war_support = 0.03
+		hidden_effect = {
+			SWT = {
+				add_equipment_to_stockpile = {
+					type = spear_equipment_1
+					amount = 400
+					producer = EAR
+				}
+				add_equipment_to_stockpile = {
+					type = bow_equipment_1
+					amount = 200
+					producer = EAR
+				}
+			}
+		}
+		custom_effect_tooltip = atla_ear_soup_tt
+	}
+	option = {
+		name = atla_sfleet.14.b
+		ai_chance = { base = 30 }
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = atla_sfleet.20
+	title = atla_sfleet.20.t
+	desc = atla_sfleet.20.desc
+	picture = GFX_report_event_anti_sozin_pact
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.20.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_prizes value = 1 tooltip = atla_prizes_tt }
+		clamp_variable = { var = atla_prizes min = 0 max = 60 }
+		add_stability = 0.03
+		add_to_variable = { var = money_variable value = 15 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_sfleet.20.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_prizes value = 1 tooltip = atla_prizes_tt }
+		clamp_variable = { var = atla_prizes min = 0 max = 60 }
+		add_to_variable = { var = money_variable value = 45 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+}
+
+country_event = {
+	id = atla_sfleet.21
+	title = atla_sfleet.21.t
+	desc = atla_sfleet.21.desc
+	picture = GFX_report_event_atla_wt_nightfleet
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.21.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = atla_prizes value = 1 tooltip = atla_prizes_tt }
+		clamp_variable = { var = atla_prizes min = 0 max = 60 }
+		set_country_flag = atla_red_ship
+		custom_effect_tooltip = atla_red_ship_tt
+	}
+	option = {
+		name = atla_sfleet.21.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_prizes value = 1 tooltip = atla_prizes_tt }
+		clamp_variable = { var = atla_prizes min = 0 max = 60 }
+		add_to_variable = { var = atla_engines value = 1 tooltip = atla_engines_tt }
+		clamp_variable = { var = atla_engines min = 0 max = 60 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+		add_equipment_to_stockpile = {
+			type = heavy_armor_equipment_1
+			amount = 80
+			producer = SWT
+		}
+	}
+}
+
+country_event = {
+	id = atla_sfleet.22
+	title = atla_sfleet.22.t
+	desc = atla_sfleet.22.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.22.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_prizes value = 1 tooltip = atla_prizes_tt }
+		clamp_variable = { var = atla_prizes min = 0 max = 60 }
+		add_stability = 0.04
+		hidden_effect = {
+			if = {
+				limit = {
+					country_exists = FIR
+				}
+				FIR = {
+					add_war_support = -0.02
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_sfleet.22.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_prizes value = 1 tooltip = atla_prizes_tt }
+		clamp_variable = { var = atla_prizes min = 0 max = 60 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 8
+			tooltip = atla_knowledge_tt
+		}
+		add_to_variable = { var = atla_inv_plan value = 6 tooltip = atla_inv_plan_tt }
+		clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_sfleet.23
+	title = atla_sfleet.23.t
+	desc = atla_sfleet.23.desc
+	picture = GFX_report_event_refugees
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.23.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = atla_prizes value = 1 tooltip = atla_prizes_tt }
+		clamp_variable = { var = atla_prizes min = 0 max = 60 }
+		add_stability = 0.04
+		hidden_effect = {
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					add_opinion_modifier = {
+						target = SWT
+						modifier = atla_wt_relief
+					}
+				}
+			}
+		}
+		add_to_variable = { var = atla_heat value = -2 tooltip = atla_heat_tt }
+		clamp_variable = { var = atla_heat min = 0 max = 60 }
+	}
+	option = {
+		name = atla_sfleet.23.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_prizes value = 1 tooltip = atla_prizes_tt }
+		clamp_variable = { var = atla_prizes min = 0 max = 60 }
+		add_to_variable = { var = money_variable value = 20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = atla_sfleet.24
+	title = atla_sfleet.24.t
+	desc = atla_sfleet.24.desc
+	picture = GFX_report_event_atla_wt_hunters
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.24.a
+		ai_chance = { base = 60 }
+		add_manpower = -500
+		add_to_variable = { var = atla_heat value = -4 tooltip = atla_heat_tt }
+		clamp_variable = { var = atla_heat min = 0 max = 60 }
+		navy_experience = 10
+	}
+	option = {
+		name = atla_sfleet.24.b
+		ai_chance = { base = 40 }
+		add_manpower = -700
+		add_to_variable = { var = atla_heat value = -5 tooltip = atla_heat_tt }
+		clamp_variable = { var = atla_heat min = 0 max = 60 }
+		add_war_support = 0.05
+		navy_experience = 15
+	}
+}
+
+country_event = {
+	id = atla_sfleet.30
+	title = atla_sfleet.30.t
+	desc = atla_sfleet.30.desc
+	picture = GFX_report_event_occupation
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.30.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 8
+			tooltip = atla_knowledge_tt
+		}
+		add_to_variable = { var = atla_inv_plan value = 10 tooltip = atla_inv_plan_tt }
+		clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+		navy_experience = 10
+	}
+	option = {
+		name = atla_sfleet.30.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+		add_to_variable = { var = money_variable value = 25 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+}
+
+country_event = {
+	id = atla_sfleet.31
+	title = atla_sfleet.31.t
+	desc = atla_sfleet.31.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.31.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_prizes value = 2 tooltip = atla_prizes_tt }
+		clamp_variable = { var = atla_prizes min = 0 max = 60 }
+		add_to_variable = { var = atla_inv_plan value = 12 tooltip = atla_inv_plan_tt }
+		clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+		add_timed_idea = {
+			idea = atla_hunt_s
+			days = 120
+		}
+	}
+	option = {
+		name = atla_sfleet.31.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_inv_plan value = 8 tooltip = atla_inv_plan_tt }
+		clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+		add_political_power = 25
+		hidden_effect = {
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					add_opinion_modifier = {
+						target = SWT
+						modifier = atla_wt_relief
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_sfleet.32
+	title = atla_sfleet.32.t
+	desc = atla_sfleet.32.desc
+	picture = GFX_report_event_quest_003
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.32.a
+		ai_chance = { base = 70 }
+		add_manpower = 900
+		add_war_support = 0.04
+		add_to_variable = { var = atla_captives value = -3 tooltip = atla_captives_tt }
+		clamp_variable = { var = atla_captives min = 0 max = 60 }
+		add_to_variable = { var = atla_hidden value = 1 tooltip = atla_hidden_tt }
+		clamp_variable = { var = atla_hidden min = 0 max = 60 }
+		SWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_sfleet.32.b
+		ai_chance = { base = 30 }
+		add_manpower = 1600
+		army_experience = 10
+	}
+}
+
+country_event = {
+	id = atla_sfleet.34
+	title = atla_sfleet.34.t
+	desc = atla_sfleet.34.desc
+	picture = GFX_report_event_atla_wt_nightfleet
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.34.a
+		ai_chance = { base = 70 }
+		clr_country_flag = atla_red_ship
+		add_manpower = -150
+		add_stability = 0.02
+		add_to_variable = { var = atla_heat value = 3 tooltip = atla_heat_tt }
+		clamp_variable = { var = atla_heat min = 0 max = 60 }
+	}
+	option = {
+		name = atla_sfleet.34.b
+		ai_chance = { base = 30 }
+		clr_country_flag = atla_red_ship
+		add_manpower = -150
+		navy_experience = 10
+		add_to_variable = { var = atla_heat value = 3 tooltip = atla_heat_tt }
+		clamp_variable = { var = atla_heat min = 0 max = 60 }
+	}
+}
+
+country_event = {
+	id = atla_sfleet.40
+	title = atla_sfleet.40.t
+	desc = atla_sfleet.40.desc
+	picture = GFX_council_meeting
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.40.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_inv_plan value = 15 tooltip = atla_inv_plan_tt }
+		clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = atla_sfleet.50
+	title = atla_sfleet.50.t
+	desc = {
+		text = atla_sfleet.50.desc1
+		trigger = {
+			check_variable = { atla_inv_plan > 79 }
+		}
+	}
+	desc = {
+		text = atla_sfleet.50.desc2
+		trigger = {
+			check_variable = { atla_inv_plan > 39 }
+		}
+	}
+	desc = {
+		text = atla_sfleet.50.desc3
+		trigger = { }
+	}
+	picture = GFX_report_event_atla_wt_eclipse
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.50.a
+		trigger = {
+			check_variable = { atla_inv_plan > 79 }
+			is_ai = no
+		}
+		ai_chance = { base = 55 }
+		set_country_flag = atla_bs_done
+		country_event = { id = atla_sfleet.51 days = 4 }
+		hidden_effect = {
+			atla_eight_minutes = yes
+		}
+		custom_effect_tooltip = atla_bs_land_tt
+	}
+	option = {
+		name = atla_sfleet.50.b
+		trigger = {
+			check_variable = { atla_inv_plan > 39 }
+		}
+		ai_chance = { base = 45 }
+		set_country_flag = atla_bs_done
+		country_event = { id = atla_sfleet.52 days = 4 }
+		hidden_effect = {
+			atla_bs_burn = yes
+		}
+		add_war_support = 0.08
+		navy_experience = 25
+	}
+	option = {
+		name = atla_sfleet.50.c
+		trigger = {
+			check_variable = { atla_inv_plan > 39 }
+		}
+		ai_chance = { base = 10 }
+		set_country_flag = atla_bs_done
+		add_stability = 0.03
+		add_political_power = -20
+	}
+	option = {
+		name = atla_sfleet.50.d
+		trigger = {
+			check_variable = { atla_inv_plan < 40 }
+		}
+		ai_chance = { base = 100 }
+		set_country_flag = atla_bs_done
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_sfleet.51
+	title = atla_sfleet.51.t
+	desc = atla_sfleet.51.desc
+	picture = GFX_report_event_fir_soldiers
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.51.a
+		ai_chance = { base = 70 }
+		add_war_support = 0.1
+		army_experience = 30
+	}
+	option = {
+		name = atla_sfleet.51.b
+		ai_chance = { base = 30 }
+		add_stability = 0.05
+		add_to_variable = {
+			var = atla_raid_ready
+			value = 5
+			tooltip = atla_raid_ready_tt
+		}
+		clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = atla_sfleet.52
+	title = atla_sfleet.52.t
+	desc = atla_sfleet.52.desc
+	picture = GFX_report_event_atla_wt_eclipse
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.52.a
+		ai_chance = { base = 100 }
+		add_stability = 0.08
+		SWT_unity_large_support = yes
+	}
+}
+
+country_event = {
+	id = atla_sfleet.53
+	title = atla_sfleet.53.t
+	desc = atla_sfleet.53.desc
+	picture = GFX_report_event_atla_wt_eclipse
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.53.a
+		ai_chance = { base = 60 }
+		add_political_power = -20
+	}
+	option = {
+		name = atla_sfleet.53.b
+		ai_chance = { base = 40 }
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = atla_sfleet.60
+	title = atla_sfleet.60.t
+	desc = atla_sfleet.60.desc
+	picture = GFX_report_event_anti_sozin_pact
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.60.a
+		ai_chance = { base = 100 }
+		set_country_flag = atla_came_home
+		remove_ideas = atla_fleet_away
+		add_ideas = atla_fathers
+		add_ideas = atla_fleet_home
+		SWT_unity_large_support = yes
+		add_stability = 0.08
+		add_manpower = 1500
+		country_event = { id = atla_sfleet.61 days = 10 }
+	}
+}
+
+country_event = {
+	id = atla_sfleet.61
+	title = atla_sfleet.61.t
+	desc = {
+		text = atla_sfleet.61.desc1
+		trigger = {
+			date > 111.1.1
+			has_character = SWT_sokka
+		}
+	}
+	desc = {
+		text = atla_sfleet.61.desc2
+		trigger = { }
+	}
+	picture = GFX_report_event_quest_003
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.61.a
+		ai_chance = { base = 100 }
+		add_stability = 0.05
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character = SWT_sokka
+					SWT_sokka = {
+						is_unit_leader = yes
+					}
+				}
+				SWT_sokka = {
+					gain_xp = 400
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_sfleet.62
+	title = atla_sfleet.62.t
+	desc = atla_sfleet.62.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_sfleet.62.a
+		ai_chance = { base = 100 }
+		add_stability = 0.03
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = atla_came_home }
+				}
+				country_event = { id = atla_sfleet.60 days = 20 }
+			}
+			else = {
+				remove_ideas = atla_fleet_away
+				add_ideas = atla_fleet_home
+			}
+		}
+	}
+}

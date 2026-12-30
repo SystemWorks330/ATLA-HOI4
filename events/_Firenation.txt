@@ -1302,7 +1302,7 @@ country_event = {
 		trigger = { NOT = { has_country_flag = azulon_birth_complication } }
 	}
 	title = {
-		text = fir_character.azulon.1.t_alt
+		text = atla_azulon_birth_t
 		trigger = { has_country_flag = azulon_birth_complication }
 	}
 	desc = {
@@ -1310,7 +1310,7 @@ country_event = {
 		trigger = { NOT = { has_country_flag = azulon_birth_complication } }
 	}
 	desc = {
-		text = fir_character.azulon.1.d_alt
+		text = atla_azulon_birth_d
 		trigger = { has_country_flag = azulon_birth_complication }
 	}
 	picture = GFX_report_event_fir_birth
@@ -1373,26 +1373,14 @@ country_event = {
 			retire_character = FIR_elua
 		}
 
-		random_list = {
-			5 = {
-				add_ideas = spirit_prince_azulon
-				FIR_azulon = {
-					set_character_flag = character_born
-				}
-				set_variable = { FIR.azulon_birth_event = global.year }
-				set_variable = { azulon_x = 190 }
-			}
-			95 = {
-				custom_effect_tooltip = azulon_dies_ttp
-				FIR_azulon = {
-					set_character_flag = character_born
-					set_character_flag = claim_to_the_throne
-					set_character_flag = FIR_character_death
-				}
-				set_country_flag = the_prince_for_a_day
-				activate_mission = FIR_succession_crisis
-			}
+		add_ideas = spirit_prince_azulon
+		FIR_azulon = {
+			set_character_flag = character_born
+			set_character_flag = claim_to_the_throne
 		}
+		set_variable = { FIR.azulon_birth_event = global.year }
+		set_variable = { azulon_x = 300 }
+		set_variable = { azulon_y = 116 }
 	}
 
 	option = {
@@ -1402,29 +1390,23 @@ country_event = {
 			has_country_flag = azulon_birth_complication
 		}
 
+		add_ideas = spirit_prince_azulon
+		FIR_azulon = {
+			set_character_flag = character_born
+			set_character_flag = claim_to_the_throne
+		}
+		set_variable = { FIR.azulon_birth_event = global.year }
+		set_variable = { azulon_x = 300 }
+		set_variable = { azulon_y = 116 }
 		random_list = {
-			1 = {
-				add_ideas = spirit_prince_azulon
-				FIR_azulon = {
-					set_character_flag = character_born
-					set_character_flag = claim_to_the_throne
-				}
-				set_variable = { FIR.azulon_birth_event = global.year }
-				set_variable = { azulon_x = 190 }
-			}
-			99 = {
+			50 = {
 				custom_effect_tooltip = elua_dies_ttp
 				hidden_effect = {
 					retire_character = FIR_elua
 				}
-				custom_effect_tooltip = azulon_dies_ttp
-				FIR_azulon = {
-					set_character_flag = character_born
-					set_character_flag = claim_to_the_throne
-					set_character_flag = FIR_character_death
-				}
-				set_country_flag = the_prince_for_a_day
-				activate_mission = FIR_succession_crisis
+			}
+			50 = {
+				custom_effect_tooltip = atla_elua_lives_tt
 			}
 		}
 	}
@@ -3154,8 +3136,9 @@ country_event = {
 		}
 
 		trigger = { 
-			any_unit_leader = {
-				is_character = FIR_zuko
+			has_character = FIR_zuko
+			FIR_zuko = {
+				is_unit_leader = yes
 				attack_skill_level > 6
 				not = {
 					has_trait = lightning_bender_trait
@@ -3219,12 +3202,12 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
- 		hidden_effect = {
-			
-		}
- 	}
+        hidden_effect = {
+            atla_zuko_agni_kai_odds = yes
+        }
+    }
 
-	option = {
+    option = {
 		name = fir_character.zuko.5.a
 		ai_chance = { 
 			factor = 100
@@ -3238,16 +3221,29 @@ country_event = {
 	}
 
 	option = {
-		name = fir_character.zuko.5.b
-		ai_chance = { 
-			factor = 0
-		}
+        name = fir_character.zuko.5.b
+        ai_chance = {
+            factor = 0
+        }
 
-		trigger = {
-			has_country_flag = zuko_wins_the_agni_kai
-		}
-		
-	}
+        custom_effect_tooltip = atla_zuko_win_odds_tt
+        hidden_effect = {
+            random_list = {
+                atla_zuko_win = {
+                    set_country_flag = atla_zuko_won_agni_kai
+                    country_event = { id = atla_106.1 days = 1 }
+                }
+                atla_zuko_lose = {
+                    FIR_zuko = {
+                        set_character_flag = burned_face
+                        set_character_flag = in_exile
+                    }
+                    add_ideas = banished_prince
+                    country_event = { id = atla_106.2 days = 1 }
+                }
+            }
+        }
+    }
 }
 
 

@@ -537,7 +537,45 @@ guiTypes = {
 					relative = yes #It is default set to yes ( to the gui object )
 				}	
 			}
-		}
+		
+	# 1.20 uyumu: eklendi
+	iconType = {
+				name = "mapmode_button_12_s_bg"
+				quadTextureSprite = "GFX_mapmode_button_depressed"
+				alwaysTransparent = no
+				position = { x=606 y=205 }
+			}
+
+	# 1.20 uyumu: eklendi
+	buttonType = {
+				name = "mapmode_button_12"
+				position = { x=608 y=205 }
+				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
+				#shortcut = "t"
+				#TODO: make a new sound for this!
+				clicksound = ui_mapmode_raids
+				pdx_tooltip_anchor =
+				{
+					x = -153
+					y = 0
+					relative = yes #It is default set to yes ( to the gui object )
+				}
+			}
+
+	# 1.20 uyumu: eklendi
+	buttonType = {
+				name = "mapmode_button_12_s"
+				position = { x=608 y=205 }
+				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
+				#shortcut = "F5"
+				pdx_tooltip_anchor =
+				{
+					x = -153
+					y = 0
+					relative = yes #It is default set to yes ( to the gui object )
+				}
+			}
+}
 
 		### Mapmode 4 button layout LaR/DLC - selected in code
 		# note that all buttons are duplicated so if more added they need to be in both layouts
@@ -1001,7 +1039,16 @@ guiTypes = {
 					relative = yes #It is default set to yes ( to the gui object )
 				}	
 			}
-		}
+		
+	# 1.20 uyumu: eklendi
+	iconType = {
+				name = "logistics_tutorial_glow"
+				position = { x = 601 y = 36 }
+				quadTextureSprite = "GFX_logistics_tutorial_glow"
+				Orientation = "UPPER_LEFT"
+				hide = yes
+			}
+}
 
 		iconType = {
 			name = "mapmode_day_night_toggle_bg"

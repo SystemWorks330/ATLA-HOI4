@@ -138,6 +138,12 @@ recruit_character = FIR_azula
 recruit_character = FIR_ukano
 recruit_character = FIR_mai
 recruit_character = FIR_ty_lee
+recruit_character = FIR_zhao
+recruit_character = FIR_jee
+recruit_character = FIR_shinu
+recruit_character = FIR_mongke
+recruit_character = FIR_bujing
+recruit_character = FIR_piandao
 
 
 if = {
@@ -155,6 +161,19 @@ if = {
 
 	create_equipment_variant = {
 		name = "Raider Class"
+		type = firenation_frigate_hull_1
+		#name_group = GER_CA_HISTORICAL
+		#parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = steam_engine_1
+			fixed_ship_armor_slot = light_armor_plates_1
+			fixed_ship_crew_slot = ship_firebender_crew_1
+			fixed_ship_bridge_slot = lookout_1
+			fixed_ship_artillery_slot = ship_catapult_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Invasion Class"
 		type = firenation_frigate_hull_1
 		#name_group = GER_CA_HISTORICAL
 		#parent_version = 0
@@ -604,6 +623,13 @@ permanent_spirits_and_modifiers = yes
 111.10.30 ={
 	
 	OOB = "FIR_111"
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_naval_oob = "FIR_111_naval_mtg"
+		else = {
+			set_naval_oob = "FIR_111_naval_legacy"
+		}
+	}
 	
 	FIR_starting_tech_111 = yes
 

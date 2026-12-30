@@ -1,0 +1,1075 @@
+# The Water Empire: optional path of the Southern Water Tribe
+add_namespace = atla_emp
+
+country_event = {
+	id = atla_emp.1
+	title = atla_emp.1.t
+	desc = atla_emp.1.desc
+	picture = GFX_report_event_atla_wt_moon
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_emp.1.a
+		ai_chance = { base = 100 }
+		set_country_flag = atla_emp_no
+		custom_effect_tooltip = atla_emp_no_tt
+	}
+	option = {
+		name = atla_emp.1.b
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = atla_emp_yes_tt
+		country_event = { id = atla_emp.2 hours = 2 }
+	}
+}
+
+country_event = {
+	id = atla_emp.2
+	title = atla_emp.2.t
+	desc = atla_emp.2.desc
+	picture = GFX_report_event_atla_wt_aurora_green
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_emp.2.a
+		trigger = {
+			has_country_flag = atla_emp_early
+		}
+		ai_chance = { base = 60 }
+		set_variable = { atla_emp_mode = 2 }
+		set_variable = { atla_emp_fire = 1 }
+		custom_effect_tooltip = atla_emp_a_tt
+		country_event = { id = atla_emp.3 hours = 2 }
+	}
+	option = {
+		name = atla_emp.2.b
+		trigger = {
+			has_country_flag = atla_emp_early
+		}
+		ai_chance = { base = 40 }
+		set_variable = { atla_emp_mode = 2 }
+		set_variable = { atla_emp_fire = 0 }
+		custom_effect_tooltip = atla_emp_b_tt
+		country_event = { id = atla_emp.3 hours = 2 }
+	}
+	option = {
+		name = atla_emp.2.c
+		ai_chance = { base = 0 }
+		set_variable = { atla_emp_mode = 1 }
+		set_variable = { atla_emp_fire = 0 }
+		custom_effect_tooltip = atla_emp_c_tt
+		country_event = { id = atla_emp.3 hours = 2 }
+	}
+	option = {
+		name = atla_emp.2.d
+		ai_chance = { base = 0 }
+		set_country_flag = atla_emp_no
+		custom_effect_tooltip = atla_emp_no_tt
+	}
+}
+
+country_event = {
+	id = atla_emp.50
+	title = atla_emp.50.t
+	desc = atla_emp.50.desc
+	picture = GFX_report_event_atla_wt_moon
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_emp.50.a
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = atla_o_no
+	}
+	option = {
+		name = atla_emp.50.b
+		trigger = {
+			NOT = { tag = FIR }
+		}
+		ai_chance = { base = 0 }
+		hidden_effect = {
+			SWT = {
+				set_variable = { atla_emp_mode = 2 }
+				set_variable = { atla_emp_fire = 1 }
+				clr_country_flag = atla_emp_no
+				country_event = { id = atla_emp.3 hours = 2 }
+			}
+		}
+		custom_effect_tooltip = atla_o_a
+	}
+	option = {
+		name = atla_emp.50.c
+		ai_chance = { base = 0 }
+		hidden_effect = {
+			SWT = {
+				set_variable = { atla_emp_mode = 2 }
+				set_variable = { atla_emp_fire = 0 }
+				clr_country_flag = atla_emp_no
+				country_event = { id = atla_emp.3 hours = 2 }
+			}
+		}
+		custom_effect_tooltip = atla_o_b
+	}
+	option = {
+		name = atla_emp.50.d
+		ai_chance = { base = 0 }
+		hidden_effect = {
+			SWT = {
+				set_variable = { atla_emp_mode = 1 }
+				set_variable = { atla_emp_fire = 0 }
+				clr_country_flag = atla_emp_no
+				country_event = { id = atla_emp.3 hours = 2 }
+			}
+		}
+		custom_effect_tooltip = atla_o_c
+	}
+}
+
+country_event = {
+	id = atla_emp.3
+	title = atla_emp.3.t
+	desc = atla_emp.3.desc
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_emp.3.a
+		ai_chance = { base = 45 }
+		atla_emp_found = yes
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.25 }
+		}
+		add_stability = 0.05
+		country_event = { id = atla_emp.4 days = 3 }
+	}
+	option = {
+		name = atla_emp.3.b
+		ai_chance = { base = 35 }
+		atla_emp_found = yes
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.25 }
+		}
+		add_war_support = 0.1
+		country_event = { id = atla_emp.4 days = 3 }
+	}
+	option = {
+		name = atla_emp.3.c
+		ai_chance = { base = 20 }
+		atla_emp_found = yes
+		add_political_power = 75
+		navy_experience = 25
+		country_event = { id = atla_emp.4 days = 3 }
+	}
+}
+
+country_event = {
+	id = atla_emp.4
+	title = atla_emp.4.t
+	desc = {
+		text = atla_emp.4.desc1
+		trigger = {
+			check_variable = { atla_emp_mode > 1.5 }
+		}
+	}
+	desc = {
+		text = atla_emp.4.desc2
+		trigger = { }
+	}
+	picture = GFX_report_event_atla_emp_map
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_emp.4.a
+		trigger = {
+			check_variable = { atla_emp_mode > 1.5 }
+			country_exists = EAR
+		}
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = atla_emp4a_tt
+		add_war_support = 0.1
+		hidden_effect = {
+			atla_emp_news = yes
+			if = {
+				limit = {
+					country_exists = EAR
+					NOT = { has_war_with = EAR }
+				}
+				declare_war_on = { target = EAR type = annex_everything }
+			}
+		}
+	}
+	option = {
+		name = atla_emp.4.b
+		ai_chance = { base = 70 }
+		custom_effect_tooltip = atla_emp4b_tt
+		add_stability = 0.03
+		hidden_effect = {
+			atla_emp_news = yes
+			activate_mission = atla_e3_truce
+		}
+	}
+}
+
+country_event = {
+	id = atla_emp.5
+	title = atla_emp.5.t
+	desc = atla_emp.5.desc
+	picture = GFX_report_event_atla_emp_envoy
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_emp.5.a
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 45
+				strength_ratio = {
+					tag = SWT
+					ratio < 0.8
+				}
+			}
+		}
+		custom_effect_tooltip = atla_emp5a_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					is_faction_leader = yes
+				}
+				dismantle_faction = yes
+			}
+			else_if = {
+				limit = {
+					is_in_faction = yes
+				}
+				leave_faction = yes
+			}
+			SWT = {
+				set_autonomy = {
+					target = NWT
+					autonomy_state = autonomy_tribal_protectorate
+					freedom_level = 0.5
+					end_wars = no
+				}
+				atla_emp_pact_joins = yes
+			}
+		}
+	}
+	option = {
+		name = atla_emp.5.b
+		ai_chance = { base = 25 }
+		hidden_effect = {
+			add_opinion_modifier = {
+				target = SWT
+				modifier = atla_wt_relief
+			}
+			reverse_add_opinion_modifier = {
+				target = SWT
+				modifier = atla_wt_relief
+			}
+		}
+		add_stability = -0.03
+		add_political_power = 25
+		NWT_unity_small_opposition = yes
+	}
+	option = {
+		name = atla_emp.5.c
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_wall value = 10 tooltip = atla_wall_tt }
+		clamp_variable = { var = atla_wall min = 0 max = 100 }
+		add_war_support = 0.08
+		hidden_effect = {
+			SWT = {
+				set_country_flag = atla_north_refused
+				add_to_variable = { atla_resist = 8 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_emp.6
+	title = atla_emp.6.t
+	desc = atla_emp.6.desc
+	picture = GFX_report_event_atla_emp_embers
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_emp.6.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.1
+		add_stability = 0.05
+	}
+	option = {
+		name = atla_emp.6.b
+		ai_chance = { base = 40 }
+		add_stability = 0.1
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = atla_emp.7
+	title = atla_emp.7.t
+	desc = atla_emp.7.desc
+	picture = GFX_report_event_atla_emp_map
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_emp.7.a
+		ai_chance = { base = 55 }
+		navy_experience = 15
+		add_war_support = 0.05
+		add_political_power = -20
+	}
+	option = {
+		name = atla_emp.7.b
+		ai_chance = { base = 30 }
+		add_stability = 0.05
+		add_war_support = -0.03
+	}
+	option = {
+		name = atla_emp.7.c
+		ai_chance = { base = 15 }
+		add_political_power = 30
+		hidden_effect = {
+			SWT = {
+				add_to_variable = { atla_resist = 6 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_emp.8
+	title = atla_emp.8.t
+	desc = atla_emp.8.desc
+	picture = GFX_report_event_atla_emp_envoy
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_emp.8.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.05
+		add_command_power = 10
+	}
+	option = {
+		name = atla_emp.8.b
+		ai_chance = { base = 40 }
+		add_political_power = -15
+		custom_effect_tooltip = atla_emp8_tt
+	}
+}
+
+news_event = {
+	id = atla_emp.9
+	title = atla_emp.9.t
+	desc = atla_emp.9.desc
+	picture = GFX_far_news_event_atla_emp
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_emp.9.a
+	}
+}
+
+country_event = {
+	id = atla_emp.30
+	title = atla_emp.30.t
+	desc = atla_emp.30.desc
+	picture = GFX_report_event_atla_emp_palace
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_emp.30.a
+		ai_chance = { base = 55 }
+		add_political_power = 25
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.08 }
+		}
+		add_to_variable = { var = atla_resist value = -4 tooltip = atla_resist_tt }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+	}
+	option = {
+		name = atla_emp.30.b
+		ai_chance = { base = 30 }
+		add_stability = 0.03
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+		}
+	}
+	option = {
+		name = atla_emp.30.c
+		ai_chance = { base = 15 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.1 }
+		}
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = atla_emp.31
+	title = atla_emp.31.t
+	desc = atla_emp.31.desc
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_emp.31.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = money_variable value = 80 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.08 }
+		}
+	}
+	option = {
+		name = atla_emp.31.b
+		ai_chance = { base = 40 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+		}
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = atla_emp.32
+	title = atla_emp.32.t
+	desc = atla_emp.32.desc
+	picture = GFX_report_event_atla_wt_canal_low
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_emp.32.a
+		ai_chance = { base = 60 }
+		add_stability = 0.05
+		add_to_variable = {
+			var = knowledge_variable
+			value = 10
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_emp.32.b
+		ai_chance = { base = 40 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.1 }
+		}
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = atla_emp.20
+	title = atla_emp.20.t
+	desc = atla_emp.20.desc
+	picture = GFX_report_event_child_labour
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_emp.20.a
+		ai_chance = { base = 55 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.1 }
+		}
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_emp.20.b
+		ai_chance = { base = 25 }
+		add_political_power = 25
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.05 }
+		}
+	}
+	option = {
+		name = atla_emp.20.c
+		ai_chance = { base = 20 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.18 }
+		}
+		add_political_power = -15
+		SWT_unity_small_support = yes
+	}
+}
+
+country_event = {
+	id = atla_emp.21
+	title = atla_emp.21.t
+	desc = atla_emp.21.desc
+	picture = GFX_report_event_child_labour
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_emp.21.a
+		ai_chance = { base = 55 }
+		add_to_variable = { var = money_variable value = -40 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.12 }
+		}
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_emp.21.b
+		ai_chance = { base = 25 }
+		add_stability = 0.01
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.03 }
+		}
+	}
+	option = {
+		name = atla_emp.21.c
+		ai_chance = { base = 20 }
+		add_to_variable = { var = money_variable value = -5 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.03 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_emp.22
+	title = atla_emp.22.t
+	desc = atla_emp.22.desc
+	picture = GFX_report_event_atla_wt_wolfcove_night
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_emp.22.a
+		ai_chance = { base = 50 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.08 }
+		}
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_emp.22.b
+		ai_chance = { base = 30 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+		}
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_emp.22.c
+		ai_chance = { base = 20 }
+		add_war_support = 0.04
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.06 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_emp.40
+	title = atla_emp.40.t
+	desc = atla_emp.40.desc
+	picture = GFX_report_event_atla_wt_wolfcove
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_emp.40.a
+		ai_chance = { base = 100 }
+		atla_emp_end = yes
+		add_stability = 0.15
+		add_political_power = 100
+	}
+}
+
+news_event = {
+	id = atla_emp.41
+	title = atla_emp.41.t
+	desc = atla_emp.41.desc
+	picture = GFX_far_news_event_015
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_emp.41.a
+	}
+}
+
+country_event = {
+	id = atla_emp.10
+	title = atla_emp.10.t
+	desc = atla_emp.10.desc
+	picture = GFX_report_event_atla_wt_wolfcove_night
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_emp.10.a
+		ai_chance = { base = 60 }
+		add_stability = 0.03
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+		}
+	}
+	option = {
+		name = atla_emp.10.b
+		ai_chance = { base = 40 }
+		add_political_power = 15
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.04 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_emp.11
+	title = atla_emp.11.t
+	desc = atla_emp.11.desc
+	picture = GFX_report_event_atla_emp_street
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_emp.11.a
+		ai_chance = { base = 60 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.1 }
+		}
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_emp.11.b
+		ai_chance = { base = 25 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.06 }
+		}
+		add_to_variable = { var = money_variable value = -5 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_emp.11.c
+		ai_chance = { base = 15 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.12 }
+		}
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = atla_emp.12
+	title = atla_emp.12.t
+	desc = atla_emp.12.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_emp.12.a
+		ai_chance = { base = 55 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.12 }
+		}
+		add_political_power = -10
+		SWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_emp.12.b
+		ai_chance = { base = 45 }
+		add_political_power = 20
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.06 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_emp.13
+	title = atla_emp.13.t
+	desc = atla_emp.13.desc
+	picture = GFX_report_event_child_labour
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_emp.13.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = money_variable value = -5 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.12 }
+		}
+	}
+	option = {
+		name = atla_emp.13.b
+		ai_chance = { base = 30 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.05 }
+		}
+	}
+	option = {
+		name = atla_emp.13.c
+		ai_chance = { base = 20 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.06 }
+		}
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_emp.14
+	title = atla_emp.14.t
+	desc = atla_emp.14.desc
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_emp.14.a
+		ai_chance = { base = 45 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.08 }
+		}
+		add_stability = -0.01
+		add_command_power = 5
+	}
+	option = {
+		name = atla_emp.14.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = money_variable value = -15 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+		}
+	}
+	option = {
+		name = atla_emp.14.c
+		ai_chance = { base = 20 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.12 }
+		}
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = atla_emp.15
+	title = atla_emp.15.t
+	desc = atla_emp.15.desc
+	picture = GFX_report_event_atla_emp_envoy
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_emp.15.a
+		ai_chance = { base = 40 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.15 }
+		}
+		add_war_support = -0.03
+		add_to_variable = { var = atla_resist value = -5 tooltip = atla_resist_tt }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+	}
+	option = {
+		name = atla_emp.15.b
+		ai_chance = { base = 30 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.08 }
+		}
+		add_to_variable = { var = money_variable value = 20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_resist value = 4 tooltip = atla_resist_tt }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+	}
+	option = {
+		name = atla_emp.15.c
+		ai_chance = { base = 30 }
+		add_to_variable = { var = money_variable value = -30 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.1 }
+		}
+		add_to_variable = { var = atla_resist value = -6 tooltip = atla_resist_tt }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_emp.16
+	title = atla_emp.16.t
+	desc = {
+		text = atla_emp.16.desc1
+		trigger = {
+			power_balance_value = { id = atla_tide_bop value > 0.55 }
+		}
+	}
+	desc = {
+		text = atla_emp.16.desc2
+		trigger = { }
+	}
+	picture = GFX_report_event_atla_emp_masks
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_emp.16.a
+		ai_chance = { base = 50 }
+		add_manpower = -100
+		add_political_power = -20
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_emp.16.b
+		ai_chance = { base = 25 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.15 }
+		}
+		add_stability = -0.04
+		add_command_power = 15
+	}
+	option = {
+		name = atla_emp.16.c
+		ai_chance = { base = 25 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.18 }
+		}
+		add_political_power = -30
+	}
+}
+
+country_event = {
+	id = atla_emp.17
+	title = atla_emp.17.t
+	desc = atla_emp.17.desc
+	picture = GFX_report_event_atla_wt_icewave
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_emp.17.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = money_variable value = -25 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.12 }
+		}
+		add_to_variable = { var = atla_resist value = -4 tooltip = atla_resist_tt }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+	}
+	option = {
+		name = atla_emp.17.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_manpower = 200
+	}
+	option = {
+		name = atla_emp.17.c
+		ai_chance = { base = 15 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.1 }
+		}
+		add_to_variable = { var = atla_horde value = 4 tooltip = atla_horde_tt }
+		clamp_variable = { var = atla_horde min = 0 max = 100 }
+		add_to_variable = { var = atla_resist value = 5 tooltip = atla_resist_tt }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_emp.18
+	title = atla_emp.18.t
+	desc = atla_emp.18.desc
+	picture = GFX_report_event_child_labour
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_emp.18.a
+		ai_chance = { base = 50 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.1 }
+		}
+		add_to_variable = {
+			var = knowledge_variable
+			value = 6
+			tooltip = atla_knowledge_tt
+		}
+		add_to_variable = { var = atla_resist value = -3 tooltip = atla_resist_tt }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+	}
+	option = {
+		name = atla_emp.18.b
+		ai_chance = { base = 50 }
+		add_political_power = 15
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.04 }
+		}
+	}
+}

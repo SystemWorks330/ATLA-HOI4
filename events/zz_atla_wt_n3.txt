@@ -1,0 +1,803 @@
+# Water Tribe roadmap: Custom and Council
+add_namespace = atla_ncouncil
+
+country_event = {
+	id = atla_ncouncil.10
+	title = atla_ncouncil.10.t
+	desc = atla_ncouncil.10.desc
+	picture = GFX_avatar_protection_pact
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.10.a
+		ai_chance = { base = 20 }
+		set_variable = { atla_motion = 1 }
+		set_country_flag = { flag = atla_motion_open days = 40 value = 1 }
+		custom_effect_tooltip = atla_motion_1_tt
+		country_event = { id = atla_ncouncil.11 days = 2 }
+	}
+	option = {
+		name = atla_ncouncil.10.b
+		ai_chance = { base = 20 }
+		set_variable = { atla_motion = 2 }
+		set_country_flag = { flag = atla_motion_open days = 40 value = 1 }
+		custom_effect_tooltip = atla_motion_2_tt
+		country_event = { id = atla_ncouncil.11 days = 2 }
+	}
+	option = {
+		name = atla_ncouncil.10.c
+		ai_chance = { base = 20 }
+		set_variable = { atla_motion = 3 }
+		set_country_flag = { flag = atla_motion_open days = 40 value = 1 }
+		custom_effect_tooltip = atla_motion_3_tt
+		country_event = { id = atla_ncouncil.11 days = 2 }
+	}
+	option = {
+		name = atla_ncouncil.10.d
+		ai_chance = { base = 20 }
+		set_variable = { atla_motion = 4 }
+		set_country_flag = { flag = atla_motion_open days = 40 value = 1 }
+		custom_effect_tooltip = atla_motion_4_tt
+		country_event = { id = atla_ncouncil.11 days = 2 }
+	}
+	option = {
+		name = atla_ncouncil.10.e
+		ai_chance = { base = 20 }
+		set_variable = { atla_motion = 5 }
+		set_country_flag = { flag = atla_motion_open days = 40 value = 1 }
+		custom_effect_tooltip = atla_motion_5_tt
+		country_event = { id = atla_ncouncil.11 days = 2 }
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.11
+	title = atla_ncouncil.11.t
+	desc = atla_ncouncil.11.desc
+	picture = GFX_avatar_protection_pact
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.11.a
+		ai_chance = { base = 35 }
+		add_to_variable = { var = money_variable value = -20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		set_variable = { atla_sway = 3 }
+		custom_effect_tooltip = atla_sway_3
+		hidden_effect = {
+			atla_council_vote = yes
+		}
+		country_event = { id = atla_ncouncil.12 days = 2 }
+	}
+	option = {
+		name = atla_ncouncil.11.b
+		ai_chance = { base = 35 }
+		add_command_power = -10
+		hidden_effect = {
+			random_list = {
+				30 = {
+					set_variable = { atla_sway = 5 }
+				}
+				40 = {
+					set_variable = { atla_sway = 3 }
+				}
+				30 = {
+					set_variable = { atla_sway = 0 }
+				}
+			}
+		}
+		custom_effect_tooltip = atla_sway_r
+		hidden_effect = {
+			atla_council_vote = yes
+		}
+		country_event = { id = atla_ncouncil.12 days = 2 }
+	}
+	option = {
+		name = atla_ncouncil.11.c
+		ai_chance = { base = 10 }
+		add_political_power = -20
+		add_stability = -0.02
+		set_variable = { atla_sway = 5 }
+		custom_effect_tooltip = atla_sway_5
+		hidden_effect = {
+			atla_council_vote = yes
+		}
+		country_event = { id = atla_ncouncil.12 days = 2 }
+	}
+	option = {
+		name = atla_ncouncil.11.d
+		ai_chance = { base = 20 }
+		add_stability = 0.01
+		set_variable = { atla_sway = 0 }
+		custom_effect_tooltip = atla_sway_0
+		hidden_effect = {
+			atla_council_vote = yes
+		}
+		country_event = { id = atla_ncouncil.12 days = 2 }
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.12
+	title = atla_ncouncil.12.t
+	desc = {
+		text = atla_ncouncil.12.desc1
+		trigger = {
+			check_variable = { atla_yes > 12 }
+		}
+	}
+	desc = {
+		text = atla_ncouncil.12.desc2
+		trigger = { }
+	}
+	picture = GFX_avatar_protection_pact
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.12.a
+		trigger = {
+			check_variable = { atla_yes > 12 }
+		}
+		ai_chance = { base = 100 }
+		clr_country_flag = atla_motion_open
+		if = {
+			limit = {
+				check_variable = { atla_motion = 1 }
+			}
+			add_timed_idea = {
+				idea = atla_motion_stores
+				days = 365
+			}
+			atla_seat_old = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = { atla_motion = 2 }
+			}
+			add_timed_idea = {
+				idea = atla_motion_oars
+				days = 365
+			}
+			atla_seat_yng = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = { atla_motion = 3 }
+			}
+			add_timed_idea = {
+				idea = atla_motion_tables
+				days = 365
+			}
+			atla_seat_ref = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = { atla_motion = 4 }
+			}
+			add_timed_idea = {
+				idea = atla_motion_levy
+				days = 365
+			}
+			atla_seat_yng = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = { atla_motion = 5 }
+			}
+			add_timed_idea = {
+				idea = atla_motion_trade
+				days = 365
+			}
+			atla_seat_ref = yes
+		}
+		add_to_variable = { atla_motions = 1 }
+		custom_effect_tooltip = atla_motion_done_tt
+		NWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_ncouncil.12.b
+		trigger = {
+			NOT = {
+				check_variable = { atla_yes > 12 }
+			}
+		}
+		ai_chance = { base = 60 }
+		clr_country_flag = atla_motion_open
+		add_political_power = 10
+	}
+	option = {
+		name = atla_ncouncil.12.c
+		trigger = {
+			NOT = {
+				check_variable = { atla_yes > 12 }
+			}
+		}
+		ai_chance = { base = 10 }
+		clr_country_flag = atla_motion_open
+		add_stability = -0.05
+		NWT_unity_medium_opposition = yes
+		if = {
+			limit = {
+				check_variable = { atla_motion = 1 }
+			}
+			add_timed_idea = {
+				idea = atla_motion_stores
+				days = 365
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { atla_motion = 2 }
+			}
+			add_timed_idea = {
+				idea = atla_motion_oars
+				days = 365
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { atla_motion = 3 }
+			}
+			add_timed_idea = {
+				idea = atla_motion_tables
+				days = 365
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { atla_motion = 4 }
+			}
+			add_timed_idea = {
+				idea = atla_motion_levy
+				days = 365
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { atla_motion = 5 }
+			}
+			add_timed_idea = {
+				idea = atla_motion_trade
+				days = 365
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.13
+	title = atla_ncouncil.13.t
+	desc = atla_ncouncil.13.desc
+	picture = GFX_report_event_atla_wt_city
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.13.a
+		ai_chance = { base = 100 }
+		add_stability = 0.04
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.20
+	title = atla_ncouncil.20.t
+	desc = atla_ncouncil.20.desc
+	picture = GFX_invention_event_014
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.20.a
+		ai_chance = { base = 60 }
+		atla_seat_ref = yes
+		add_stability = -0.01
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_ncouncil.20.b
+		ai_chance = { base = 40 }
+		atla_seat_old = yes
+		atla_seat_ref = yes
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.21
+	title = atla_ncouncil.21.t
+	desc = atla_ncouncil.21.desc
+	picture = GFX_report_event_child_labour
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.21.a
+		ai_chance = { base = 45 }
+		add_ideas = atla_school_1
+		atla_seat_ref = yes
+		add_stability = -0.03
+	}
+	option = {
+		name = atla_ncouncil.21.b
+		ai_chance = { base = 40 }
+		add_ideas = atla_school_1
+		add_political_power = -25
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_ncouncil.21.c
+		ai_chance = { base = 15 }
+		add_ideas = atla_school_1
+		atla_seat_old = yes
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.22
+	title = atla_ncouncil.22.t
+	desc = atla_ncouncil.22.desc
+	picture = GFX_report_event_tribe_unification
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.22.a
+		ai_chance = { base = 60 }
+		remove_ideas = atla_school_1
+		add_ideas = atla_school_2
+		atla_seat_ref = yes
+		add_war_support = 0.06
+		add_manpower = 2500
+		army_experience = 10
+	}
+	option = {
+		name = atla_ncouncil.22.b
+		ai_chance = { base = 40 }
+		remove_ideas = atla_school_1
+		add_ideas = atla_school_2
+		atla_seat_yng = yes
+		add_stability = 0.05
+		add_manpower = 2500
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.23
+	title = atla_ncouncil.23.t
+	desc = atla_ncouncil.23.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.23.a
+		ai_chance = { base = 50 }
+		add_stability = 0.04
+		atla_seat_old = yes
+	}
+	option = {
+		name = atla_ncouncil.23.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = money_variable value = -25 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.30
+	title = atla_ncouncil.30.t
+	desc = atla_ncouncil.30.desc
+	picture = GFX_report_event_child_labour
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.30.a
+		ai_chance = { base = 60 }
+		add_stability = 0.05
+		NWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_ncouncil.30.b
+		ai_chance = { base = 40 }
+		add_manpower = -100
+		add_political_power = 25
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.40
+	title = atla_ncouncil.40.t
+	desc = atla_ncouncil.40.desc
+	picture = GFX_report_event_atla_wt_moon
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.40.a
+		ai_chance = { base = 40 }
+		hidden_effect = {
+			random_list = {
+				60 = {
+					add_to_variable = { atla_trial_score = 2 }
+				}
+				40 = {
+					add_to_variable = { atla_trial_score = -1 }
+				}
+			}
+		}
+		custom_effect_tooltip = atla_trial_risk
+		country_event = { id = atla_ncouncil.41 days = 2 }
+	}
+	option = {
+		name = atla_ncouncil.40.b
+		ai_chance = { base = 60 }
+		hidden_effect = {
+			random_list = {
+				75 = {
+					add_to_variable = { atla_trial_score = 1 }
+				}
+				25 = { }
+			}
+		}
+		custom_effect_tooltip = atla_trial_safe
+		country_event = { id = atla_ncouncil.41 days = 2 }
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.41
+	title = atla_ncouncil.41.t
+	desc = atla_ncouncil.41.desc
+	picture = GFX_report_event_atla_wt_wall
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.41.a
+		ai_chance = { base = 35 }
+		hidden_effect = {
+			random_list = {
+				55 = {
+					add_to_variable = { atla_trial_score = 2 }
+				}
+				45 = {
+					add_to_variable = { atla_trial_score = -1 }
+				}
+			}
+		}
+		custom_effect_tooltip = atla_trial_risk
+		country_event = { id = atla_ncouncil.42 days = 2 }
+	}
+	option = {
+		name = atla_ncouncil.41.b
+		ai_chance = { base = 45 }
+		hidden_effect = {
+			random_list = {
+				75 = {
+					add_to_variable = { atla_trial_score = 1 }
+				}
+				25 = { }
+			}
+		}
+		custom_effect_tooltip = atla_trial_safe
+		country_event = { id = atla_ncouncil.42 days = 2 }
+	}
+	option = {
+		name = atla_ncouncil.41.c
+		ai_chance = { base = 20 }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					add_to_variable = { atla_trial_score = 2 }
+				}
+				50 = { }
+			}
+		}
+		custom_effect_tooltip = atla_trial_odd
+		country_event = { id = atla_ncouncil.42 days = 2 }
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.42
+	title = atla_ncouncil.42.t
+	desc = {
+		text = atla_ncouncil.42.desc1
+		trigger = {
+			check_variable = { atla_trial_score > 2 }
+		}
+	}
+	desc = {
+		text = atla_ncouncil.42.desc2
+		trigger = {
+			check_variable = { atla_trial_score > 0 }
+		}
+	}
+	desc = {
+		text = atla_ncouncil.42.desc3
+		trigger = { }
+	}
+	picture = GFX_report_event_nwt_support
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.42.a
+		trigger = {
+			check_variable = { atla_trial_score > 2 }
+		}
+		ai_chance = { base = 100 }
+		event_target:atla_trial_n = {
+			add_unit_leader_trait = atla_moonwater
+			gain_xp = 300
+		}
+		add_war_support = 0.03
+		hidden_effect = {
+			clear_global_event_target = atla_trial_n
+		}
+	}
+	option = {
+		name = atla_ncouncil.42.b
+		trigger = {
+			check_variable = { atla_trial_score > 0 }
+			check_variable = { atla_trial_score < 3 }
+		}
+		ai_chance = { base = 100 }
+		event_target:atla_trial_n = {
+			gain_xp = 400
+		}
+		army_experience = 8
+		hidden_effect = {
+			clear_global_event_target = atla_trial_n
+		}
+	}
+	option = {
+		name = atla_ncouncil.42.c
+		trigger = {
+			check_variable = { atla_trial_score < 1 }
+		}
+		ai_chance = { base = 100 }
+		event_target:atla_trial_n = {
+			gain_xp = 100
+		}
+		add_command_power = -5
+		hidden_effect = {
+			clear_global_event_target = atla_trial_n
+		}
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.50
+	title = atla_ncouncil.50.t
+	desc = {
+		text = atla_ncouncil.50.desc1
+		trigger = {
+			has_country_flag = atla_moon_yue_gone
+		}
+	}
+	desc = {
+		text = atla_ncouncil.50.desc2
+		trigger = {
+			date > 100.1.1
+		}
+	}
+	desc = {
+		text = atla_ncouncil.50.desc3
+		trigger = { }
+	}
+	picture = GFX_avatar_protection_pact
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.50.a
+		ai_chance = { base = 70 }
+		activate_mission = atla_n3_heir
+		custom_effect_tooltip = atla_heir_open_tt
+	}
+	option = {
+		name = atla_ncouncil.50.b
+		ai_chance = { base = 30 }
+		add_political_power = -10
+		add_stability = 0.02
+		activate_mission = atla_n3_heir
+		custom_effect_tooltip = atla_heir_open_tt
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.51
+	title = atla_ncouncil.51.t
+	desc = atla_ncouncil.51.desc
+	picture = GFX_report_event_nwt_riots
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.51.a
+		ai_chance = { base = 70 }
+		add_ideas = atla_heirless
+		NWT_unity_large_opposition = yes
+	}
+	option = {
+		name = atla_ncouncil.51.b
+		ai_chance = { base = 30 }
+		add_ideas = atla_heirless
+		add_political_power = -25
+		atla_seat_yng = yes
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.53
+	title = atla_ncouncil.53.t
+	desc = atla_ncouncil.53.desc
+	picture = GFX_avatar_protection_pact
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.53.a
+		ai_chance = { base = 100 }
+		add_stability = 0.06
+		NWT_unity_large_support = yes
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.54
+	title = atla_ncouncil.54.t
+	desc = atla_ncouncil.54.desc
+	picture = GFX_avatar_protection_pact
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.54.a
+		ai_chance = { base = 70 }
+		add_political_power = 60
+		NWT_unity_medium_support = yes
+	}
+	option = {
+		name = atla_ncouncil.54.b
+		ai_chance = { base = 30 }
+		add_stability = 0.05
+		add_political_power = 30
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.55
+	title = atla_ncouncil.55.t
+	desc = atla_ncouncil.55.desc
+	picture = GFX_report_event_nwt_riots
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.55.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = money_variable value = -15 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_war_support = 0.06
+		NWT_unity_medium_support = yes
+	}
+	option = {
+		name = atla_ncouncil.55.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.08
+		army_experience = 10
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.56
+	title = atla_ncouncil.56.t
+	desc = atla_ncouncil.56.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.56.a
+		ai_chance = { base = 60 }
+		add_stability = 0.06
+		add_political_power = 30
+	}
+	option = {
+		name = atla_ncouncil.56.b
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 6
+			tooltip = atla_knowledge_tt
+		}
+		add_stability = 0.03
+		NWT_unity_medium_support = yes
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.60
+	title = atla_ncouncil.60.t
+	desc = atla_ncouncil.60.desc
+	picture = GFX_avatar_protection_pact
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.60.a
+		ai_chance = { base = 30 }
+		atla_seat_old = yes
+	}
+	option = {
+		name = atla_ncouncil.60.b
+		ai_chance = { base = 30 }
+		atla_seat_yng = yes
+	}
+	option = {
+		name = atla_ncouncil.60.c
+		ai_chance = { base = 30 }
+		atla_seat_ref = yes
+	}
+	option = {
+		name = atla_ncouncil.60.d
+		ai_chance = { base = 10 }
+		add_stability = 0.03
+		add_political_power = -10
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.61
+	title = atla_ncouncil.61.t
+	desc = atla_ncouncil.61.desc
+	picture = GFX_report_event_atla_wt_harbour
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.61.a
+		ai_chance = { base = 50 }
+		add_political_power = -15
+		NWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_ncouncil.61.b
+		ai_chance = { base = 50 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_ncouncil.62
+	title = atla_ncouncil.62.t
+	desc = atla_ncouncil.62.desc
+	picture = GFX_avatar_protection_pact
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_ncouncil.62.a
+		ai_chance = { base = 50 }
+		atla_seat_ref = yes
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_ncouncil.62.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = money_variable value = -5 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.03
+		atla_seat_old = yes
+	}
+	option = {
+		name = atla_ncouncil.62.c
+		ai_chance = { base = 20 }
+		add_political_power = 10
+		atla_seat_yng = yes
+	}
+}

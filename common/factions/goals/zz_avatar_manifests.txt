@@ -1,0 +1,30 @@
+@manifest_fulfilled_value = 0.75
+
+faction_manifest_strength_in_unity = {
+	name = strength_in_unity_goal_name
+	description = strength_in_unity_goal_desc
+	is_manifest = yes
+	# Only a manifest: the AI must never try to add it as a normal goal (crashes the game)
+	visible = { always = no }
+	available = { always = no }
+	ai_will_do = { base = 0 }
+	ratio_progress = {
+		total_amount = 20
+		completed_amount_collection = {
+			input = game:scope
+			operators = { faction_members }
+			name = COLLECTION_FACTION_MEMBERS
+		}
+		scale = {
+			trade_opinion_factor = 0.20
+		}
+		progress_sections = {
+			manifest_fulfilled = {
+				min = @manifest_fulfilled_value
+				modifier = {
+					political_power_factor = 0.1
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,11 @@
+on_actions = {
+	on_monthly_KYI = {
+		effect = {
+			atla_story_KYI = yes
+			if = {
+				limit = { has_template = "Kyoshi Warriors" NOT = { has_idea = atla_kyi_folded_fans } }
+				set_division_force_allow_recruiting = { division_template = "Kyoshi Warriors" force_allow_recruiting = yes }
+			}
+		}
+	}
+}

@@ -1,0 +1,117 @@
+# The chances of the Fire Nation on the day of the comet, in percent
+
+# FIR scope: works out atla_odds and its parts (shown in the decision category)
+atla_odds_calc = {
+	set_variable = { atla_od_ozai = atla_tr_ozai }
+	multiply_variable = { atla_od_ozai = 5 }
+	set_variable = { atla_od_azula = atla_tr_azula }
+	multiply_variable = { atla_od_azula = 4 }
+	set_variable = { atla_od_zuko = 0 }
+	if = {
+		limit = { is_in_array = { global.avatar_team = token:FIR_zuko } }
+		set_variable = { atla_od_zuko = -15 }
+	}
+	else_if = {
+		limit = {
+			has_character = FIR_zuko
+			FIR_zuko = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = in_exile }
+				NOT = { has_character_flag = FIR_character_death }
+			}
+		}
+		set_variable = { atla_od_zuko = 10 }
+	}
+	set_variable = { atla_od_mai = 0 }
+	if = {
+		limit = { is_in_array = { global.avatar_team = token:FIR_mai } }
+		subtract_from_variable = { atla_od_mai = 5 }
+	}
+	else_if = {
+		limit = { has_character = FIR_mai }
+		add_to_variable = { atla_od_mai = 5 }
+	}
+	set_variable = { atla_od_ty_lee = 0 }
+	if = {
+		limit = { is_in_array = { global.avatar_team = token:FIR_ty_lee } }
+		subtract_from_variable = { atla_od_ty_lee = 5 }
+	}
+	else_if = {
+		limit = { has_character = FIR_ty_lee }
+		add_to_variable = { atla_od_ty_lee = 5 }
+	}
+	set_variable = { atla_od_avatar = 0 }
+	if = {
+		limit = { check_variable = { global.avatar_waterbender_skill > 29.9 } }
+		subtract_from_variable = { atla_od_avatar = 10 }
+	}
+	else = {
+		add_to_variable = { atla_od_avatar = 10 }
+	}
+	if = {
+		limit = { check_variable = { global.avatar_earthbender_skill > 14.9 } }
+		subtract_from_variable = { atla_od_avatar = 10 }
+	}
+	else = {
+		add_to_variable = { atla_od_avatar = 10 }
+	}
+	if = {
+		limit = { check_variable = { global.avatar_firebender_skill > 9.9 } }
+		subtract_from_variable = { atla_od_avatar = 10 }
+	}
+	else = {
+		add_to_variable = { atla_od_avatar = 10 }
+	}
+	set_variable = { atla_od_houses = 0 }
+	if = {
+		limit = { has_country_flag = atla_oath_sworn }
+		set_variable = { atla_od_houses = 5 }
+	}
+	else_if = {
+		limit = { check_variable = { atla_noble_resistance > 69.9 } }
+		set_variable = { atla_od_houses = -5 }
+	}
+	set_variable = { atla_odds = 50 }
+	add_to_variable = { atla_odds = atla_od_ozai }
+	add_to_variable = { atla_odds = atla_od_azula }
+	add_to_variable = { atla_odds = atla_od_zuko }
+	add_to_variable = { atla_odds = atla_od_mai }
+	add_to_variable = { atla_odds = atla_od_ty_lee }
+	add_to_variable = { atla_odds = atla_od_avatar }
+	add_to_variable = { atla_odds = atla_od_houses }
+	clamp_variable = { var = atla_odds min = 5 max = 95 }
+}
+
+# Any scope, once on the day of the comet: sets atla_comet_avatar_wins if the Avatar wins
+atla_comet_roll = {
+	if = {
+		limit = {
+			country_exists = FIR
+			FIR = { atla_ozai_line_rules = yes }
+		}
+		FIR = {
+			atla_odds_calc = yes
+			set_temp_variable_to_random = {
+				var = atla_die
+				min = 0
+				max = 100
+				integer = yes
+			}
+			if = {
+				limit = {
+					NOT = { check_variable = { atla_die < atla_odds } }
+				}
+				set_global_flag = atla_comet_avatar_wins
+			}
+		}
+	}
+	else_if = {
+		# Somebody else rules: only the Avatar's own training counts
+		limit = {
+			check_variable = { global.avatar_waterbender_skill > 29.9 }
+			check_variable = { global.avatar_earthbender_skill > 14.9 }
+			check_variable = { global.avatar_firebender_skill > 9.9 }
+		}
+		set_global_flag = atla_comet_avatar_wins
+	}
+}

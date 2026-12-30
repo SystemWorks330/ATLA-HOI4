@@ -1,0 +1,643 @@
+# The great houses: Noble Resistance, the six houses and the clan parliament are one system
+atla_clan_category = {
+
+	atla_nr_crisis = {
+		icon = generic_prepare_civil_war
+		allowed = {
+			tag = FIR
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_nr_below60
+				check_variable = { atla_noble_resistance < 60 }
+			}
+		}
+		selectable_mission = no
+		days_mission_timeout = 150
+		is_good = no
+		complete_effect = {
+			add_stability = 0.05
+			hidden_effect = {
+				country_event = { id = atla_noble.3 days = 1 }
+			}
+		}
+		timeout_effect = {
+			country_event = { id = atla_noble.2 days = 1 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_nr_gifts = {
+		icon = trade_icon
+		priority = 93
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			check_variable = { atla_noble_resistance > 35 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = -6
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_centralization
+				value = -3
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 8
+				check_variable = { atla_noble_resistance > 59 }
+			}
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 150 }
+			}
+		}
+	}
+
+	atla_nr_break = {
+		icon = riot
+		priority = 92
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			check_variable = { atla_noble_resistance > 49 }
+		}
+		cost = 75
+		days_re_enable = 240
+		complete_effect = {
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = -15
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_centralization
+				value = 12
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+			add_stability = -0.06
+			hidden_effect = {
+				set_country_flag = { flag = atla_nr_fear days = 540 value = 1 }
+			}
+			custom_effect_tooltip = atla_nr_fear_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_nr_hostages = {
+		icon = appoint_minister
+		priority = 91
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		cost = 40
+		days_re_enable = 500
+		complete_effect = {
+			add_to_variable = {
+				var = atla_centralization
+				value = 7
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+			add_to_variable = { var = atla_paranoia value = -3 tooltip = atla_paranoia_tt }
+			clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = -3
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+			add_stability = 0.02
+			add_to_variable = { var = atla_hs_keo value = -3 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_bha value = -3 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	atla_n1_bargain = {
+		icon = fire_godlike_firelord
+		priority = 99
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_n1_open
+			has_country_leader = { character = FIR_sozin ruling_only = yes }
+			NOT = { has_country_flag = atla_clan_war }
+			date < 12.9.1
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_noble.110 days = 1 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_n1_charter = {
+		icon = fir_colony
+		priority = 98
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			date > 12.2.1
+			date < 30.1.1
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+			add_to_variable = { var = atla_hs_col value = 18 tooltip = atla_hs_col_tt }
+			clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_cal value = -5 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_manpower = 3000
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 300 }
+			}
+		}
+	}
+
+	atla_n1_keels = {
+		icon = fire_navy
+		priority = 97
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			date < 20.1.1
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_nr_below45
+				check_variable = { atla_noble_resistance < 45 }
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			navy_experience = 25
+			add_timed_idea = {
+				idea = atla_n1_ships
+				days = 420
+			}
+			add_to_variable = { var = atla_hs_keo value = 5 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sao value = -3 tooltip = atla_hs_sao_tt }
+			clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_n1_sages = {
+		icon = fire_defense
+		priority = 96
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_leader = { character = FIR_sozin ruling_only = yes }
+			NOT = { has_country_flag = atla_clan_war }
+			date < 30.1.1
+		}
+		cost = 30
+		days_re_enable = 300
+		complete_effect = {
+			add_to_variable = { var = atla_hs_bha value = 12 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = -4 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_n2_letters = {
+		icon = green_scroll
+		priority = 99
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_n2_open
+			NOT = { has_country_flag = atla_n2_done }
+			has_country_leader = { character = FIR_azulon ruling_only = yes }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { var = atla_succ value = 9 tooltip = atla_succ_tt }
+			clamp_variable = { var = atla_succ min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_keo value = 4 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_bha value = 4 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = -3 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_n2_dinners = {
+		icon = appoint_minister
+		priority = 98
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_n2_open
+			NOT = { has_country_flag = atla_n2_done }
+			has_country_leader = { character = FIR_azulon ruling_only = yes }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { var = atla_succ value = -9 tooltip = atla_succ_tt }
+			clamp_variable = { var = atla_succ min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_cal value = 6 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sao value = 4 tooltip = atla_hs_sao_tt }
+			clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_keo value = -4 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_n2_loan = {
+		icon = trade_icon
+		priority = 97
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_n2_open
+			NOT = { has_country_flag = atla_n2_done }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = money_variable value = 200 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			set_country_flag = atla_n2_debt
+			add_to_variable = { var = atla_hs_sao value = 3 tooltip = atla_hs_sao_tt }
+			clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+			hidden_effect = {
+				country_event = { id = atla_noble.207 days = 365 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_n2_widows = {
+		icon = health
+		priority = 96
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			date > 105.1.1
+			date < 111.10.1
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 75
+			}
+		}
+		custom_cost_text = expenses_75
+		days_re_enable = 300
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 75
+			}
+			add_to_variable = { var = atla_hs_keo value = 3 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sao value = 3 tooltip = atla_hs_sao_tt }
+			clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = 3 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_bha value = 3 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_cal value = 3 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_col value = 3 tooltip = atla_hs_col_tt }
+			clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+			add_stability = 0.03
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 225 }
+			}
+		}
+	}
+
+	atla_n2_sons = {
+		icon = draft
+		priority = 95
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			date > 105.1.1
+			date < 111.10.1
+		}
+		cost = 30
+		days_re_enable = 400
+		complete_effect = {
+			add_manpower = 8000
+			army_experience = 10
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = 4
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = 5 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	atla_n2_patience = {
+		icon = siege_camp
+		allowed = {
+			tag = FIR
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			179 = {
+				is_controlled_by = FIR
+			}
+		}
+		selectable_mission = no
+		days_mission_timeout = 420
+		is_good = no
+		complete_effect = {
+			add_to_variable = { var = atla_hs_keo value = 10 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sao value = 10 tooltip = atla_hs_sao_tt }
+			clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = 10 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_bha value = 10 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_cal value = 10 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_col value = 10 tooltip = atla_hs_col_tt }
+			clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+			add_to_variable = { var = atla_succ value = 20 tooltip = atla_succ_tt }
+			clamp_variable = { var = atla_succ min = 0 max = 100 }
+			add_war_support = 0.05
+		}
+		timeout_effect = {
+			hidden_effect = {
+				country_event = { id = atla_noble.209 days = 1 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_n3_ember = {
+		icon = fire_expansion
+		priority = 99
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_n3_open
+			has_country_leader = { character = FIR_ozai ruling_only = yes }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		cost = 30
+		days_re_enable = 180
+		complete_effect = {
+			add_to_variable = { var = atla_hs_cal value = 9 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = 4 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_col value = -4 tooltip = atla_hs_col_tt }
+			clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_n3_shares = {
+		icon = industrial_nation
+		priority = 98
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_n3_open
+			NOT = { has_country_flag = atla_clan_war }
+			date < 113.1.1
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = money_variable value = 170 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			add_to_variable = { var = atla_hs_sao value = 9 tooltip = atla_hs_sao_tt }
+			clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_cal value = 4 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_keo value = -9 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_n3_watch = {
+		icon = dai_li_coup
+		priority = 97
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_n3_open
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 240
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			custom_effect_tooltip = atla_nr_watch_tt
+			atla_nr_watch = yes
+			add_to_variable = {
+				var = atla_centralization
+				value = 5
+				tooltip = atla_centralization_tt
+			}
+			clamp_variable = { var = atla_centralization min = 0 max = 100 }
+			add_to_variable = { var = atla_paranoia value = 4 tooltip = atla_paranoia_tt }
+			clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	atla_n3_prince = {
+		icon = rewriting
+		priority = 96
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_n3_open
+			has_country_leader = { character = FIR_ozai ruling_only = yes }
+			NOT = { has_country_flag = atla_clan_war }
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_noble.310 days = 1 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_n3_oath = {
+		icon = fire_godlike_firelord
+		priority = 100
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_n3_open
+			NOT = { has_country_flag = atla_clan_war }
+			date > 112.3.1
+			date < 112.8.24
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_nr_below42
+				check_variable = { atla_noble_resistance < 42 }
+			}
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = atla_phoenix_oath
+			set_country_flag = atla_oath_sworn
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_n3_dark = {
+		icon = ba_sing_se_buildup
+		allowed = {
+			tag = FIR
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_nr_below48
+				check_variable = { atla_noble_resistance < 48 }
+			}
+		}
+		selectable_mission = no
+		days_mission_timeout = 110
+		is_good = no
+		complete_effect = {
+			custom_effect_tooltip = atla_nr_guard_tt
+			atla_nr_guard = yes
+			add_to_variable = { var = atla_hs_bha value = 4 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+		}
+		timeout_effect = {
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = 4
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_bha value = -5 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

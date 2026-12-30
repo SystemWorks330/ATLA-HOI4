@@ -1,0 +1,458 @@
+# After the war: the six houses, the New Ozai Society, the moot and the Harmony Restoration
+add_namespace = atla_moot
+
+country_event = {
+	id = atla_moot.1
+	title = atla_moot.1.t
+	desc = atla_moot.1.desc
+	picture = GFX_report_event_atla_emp_speech
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.1.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_concord value = 5 tooltip = atla_concord_tt }
+		clamp_variable = { var = atla_concord min = 0 max = 100 }
+		add_political_power = 25
+	}
+	option = {
+		name = atla_moot.1.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_society value = -5 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_cal value = -3 tooltip = atla_hs_cal_tt }
+		clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_moot.4
+	title = atla_moot.4.t
+	desc = atla_moot.4.desc
+	picture = GFX_report_event_atla_fe_cell
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.4.a
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_society value = -8 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_cal value = -6 tooltip = atla_hs_cal_tt }
+		clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+	}
+	option = {
+		name = atla_moot.4.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_society value = -4 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_bha value = 4 tooltip = atla_hs_bha_tt }
+		clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_keo value = 3 tooltip = atla_hs_keo_tt }
+		clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+	}
+	option = {
+		name = atla_moot.4.c
+		ai_chance = { base = 20 }
+		add_to_variable = { var = atla_society value = 4 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = atla_moot.6
+	title = atla_moot.6.t
+	desc = atla_moot.6.desc
+	picture = GFX_report_event_fire_operation
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.6.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_hs_cal value = -4 tooltip = atla_hs_cal_tt }
+		clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_keo value = 3 tooltip = atla_hs_keo_tt }
+		clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_sao value = 3 tooltip = atla_hs_sao_tt }
+		clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+	}
+	option = {
+		name = atla_moot.6.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_hs_cal value = 6 tooltip = atla_hs_cal_tt }
+		clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_moot.7
+	title = atla_moot.7.t
+	desc = atla_moot.7.desc
+	picture = GFX_report_event_people_concerned
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.7.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = money_variable value = -20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_hs_col value = 3 tooltip = atla_hs_col_tt }
+		clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_bha value = 3 tooltip = atla_hs_bha_tt }
+		clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+	}
+	option = {
+		name = atla_moot.7.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_society value = 5 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_moot.10
+	title = atla_moot.10.t
+	desc = atla_moot.10.desc
+	picture = GFX_report_event_atla_emp_masks
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.10.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = money_variable value = -25 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_society value = -3 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+	}
+	option = {
+		name = atla_moot.10.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_society value = 6 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_moot.11
+	title = atla_moot.11.t
+	desc = atla_moot.11.desc
+	picture = GFX_report_event_atla_fe_school
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.11.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = money_variable value = -50 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_concord value = 6 tooltip = atla_concord_tt }
+		clamp_variable = { var = atla_concord min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_col value = 5 tooltip = atla_hs_col_tt }
+		clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+		add_to_variable = { var = atla_society value = -3 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+	}
+	option = {
+		name = atla_moot.11.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_concord value = -6 tooltip = atla_concord_tt }
+		clamp_variable = { var = atla_concord min = 0 max = 100 }
+		add_to_variable = { var = atla_society value = 5 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_col value = -5 tooltip = atla_hs_col_tt }
+		clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_moot.12
+	title = atla_moot.12.t
+	desc = atla_moot.12.desc
+	picture = GFX_report_event_fir_soldiers
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.12.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_society value = -6 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_sei value = -4 tooltip = atla_hs_sei_tt }
+		clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+	}
+	option = {
+		name = atla_moot.12.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_hs_sei value = 6 tooltip = atla_hs_sei_tt }
+		clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+		add_to_variable = { var = atla_society value = -2 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+		add_to_variable = { var = money_variable value = -20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+}
+
+country_event = {
+	id = atla_moot.13
+	title = atla_moot.13.t
+	desc = atla_moot.13.desc
+	picture = GFX_report_event_atla_fe_letterbox
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.13.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_hs_sao value = 6 tooltip = atla_hs_sao_tt }
+		clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_keo value = 4 tooltip = atla_hs_keo_tt }
+		clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+		add_to_variable = { var = atla_society value = -6 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+	}
+	option = {
+		name = atla_moot.13.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_hs_cal value = 4 tooltip = atla_hs_cal_tt }
+		clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+		add_to_variable = { var = atla_society value = 4 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_moot.14
+	title = atla_moot.14.t
+	desc = atla_moot.14.desc
+	picture = GFX_report_event_fire_garden_walk
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.14.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_hs_bha value = 6 tooltip = atla_hs_bha_tt }
+		clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_keo value = 4 tooltip = atla_hs_keo_tt }
+		clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_cal value = -3 tooltip = atla_hs_cal_tt }
+		clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+	}
+	option = {
+		name = atla_moot.14.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_hs_cal value = 5 tooltip = atla_hs_cal_tt }
+		clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_bha value = -4 tooltip = atla_hs_bha_tt }
+		clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_moot.15
+	title = atla_moot.15.t
+	desc = atla_moot.15.desc
+	picture = GFX_report_event_atla_fe_players
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.15.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = money_variable value = -30 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_hs_cal value = 4 tooltip = atla_hs_cal_tt }
+		clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_sao value = 4 tooltip = atla_hs_sao_tt }
+		clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_col value = 4 tooltip = atla_hs_col_tt }
+		clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+	}
+	option = {
+		name = atla_moot.15.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_society value = 3 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = atla_moot.16
+	title = atla_moot.16.t
+	desc = atla_moot.16.desc
+	picture = GFX_report_event_fir_colony_compromise
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.16.a
+		ai_chance = { base = 55 }
+		add_to_variable = { var = atla_concord value = 8 tooltip = atla_concord_tt }
+		clamp_variable = { var = atla_concord min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_col value = 8 tooltip = atla_hs_col_tt }
+		clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_cal value = -6 tooltip = atla_hs_cal_tt }
+		clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+		add_to_variable = { var = atla_society value = 4 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+	}
+	option = {
+		name = atla_moot.16.b
+		ai_chance = { base = 45 }
+		add_to_variable = { var = atla_concord value = -8 tooltip = atla_concord_tt }
+		clamp_variable = { var = atla_concord min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_cal value = 6 tooltip = atla_hs_cal_tt }
+		clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_col value = -3 tooltip = atla_hs_col_tt }
+		clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+		add_to_variable = { var = atla_society value = -3 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_moot.40
+	title = atla_moot.40.t
+	desc = atla_moot.40.desc
+	picture = GFX_report_event_atla_emp_masks
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.40.a
+		ai_chance = { base = 70 }
+		if = {
+			limit = {
+				has_active_mission = atla_moot
+			}
+			remove_mission = atla_moot
+		}
+		hidden_effect = {
+			atla_moot_vote = yes
+		}
+	}
+	option = {
+		name = atla_moot.40.b
+		ai_chance = { base = 30 }
+		add_stability = -0.08
+		add_to_variable = { var = atla_society value = -12 tooltip = atla_society_tt }
+		clamp_variable = { var = atla_society min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_keo value = -5 tooltip = atla_hs_keo_tt }
+		clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_sao value = -5 tooltip = atla_hs_sao_tt }
+		clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+		add_to_variable = { var = atla_hs_sei value = -5 tooltip = atla_hs_sei_tt }
+		clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_moot.20
+	title = atla_moot.20.t
+	desc = atla_moot.20.desc
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.20.a
+		ai_chance = { base = 75 }
+		atla_moot_forgive = yes
+	}
+	option = {
+		name = atla_moot.20.b
+		ai_chance = { base = 25 }
+		add_to_variable = { var = money_variable value = 150 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		atla_moot_bill = yes
+	}
+	option = {
+		name = atla_moot.20.c
+		trigger = {
+			is_ai = no
+		}
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = atla_tw_tt
+		hidden_effect = {
+			atla_tw_start = yes
+		}
+	}
+}
+
+news_event = {
+	id = atla_moot.21
+	title = atla_moot.21.t
+	desc = atla_moot.21.desc
+	picture = GFX_avatar_news_event_009
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_moot.21.a
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = atla_moot.30
+	title = atla_moot.30.t
+	desc = atla_moot.30.desc
+	picture = GFX_report_event_atla_fe_azula
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.30.a
+		ai_chance = { base = 80 }
+		custom_effect_tooltip = atla_moot_azula_tt
+		hidden_effect = {
+			atla_moot_azula = yes
+		}
+	}
+	option = {
+		name = atla_moot.30.b
+		ai_chance = { base = 20 }
+		custom_effect_tooltip = atla_moot_defy_tt
+		hidden_effect = {
+			atla_moot_defy = yes
+		}
+	}
+	option = {
+		name = atla_moot.30.c
+		ai_chance = { base = 5 }
+		custom_effect_tooltip = atla_tw_tt
+		hidden_effect = {
+			atla_tw_start = yes
+		}
+	}
+}
+
+news_event = {
+	id = atla_moot.31
+	title = atla_moot.31.t
+	desc = atla_moot.31.desc
+	picture = GFX_far_news_event_008
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_moot.31.a
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = atla_moot.32
+	title = atla_moot.32.t
+	desc = atla_moot.32.desc
+	picture = GFX_report_event_people_concerned
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_moot.32.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.05
+	}
+	option = {
+		name = atla_moot.32.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_concord value = 4 tooltip = atla_concord_tt }
+		clamp_variable = { var = atla_concord min = 0 max = 100 }
+		add_political_power = 15
+	}
+}

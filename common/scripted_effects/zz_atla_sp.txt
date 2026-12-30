@@ -1,0 +1,991 @@
+# The Moon Spirit and the Ocean Spirit: Zhao, the pond of Agna Qel'a and the host of the Spirit World
+atla_sp_apply = {
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { tag = SPI }
+			}
+			if = {
+				limit = {
+					has_global_flag = atla_moon_dead
+				}
+				if = {
+					limit = {
+						NOT = { has_idea = atla_sp_nomoon }
+					}
+					add_ideas = atla_sp_nomoon
+				}
+				if = {
+					limit = {
+						has_idea = atla_moon_living
+					}
+					remove_ideas = atla_moon_living
+				}
+				if = {
+					limit = {
+						has_idea = atla_moon_yue_blessing
+					}
+					remove_ideas = atla_moon_yue_blessing
+				}
+				if = {
+					limit = {
+						has_idea = atla_moon_calendar
+					}
+					remove_ideas = atla_moon_calendar
+				}
+				if = {
+					limit = {
+						has_idea = atla_moon_rite_idea
+					}
+					remove_ideas = atla_moon_rite_idea
+				}
+				if = {
+					limit = {
+						OR = {
+							original_tag = NWT
+							original_tag = SWT
+							original_tag = SWA
+						}
+					}
+					if = {
+						limit = {
+							NOT = { has_idea = atla_sp_orphans }
+						}
+						add_ideas = atla_sp_orphans
+					}
+				}
+				every_army_leader = {
+					include_invisible = yes
+					limit = {
+						OR = {
+							has_trait = waterbender_trait
+							has_trait = atla_moonwater
+						}
+						NOT = { has_trait = atla_moonless }
+					}
+					add_unit_leader_trait = atla_moonless
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = atla_ocean_dead
+				}
+				if = {
+					limit = {
+						NOT = { has_idea = atla_sp_drysea }
+					}
+					add_ideas = atla_sp_drysea
+				}
+			}
+		}
+	}
+}
+
+atla_sp_zhao_dies = {
+	custom_effect_tooltip = atla_sp_zhao_dead_tt
+	hidden_effect = {
+		set_global_flag = atla_zhao_lost
+		set_country_flag = atla_north_done
+		clr_global_flag = atla_zhao_armada
+		if = {
+			limit = {
+				has_character = FIR_zhao
+			}
+			FIR_zhao = {
+				clr_character_flag = atla_here
+			}
+			retire_character = FIR_zhao
+		}
+		if = {
+			limit = {
+				has_idea = atla_zhao_i
+			}
+			remove_ideas = atla_zhao_i
+		}
+		if = {
+			limit = {
+				has_idea = atla_armada_i
+			}
+			remove_ideas = atla_armada_i
+		}
+	}
+}
+
+atla_sp_kill_moon = {
+	custom_effect_tooltip = atla_sp_moon_tt
+	if = {
+		limit = {
+			atla_sp_yue_can = yes
+			NOT = { has_global_flag = atla_ocean_dead }
+		}
+		custom_effect_tooltip = atla_sp_yue_tt
+	}
+	else = {
+		custom_effect_tooltip = atla_sp_forever_tt
+	}
+	add_ideas = atla_sp_shame
+	hidden_effect = {
+		set_global_flag = atla_moon_dead
+		set_country_flag = { flag = atla_sp_at_pond days = 120 value = 1 }
+		clr_global_flag = atla_zhao_armada
+		if = {
+			limit = {
+				is_ai = no
+				NOT = { atla_sp_yue_can = yes }
+				country_exists = NWT
+			}
+			NWT = {
+				set_country_flag = atla_moon_crisis_done
+				set_country_flag = atla_moon_dark
+			}
+		}
+		every_other_country = {
+			limit = {
+				NOT = { is_subject_of = FIR }
+				NOT = { tag = SPI }
+			}
+			add_opinion_modifier = {
+				target = FIR
+				modifier = atla_sp_murder
+			}
+		}
+		every_country = {
+			atla_sp_apply = yes
+		}
+		news_event = { id = atla_spw.20 hours = 6 }
+		if = {
+			limit = {
+				country_exists = NWT
+			}
+			NWT = {
+				country_event = { id = atla_spw.10 hours = 30 }
+			}
+		}
+		if = {
+			limit = {
+				country_exists = SWT
+			}
+			SWT = {
+				country_event = { id = atla_spw.10 hours = 30 }
+			}
+		}
+		if = {
+			limit = {
+				country_exists = SWA
+			}
+			SWA = {
+				country_event = { id = atla_spw.10 hours = 30 }
+			}
+		}
+		if = {
+			limit = {
+				has_character = FIR_iroh
+				NOT = {
+					has_country_leader = { character = FIR_iroh ruling_only = yes }
+				}
+				FIR_iroh = {
+					NOT = { has_character_flag = in_exile }
+					NOT = { has_character_flag = FIR_character_death }
+				}
+			}
+			country_event = { id = atla_spw.11 days = 3 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = atla_ocean_dead }
+				NOT = { atla_sp_ai_sea = yes }
+				NOT = {
+					AND = {
+						is_ai = yes
+						has_country_flag = atla_sailed
+						NOT = { has_country_flag = atla_north_done }
+					}
+				}
+			}
+			country_event = { id = atla_spw.5 days = 6 }
+		}
+		if = {
+			limit = {
+				OR = {
+					is_ai = yes
+					atla_sp_yue_can = yes
+				}
+			}
+			country_event = { id = atla_spw.18 days = 14 }
+		}
+		if = {
+			limit = {
+				has_global_flag = atla_moon_dead
+				has_global_flag = atla_ocean_dead
+				NOT = { has_global_flag = atla_sp_doom }
+			}
+			set_global_flag = atla_sp_doom
+			country_event = { id = atla_spw.14 days = 4 }
+			country_event = { id = atla_spw.15 days = 15 }
+		}
+	}
+}
+
+atla_sp_moon_back = {
+	hidden_effect = {
+		clr_global_flag = atla_moon_dead
+		set_global_flag = atla_sp_yue_helped
+		if = {
+			limit = {
+				is_ai = yes
+			}
+			set_country_flag = atla_sp_ai_done
+		}
+		else = {
+			if = {
+				limit = {
+					has_country_flag = atla_sailed
+				}
+				set_country_flag = atla_north_done
+				if = {
+					limit = {
+						has_idea = atla_armada_i
+					}
+					remove_ideas = atla_armada_i
+				}
+			}
+		}
+		every_country = {
+			if = {
+				limit = {
+					has_idea = atla_sp_nomoon
+				}
+				remove_ideas = atla_sp_nomoon
+			}
+			if = {
+				limit = {
+					has_idea = atla_sp_orphans
+				}
+				remove_ideas = atla_sp_orphans
+			}
+			if = {
+				limit = {
+					has_idea = atla_sp_lamps
+				}
+				remove_ideas = atla_sp_lamps
+			}
+			every_army_leader = {
+				include_invisible = yes
+				limit = {
+					has_trait = atla_moonless
+				}
+				remove_unit_leader_trait = atla_moonless
+			}
+		}
+		if = {
+			limit = {
+				has_idea = atla_sp_shame
+			}
+			remove_ideas = atla_sp_shame
+		}
+		if = {
+			limit = {
+				country_exists = NWT
+			}
+			NWT = {
+				set_country_flag = atla_moon_crisis_done
+				clr_country_flag = atla_moon_dark
+				if = {
+					limit = {
+						has_country_flag = atla_yue_rules
+					}
+					add_timed_idea = {
+						idea = atla_sp_yue
+						days = 730
+					}
+				}
+				else = {
+					set_country_flag = atla_moon_yue_gone
+					if = {
+						limit = {
+							NOT = { has_idea = atla_moon_yue_blessing }
+						}
+						add_ideas = atla_moon_yue_blessing
+					}
+				}
+				country_event = { id = atla_spw.17 hours = 30 }
+			}
+		}
+		if = {
+			limit = {
+				country_exists = SWT
+				NWT = {
+					has_country_flag = atla_moon_yue_gone
+				}
+			}
+			SWT = {
+				country_event = { id = atla_moon.12 days = 20 }
+			}
+		}
+		if = {
+			limit = {
+				atla_sp_ai_sea = yes
+				atla_sp_zhao = yes
+				NOT = { has_global_flag = atla_ocean_dead }
+			}
+			set_country_flag = { flag = atla_sp_sea_wait days = 20 value = 1 }
+			country_event = { id = atla_spw.6 days = 3 }
+		}
+		news_event = { id = atla_spw.16 hours = 6 }
+	}
+}
+
+atla_sp_sea_back = {
+	hidden_effect = {
+		clr_global_flag = atla_ocean_dead
+		add_to_variable = { global.avatar_waterbender_skill = -15 }
+		clamp_variable = { var = global.avatar_waterbender_skill min = 0 }
+		add_to_variable = { global.avatar_spirituality = -10 }
+		clamp_variable = { var = global.avatar_spirituality min = 0 }
+		add_to_variable = { global.avatar_state = -10 }
+		clamp_variable = { var = global.avatar_state min = 0 }
+		every_country = {
+			if = {
+				limit = {
+					has_idea = atla_sp_drysea
+				}
+				remove_ideas = atla_sp_drysea
+			}
+			if = {
+				limit = {
+					has_idea = atla_sp_caravans
+				}
+				remove_ideas = atla_sp_caravans
+			}
+		}
+		if = {
+			limit = {
+				has_idea = atla_sp_shame
+			}
+			remove_ideas = atla_sp_shame
+		}
+		if = {
+			limit = {
+				country_exists = NWT
+			}
+			NWT = {
+				country_event = { id = atla_spw.25 hours = 30 }
+			}
+		}
+		news_event = { id = atla_spw.24 hours = 6 }
+	}
+}
+
+atla_sp_cost = {
+	custom_effect_tooltip = atla_sp_cost_tt
+	add_timed_idea = {
+		idea = atla_sp_yue
+		days = 730
+	}
+}
+
+atla_sp_kill_ocean = {
+	custom_effect_tooltip = atla_sp_ocean_tt
+	if = {
+		limit = {
+			NOT = { has_idea = atla_sp_shame }
+		}
+		add_ideas = atla_sp_shame
+	}
+	hidden_effect = {
+		set_global_flag = atla_ocean_dead
+		set_country_flag = { flag = atla_sp_at_pond days = 120 value = 1 }
+		clr_global_flag = atla_zhao_armada
+		every_other_country = {
+			limit = {
+				NOT = { is_subject_of = FIR }
+				NOT = { tag = SPI }
+			}
+			add_opinion_modifier = {
+				target = FIR
+				modifier = atla_sp_murder
+			}
+		}
+		every_country = {
+			atla_sp_apply = yes
+		}
+		news_event = { id = atla_spw.21 hours = 6 }
+		if = {
+			limit = {
+				is_ai = yes
+				NOT = { has_global_flag = atla_moon_dead }
+			}
+			random_list = {
+				80 = {
+					country_event = { id = atla_spw.19 days = 14 }
+				}
+				20 = {
+					set_country_flag = atla_north_done
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = atla_moon_dead
+				has_global_flag = atla_ocean_dead
+				NOT = { has_global_flag = atla_sp_doom }
+			}
+			set_global_flag = atla_sp_doom
+			country_event = { id = atla_spw.14 days = 4 }
+			country_event = { id = atla_spw.15 days = 15 }
+		}
+	}
+}
+
+atla_sp_rise = {
+	hidden_effect = {
+		set_global_flag = atla_spirits_active
+		set_variable = { global.atla_sp_light = 0 }
+		every_state = {
+			limit = {
+				NOT = { is_owned_by = SPI }
+			}
+			set_variable = { atla_sp_from = OWNER }
+		}
+		4 = {
+			set_variable = { atla_sp_from = OWNER }
+			SPI = {
+				transfer_state = PREV
+			}
+		}
+		5 = {
+			set_variable = { atla_sp_from = OWNER }
+			SPI = {
+				transfer_state = PREV
+			}
+		}
+		6 = {
+			set_variable = { atla_sp_from = OWNER }
+			SPI = {
+				transfer_state = PREV
+			}
+		}
+		389 = {
+			set_variable = { atla_sp_from = OWNER }
+			SPI = {
+				transfer_state = PREV
+			}
+		}
+		64 = {
+			set_variable = { atla_sp_from = OWNER }
+			SPI = {
+				transfer_state = PREV
+			}
+		}
+		43 = {
+			set_variable = { atla_sp_from = OWNER }
+			SPI = {
+				transfer_state = PREV
+			}
+		}
+		69 = {
+			set_variable = { atla_sp_from = OWNER }
+			SPI = {
+				transfer_state = PREV
+			}
+		}
+		23 = {
+			set_variable = { atla_sp_from = OWNER }
+			SPI = {
+				transfer_state = PREV
+			}
+		}
+		SPI = {
+			drop_cosmetic_tag = yes
+			set_technology = {
+				spirit_invasion_tech = 1
+				popup = no
+			}
+			set_politics = {
+				ruling_party = pluralist_culture
+				elections_allowed = no
+			}
+			set_popularities = {
+				water_culture = 0
+				pluralist_culture = 100
+				fire_culture = 0
+				earth_culture = 0
+				air_culture = 0
+			}
+			if = {
+				limit = {
+					has_idea = atla_lotus_masters
+				}
+				remove_ideas = atla_lotus_masters
+			}
+			if = {
+				limit = {
+					NOT = { has_idea = atla_sp_realm }
+				}
+				add_ideas = atla_sp_realm
+			}
+			set_stability = 1
+			set_war_support = 1
+			add_manpower = 100000
+			add_political_power = 200
+			set_capital = {
+				state = 4
+			}
+			every_army_leader = {
+				include_invisible = yes
+				remove_unit_leader_role = yes
+			}
+			if = {
+				limit = {
+					NOT = { has_template = "Host of the Spirits" }
+				}
+				division_template = {
+					name = "Host of the Spirits"
+					regiments = {
+						spirit = {
+							x = 0
+							y = 0
+						}
+						spirit = {
+							x = 0
+							y = 1
+						}
+						spirit = {
+							x = 1
+							y = 0
+						}
+						spirit = {
+							x = 1
+							y = 1
+						}
+						spirit = {
+							x = 2
+							y = 0
+						}
+					}
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = spirit_equipment_1
+				amount = 6000
+				producer = SPI
+			}
+			create_country_leader = {
+				name = "atla_sp_lead"
+				picture = "GFX_atla_sp_leader"
+				expire = "300.1.1.1"
+				ideology = republican
+				traits = { }
+			}
+			create_field_marshal = {
+				name = atla_sp_name_koh
+				portrait_path = "gfx/leaders/SPI/Portrait_Spirit_koh.dds"
+				traits = {
+					ruthless
+				}
+				skill = 8
+				attack_skill = 7
+				defense_skill = 7
+				planning_skill = 8
+				logistics_skill = 8
+			}
+			create_corps_commander = {
+				name = atla_sp_name_heibai
+				portrait_path = "gfx/leaders/SPI/Portrait_Spirit_heibai.dds"
+				traits = {
+					brave
+				}
+				skill = 7
+				attack_skill = 8
+				defense_skill = 6
+				planning_skill = 4
+				logistics_skill = 6
+			}
+			create_corps_commander = {
+				name = atla_sp_name_goaway
+				portrait_path = "gfx/leaders/SPI/Portrait_Spirit_go_away.dds"
+				traits = {
+					stoic
+				}
+				skill = 6
+				attack_skill = 5
+				defense_skill = 8
+				planning_skill = 4
+				logistics_skill = 6
+			}
+			set_variable = { atla_sp_weeks = 0 }
+		}
+		4 = {
+			create_unit = {
+				division = "name = \"Host of the Spirits\" division_template = \"Host of the Spirits\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SPI
+				count = 9
+				allow_spawning_on_enemy_provs = yes
+			}
+		}
+		5 = {
+			create_unit = {
+				division = "name = \"Host of the Spirits\" division_template = \"Host of the Spirits\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SPI
+				count = 9
+				allow_spawning_on_enemy_provs = yes
+			}
+		}
+		6 = {
+			create_unit = {
+				division = "name = \"Host of the Spirits\" division_template = \"Host of the Spirits\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SPI
+				count = 9
+				allow_spawning_on_enemy_provs = yes
+			}
+		}
+		389 = {
+			create_unit = {
+				division = "name = \"Host of the Spirits\" division_template = \"Host of the Spirits\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SPI
+				count = 9
+				allow_spawning_on_enemy_provs = yes
+			}
+		}
+		64 = {
+			create_unit = {
+				division = "name = \"Host of the Spirits\" division_template = \"Host of the Spirits\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SPI
+				count = 9
+				allow_spawning_on_enemy_provs = yes
+			}
+		}
+		43 = {
+			create_unit = {
+				division = "name = \"Host of the Spirits\" division_template = \"Host of the Spirits\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SPI
+				count = 9
+				allow_spawning_on_enemy_provs = yes
+			}
+		}
+		69 = {
+			create_unit = {
+				division = "name = \"Host of the Spirits\" division_template = \"Host of the Spirits\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SPI
+				count = 9
+				allow_spawning_on_enemy_provs = yes
+			}
+		}
+		23 = {
+			create_unit = {
+				division = "name = \"Host of the Spirits\" division_template = \"Host of the Spirits\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SPI
+				count = 9
+				allow_spawning_on_enemy_provs = yes
+			}
+		}
+		SPI = {
+			if = {
+				limit = {
+					country_exists = NWT
+					NWT = {
+						NOT = { has_war_with = SPI }
+					}
+				}
+				declare_war_on = { target = NWT type = annex_everything }
+			}
+			if = {
+				limit = {
+					country_exists = SWT
+					SWT = {
+						NOT = { has_war_with = SPI }
+					}
+				}
+				declare_war_on = { target = SWT type = annex_everything }
+			}
+			if = {
+				limit = {
+					country_exists = FIR
+					FIR = {
+						NOT = { has_war_with = SPI }
+					}
+				}
+				declare_war_on = { target = FIR type = annex_everything }
+			}
+			if = {
+				limit = {
+					country_exists = EAR
+					EAR = {
+						NOT = { has_war_with = SPI }
+					}
+				}
+				declare_war_on = { target = EAR type = annex_everything }
+			}
+			add_ai_strategy = {
+				type = conquer
+				id = "NWT"
+				value = 200
+			}
+			add_ai_strategy = {
+				type = conquer
+				id = "SWT"
+				value = 200
+			}
+			add_ai_strategy = {
+				type = conquer
+				id = "FIR"
+				value = 100
+			}
+			add_ai_strategy = {
+				type = conquer
+				id = "EAR"
+				value = 100
+			}
+		}
+		news_event = { id = atla_spw.22 hours = 6 }
+		country_event = { id = atla_spw.13 hours = 30 }
+	}
+}
+
+atla_sp_open_here = {
+	create_unit = {
+		division = "name = \"Host of the Spirits\" division_template = \"Host of the Spirits\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+		owner = SPI
+		count = 5
+		allow_spawning_on_enemy_provs = yes
+	}
+	CONTROLLER = {
+		country_event = { id = atla_spw.26 hours = 6 }
+	}
+}
+
+atla_sp_light_up = {
+	if = {
+		limit = {
+			is_ai = yes
+		}
+		multiply_temp_variable = {
+			atla_g = 0.25
+		}
+	}
+	add_to_variable = { global.atla_sp_light = atla_g }
+	clamp_variable = { var = global.atla_sp_light min = 0 max = 100 }
+	set_temp_variable = { atla_h = atla_g }
+	multiply_temp_variable = {
+		atla_h = 0.5
+	}
+	add_to_variable = { global.avatar_state = atla_h }
+	clamp_variable = { var = global.avatar_state min = 0 max = 100 }
+	set_temp_variable = { atla_h = atla_g }
+	multiply_temp_variable = {
+		atla_h = 0.3
+	}
+	add_to_variable = { global.avatar_spirituality = atla_h }
+	clamp_variable = { var = global.avatar_spirituality min = 0 max = 100 }
+	if = {
+		limit = {
+			has_global_flag = atla_spirits_active
+			check_variable = { global.atla_sp_light > 99.9 }
+		}
+		set_global_flag = atla_sp_avatar_wins
+		atla_sp_beaten = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.atla_sp_light > 65.9 }
+			NOT = { has_global_flag = atla_sp_l2 }
+		}
+		set_global_flag = atla_sp_l1
+		set_global_flag = atla_sp_l2
+		SPI = {
+			if = {
+				limit = {
+					has_idea = atla_sp_fade1
+				}
+				remove_ideas = atla_sp_fade1
+			}
+			if = {
+				limit = {
+					NOT = { has_idea = atla_sp_fade2 }
+				}
+				add_ideas = atla_sp_fade2
+			}
+		}
+		news_event = { id = atla_spw.28 hours = 6 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.atla_sp_light > 32.9 }
+			NOT = { has_global_flag = atla_sp_l1 }
+		}
+		set_global_flag = atla_sp_l1
+		SPI = {
+			if = {
+				limit = {
+					NOT = { has_idea = atla_sp_fade1 }
+				}
+				add_ideas = atla_sp_fade1
+			}
+		}
+		news_event = { id = atla_spw.27 hours = 6 }
+	}
+}
+
+atla_sp_weekly = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_global_flag = atla_spirits_active
+				exists = yes
+			}
+			add_to_variable = { atla_sp_weeks = 1 }
+			every_state = {
+				limit = {
+					NOT = { is_owned_by = SPI }
+				}
+				set_variable = { atla_sp_from = OWNER }
+			}
+			every_country = {
+				limit = {
+					has_non_aggression_pact_with = SPI
+				}
+				diplomatic_relation = {
+					country = SPI
+					relation = non_aggression_pact
+					active = no
+				}
+			}
+			every_country = {
+				random_select_amount = 6
+				limit = {
+					exists = yes
+					is_subject = no
+					NOT = { tag = SPI }
+					NOT = { has_war_with = SPI }
+				}
+				SPI = {
+					declare_war_on = { target = PREV type = annex_everything }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { atla_sp_weeks > 3 }
+				}
+				set_variable = { atla_sp_weeks = 0 }
+				add_manpower = 10000
+				add_equipment_to_stockpile = {
+					type = spirit_equipment_1
+					amount = 300
+					producer = SPI
+				}
+				if = {
+					limit = {
+						num_divisions < 200
+					}
+					random_state = {
+						limit = {
+							is_coastal = yes
+							NOT = { is_controlled_by = SPI }
+							CONTROLLER = {
+								has_war_with = SPI
+							}
+						}
+						create_unit = {
+							division = "name = \"Host of the Spirits\" division_template = \"Host of the Spirits\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = SPI
+							count = 5
+							allow_spawning_on_enemy_provs = yes
+						}
+						CONTROLLER = {
+							country_event = { id = atla_spw.12 hours = 6 }
+						}
+					}
+					random_state = {
+						limit = {
+							NOT = { is_controlled_by = SPI }
+							CONTROLLER = {
+								has_war_with = SPI
+							}
+						}
+						atla_sp_open_here = yes
+					}
+				}
+			}
+		}
+	}
+}
+
+atla_sp_daily = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_global_flag = atla_spirits_active
+				OR = {
+					NOT = { exists = yes }
+					has_capitulated = yes
+					surrender_progress > 0.65
+					num_of_controlled_states < 1
+				}
+			}
+			atla_sp_beaten = yes
+		}
+	}
+}
+
+atla_sp_beaten = {
+	hidden_effect = {
+		clr_global_flag = atla_spirits_active
+		set_global_flag = atla_sp_over
+		SPI = {
+			every_enemy_country = {
+				white_peace = PREV
+			}
+			every_subject_country = {
+				SPI = {
+					end_puppet = PREV
+				}
+			}
+		}
+		every_state = {
+			limit = {
+				is_owned_by = SPI
+			}
+			if = {
+				limit = {
+					has_variable = atla_sp_from
+				}
+				var:atla_sp_from = {
+					transfer_state = PREV
+				}
+			}
+			else_if = {
+				limit = {
+					any_country = {
+						exists = yes
+						NOT = { tag = SPI }
+						PREV = {
+							is_core_of = PREV
+						}
+					}
+				}
+				random_country = {
+					limit = {
+						exists = yes
+						NOT = { tag = SPI }
+						PREV = {
+							is_core_of = PREV
+						}
+					}
+					transfer_state = PREV
+				}
+			}
+			else = {
+				random_country = {
+					limit = {
+						exists = yes
+						is_major = yes
+						NOT = { tag = SPI }
+					}
+					transfer_state = PREV
+				}
+			}
+			clear_variable = atla_sp_from
+		}
+		news_event = { id = atla_spw.23 days = 1 }
+	}
+}

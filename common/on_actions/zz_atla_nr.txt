@@ -1,0 +1,31 @@
+# The great houses: Noble Resistance, the six houses and the clan parliament are one system
+on_actions = {
+	on_startup = {
+		effect = {
+			FIR = {
+				if = {
+					limit = {
+						exists = yes
+					}
+					atla_ht_calc = yes
+					atla_nr_sync = yes
+				}
+			}
+		}
+	}
+	on_daily_FIR = {
+		effect = {
+			atla_nr_sync = yes
+		}
+	}
+	on_weekly_FIR = {
+		effect = {
+			atla_nr_weekly = yes
+		}
+	}
+	on_monthly_FIR = {
+		effect = {
+			atla_nr_monthly = yes
+		}
+	}
+}

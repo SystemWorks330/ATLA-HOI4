@@ -1,0 +1,213 @@
+# Ba Sing Se: the throne, the Dai Li, the pact and the closed city
+add_namespace = atla_bclosed
+add_namespace = atla_bnews
+
+country_event = {
+	id = atla_bclosed.1
+	title = atla_bclosed.1.t
+	desc = atla_bclosed.1.desc
+	picture = GFX_report_event_dai_li_proposal
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_bclosed.1.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_closed value = 8 tooltip = atla_closed_tt }
+		clamp_variable = { var = atla_closed min = 0 max = 100 }
+		add_to_variable = { var = atla_glove value = 5 tooltip = atla_glove_tt }
+		clamp_variable = { var = atla_glove min = 0 max = 100 }
+	}
+	option = {
+		name = atla_bclosed.1.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_hope value = 4 tooltip = atla_hope_tt }
+		clamp_variable = { var = atla_hope min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.05 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_bclosed.2
+	title = atla_bclosed.2.t
+	desc = atla_bclosed.2.desc
+	picture = GFX_report_event_atla_bs_letters
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_bclosed.2.a
+		ai_chance = { base = 100 }
+		atla_b_close = yes
+	}
+}
+
+country_event = {
+	id = atla_bclosed.3
+	title = atla_bclosed.3.t
+	desc = atla_bclosed.3.desc
+	picture = GFX_report_event_ear_ek_join_accepted
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_bclosed.3.a
+		ai_chance = { base = 100 }
+		atla_b_wallpeace = yes
+	}
+}
+
+country_event = {
+	id = atla_bclosed.4
+	title = atla_bclosed.4.t
+	desc = atla_bclosed.4.desc
+	picture = GFX_report_event_fir_approach_ba_sing_se
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_bclosed.4.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_wallguard value = 12 tooltip = atla_wallguard_tt }
+		clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+		add_war_support = 0.08
+	}
+}
+
+country_event = {
+	id = atla_bclosed.5
+	title = atla_bclosed.5.t
+	desc = atla_bclosed.5.desc
+	picture = GFX_report_event_atla_bs_table
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_bclosed.5.a
+		ai_chance = { base = 60 }
+		add_political_power = 40
+		add_stability = 0.02
+		add_to_variable = { var = atla_hope value = 5 tooltip = atla_hope_tt }
+		clamp_variable = { var = atla_hope min = 0 max = 100 }
+	}
+	option = {
+		name = atla_bclosed.5.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = money_variable value = 70 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_closed value = 4 tooltip = atla_closed_tt }
+		clamp_variable = { var = atla_closed min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_bclosed.6
+	title = atla_bclosed.6.t
+	desc = atla_bclosed.6.desc
+	picture = GFX_report_event_refugees
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_bclosed.6.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_hope value = 4 tooltip = atla_hope_tt }
+		clamp_variable = { var = atla_hope min = 0 max = 100 }
+		add_to_variable = { var = atla_closed value = -3 tooltip = atla_closed_tt }
+		clamp_variable = { var = atla_closed min = 0 max = 100 }
+	}
+	option = {
+		name = atla_bclosed.6.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_closed value = 4 tooltip = atla_closed_tt }
+		clamp_variable = { var = atla_closed min = 0 max = 100 }
+		add_to_variable = { var = atla_glove value = 3 tooltip = atla_glove_tt }
+		clamp_variable = { var = atla_glove min = 0 max = 100 }
+		add_to_variable = { var = atla_misery value = 3 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_bclosed.7
+	title = atla_bclosed.7.t
+	desc = atla_bclosed.7.desc
+	picture = GFX_report_event_ear_feast_no
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_bclosed.7.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_closed value = 5 tooltip = atla_closed_tt }
+		clamp_variable = { var = atla_closed min = 0 max = 100 }
+		add_to_variable = { var = atla_misery value = -2 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+	}
+	option = {
+		name = atla_bclosed.7.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = money_variable value = -30 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_bclosed.8
+	title = atla_bclosed.8.t
+	desc = atla_bclosed.8.desc
+	picture = GFX_report_event_castle_start
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_bclosed.8.a
+		ai_chance = { base = 100 }
+		atla_b_alone = yes
+	}
+}
+
+country_event = {
+	id = atla_bclosed.9
+	title = atla_bclosed.9.t
+	desc = atla_bclosed.9.desc
+	picture = GFX_report_event_rally_ek
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_bclosed.9.a
+		ai_chance = { base = 100 }
+		atla_b_reopen = yes
+	}
+}
+
+news_event = {
+	id = atla_bnews.5
+	title = atla_bnews.5.t
+	desc = atla_bnews.5.desc
+	picture = GFX_report_event_castle_start
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_bnews.5.a
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = atla_bnews.6
+	title = atla_bnews.6.t
+	desc = atla_bnews.6.desc
+	picture = GFX_report_event_castle_start
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_bnews.6.a
+		ai_chance = { base = 100 }
+	}
+}

@@ -1,0 +1,76 @@
+# Fire Nation roadmap: decision categories
+atla_imp_category = {
+	icon = GFX_decision_category_conquest
+	picture = GFX_decision_cat_fir_conquest
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 390
+	}
+}
+
+atla_roku_category = {
+	icon = GFX_decision_category_royal_family
+	picture = GFX_decision_cat_fir_royal_family
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 380
+	}
+}
+
+atla_clan_category = {
+	icon = GFX_decision_category_fire_clans
+	picture = GFX_decision_cat_fir_capital
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		NOT = { has_country_flag = atla_clans_gone }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 370
+	}
+}
+
+atla_src_category = {
+	icon = GFX_decision_category_dragon
+	picture = GFX_decision_cat_dragon
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 360
+	}
+}
+
+atla_ind_category = {
+	icon = GFX_decision_category_industry
+	picture = GFX_decision_cat_industry
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 350
+	}
+}

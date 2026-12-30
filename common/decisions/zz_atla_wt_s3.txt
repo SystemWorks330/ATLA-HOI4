@@ -1,0 +1,603 @@
+# Water Tribe roadmap: Hakoda's Fleet
+atla_s3_category = {
+
+	atla_s3_send = {
+		icon = convoy
+		priority = 70
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { has_idea = atla_fleet_away }
+		}
+		available = {
+			has_war = yes
+			NOT = { has_country_flag = atla_stance_moved }
+		}
+		cost = 25
+		complete_effect = {
+			hidden_effect = {
+				remove_ideas = atla_fleet_home
+			}
+			add_ideas = atla_fleet_away
+			set_country_flag = { flag = atla_stance_moved days = 90 value = 1 }
+			set_country_flag = { flag = atla_fleet_left days = 360 value = 1 }
+			country_event = { id = atla_sfleet.1 days = 2 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_s3_home = {
+		icon = fortify
+		priority = 69
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { has_idea = atla_fleet_home }
+		}
+		available = {
+			NOT = { has_country_flag = atla_stance_moved }
+		}
+		cost = 15
+		complete_effect = {
+			hidden_effect = {
+				remove_ideas = atla_fleet_away
+			}
+			add_ideas = atla_fleet_home
+			set_country_flag = { flag = atla_stance_moved days = 90 value = 1 }
+			country_event = { id = atla_sfleet.2 days = 2 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_s3_cb_1 = {
+		icon = coastline
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_cb = 0 }
+			has_war_with = FIR
+		}
+		available = {
+			has_idea = atla_fleet_away
+			country_exists = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 40
+			}
+		}
+		custom_cost_text = expenses_40
+		days_remove = 30
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 40
+			}
+		}
+		remove_effect = {
+			country_event = { id = atla_sfleet.10 days = 1 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_s3_cb_2 = {
+		icon = convoy
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_cb = 1 }
+			has_war_with = FIR
+		}
+		available = {
+			has_idea = atla_fleet_away
+		}
+		custom_cost_trigger = {
+			has_navy_experience > 19
+		}
+		custom_cost_text = atla_nxp_20
+		days_remove = 40
+		complete_effect = {
+			navy_experience = -20
+		}
+		remove_effect = {
+			country_event = { id = atla_sfleet.11 days = 1 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_s3_cb_3 = {
+		icon = battle
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_cb = 2 }
+			has_war_with = FIR
+		}
+		available = {
+			has_idea = atla_fleet_away
+		}
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = atla_cp_25
+		days_remove = 15
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { atla_cb_luck > 1 }
+					}
+					random_list = {
+						80 = {
+							country_event = { id = atla_sfleet.12 days = 1 }
+						}
+						20 = {
+							country_event = { id = atla_sfleet.13 days = 1 }
+						}
+					}
+				}
+				else = {
+					random_list = {
+						60 = {
+							country_event = { id = atla_sfleet.12 days = 1 }
+						}
+						40 = {
+							country_event = { id = atla_sfleet.13 days = 1 }
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_s3_tangle = {
+		icon = water_hunters
+		priority = 50
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_war = yes
+		}
+		custom_cost_trigger = {
+			has_navy_experience > 9
+		}
+		custom_cost_text = atla_nxp_10
+		days_re_enable = 150
+		complete_effect = {
+			navy_experience = -10
+			add_mines = {
+				region = 39
+				amount = 150
+			}
+			add_mines = {
+				region = 25
+				amount = 100
+			}
+			add_mines = {
+				region = 157
+				amount = 150
+			}
+			add_timed_idea = {
+				idea = atla_tangle
+				days = 150
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s3_smoke = {
+		icon = invisible
+		priority = 49
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_war = yes
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+			add_timed_idea = {
+				idea = atla_smoke
+				days = 120
+			}
+			add_to_variable = { var = atla_heat value = -1 tooltip = atla_heat_tt }
+			clamp_variable = { var = atla_heat min = 0 max = 60 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_s3_hitrun = {
+		icon = convoy
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_war_with = FIR
+		}
+		available = {
+			has_idea = atla_fleet_away
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 25
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			add_to_variable = { var = atla_heat value = 2 tooltip = atla_heat_tt }
+			clamp_variable = { var = atla_heat min = 0 max = 60 }
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { atla_heat > 10 }
+					}
+					random_list = {
+						55 = {
+							country_event = { id = atla_sfleet.24 days = 3 }
+						}
+						45 = {
+							country_event = { id = atla_sfleet.20 days = 3 }
+						}
+					}
+				}
+				else = {
+					random_list = {
+						35 = {
+							country_event = { id = atla_sfleet.20 days = 3 }
+						}
+						25 = {
+							country_event = { id = atla_sfleet.21 days = 3 }
+						}
+						20 = {
+							country_event = { id = atla_sfleet.22 days = 3 }
+						}
+						20 = {
+							country_event = { id = atla_sfleet.23 days = 3 }
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = atla_hitrun_tt
+		}
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 0
+				check_variable = { atla_heat > 8 }
+			}
+		}
+	}
+
+	atla_s3_vanish = {
+		icon = invisible
+		priority = 54
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_heat > 3 }
+		}
+		cost = 10
+		days_re_enable = 45
+		complete_effect = {
+			add_to_variable = { var = atla_heat value = -6 tooltip = atla_heat_tt }
+			clamp_variable = { var = atla_heat min = 0 max = 60 }
+			navy_experience = 2
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_s3_ds_dinner = {
+		icon = coastline
+		priority = 45
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_red_ship
+			has_war_with = FIR
+		}
+		cost = 15
+		days_remove = 20
+		days_re_enable = 40
+		complete_effect = { }
+		remove_effect = {
+			add_to_variable = { var = atla_heat value = 2 tooltip = atla_heat_tt }
+			clamp_variable = { var = atla_heat min = 0 max = 60 }
+			hidden_effect = {
+				random_list = {
+					75 = {
+						country_event = { id = atla_sfleet.30 days = 1 }
+					}
+					25 = {
+						country_event = { id = atla_sfleet.34 days = 1 }
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s3_ds_book = {
+		icon = book
+		priority = 45
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_red_ship
+			has_war_with = FIR
+		}
+		cost = 15
+		days_remove = 20
+		days_re_enable = 40
+		complete_effect = { }
+		remove_effect = {
+			add_to_variable = { var = atla_heat value = 2 tooltip = atla_heat_tt }
+			clamp_variable = { var = atla_heat min = 0 max = 60 }
+			hidden_effect = {
+				random_list = {
+					70 = {
+						country_event = { id = atla_sfleet.31 days = 1 }
+					}
+					30 = {
+						country_event = { id = atla_sfleet.34 days = 1 }
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s3_ds_free = {
+		icon = prison_rig
+		priority = 45
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_red_ship
+			has_war_with = FIR
+		}
+		cost = 15
+		days_remove = 20
+		days_re_enable = 40
+		complete_effect = { }
+		remove_effect = {
+			add_to_variable = { var = atla_heat value = 2 tooltip = atla_heat_tt }
+			clamp_variable = { var = atla_heat min = 0 max = 60 }
+			hidden_effect = {
+				random_list = {
+					60 = {
+						country_event = { id = atla_sfleet.32 days = 1 }
+					}
+					40 = {
+						country_event = { id = atla_sfleet.34 days = 1 }
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s3_bs_call = {
+		icon = water_speech
+		priority = 90
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			date > 111.11.1
+			date < 112.6.25
+			has_war_with = FIR
+			NOT = { has_country_flag = atla_bs_done }
+		}
+		available = {
+			check_variable = { atla_inv_plan < 100 }
+		}
+		cost = 25
+		days_re_enable = 45
+		complete_effect = {
+			add_to_variable = { var = atla_inv_plan value = 12 tooltip = atla_inv_plan_tt }
+			clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_s3_bs_map = {
+		icon = attack_plan
+		priority = 89
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			date > 111.11.1
+			date < 112.6.25
+			has_war_with = FIR
+			NOT = { has_country_flag = atla_bs_done }
+		}
+		available = {
+			check_variable = { atla_inv_plan < 100 }
+		}
+		custom_cost_trigger = {
+			has_army_experience > 9
+		}
+		custom_cost_text = atla_axp_10
+		days_re_enable = 30
+		complete_effect = {
+			army_experience = -10
+			add_to_variable = { var = atla_inv_plan value = 9 tooltip = atla_inv_plan_tt }
+			clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_s3_bs_train = {
+		icon = xp_change
+		priority = 88
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			date > 111.11.1
+			date < 112.6.25
+			has_war_with = FIR
+			NOT = { has_country_flag = atla_bs_done }
+		}
+		available = {
+			check_variable = { atla_inv_plan < 100 }
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_re_enable = 30
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_to_variable = { var = atla_inv_plan value = 10 tooltip = atla_inv_plan_tt }
+			clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+			army_experience = 3
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_s3_bs_boats = {
+		icon = water_factory
+		priority = 87
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			date > 111.11.1
+			date < 112.6.25
+			has_war_with = FIR
+			NOT = { has_country_flag = atla_bs_done }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		fire_only_once = yes
+		days_remove = 40
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+		}
+		remove_effect = {
+			add_to_variable = { var = atla_inv_plan value = 18 tooltip = atla_inv_plan_tt }
+			clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+			create_ship = {
+				type = watertribe_canoe_hull_1
+				equipment_variant = "Fisher Canoe"
+				name = "Diving Boat"
+				amount = 2
+			}
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_s3_bs_ear = {
+		icon = water_and_earth_flag
+		priority = 86
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			date > 111.11.1
+			date < 112.6.25
+			has_war_with = FIR
+			NOT = { has_country_flag = atla_bs_done }
+		}
+		available = {
+			country_exists = EAR
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_sfleet.40 days = 5 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_s3_return = {
+		icon = water_speech
+		priority = 65
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_idea = atla_fleet_away
+			NOT = { has_country_flag = atla_came_home }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_return_tt
+				OR = {
+					NOT = { has_country_flag = atla_fleet_left }
+					NOT = { has_war_with = FIR }
+				}
+			}
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_sfleet.60 days = 14 }
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 10
+				NOT = { has_war_with = FIR }
+			}
+		}
+	}
+}

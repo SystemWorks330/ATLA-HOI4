@@ -564,6 +564,7 @@ FIR_conquest_category = {
 			NOT = { 
 				has_war_with = EAR 
 			}
+			NOT = { atla_fire_keeps_peace = yes }
 		}
 
 		available = {
@@ -842,7 +843,18 @@ FIR_conquest_category = {
 						}
 					}
 					check_variable = { mtth:zuko_age > 12 }
+					check_variable = { mtth:zuko_age < 17 }
+					has_character = FIR_zuko
+					FIR_zuko = {
+						NOT = {
+							has_character_flag = in_exile
+							has_character_flag = burned_face
+							has_character_flag = FIR_character_death
+						}
+					}
+					NOT = { has_country_flag = atla_zuko_war_meeting }
 				}
+				set_country_flag = atla_zuko_war_meeting
 				country_event = { id = fir_character.zuko.4 days = 3 }
 			}
 		}

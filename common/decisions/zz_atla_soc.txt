@@ -1,0 +1,285 @@
+# The New Ozai Society and the quarrel over the old colonies
+atla_c2_category = {
+
+	atla_s_dinner = {
+		icon = trade_icon
+		priority = 72
+		allowed = {
+			tag = FIR
+		}
+		cost = 25
+		days_re_enable = 90
+		complete_effect = {
+			random_list = {
+				60 = {
+					add_to_variable = { var = atla_society value = -9 tooltip = atla_society_tt }
+					clamp_variable = { var = atla_society min = 0 max = 100 }
+					add_to_variable = { var = atla_hs_cal value = 4 tooltip = atla_hs_cal_tt }
+					clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+				}
+				40 = {
+					add_to_variable = { var = atla_society value = -3 tooltip = atla_society_tt }
+					clamp_variable = { var = atla_society min = 0 max = 100 }
+					country_event = { id = atla_soc.2 days = 2 }
+				}
+			}
+		}
+		ai_will_do = { factor = 11 }
+	}
+
+	atla_s_theatre = {
+		icon = culture
+		priority = 71
+		allowed = {
+			tag = FIR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+			add_to_variable = { var = atla_society value = -8 tooltip = atla_society_tt }
+			clamp_variable = { var = atla_society min = 0 max = 100 }
+			add_to_variable = { var = atla_concord value = 3 tooltip = atla_concord_tt }
+			clamp_variable = { var = atla_concord min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 9
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 180 }
+			}
+		}
+	}
+}
+
+atla_c3_category = {
+
+	atla_s_mai = {
+		icon = rewriting
+		priority = 77
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_character = FIR_mai
+			FIR_mai = {
+				NOT = { has_character_flag = in_exile }
+			}
+			TEJ = {
+				any_army_leader = {
+					include_invisible = yes
+					has_trait = atla_society_father
+				}
+			}
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = atla_soc_mai_tt
+			hidden_effect = {
+				random_list = {
+					50 = {
+						country_event = { id = atla_soc.10 days = 5 }
+					}
+					50 = {
+						country_event = { id = atla_soc.11 days = 5 }
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 30 }
+	}
+}
+
+atla_c4_category = {
+
+	atla_t_masks = {
+		icon = draft
+		priority = 90
+		allowed = {
+			tag = TEJ
+		}
+		cost = 25
+		days_re_enable = 45
+		complete_effect = {
+			add_manpower = 6000
+			add_war_support = 0.03
+			FIR = {
+				add_to_variable = { var = atla_will_soc value = 4 tooltip = atla_soc_will_tt }
+				clamp_variable = { var = atla_will_soc min = 0 max = 100 }
+			}
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_t_friends = {
+		icon = trade_icon
+		priority = 89
+		allowed = {
+			tag = TEJ
+		}
+		cost = 30
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = { var = money_variable value = 120 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			add_equipment_to_stockpile = {
+				type = spear_equipment_1
+				amount = 1500
+				producer = FIR
+			}
+			add_equipment_to_stockpile = {
+				type = firebender_equipment_1
+				amount = 400
+				producer = FIR
+			}
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_t_speech = {
+		icon = fire_ozai_coronation
+		priority = 95
+		allowed = {
+			tag = TEJ
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			add_timed_idea = {
+				idea = atla_soc_speech
+				days = 120
+			}
+			FIR = {
+				add_to_variable = { var = atla_will_soc value = 8 tooltip = atla_soc_will_tt }
+				clamp_variable = { var = atla_will_soc min = 0 max = 100 }
+			}
+			country_event = { id = atla_soct.1 days = 2 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_t_turn = {
+		icon = battle
+		priority = 88
+		allowed = {
+			tag = TEJ
+		}
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = atla_cp_25
+		days_re_enable = 70
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+			custom_effect_tooltip = atla_soc_turn_tt
+			hidden_effect = {
+				FIR = {
+					transfer_units_fraction = {
+						target = TEJ
+						size = 0
+						stockpile_ratio = 0.03
+						army_ratio = 0.05
+						navy_ratio = 0
+						air_ratio = 0
+						keep_unit_leaders_trigger = {
+							OR = {
+								has_character_flag = atla_tw_stay
+								has_trait = atla_zuko_marshal
+								has_trait = atla_azula_marshal
+								has_trait = atla_society_officer
+							}
+						}
+					}
+				}
+			}
+			FIR = {
+				add_to_variable = { var = atla_will_soc value = 3 tooltip = atla_soc_will_tt }
+				clamp_variable = { var = atla_will_soc min = 0 max = 100 }
+			}
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_t_harbour = {
+		icon = fire_navy
+		priority = 87
+		allowed = {
+			tag = TEJ
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			if = {
+				limit = {
+					country_exists = FIR
+				}
+				FIR = {
+					add_stability = -0.03
+					add_war_support = -0.03
+				}
+			}
+			army_experience = 10
+			country_event = { id = atla_soct.3 days = 2 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_t_warden = {
+		icon = prison_rig
+		priority = 86
+		allowed = {
+			tag = TEJ
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			add_manpower = 9000
+			add_stability = -0.03
+			FIR = {
+				add_to_variable = { var = atla_will_soc value = 5 tooltip = atla_soc_will_tt }
+				clamp_variable = { var = atla_will_soc min = 0 max = 100 }
+			}
+		}
+		ai_will_do = { factor = 35 }
+	}
+
+	atla_t_march = {
+		icon = confront_the_firenation
+		priority = 99
+		allowed = {
+			tag = TEJ
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			add_timed_idea = {
+				idea = atla_soc_march
+				days = 90
+			}
+			add_war_support = 0.05
+		}
+		ai_will_do = { factor = 40 }
+	}
+}

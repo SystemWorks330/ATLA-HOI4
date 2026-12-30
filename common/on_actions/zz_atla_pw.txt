@@ -1,0 +1,77 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			FIR = {
+				if = {
+					limit = {
+						exists = yes
+					}
+					atla_hs_init = yes
+					atla_hs_refresh = yes
+				}
+			}
+		}
+	}
+	on_weekly_FIR = {
+		effect = {
+			atla_hs_init = yes
+			atla_hr_init = yes
+			atla_hr_refresh = yes
+			atla_hs_refresh = yes
+		}
+	}
+	on_monthly_FIR = {
+		effect = {
+			atla_hs_init = yes
+			atla_hs_monthly = yes
+		}
+	}
+	on_weekly_EAR = {
+		effect = {
+			atla_hr_init = yes
+			atla_hr_refresh = yes
+		}
+	}
+	on_monthly_EAR = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = atla_hr_ready
+				}
+				atla_hr_monthly_ear = yes
+			}
+		}
+	}
+	on_weekly_NWT = {
+		effect = {
+			atla_hr_init = yes
+			atla_hr_refresh = yes
+		}
+	}
+	on_monthly_NWT = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = atla_hr_ready
+				}
+				atla_hr_monthly_nwt = yes
+			}
+		}
+	}
+	on_weekly_SWT = {
+		effect = {
+			atla_hr_init = yes
+			atla_hr_refresh = yes
+		}
+	}
+	on_monthly_SWT = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = atla_hr_ready
+				}
+				atla_hr_monthly_swt = yes
+			}
+		}
+	}
+}

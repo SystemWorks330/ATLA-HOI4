@@ -1,0 +1,161 @@
+FIR_royal_family_category = {
+
+	atla_crown_azula = {
+		icon = fire_ozai_coronation
+		priority = 79
+		allowed = { tag = FIR }
+		visible = {
+			has_country_leader = { character = FIR_empty_throne ruling_only = yes }
+			has_character = FIR_azula
+			FIR_azula = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = FIR_character_death }
+			}
+		}
+		available = {
+			has_government = fire_culture
+			FIR_azula = {
+				NOT = {
+					has_character_flag = in_exile
+					has_character_flag = away_from_home
+				}
+				custom_trigger_tooltip = {
+					tooltip = atla_age_14_tt
+					check_variable = { mtth:azula_age > 13 }
+				}
+			}
+		}
+		cost = 100
+		complete_effect = {
+			country_event = { id = atla_throne.1 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_crown_zuko = {
+		icon = fire_ozai_coronation
+		priority = 78
+		allowed = { tag = FIR }
+		visible = {
+			has_country_leader = { character = FIR_empty_throne ruling_only = yes }
+			has_character = FIR_zuko
+			FIR_zuko = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = FIR_character_death }
+			}
+		}
+		available = {
+			has_government = fire_culture
+			FIR_zuko = {
+				NOT = {
+					has_character_flag = in_exile
+					has_character_flag = away_from_home
+				}
+				custom_trigger_tooltip = {
+					tooltip = atla_age_16_tt
+					check_variable = { mtth:zuko_age > 15 }
+				}
+			}
+		}
+		cost = 100
+		complete_effect = {
+			country_event = { id = atla_throne.2 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_azula_coup = {
+		icon = fire_succession_crisis
+		priority = 77
+		allowed = { tag = FIR }
+		visible = {
+			has_character = FIR_azula
+			FIR_azula = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = FIR_character_death }
+			}
+			check_variable = { mtth:azula_age > 11 }
+			NOT = { atla_siblings_protect_zuko = yes }
+			NOT = { has_country_leader = { character = FIR_azula ruling_only = yes } }
+			NOT = { has_country_leader = { character = FIR_empty_throne ruling_only = yes } }
+		}
+		available = {
+			has_government = fire_culture
+			FIR_azula = {
+				NOT = {
+					has_character_flag = in_exile
+					has_character_flag = away_from_home
+				}
+				custom_trigger_tooltip = {
+					tooltip = atla_age_14_tt
+					check_variable = { mtth:azula_age > 13 }
+				}
+			}
+		}
+		cost = 150
+		days_re_enable = 365
+		complete_effect = {
+			country_event = { id = atla_throne.3 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_zuko_agni_kai = {
+		icon = fire_violence
+		priority = 76
+		allowed = { tag = FIR }
+		visible = {
+			has_character = FIR_zuko
+			FIR_zuko = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = FIR_character_death }
+			}
+			check_variable = { mtth:zuko_age > 13 }
+			NOT = { atla_siblings_protect_azula = yes }
+			NOT = { has_country_leader = { character = FIR_zuko ruling_only = yes } }
+			NOT = { has_country_leader = { character = FIR_empty_throne ruling_only = yes } }
+		}
+		available = {
+			has_government = fire_culture
+			FIR_zuko = {
+				NOT = {
+					has_character_flag = in_exile
+					has_character_flag = away_from_home
+				}
+				custom_trigger_tooltip = {
+					tooltip = atla_age_16_tt
+					check_variable = { mtth:zuko_age > 15 }
+				}
+			}
+		}
+		cost = 150
+		days_re_enable = 365
+		complete_effect = {
+			country_event = { id = atla_throne.4 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_proclaim_phoenix = {
+		icon = fire_godlike_firelord
+		priority = 100
+		allowed = { tag = FIR }
+		visible = {
+			NOT = { has_country_flag = atla_phoenix }
+			OR = {
+				has_country_leader = { character = FIR_azula ruling_only = yes }
+				has_country_leader = { character = FIR_zuko ruling_only = yes }
+				has_country_leader = { character = FIR_ozai ruling_only = yes }
+				has_country_leader = { character = FIR_iroh ruling_only = yes }
+			}
+		}
+		available = {
+			atla_earth_kingdom_defeated = yes
+		}
+		cost = 150
+		complete_effect = {
+			country_event = { id = atla_throne.5 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+}

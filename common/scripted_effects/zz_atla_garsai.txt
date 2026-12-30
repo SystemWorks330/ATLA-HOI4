@@ -1,0 +1,90 @@
+# A colony in Garsai delivers its resources to the Fire Nation, as long as the land belongs to a colony of the Fire Nation (FIR scope)
+atla_garsai_rights = {
+	hidden_effect = {
+		if = {
+			limit = {
+				53 = { OWNER = { is_subject_of = FIR } }
+				NOT = { has_resources_rights = { state = 53 receiver = FIR } }
+			}
+			53 = { OWNER = { give_resource_rights = { receiver = FIR state = 53 } } }
+		}
+		else_if = {
+			limit = {
+				53 = {
+					NOT = { is_owned_by = FIR }
+					OWNER = { NOT = { is_subject_of = FIR } }
+				}
+				has_resources_rights = { state = 53 receiver = FIR }
+			}
+			remove_resource_rights = 53
+		}
+		if = {
+			limit = {
+				108 = { OWNER = { is_subject_of = FIR } }
+				NOT = { has_resources_rights = { state = 108 receiver = FIR } }
+			}
+			108 = { OWNER = { give_resource_rights = { receiver = FIR state = 108 } } }
+		}
+		else_if = {
+			limit = {
+				108 = {
+					NOT = { is_owned_by = FIR }
+					OWNER = { NOT = { is_subject_of = FIR } }
+				}
+				has_resources_rights = { state = 108 receiver = FIR }
+			}
+			remove_resource_rights = 108
+		}
+		if = {
+			limit = {
+				124 = { OWNER = { is_subject_of = FIR } }
+				NOT = { has_resources_rights = { state = 124 receiver = FIR } }
+			}
+			124 = { OWNER = { give_resource_rights = { receiver = FIR state = 124 } } }
+		}
+		else_if = {
+			limit = {
+				124 = {
+					NOT = { is_owned_by = FIR }
+					OWNER = { NOT = { is_subject_of = FIR } }
+				}
+				has_resources_rights = { state = 124 receiver = FIR }
+			}
+			remove_resource_rights = 124
+		}
+		if = {
+			limit = {
+				153 = { OWNER = { is_subject_of = FIR } }
+				NOT = { has_resources_rights = { state = 153 receiver = FIR } }
+			}
+			153 = { OWNER = { give_resource_rights = { receiver = FIR state = 153 } } }
+		}
+		else_if = {
+			limit = {
+				153 = {
+					NOT = { is_owned_by = FIR }
+					OWNER = { NOT = { is_subject_of = FIR } }
+				}
+				has_resources_rights = { state = 153 receiver = FIR }
+			}
+			remove_resource_rights = 153
+		}
+		if = {
+			limit = {
+				164 = { OWNER = { is_subject_of = FIR } }
+				NOT = { has_resources_rights = { state = 164 receiver = FIR } }
+			}
+			164 = { OWNER = { give_resource_rights = { receiver = FIR state = 164 } } }
+		}
+		else_if = {
+			limit = {
+				164 = {
+					NOT = { is_owned_by = FIR }
+					OWNER = { NOT = { is_subject_of = FIR } }
+				}
+				has_resources_rights = { state = 164 receiver = FIR }
+			}
+			remove_resource_rights = 164
+		}
+	}
+}

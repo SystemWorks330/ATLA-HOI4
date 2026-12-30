@@ -1,0 +1,138 @@
+# The year 12: every nation before and after the first coming of the comet
+add_namespace = atla_tswt
+
+country_event = {
+	id = atla_tswt.1
+	title = atla_tswt.1.t
+	desc = atla_tswt.1.desc
+	picture = GFX_report_event_atla_an_aang
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tswt.1.a
+		ai_chance = { base = 80 }
+		add_to_variable = { var = atla_t_friends value = 20 tooltip = atla_t_friends_tt }
+		clamp_variable = { var = atla_t_friends min = 0 max = 100 }
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_tswt.1.b
+		ai_chance = { base = 20 }
+		add_to_variable = { var = atla_t_friends value = 10 tooltip = atla_t_friends_tt }
+		clamp_variable = { var = atla_t_friends min = 0 max = 100 }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = atla_tswt.2
+	title = atla_tswt.2.t
+	desc = atla_tswt.2.desc
+	picture = GFX_report_event_atla_an_storm
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tswt.2.a
+		ai_chance = { base = 65 }
+		add_stability = 0.02
+		add_to_variable = { var = atla_t_friends value = 5 tooltip = atla_t_friends_tt }
+		clamp_variable = { var = atla_t_friends min = 0 max = 100 }
+	}
+	option = {
+		name = atla_tswt.2.b
+		ai_chance = { base = 35 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 8
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_tswt.3
+	title = atla_tswt.3.t
+	desc = atla_tswt.3.desc
+	picture = GFX_report_event_atla_wt_snowfield
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tswt.3.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.08
+		add_to_variable = { var = atla_t_friends value = 5 tooltip = atla_t_friends_tt }
+		clamp_variable = { var = atla_t_friends min = 0 max = 100 }
+	}
+	option = {
+		name = atla_tswt.3.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_tswt.4
+	title = atla_tswt.4.t
+	desc = atla_tswt.4.desc
+	picture = GFX_report_event_atla_wt_coast
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tswt.4.a
+		ai_chance = { base = 55 }
+		add_to_variable = { var = atla_t_wall value = 15 tooltip = atla_t_wall_tt }
+		clamp_variable = { var = atla_t_wall min = 0 max = 100 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_tswt.4.b
+		ai_chance = { base = 45 }
+		add_war_support = 0.08
+		add_to_variable = { var = atla_t_wall value = 5 tooltip = atla_t_wall_tt }
+		clamp_variable = { var = atla_t_wall min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_tswt.8
+	title = atla_tswt.8.t
+	desc = atla_tswt.8.desc
+	picture = GFX_report_event_atla_wt_wolfcove
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tswt.8.a
+		ai_chance = { base = 80 }
+		add_political_power = 40
+		add_manpower = 200
+		add_to_variable = { var = atla_t_friends value = 10 tooltip = atla_t_friends_tt }
+		clamp_variable = { var = atla_t_friends min = 0 max = 100 }
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_tswt.8.b
+		ai_chance = { base = 20 }
+		add_to_variable = { var = atla_t_wall value = 10 tooltip = atla_t_wall_tt }
+		clamp_variable = { var = atla_t_wall min = 0 max = 100 }
+		add_war_support = 0.04
+	}
+}
+
+country_event = {
+	id = atla_tswt.10
+	title = atla_tswt.10.t
+	desc = atla_tswt.10.desc
+	picture = GFX_report_event_atla_wt_hunters
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tswt.10.a
+		ai_chance = { base = 70 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_tswt.10.b
+		ai_chance = { base = 30 }
+		add_political_power = 15
+	}
+}

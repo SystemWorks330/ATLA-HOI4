@@ -1,0 +1,114 @@
+atla_saga_fir_category = {
+
+	atla_zuko_restore_honor = {
+		icon = generic_political_discourse
+		allowed = { tag = FIR }
+		visible = {
+			has_country_leader = { character = FIR_zuko ruling_only = yes }
+			NOT = { has_country_flag = atla_honor_restored }
+		}
+		days_re_enable = 30
+		complete_effect = {
+			country_event = { id = atla_honor.1 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_zuko_sun_warriors = {
+		icon = generic_army_support
+		allowed = { tag = FIR }
+		visible = {
+			has_country_leader = { character = FIR_zuko ruling_only = yes }
+			country_exists = SNW
+		}
+		available = {
+			NOT = { has_war_with = SNW }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_sun.3 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+}
+
+atla_saga_snw_category = {
+
+	atla_snw_eternal_flame = {
+		icon = generic_political_discourse
+		allowed = { original_tag = SNW }
+		cost = 50
+		days_re_enable = 200
+		complete_effect = {
+			add_timed_idea = { idea = atla_snw_flame days = 180 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_snw_dancing_dragon_form = {
+		icon = generic_army_support
+		allowed = { original_tag = SNW }
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = atla_snw_dancing_dragon
+			army_experience = 25
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	atla_snw_temple_guardians = {
+		icon = generic_army_support
+		allowed = { original_tag = SNW }
+		available = {
+			has_template = "Sun Warrior Group"
+			controls_state = 302
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			add_manpower = 5000
+			302 = {
+				create_unit = {
+					division = "name = \"Temple Guardians\" division_template = \"Sun Warrior Group\" start_manpower_factor = 1 start_equipment_factor = 1 start_experience_factor = 0.6"
+					owner = SNW
+					count = 2
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	atla_snw_ziggurat = {
+		icon = generic_fortification
+		allowed = { original_tag = SNW }
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = atla_snw_ziggurat_traps
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_snw_envoys = {
+		icon = generic_political_discourse
+		allowed = { original_tag = SNW }
+		visible = {
+			has_global_flag = sun_warriors_revealed
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_war_support = 0.05
+			every_other_country = {
+				limit = { OR = { tag = EAR tag = NWT tag = SWT } }
+				add_opinion_modifier = { target = SNW modifier = atla_honor_peace }
+				SNW = { add_opinion_modifier = { target = PREV modifier = atla_honor_peace } }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+}

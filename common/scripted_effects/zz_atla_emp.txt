@@ -1,0 +1,3358 @@
+# The Water Empire: optional path of the Southern Water Tribe
+atla_emp_found = {
+	hidden_effect = {
+		set_country_flag = atla_empire
+		set_global_flag = atla_distorted
+		clr_country_flag = atla_emp_no
+		if = {
+			limit = {
+				has_power_balance = { id = atla_villages_chief_bop }
+			}
+			remove_power_balance = { id = atla_villages_chief_bop }
+		}
+		set_power_balance = {
+			id = atla_tide_bop
+			set_value = 0
+		}
+		if = {
+			limit = {
+				has_active_mission = atla_s1_raid
+			}
+			remove_mission = atla_s1_raid
+		}
+		if = {
+			limit = {
+				has_idea = water_raids_100
+			}
+			remove_ideas = water_raids_100
+		}
+		if = {
+			limit = {
+				has_idea = atla_last_bender
+			}
+			remove_ideas = atla_last_bender
+		}
+		if = {
+			limit = {
+				has_idea = atla_first_bender
+			}
+			remove_ideas = atla_first_bender
+		}
+		if = {
+			limit = {
+				has_idea = atla_north_1
+			}
+			remove_ideas = atla_north_1
+		}
+		if = {
+			limit = {
+				has_idea = atla_north_2
+			}
+			remove_ideas = atla_north_2
+		}
+		if = {
+			limit = {
+				has_idea = atla_fleet_home
+			}
+			remove_ideas = atla_fleet_home
+		}
+		if = {
+			limit = {
+				has_idea = atla_fleet_away
+			}
+			remove_ideas = atla_fleet_away
+		}
+		if = {
+			limit = {
+				has_idea = atla_stage_1
+			}
+			remove_ideas = atla_stage_1
+		}
+		if = {
+			limit = {
+				has_idea = atla_stage_2
+			}
+			remove_ideas = atla_stage_2
+		}
+		if = {
+			limit = {
+				has_idea = atla_stage_3
+			}
+			remove_ideas = atla_stage_3
+		}
+		if = {
+			limit = {
+				has_idea = atla_blood_1
+			}
+			remove_ideas = atla_blood_1
+		}
+		if = {
+			limit = {
+				has_idea = atla_blood_2
+			}
+			remove_ideas = atla_blood_2
+		}
+		if = {
+			limit = {
+				has_idea = atla_blood_3
+			}
+			remove_ideas = atla_blood_3
+		}
+		if = {
+			limit = {
+				has_idea = atla_blood_no
+			}
+			remove_ideas = atla_blood_no
+		}
+		if = {
+			limit = {
+				has_idea = atla_open_hands
+			}
+			remove_ideas = atla_open_hands
+		}
+		if = {
+			limit = {
+				has_idea = atla_confederation
+			}
+			remove_ideas = atla_confederation
+		}
+		if = {
+			limit = {
+				has_idea = atla_free_i
+			}
+			remove_ideas = atla_free_i
+		}
+		if = {
+			limit = {
+				has_idea = atla_remember_1
+			}
+			remove_ideas = atla_remember_1
+		}
+		if = {
+			limit = {
+				has_idea = atla_remember_2
+			}
+			remove_ideas = atla_remember_2
+		}
+		if = {
+			limit = {
+				has_idea = atla_remember_3
+			}
+			remove_ideas = atla_remember_3
+		}
+		if = {
+			limit = {
+				has_idea = atla_trad_high
+			}
+			remove_ideas = atla_trad_high
+		}
+		if = {
+			limit = {
+				has_idea = atla_trad_mid
+			}
+			remove_ideas = atla_trad_mid
+		}
+		if = {
+			limit = {
+				has_idea = atla_trad_low
+			}
+			remove_ideas = atla_trad_low
+		}
+		if = {
+			limit = {
+				has_idea = atla_no_raids
+			}
+			remove_ideas = atla_no_raids
+		}
+		if = {
+			limit = {
+				has_idea = atla_kat_heal
+			}
+			remove_ideas = atla_kat_heal
+		}
+		if = {
+			limit = {
+				has_idea = atla_kat_war
+			}
+			remove_ideas = atla_kat_war
+		}
+		if = {
+			limit = {
+				has_idea = atla_kat_master
+			}
+			remove_ideas = atla_kat_master
+		}
+		if = {
+			limit = {
+				has_idea = atla_kat_all
+			}
+			remove_ideas = atla_kat_all
+		}
+		if = {
+			limit = {
+				has_idea = atla_swt_one_people
+			}
+			remove_ideas = atla_swt_one_people
+		}
+		if = {
+			limit = {
+				has_idea = remote_isolation
+			}
+			remove_ideas = remote_isolation
+		}
+		if = {
+			limit = {
+				has_idea = remote_isolation_1
+			}
+			remove_ideas = remote_isolation_1
+		}
+		if = {
+			limit = {
+				has_idea = remote_isolation_2
+			}
+			remove_ideas = remote_isolation_2
+		}
+		406 = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_far_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_far_village
+				}
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_raided_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_raided_village
+				}
+			}
+		}
+		60 = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_far_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_far_village
+				}
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_raided_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_raided_village
+				}
+			}
+		}
+		67 = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_far_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_far_village
+				}
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_raided_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_raided_village
+				}
+			}
+		}
+		74 = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_far_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_far_village
+				}
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_raided_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_raided_village
+				}
+			}
+		}
+		58 = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_far_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_far_village
+				}
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_raided_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_raided_village
+				}
+			}
+		}
+		396 = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_far_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_far_village
+				}
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_raided_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_raided_village
+				}
+			}
+		}
+		109 = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_far_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_far_village
+				}
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_raided_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_raided_village
+				}
+			}
+		}
+		443 = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_far_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_far_village
+				}
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = atla_raided_village }
+				}
+				remove_dynamic_modifier = {
+					modifier = atla_raided_village
+				}
+			}
+		}
+		set_variable = { SWT_unity_support = 100 }
+		SWT_recalc_unity_icon_frames = yes
+		SWT_recalc_spirit = yes
+		SWT_recalc_spirit = yes
+		SWT_recalc_spirit = yes
+		SWT_recalc_spirit = yes
+		if = {
+			limit = {
+				is_in_faction = yes
+				is_faction_leader = no
+			}
+			leave_faction = yes
+		}
+		if = {
+			limit = {
+				has_character = SWT_salota
+			}
+			retire_character = SWT_salota
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_leader = { character = SWT_hakoda ruling_only = yes }
+				}
+				has_character = SWT_hakoda
+			}
+			promote_character = {
+				character = SWT_hakoda
+				ideology = elective_chiefdom
+			}
+		}
+		set_politics = {
+			ruling_party = water_culture
+			elections_allowed = no
+		}
+		atla_emp_heirs_born = yes
+		atla_emp_crown_hakoda = yes
+		add_ideas = atla_emp_core
+		set_variable = { atla_sokka_favor = 40 }
+		set_variable = { atla_katara_favor = 30 }
+		set_variable = { atla_horde = 10 }
+		set_variable = { atla_resist = 5 }
+		set_variable = { atla_palace = 0 }
+		set_variable = { atla_e_fleet = 0 }
+		set_variable = { atla_e_guard = 0 }
+		set_variable = { atla_e_road = 0 }
+		if = {
+			limit = {
+				check_variable = { bender_percentage < 0.06 }
+			}
+			set_variable = { bender_percentage = 0.06 }
+		}
+		if = {
+			limit = {
+				check_variable = { atla_emp_mode > 1.5 }
+			}
+			atla_emp_great = yes
+		}
+		else = {
+			atla_emp_small = yes
+		}
+		if = {
+			limit = {
+				check_variable = { atla_emp_fire > 0.5 }
+			}
+			atla_emp_fir_falls = yes
+		}
+		if = {
+			limit = {
+				is_in_faction = no
+			}
+			create_faction = atla_tide_pact
+		}
+		atla_north_weekly = yes
+		atla_emp_pact_joins = yes
+		every_other_country = {
+			limit = {
+				NOT = { is_subject_of = SWT }
+			}
+			add_opinion_modifier = {
+				target = SWT
+				modifier = atla_emp_dread
+			}
+		}
+	}
+	custom_effect_tooltip = atla_emp_found_tt
+}
+
+atla_emp_heirs_born = {
+	if = {
+		limit = {
+			date < 100.1.1
+		}
+		set_variable = { SWT.sokka_birth_event = global.year }
+		add_to_variable = { SWT.sokka_birth_event = -15 }
+		set_variable = { SWT.katara_birth_event = global.year }
+		add_to_variable = { SWT.katara_birth_event = -14 }
+	}
+	SWT_sokka = {
+		set_character_flag = character_born
+	}
+	SWT_katara = {
+		set_character_flag = character_born
+	}
+}
+
+atla_emp_crown_hakoda = {
+	set_country_leader_ideology = water_empire
+	SWT_hakoda = {
+		set_character_name = atla_name_hakoda
+		set_portraits = {
+			civilian = {
+				large = "GFX_Portrait_SWT_hakoda_general"
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_country_leader_with_trait = atla_t_wolf_emperor }
+		}
+		SWT_hakoda = {
+			add_country_leader_trait = atla_t_wolf_emperor
+		}
+	}
+	if = {
+		limit = {
+			has_idea = atla_emp_r_sokka
+		}
+		remove_ideas = atla_emp_r_sokka
+	}
+	if = {
+		limit = {
+			has_idea = atla_emp_r_katara
+		}
+		remove_ideas = atla_emp_r_katara
+	}
+	add_ideas = atla_emp_r_hakoda
+	set_cosmetic_tag = SWT_empire
+}
+
+atla_emp_crown_sokka = {
+	if = {
+		limit = {
+			NOT = {
+				SWT_sokka = {
+					has_character_flag = atla_throne_role
+				}
+			}
+		}
+		add_country_leader_role = {
+			character = SWT_sokka
+			promote_leader = yes
+			country_leader = {
+				ideology = water_empire
+				expire = "300.1.1.1"
+				traits = {
+					atla_t_plan_emperor
+				}
+			}
+		}
+		SWT_sokka = {
+			set_character_flag = atla_throne_role
+		}
+	}
+	else = {
+		promote_character = {
+			character = SWT_sokka
+			ideology = water_empire
+		}
+	}
+	set_country_leader_ideology = water_empire
+	SWT_sokka = {
+		set_character_name = atla_name_sokka
+		set_portraits = {
+			civilian = {
+				large = "GFX_Portrait_SWT_sokka_emperor"
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_country_leader_with_trait = atla_t_plan_emperor }
+		}
+		SWT_sokka = {
+			add_country_leader_trait = atla_t_plan_emperor
+		}
+	}
+	if = {
+		limit = {
+			has_idea = atla_emp_r_hakoda
+		}
+		remove_ideas = atla_emp_r_hakoda
+	}
+	if = {
+		limit = {
+			has_idea = atla_emp_r_katara
+		}
+		remove_ideas = atla_emp_r_katara
+	}
+	add_ideas = atla_emp_r_sokka
+	set_cosmetic_tag = SWT_empire
+}
+
+atla_emp_crown_katara = {
+	if = {
+		limit = {
+			NOT = {
+				SWT_katara = {
+					has_character_flag = atla_throne_role
+				}
+			}
+		}
+		add_country_leader_role = {
+			character = SWT_katara
+			promote_leader = yes
+			country_leader = {
+				ideology = water_empire
+				expire = "300.1.1.1"
+				traits = {
+					atla_t_moon_empress
+				}
+			}
+		}
+		SWT_katara = {
+			set_character_flag = atla_throne_role
+		}
+	}
+	else = {
+		promote_character = {
+			character = SWT_katara
+			ideology = water_empire
+		}
+	}
+	set_country_leader_ideology = water_empire
+	SWT_katara = {
+		set_character_name = atla_name_katara
+		set_portraits = {
+			civilian = {
+				large = "GFX_Portrait_SWT_katara_empress"
+			}
+			army = {
+				large = "GFX_Portrait_SWT_katara_empress"
+				small = "GFX_Portrait_SWT_katara_empress_small"
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_country_leader_with_trait = atla_t_moon_empress }
+		}
+		SWT_katara = {
+			add_country_leader_trait = atla_t_moon_empress
+		}
+	}
+	if = {
+		limit = {
+			has_idea = atla_emp_r_hakoda
+		}
+		remove_ideas = atla_emp_r_hakoda
+	}
+	if = {
+		limit = {
+			has_idea = atla_emp_r_sokka
+		}
+		remove_ideas = atla_emp_r_sokka
+	}
+	add_ideas = atla_emp_r_katara
+	set_cosmetic_tag = SWT_empire
+}
+
+atla_emp_templates = {
+	if = {
+		limit = {
+			NOT = { has_template = "Imperial Wolves" }
+		}
+		division_template = {
+			name = "Imperial Wolves"
+			regiments = {
+				swordsmen = {
+					x = 0
+					y = 0
+				}
+				swordsmen = {
+					x = 0
+					y = 1
+				}
+				swordsmen = {
+					x = 0
+					y = 2
+				}
+				swordsmen = {
+					x = 1
+					y = 0
+				}
+				waterbender = {
+					x = 1
+					y = 1
+				}
+				archers = {
+					x = 2
+					y = 0
+				}
+				archers = {
+					x = 2
+					y = 1
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_template = "Moon Guard" }
+		}
+		division_template = {
+			name = "Moon Guard"
+			regiments = {
+				waterbender = {
+					x = 0
+					y = 0
+				}
+				waterbender = {
+					x = 0
+					y = 1
+				}
+				waterbender = {
+					x = 0
+					y = 2
+				}
+				waterbender = {
+					x = 1
+					y = 0
+				}
+				spearmen = {
+					x = 1
+					y = 1
+				}
+				spearmen = {
+					x = 2
+					y = 0
+				}
+			}
+		}
+	}
+}
+
+atla_emp_small = {
+	atla_emp_templates = yes
+	if = {
+		limit = {
+			85 = {
+				is_controlled_by = SWT
+			}
+		}
+		85 = {
+			create_unit = {
+				division = "name = \"Imperial Wolves\" division_template = \"Imperial Wolves\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SWT
+				count = 6
+				allow_spawning_on_enemy_provs = no
+			}
+		}
+	}
+	if = {
+		limit = {
+			85 = {
+				is_controlled_by = SWT
+			}
+		}
+		85 = {
+			create_unit = {
+				division = "name = \"Moon Guard\" division_template = \"Moon Guard\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SWT
+				count = 2
+				allow_spawning_on_enemy_provs = no
+			}
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = sword_equipment_1
+		amount = 450
+		producer = SWT
+	}
+	add_equipment_to_stockpile = {
+		type = spear_equipment_1
+		amount = 300
+		producer = SWT
+	}
+	add_equipment_to_stockpile = {
+		type = bow_equipment_1
+		amount = 300
+		producer = SWT
+	}
+	add_equipment_to_stockpile = {
+		type = arrow_equipment_1
+		amount = 1200
+		producer = SWT
+	}
+	add_equipment_to_stockpile = {
+		type = heavy_armor_equipment_1
+		amount = 300
+		producer = SWT
+	}
+	add_equipment_to_stockpile = {
+		type = light_armor_equipment_1
+		amount = 300
+		producer = SWT
+	}
+	add_equipment_to_stockpile = {
+		type = waterbender_equipment_1
+		amount = 150
+		producer = SWT
+	}
+	create_ship = {
+		type = watertribe_cutter_hull_1
+		equipment_variant = "Expedition Cutter"
+		amount = 4
+	}
+	create_ship = {
+		type = watertribe_raft_hull_1
+		equipment_variant = "Transport Raft"
+		amount = 2
+	}
+	add_manpower = 3000
+	if = {
+		limit = {
+			85 = {
+				is_owned_by = SWT
+			}
+		}
+		85 = {
+			add_extra_state_shared_building_slots = 5
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = dockyard
+				level = 1
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = infrastructure
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	add_to_variable = { var = money_variable value = 150 tooltip = atla_money_tt }
+	clamp_variable = { var = money_variable min = 0 }
+	add_to_variable = {
+		var = knowledge_variable
+		value = 15
+		tooltip = atla_knowledge_tt
+	}
+	add_political_power = 100
+}
+
+atla_emp_great = {
+	if = {
+		limit = {
+			country_exists = NWT
+			NWT = {
+				is_ai = yes
+			}
+		}
+		inherit_technology = NWT
+	}
+	if = {
+		limit = {
+			country_exists = SAT
+			date > 50.1.1
+			SAT = {
+				is_ai = yes
+			}
+		}
+		annex_country = {
+			target = SAT
+			transfer_troops = no
+		}
+	}
+	if = {
+		limit = {
+			country_exists = NWT
+			NWT = {
+				is_ai = yes
+				is_subject = no
+			}
+		}
+		NWT = {
+			if = {
+				limit = {
+					is_faction_leader = yes
+				}
+				dismantle_faction = yes
+			}
+			else_if = {
+				limit = {
+					is_in_faction = yes
+				}
+				leave_faction = yes
+			}
+		}
+		set_autonomy = {
+			target = NWT
+			autonomy_state = autonomy_tribal_protectorate
+			freedom_level = 0.4
+			end_wars = no
+		}
+	}
+	atla_emp_templates = yes
+	if = {
+		limit = {
+			85 = {
+				is_controlled_by = SWT
+			}
+		}
+		85 = {
+			create_unit = {
+				division = "name = \"Imperial Wolves\" division_template = \"Imperial Wolves\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SWT
+				count = 12
+				allow_spawning_on_enemy_provs = no
+			}
+		}
+	}
+	if = {
+		limit = {
+			85 = {
+				is_controlled_by = SWT
+			}
+		}
+		85 = {
+			create_unit = {
+				division = "name = \"Moon Guard\" division_template = \"Moon Guard\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SWT
+				count = 6
+				allow_spawning_on_enemy_provs = no
+			}
+		}
+	}
+	if = {
+		limit = {
+			58 = {
+				is_controlled_by = SWT
+			}
+		}
+		58 = {
+			create_unit = {
+				division = "name = \"Imperial Wolves\" division_template = \"Imperial Wolves\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SWT
+				count = 5
+				allow_spawning_on_enemy_provs = no
+			}
+		}
+	}
+	if = {
+		limit = {
+			74 = {
+				is_controlled_by = SWT
+			}
+		}
+		74 = {
+			create_unit = {
+				division = "name = \"Imperial Wolves\" division_template = \"Imperial Wolves\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SWT
+				count = 5
+				allow_spawning_on_enemy_provs = no
+			}
+		}
+	}
+	if = {
+		limit = {
+			406 = {
+				is_controlled_by = SWT
+			}
+		}
+		406 = {
+			create_unit = {
+				division = "name = \"Imperial Wolves\" division_template = \"Imperial Wolves\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SWT
+				count = 4
+				allow_spawning_on_enemy_provs = no
+			}
+		}
+	}
+	if = {
+		limit = {
+			60 = {
+				is_controlled_by = SWT
+			}
+		}
+		60 = {
+			create_unit = {
+				division = "name = \"Moon Guard\" division_template = \"Moon Guard\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = SWT
+				count = 3
+				allow_spawning_on_enemy_provs = no
+			}
+		}
+	}
+	if = {
+		limit = {
+			date > 50.1.1
+		}
+		if = {
+			limit = {
+				329 = {
+					is_controlled_by = SWT
+				}
+			}
+			329 = {
+				create_unit = {
+					division = "name = \"Imperial Wolves\" division_template = \"Imperial Wolves\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = SWT
+					count = 8
+					allow_spawning_on_enemy_provs = no
+				}
+			}
+		}
+		if = {
+			limit = {
+				329 = {
+					is_controlled_by = SWT
+				}
+			}
+			329 = {
+				create_unit = {
+					division = "name = \"Moon Guard\" division_template = \"Moon Guard\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = SWT
+					count = 3
+					allow_spawning_on_enemy_provs = no
+				}
+			}
+		}
+		if = {
+			limit = {
+				203 = {
+					is_controlled_by = SWT
+				}
+			}
+			203 = {
+				create_unit = {
+					division = "name = \"Imperial Wolves\" division_template = \"Imperial Wolves\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = SWT
+					count = 4
+					allow_spawning_on_enemy_provs = no
+				}
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = sword_equipment_1
+			amount = 900
+			producer = SWT
+		}
+		add_equipment_to_stockpile = {
+			type = spear_equipment_1
+			amount = 600
+			producer = SWT
+		}
+		add_equipment_to_stockpile = {
+			type = bow_equipment_1
+			amount = 600
+			producer = SWT
+		}
+		add_equipment_to_stockpile = {
+			type = arrow_equipment_1
+			amount = 2400
+			producer = SWT
+		}
+		add_equipment_to_stockpile = {
+			type = heavy_armor_equipment_1
+			amount = 600
+			producer = SWT
+		}
+		add_equipment_to_stockpile = {
+			type = light_armor_equipment_1
+			amount = 600
+			producer = SWT
+		}
+		add_equipment_to_stockpile = {
+			type = waterbender_equipment_1
+			amount = 300
+			producer = SWT
+		}
+		add_manpower = 6000
+		create_ship = {
+			type = watertribe_cutter_hull_1
+			equipment_variant = "Expedition Cutter"
+			amount = 6
+		}
+		create_ship = {
+			type = watertribe_raft_hull_1
+			equipment_variant = "Transport Raft"
+			amount = 2
+		}
+	}
+	if = {
+		limit = {
+			date > 100.1.1
+		}
+		if = {
+			limit = {
+				228 = {
+					is_controlled_by = SWT
+				}
+			}
+			228 = {
+				create_unit = {
+					division = "name = \"Imperial Wolves\" division_template = \"Imperial Wolves\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = SWT
+					count = 6
+					allow_spawning_on_enemy_provs = no
+				}
+			}
+		}
+		if = {
+			limit = {
+				85 = {
+					is_controlled_by = SWT
+				}
+			}
+			85 = {
+				create_unit = {
+					division = "name = \"Moon Guard\" division_template = \"Moon Guard\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = SWT
+					count = 3
+					allow_spawning_on_enemy_provs = no
+				}
+			}
+		}
+		if = {
+			limit = {
+				260 = {
+					is_controlled_by = SWT
+				}
+			}
+			260 = {
+				create_unit = {
+					division = "name = \"Imperial Wolves\" division_template = \"Imperial Wolves\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = SWT
+					count = 6
+					allow_spawning_on_enemy_provs = no
+				}
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = sword_equipment_1
+			amount = 900
+			producer = SWT
+		}
+		add_equipment_to_stockpile = {
+			type = spear_equipment_1
+			amount = 600
+			producer = SWT
+		}
+		add_equipment_to_stockpile = {
+			type = bow_equipment_1
+			amount = 600
+			producer = SWT
+		}
+		add_equipment_to_stockpile = {
+			type = arrow_equipment_1
+			amount = 2400
+			producer = SWT
+		}
+		add_equipment_to_stockpile = {
+			type = heavy_armor_equipment_1
+			amount = 600
+			producer = SWT
+		}
+		add_equipment_to_stockpile = {
+			type = light_armor_equipment_1
+			amount = 600
+			producer = SWT
+		}
+		add_equipment_to_stockpile = {
+			type = waterbender_equipment_1
+			amount = 300
+			producer = SWT
+		}
+		add_manpower = 6000
+		create_ship = {
+			type = watertribe_cutter_hull_1
+			equipment_variant = "Expedition Cutter"
+			amount = 6
+		}
+		create_ship = {
+			type = watertribe_raft_hull_1
+			equipment_variant = "Transport Raft"
+			amount = 2
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = sword_equipment_1
+		amount = 2100
+		producer = SWT
+	}
+	add_equipment_to_stockpile = {
+		type = spear_equipment_1
+		amount = 1400
+		producer = SWT
+	}
+	add_equipment_to_stockpile = {
+		type = bow_equipment_1
+		amount = 1400
+		producer = SWT
+	}
+	add_equipment_to_stockpile = {
+		type = arrow_equipment_1
+		amount = 5600
+		producer = SWT
+	}
+	add_equipment_to_stockpile = {
+		type = heavy_armor_equipment_1
+		amount = 1400
+		producer = SWT
+	}
+	add_equipment_to_stockpile = {
+		type = light_armor_equipment_1
+		amount = 1400
+		producer = SWT
+	}
+	add_equipment_to_stockpile = {
+		type = waterbender_equipment_1
+		amount = 700
+		producer = SWT
+	}
+	create_ship = {
+		type = watertribe_cutter_hull_1
+		equipment_variant = "Expedition Cutter"
+		amount = 12
+	}
+	create_ship = {
+		type = watertribe_raft_hull_1
+		equipment_variant = "Transport Raft"
+		amount = 5
+	}
+	add_manpower = 15000
+	if = {
+		limit = {
+			85 = {
+				is_owned_by = SWT
+			}
+		}
+		85 = {
+			add_extra_state_shared_building_slots = 17
+			add_building_construction = {
+				type = industrial_complex
+				level = 6
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = arms_factory
+				level = 6
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = dockyard
+				level = 5
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = infrastructure
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			74 = {
+				is_owned_by = SWT
+			}
+		}
+		74 = {
+			add_extra_state_shared_building_slots = 7
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = dockyard
+				level = 3
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = infrastructure
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			58 = {
+				is_owned_by = SWT
+			}
+		}
+		58 = {
+			add_extra_state_shared_building_slots = 7
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = dockyard
+				level = 3
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = infrastructure
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			406 = {
+				is_owned_by = SWT
+			}
+		}
+		406 = {
+			add_extra_state_shared_building_slots = 5
+			add_building_construction = {
+				type = industrial_complex
+				level = 3
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = infrastructure
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			60 = {
+				is_owned_by = SWT
+			}
+		}
+		60 = {
+			add_extra_state_shared_building_slots = 4
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = infrastructure
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	add_to_variable = { var = money_variable value = 500 tooltip = atla_money_tt }
+	clamp_variable = { var = money_variable min = 0 }
+	add_to_variable = {
+		var = knowledge_variable
+		value = 60
+		tooltip = atla_knowledge_tt
+	}
+	add_political_power = 200
+	navy_experience = 50
+	army_experience = 50
+	add_command_power = 40
+}
+
+atla_emp_fir_falls = {
+	if = {
+		limit = {
+			country_exists = FIR
+			FIR = {
+				is_ai = yes
+			}
+		}
+		FIR = {
+			every_subject_country = {
+				every_enemy_country = {
+					limit = {
+						NOT = { atla_sp_is_host = yes }
+					}
+					white_peace = {
+						tag = PREV
+					}
+				}
+			}
+			every_enemy_country = {
+				limit = {
+					NOT = { atla_sp_is_host = yes }
+				}
+				white_peace = {
+					tag = FIR
+				}
+			}
+			set_country_flag = atla_fir_fallen
+			set_country_flag = hide_mission_decisions
+			if = {
+				limit = {
+					has_start_date < 13.1.1
+					NOT = { has_global_flag = sozins_comet_first }
+				}
+				clr_country_flag = genocide_active
+				clr_country_flag = firebender_operation
+				clr_country_flag = hired_dai_li
+				set_country_flag = fire_no_genocide
+				set_country_flag = fire_event_to_decide_genocide
+			}
+		}
+		if = {
+			limit = {
+				country_exists = KFC
+				KFC = {
+					is_subject_of = FIR
+					is_ai = yes
+				}
+			}
+			FIR = {
+				end_puppet = KFC
+			}
+			KFC = {
+				if = {
+					limit = {
+						is_in_faction = yes
+					}
+					leave_faction = yes
+				}
+				set_politics = {
+					ruling_party = water_culture
+					elections_allowed = no
+				}
+				set_cosmetic_tag = KFC_water
+			}
+			set_autonomy = {
+				target = KFC
+				autonomy_state = autonomy_tribal_colony
+				freedom_level = 0.2
+			}
+		}
+		if = {
+			limit = {
+				country_exists = YFC
+				YFC = {
+					is_subject_of = FIR
+					is_ai = yes
+				}
+			}
+			FIR = {
+				end_puppet = YFC
+			}
+			YFC = {
+				if = {
+					limit = {
+						is_in_faction = yes
+					}
+					leave_faction = yes
+				}
+				set_politics = {
+					ruling_party = water_culture
+					elections_allowed = no
+				}
+				set_cosmetic_tag = YFC_water
+			}
+			set_autonomy = {
+				target = YFC
+				autonomy_state = autonomy_tribal_colony
+				freedom_level = 0.2
+			}
+		}
+		if = {
+			limit = {
+				country_exists = PFC
+				PFC = {
+					is_subject_of = FIR
+					is_ai = yes
+				}
+			}
+			FIR = {
+				end_puppet = PFC
+			}
+			PFC = {
+				if = {
+					limit = {
+						is_in_faction = yes
+					}
+					leave_faction = yes
+				}
+				set_politics = {
+					ruling_party = water_culture
+					elections_allowed = no
+				}
+				set_cosmetic_tag = PFC_water
+			}
+			set_autonomy = {
+				target = PFC
+				autonomy_state = autonomy_tribal_colony
+				freedom_level = 0.2
+			}
+		}
+		if = {
+			limit = {
+				country_exists = HFC
+				HFC = {
+					is_subject_of = FIR
+					is_ai = yes
+				}
+			}
+			FIR = {
+				end_puppet = HFC
+			}
+			HFC = {
+				if = {
+					limit = {
+						is_in_faction = yes
+					}
+					leave_faction = yes
+				}
+				set_politics = {
+					ruling_party = water_culture
+					elections_allowed = no
+				}
+				set_cosmetic_tag = HFC_water
+			}
+			set_autonomy = {
+				target = HFC
+				autonomy_state = autonomy_tribal_colony
+				freedom_level = 0.2
+			}
+		}
+		if = {
+			limit = {
+				country_exists = MFC
+				MFC = {
+					is_subject_of = FIR
+					is_ai = yes
+				}
+			}
+			FIR = {
+				end_puppet = MFC
+			}
+			MFC = {
+				if = {
+					limit = {
+						is_in_faction = yes
+					}
+					leave_faction = yes
+				}
+				set_politics = {
+					ruling_party = water_culture
+					elections_allowed = no
+				}
+				set_cosmetic_tag = MFC_water
+			}
+			set_autonomy = {
+				target = MFC
+				autonomy_state = autonomy_tribal_colony
+				freedom_level = 0.2
+			}
+		}
+		if = {
+			limit = {
+				country_exists = GFC
+				GFC = {
+					is_subject_of = FIR
+					is_ai = yes
+				}
+			}
+			FIR = {
+				end_puppet = GFC
+			}
+			GFC = {
+				if = {
+					limit = {
+						is_in_faction = yes
+					}
+					leave_faction = yes
+				}
+				set_politics = {
+					ruling_party = water_culture
+					elections_allowed = no
+				}
+				set_cosmetic_tag = GFC_water
+			}
+			set_autonomy = {
+				target = GFC
+				autonomy_state = autonomy_tribal_colony
+				freedom_level = 0.2
+			}
+		}
+		FIR = {
+			if = {
+				limit = {
+					is_faction_leader = yes
+				}
+				dismantle_faction = yes
+			}
+			delete_unit = {
+				disband = no
+			}
+			destroy_ships = {
+				type = battleship
+				count = all
+			}
+			destroy_ships = {
+				type = firenation_cruiser
+				count = all
+			}
+			if = {
+				limit = {
+					NOT = { has_template = "Ember Company" }
+				}
+				division_template = {
+					name = "Ember Company"
+					regiments = {
+						firebender = {
+							x = 0
+							y = 0
+						}
+						firebender = {
+							x = 0
+							y = 1
+						}
+						spearmen = {
+							x = 1
+							y = 0
+						}
+						spearmen = {
+							x = 1
+							y = 1
+						}
+						archers = {
+							x = 2
+							y = 0
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					417 = {
+						is_controlled_by = FIR
+					}
+				}
+				417 = {
+					create_unit = {
+						division = "name = \"Ember Company\" division_template = \"Ember Company\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FIR
+						count = 10
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+			}
+			if = {
+				limit = {
+					435 = {
+						is_controlled_by = FIR
+					}
+				}
+				435 = {
+					create_unit = {
+						division = "name = \"Ember Company\" division_template = \"Ember Company\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FIR
+						count = 5
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+			}
+			if = {
+				limit = {
+					422 = {
+						is_controlled_by = FIR
+					}
+				}
+				422 = {
+					create_unit = {
+						division = "name = \"Ember Company\" division_template = \"Ember Company\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FIR
+						count = 4
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+			}
+			if = {
+				limit = {
+					408 = {
+						is_controlled_by = FIR
+					}
+				}
+				408 = {
+					create_unit = {
+						division = "name = \"Ember Company\" division_template = \"Ember Company\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FIR
+						count = 4
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+			}
+			if = {
+				limit = {
+					436 = {
+						is_controlled_by = FIR
+					}
+				}
+				436 = {
+					create_unit = {
+						division = "name = \"Ember Company\" division_template = \"Ember Company\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FIR
+						count = 4
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+			}
+			if = {
+				limit = {
+					224 = {
+						is_controlled_by = FIR
+					}
+				}
+				224 = {
+					create_unit = {
+						division = "name = \"Ember Company\" division_template = \"Ember Company\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FIR
+						count = 3
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+			}
+			add_ideas = atla_fir_last_flame
+			country_event = { id = atla_emp.6 days = 4 }
+		}
+	}
+}
+
+atla_emp_pact_joins = {
+	every_subject_country = {
+		limit = {
+			is_in_faction = no
+		}
+		PREV = {
+			if = {
+				limit = {
+					is_faction_leader = yes
+				}
+				add_to_faction = PREV
+			}
+		}
+	}
+}
+
+atla_emp_news = {
+	news_event = { id = atla_emp.9 days = 1 }
+	if = {
+		limit = {
+			country_exists = NWT
+			NOT = {
+				NWT = {
+					is_subject_of = SWT
+				}
+			}
+		}
+		NWT = {
+			country_event = { id = atla_emp.5 days = 3 }
+		}
+	}
+	if = {
+		limit = {
+			country_exists = EAR
+		}
+		EAR = {
+			country_event = { id = atla_emp.7 days = 4 }
+		}
+	}
+	if = {
+		limit = {
+			country_exists = FIR
+			FIR = {
+				NOT = { has_country_flag = atla_fir_fallen }
+			}
+		}
+		FIR = {
+			country_event = { id = atla_emp.8 days = 4 }
+		}
+	}
+}
+
+atla_emp_end = {
+	hidden_effect = {
+		clr_country_flag = atla_empire
+		set_country_flag = atla_empire_over
+		set_country_flag = atla_emp_no
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			remove_power_balance = { id = atla_tide_bop }
+		}
+		set_power_balance = {
+			id = atla_villages_chief_bop
+			set_value = 0
+		}
+		every_subject_country = {
+			SWT = {
+				end_puppet = PREV
+			}
+		}
+		if = {
+			limit = {
+				has_idea = atla_emp_core
+			}
+			remove_ideas = atla_emp_core
+		}
+		if = {
+			limit = {
+				has_idea = atla_emp_r_hakoda
+			}
+			remove_ideas = atla_emp_r_hakoda
+		}
+		if = {
+			limit = {
+				has_idea = atla_emp_r_sokka
+			}
+			remove_ideas = atla_emp_r_sokka
+		}
+		if = {
+			limit = {
+				has_idea = atla_emp_r_katara
+			}
+			remove_ideas = atla_emp_r_katara
+		}
+		if = {
+			limit = {
+				has_idea = atla_palace_i
+			}
+			remove_ideas = atla_palace_i
+		}
+		if = {
+			limit = {
+				has_idea = atla_dec_salt
+			}
+			remove_ideas = atla_dec_salt
+		}
+		if = {
+			limit = {
+				has_idea = atla_dec_oars
+			}
+			remove_ideas = atla_dec_oars
+		}
+		if = {
+			limit = {
+				has_idea = atla_dec_silence
+			}
+			remove_ideas = atla_dec_silence
+		}
+		if = {
+			limit = {
+				has_idea = atla_dec_hands
+			}
+			remove_ideas = atla_dec_hands
+		}
+		if = {
+			limit = {
+				has_idea = atla_e_fleet_1
+			}
+			remove_ideas = atla_e_fleet_1
+		}
+		if = {
+			limit = {
+				has_idea = atla_e_fleet_2
+			}
+			remove_ideas = atla_e_fleet_2
+		}
+		if = {
+			limit = {
+				has_idea = atla_e_fleet_3
+			}
+			remove_ideas = atla_e_fleet_3
+		}
+		if = {
+			limit = {
+				has_idea = atla_e_guard_1
+			}
+			remove_ideas = atla_e_guard_1
+		}
+		if = {
+			limit = {
+				has_idea = atla_e_guard_2
+			}
+			remove_ideas = atla_e_guard_2
+		}
+		if = {
+			limit = {
+				has_idea = atla_e_guard_3
+			}
+			remove_ideas = atla_e_guard_3
+		}
+		if = {
+			limit = {
+				has_idea = atla_e_road_1
+			}
+			remove_ideas = atla_e_road_1
+		}
+		if = {
+			limit = {
+				has_idea = atla_e_road_2
+			}
+			remove_ideas = atla_e_road_2
+		}
+		if = {
+			limit = {
+				has_idea = atla_e_road_3
+			}
+			remove_ideas = atla_e_road_3
+		}
+		if = {
+			limit = {
+				has_idea = atla_res_1
+			}
+			remove_ideas = atla_res_1
+		}
+		if = {
+			limit = {
+				has_idea = atla_res_2
+			}
+			remove_ideas = atla_res_2
+		}
+		if = {
+			limit = {
+				has_idea = atla_hor_1
+			}
+			remove_ideas = atla_hor_1
+		}
+		if = {
+			limit = {
+				has_idea = atla_hor_2
+			}
+			remove_ideas = atla_hor_2
+		}
+		if = {
+			limit = {
+				has_idea = atla_machine_empire
+			}
+			remove_ideas = atla_machine_empire
+		}
+		if = {
+			limit = {
+				has_idea = atla_moon_empress
+			}
+			remove_ideas = atla_moon_empress
+		}
+		if = {
+			limit = {
+				has_idea = atla_eternal_wolf
+			}
+			remove_ideas = atla_eternal_wolf
+		}
+		if = {
+			limit = {
+				has_idea = atla_both_poles
+			}
+			remove_ideas = atla_both_poles
+		}
+		if = {
+			limit = {
+				has_idea = atla_four_seas
+			}
+			remove_ideas = atla_four_seas
+		}
+		if = {
+			limit = {
+				has_idea = atla_kr_blood
+			}
+			remove_ideas = atla_kr_blood
+		}
+		if = {
+			limit = {
+				has_idea = atla_wave_i
+			}
+			remove_ideas = atla_wave_i
+		}
+		if = {
+			limit = {
+				has_country_flag = atla_avatar_held
+			}
+			clr_country_flag = atla_avatar_held
+			remove_ideas = atla_avatar_chains
+			atla_emp_avatar_free = yes
+		}
+		atla_suki_free = yes
+		if = {
+			limit = {
+				has_idea = atla_sealed_avatar
+			}
+			remove_ideas = atla_sealed_avatar
+		}
+		if = {
+			limit = {
+				is_faction_leader = yes
+				has_war = no
+			}
+			dismantle_faction = yes
+		}
+		if = {
+			limit = {
+				has_active_mission = atla_e3_truce
+			}
+			remove_mission = atla_e3_truce
+		}
+		if = {
+			limit = {
+				has_active_mission = atla_e3_wm_1
+			}
+			remove_mission = atla_e3_wm_1
+		}
+		if = {
+			limit = {
+				has_active_mission = atla_e3_wm_2
+			}
+			remove_mission = atla_e3_wm_2
+		}
+		if = {
+			limit = {
+				has_active_mission = atla_e3_wm_3
+			}
+			remove_mission = atla_e3_wm_3
+		}
+		if = {
+			limit = {
+				has_active_mission = atla_e3_wm_4
+			}
+			remove_mission = atla_e3_wm_4
+		}
+		if = {
+			limit = {
+				has_active_mission = atla_e3_wm_5
+			}
+			remove_mission = atla_e3_wm_5
+		}
+		drop_cosmetic_tag = yes
+		set_country_leader_ideology = elective_chiefdom
+		SWT_hakoda = {
+			set_character_name = SWT_hakoda
+		}
+		SWT_sokka = {
+			set_character_name = SWT_sokka
+		}
+		SWT_katara = {
+			set_character_name = SWT_katara
+			set_portraits = {
+				civilian = {
+					large = "GFX_Portrait_SWT_katara"
+				}
+				army = {
+					large = "GFX_Portrait_SWT_katara"
+					small = "GFX_Portrait_SWT_katara_small"
+				}
+			}
+		}
+		add_ideas = atla_trad_mid
+		add_ideas = atla_tide_out
+		every_other_country = {
+			limit = {
+				NOT = { has_war_with = SWT }
+			}
+			remove_opinion_modifier = {
+				target = SWT
+				modifier = atla_emp_dread
+			}
+			add_opinion_modifier = {
+				target = SWT
+				modifier = atla_wt_relief
+			}
+		}
+		news_event = { id = atla_emp.41 days = 2 }
+	}
+	custom_effect_tooltip = atla_emp_end_tt
+}
+
+atla_emp_exile = {
+	set_country_flag = atla_prince_exile
+	custom_effect_tooltip = atla_exile_tt
+	hidden_effect = {
+		SWT_sokka = {
+			clr_character_flag = character_general
+		}
+		clr_country_flag = atla_heir_s
+		set_variable = { atla_exile_heart = 50 }
+		country_event = { id = atla_heir.31 days = 4 }
+	}
+}
+
+atla_emp_return = {
+	clr_country_flag = atla_prince_exile
+	clr_country_flag = atla_granny_gone
+	custom_effect_tooltip = atla_return2_tt
+	hidden_effect = {
+		SWT_sokka = {
+			set_character_flag = character_general
+		}
+		if = {
+			limit = {
+				SWT_sokka = {
+					is_unit_leader = yes
+				}
+			}
+			SWT_sokka = {
+				gain_xp = 600
+			}
+		}
+	}
+}
+
+atla_emp_lose_prince = {
+	clr_country_flag = atla_prince_exile
+	set_country_flag = atla_prince_lost
+	custom_effect_tooltip = atla_lost_tt
+	hidden_effect = {
+		add_to_variable = { atla_resist = 25 }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+		if = {
+			limit = {
+				country_exists = EAR
+				EAR = {
+					NOT = { is_subject_of = SWT }
+				}
+			}
+			SWT_sokka = {
+				set_character_flag = character_general
+			}
+			SWT_sokka = {
+				set_nationality = EAR
+			}
+			EAR = {
+				country_event = { id = atla_heir.38 days = 3 }
+			}
+		}
+		else = {
+			retire_character = SWT_sokka
+		}
+		if = {
+			limit = {
+				has_global_flag = avatar_thawed
+				NOT = {
+					is_in_array = { global.avatar_team = token:SWT_sokka }
+				}
+			}
+			add_to_array = { global.avatar_team = token:SWT_sokka }
+		}
+	}
+}
+
+atla_emp_coalition = {
+	set_global_flag = atla_coalition
+	EAR = {
+		if = {
+			limit = {
+				exists = yes
+				is_subject = no
+			}
+			if = {
+				limit = {
+					is_in_faction = no
+				}
+				create_faction = atla_free_peoples
+			}
+			if = {
+				limit = {
+					is_faction_leader = yes
+				}
+				add_ideas = atla_coalition_i
+				if = {
+					limit = {
+						country_exists = KYI
+						KYI = {
+							is_subject = no
+							is_in_faction = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					add_to_faction = KYI
+				}
+				if = {
+					limit = {
+						country_exists = OMS
+						OMS = {
+							is_subject = no
+							is_in_faction = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					add_to_faction = OMS
+				}
+				if = {
+					limit = {
+						country_exists = GAO
+						GAO = {
+							is_subject = no
+							is_in_faction = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					add_to_faction = GAO
+				}
+				if = {
+					limit = {
+						country_exists = CHN
+						CHN = {
+							is_subject = no
+							is_in_faction = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					add_to_faction = CHN
+				}
+				if = {
+					limit = {
+						country_exists = SWA
+						SWA = {
+							is_subject = no
+							is_in_faction = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					add_to_faction = SWA
+				}
+				if = {
+					limit = {
+						country_exists = ECB
+						ECB = {
+							is_subject = no
+							is_in_faction = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					add_to_faction = ECB
+				}
+				if = {
+					limit = {
+						country_exists = NIX
+						NIX = {
+							is_subject = no
+							is_in_faction = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					add_to_faction = NIX
+				}
+				if = {
+					limit = {
+						country_exists = WUL
+						WUL = {
+							is_subject = no
+							is_in_faction = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					add_to_faction = WUL
+				}
+				if = {
+					limit = {
+						country_exists = YII
+						YII = {
+							is_subject = no
+							is_in_faction = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					add_to_faction = YII
+				}
+				if = {
+					limit = {
+						country_exists = FMB
+						FMB = {
+							is_subject = no
+							is_in_faction = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					add_to_faction = FMB
+				}
+				if = {
+					limit = {
+						country_exists = GDD
+						GDD = {
+							is_subject = no
+							is_in_faction = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					add_to_faction = GDD
+				}
+				if = {
+					limit = {
+						country_exists = NCB
+						NCB = {
+							is_subject = no
+							is_in_faction = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					add_to_faction = NCB
+				}
+				if = {
+					limit = {
+						country_exists = MPO
+						MPO = {
+							is_subject = no
+							is_in_faction = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					add_to_faction = MPO
+				}
+				if = {
+					limit = {
+						country_exists = FIR
+						FIR = {
+							has_country_flag = atla_fir_fallen
+							NOT = { has_country_flag = atla_sm_pact }
+							is_subject = no
+							NOT = { has_war_with = EAR }
+						}
+					}
+					FIR = {
+						if = {
+							limit = {
+								is_in_faction = yes
+							}
+							leave_faction = yes
+						}
+					}
+					add_to_faction = FIR
+				}
+			}
+		}
+	}
+	news_event = { id = atla_tide.31 days = 1 }
+}
+
+atla_emp_avatar_free = {
+	if = {
+		limit = {
+			has_global_flag = avatar_frozen
+			date > 100.1.1
+		}
+		atla_thaw = yes
+		set_variable = { global.avatar_location = 329.id }
+	}
+}
+
+atla_north_weekly = {
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { has_variable = atla_yue_birth }
+			}
+			if = {
+				limit = {
+					date > 100.1.1
+				}
+				set_variable = { atla_yue_birth = 95 }
+			}
+			else = {
+				set_variable = { atla_yue_birth = global.year }
+				add_to_variable = { atla_yue_birth = -16 }
+			}
+		}
+		set_variable = { SWT.atla_yue_age_v = mtth:yue_age }
+		set_variable = { SWT.atla_zuko_age_v = mtth:zuko_age }
+		if = {
+			limit = {
+				NOT = { has_country_flag = atla_suki_sworn }
+			}
+			atla_suki_serves = yes
+		}
+		if = {
+			limit = {
+				country_exists = KYI
+				KYI = {
+					has_country_flag = atla_suki_imperial
+					is_subject_of = SWT
+					has_character = KYI_suki_blue
+					NOT = {
+						has_country_leader = { character = KYI_suki_blue ruling_only = yes }
+					}
+				}
+			}
+			KYI = {
+				atla_kyi_blue_leader = yes
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = atla_yue_rules
+				country_exists = NWT
+				NWT = {
+					has_country_flag = atla_moon_yue_gone
+				}
+			}
+			atla_yue_leaves = yes
+			country_event = { id = atla_north.19 days = 2 }
+		}
+		if = {
+			limit = {
+				has_country_flag = atla_yue_rules
+				NOT = { country_exists = NWT }
+			}
+			clr_country_flag = atla_yue_rules
+		}
+		if = {
+			limit = {
+				has_country_flag = atla_sm_pact
+				OR = {
+					NOT = { country_exists = FIR }
+					has_war_with = FIR
+				}
+			}
+			atla_pact_breaks = yes
+			country_event = { id = atla_north.18 days = 1 }
+		}
+	}
+}
+
+atla_yue_crowned = {
+	set_country_flag = atla_yue_rules
+	hidden_effect = {
+		NWT = {
+			set_country_flag = atla_yue_rules
+			set_politics = {
+				ruling_party = water_culture
+				elections_allowed = no
+			}
+			if = {
+				limit = {
+					has_character = NWT_yue
+					NOT = { has_country_flag = atla_yue_role }
+				}
+				set_country_flag = atla_yue_role
+				add_country_leader_role = {
+					character = NWT_yue
+					promote_leader = yes
+					country_leader = {
+						ideology = martial_chiefdom
+						expire = "300.1.1.1"
+						traits = {
+							atla_t_moon_queen
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_character = NWT_yue
+				}
+				promote_character = {
+					character = NWT_yue
+					ideology = martial_chiefdom
+				}
+			}
+			if = {
+				limit = {
+					has_idea = atla_heir_daughter
+				}
+				remove_ideas = atla_heir_daughter
+			}
+			set_country_flag = atla_heir_asked
+		}
+		news_event = { id = atla_north.2 days = 1 }
+	}
+	custom_effect_tooltip = atla_yue_crown_tt
+}
+
+atla_yue_leaves = {
+	clr_country_flag = atla_yue_rules
+	NWT = {
+		clr_country_flag = atla_yue_rules
+		if = {
+			limit = {
+				has_idea = atla_yue_father
+			}
+			remove_ideas = atla_yue_father
+		}
+		if = {
+			limit = {
+				has_idea = atla_yue_order
+			}
+			remove_ideas = atla_yue_order
+		}
+		if = {
+			limit = {
+				has_idea = atla_yue_council
+			}
+			remove_ideas = atla_yue_council
+		}
+		if = {
+			limit = {
+				has_idea = atla_sunmoon_wed_n
+			}
+			remove_ideas = atla_sunmoon_wed_n
+		}
+		if = {
+			limit = {
+				has_character = NWT_arnook
+			}
+			promote_character = {
+				character = NWT_arnook
+				ideology = martial_chiefdom
+			}
+		}
+		if = {
+			limit = {
+				has_character = NWT_yue
+			}
+			retire_character = NWT_yue
+		}
+	}
+}
+
+atla_pact_breaks = {
+	clr_country_flag = atla_sm_pact
+	clr_country_flag = atla_sm_wed
+	if = {
+		limit = {
+			has_idea = atla_sunmoon
+		}
+		remove_ideas = atla_sunmoon
+	}
+	if = {
+		limit = {
+			has_idea = atla_sunmoon_wed
+		}
+		remove_ideas = atla_sunmoon_wed
+	}
+	if = {
+		limit = {
+			country_exists = FIR
+		}
+		FIR = {
+			clr_country_flag = atla_sm_pact
+			if = {
+				limit = {
+					has_idea = atla_sunmoon
+				}
+				remove_ideas = atla_sunmoon
+			}
+			if = {
+				limit = {
+					has_idea = atla_sunmoon_wed
+				}
+				remove_ideas = atla_sunmoon_wed
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = NWT
+		}
+		NWT = {
+			if = {
+				limit = {
+					has_idea = atla_sunmoon_wed_n
+				}
+				remove_ideas = atla_sunmoon_wed_n
+			}
+		}
+	}
+}
+
+atla_pact_signed = {
+	set_country_flag = atla_sm_pact
+	add_ideas = atla_sunmoon
+	hidden_effect = {
+		FIR = {
+			set_country_flag = atla_sm_pact
+			add_ideas = atla_sunmoon
+			set_country_flag = atla_zuko_mai_asked
+		}
+		diplomatic_relation = {
+			country = FIR
+			relation = non_aggression_pact
+			active = yes
+		}
+		FIR = {
+			add_opinion_modifier = {
+				target = SWT
+				modifier = atla_sm_friends
+			}
+		}
+		add_opinion_modifier = {
+			target = FIR
+			modifier = atla_sm_friends
+		}
+	}
+	custom_effect_tooltip = atla_pact_tt
+}
+
+atla_sm_marry = {
+	set_country_flag = atla_sm_wed
+	if = {
+		limit = {
+			has_idea = atla_sunmoon
+		}
+		remove_ideas = atla_sunmoon
+	}
+	add_ideas = atla_sunmoon_wed
+	hidden_effect = {
+		FIR = {
+			set_country_flag = atla_yue_married
+			set_country_flag = atla_wedding_asked
+			clr_country_flag = atla_zuko_mai_partners
+			if = {
+				limit = {
+					has_idea = atla_sunmoon
+				}
+				remove_ideas = atla_sunmoon
+			}
+			add_ideas = atla_sunmoon_wed
+		}
+		if = {
+			limit = {
+				country_exists = NWT
+			}
+			NWT = {
+				add_ideas = atla_sunmoon_wed_n
+			}
+		}
+		news_event = { id = atla_north.21 days = 1 }
+	}
+}
+
+atla_suki_serves = {
+	set_country_flag = atla_suki_sworn
+	hidden_effect = {
+		if = {
+			limit = {
+				country_exists = KYI
+				KYI = {
+					is_ai = yes
+				}
+			}
+			if = {
+				limit = {
+					KYI = {
+						is_subject = no
+					}
+				}
+				KYI = {
+					if = {
+						limit = {
+							is_faction_leader = yes
+						}
+						dismantle_faction = yes
+					}
+					else_if = {
+						limit = {
+							is_in_faction = yes
+						}
+						leave_faction = yes
+					}
+				}
+				set_autonomy = {
+					target = KYI
+					autonomy_state = autonomy_tribal_protectorate
+					freedom_level = 0.4
+				}
+			}
+			KYI = {
+				set_country_flag = atla_suki_imperial
+				add_ideas = atla_suki_blue
+				atla_kyi_blue_leader = yes
+			}
+		}
+		if = {
+			limit = {
+				has_character = SWT_suki
+			}
+			SWT_suki = {
+				set_character_flag = atla_suki_on
+			}
+		}
+		country_event = { id = atla_north.30 days = 9 }
+	}
+}
+
+atla_kyi_blue_leader = {
+	set_politics = {
+		ruling_party = water_culture
+		elections_allowed = no
+	}
+	if = {
+		limit = {
+			has_character = KYI_suki_blue
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = atla_suki_blue_role }
+			}
+			set_country_flag = atla_suki_blue_role
+			add_country_leader_role = {
+				character = KYI_suki_blue
+				promote_leader = yes
+				country_leader = {
+					ideology = elective_chiefdom
+					expire = "300.1.1.1"
+					traits = {
+						atla_kyoshi_warrior_chief
+					}
+				}
+			}
+		}
+		else = {
+			promote_character = {
+				character = KYI_suki_blue
+				ideology = elective_chiefdom
+			}
+		}
+		KYI_suki_blue = {
+			set_character_flag = atla_suki_on
+		}
+	}
+	if = {
+		limit = {
+			has_character = KYI_suki
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = atla_suki_leader_role }
+			}
+			set_country_flag = atla_suki_leader_role
+			add_country_leader_role = {
+				character = KYI_suki
+				promote_leader = yes
+				country_leader = {
+					ideology = democracy
+					expire = "200.1.1.1"
+					traits = {
+						atla_kyoshi_warrior_chief
+					}
+				}
+			}
+		}
+		KYI_suki = {
+			clr_character_flag = atla_suki_grown
+		}
+		if = {
+			limit = {
+				is_in_array = { global.avatar_team = token:KYI_suki }
+			}
+			remove_from_array = {
+				global.avatar_team = token:KYI_suki
+			}
+		}
+	}
+}
+
+atla_suki_free = {
+	clr_country_flag = atla_suki_sworn
+	if = {
+		limit = {
+			has_character = SWT_suki
+		}
+		SWT_suki = {
+			clr_character_flag = atla_suki_on
+		}
+	}
+	if = {
+		limit = {
+			country_exists = KYI
+			KYI = {
+				has_country_flag = atla_suki_imperial
+			}
+		}
+		KYI = {
+			clr_country_flag = atla_suki_imperial
+			if = {
+				limit = {
+					has_idea = atla_suki_blue
+				}
+				remove_ideas = atla_suki_blue
+			}
+			if = {
+				limit = {
+					has_character = KYI_suki_blue
+				}
+				KYI_suki_blue = {
+					clr_character_flag = atla_suki_on
+				}
+			}
+			set_politics = {
+				ruling_party = pluralist_culture
+				elections_allowed = no
+			}
+			if = {
+				limit = {
+					has_character = KYI_suki
+				}
+				promote_character = {
+					character = KYI_suki
+					ideology = democracy
+				}
+				KYI_suki = {
+					set_character_flag = atla_suki_grown
+				}
+			}
+		}
+	}
+}
+
+atla_emp_refresh = {
+	hidden_effect = {
+		if = {
+			limit = {
+				check_variable = { atla_resist > 69 }
+			}
+			if = {
+				limit = {
+					NOT = { has_idea = atla_res_2 }
+				}
+				remove_ideas = atla_res_1
+				remove_ideas = atla_res_2
+				add_ideas = atla_res_2
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { atla_resist > 34 }
+			}
+			if = {
+				limit = {
+					NOT = { has_idea = atla_res_1 }
+				}
+				remove_ideas = atla_res_1
+				remove_ideas = atla_res_2
+				add_ideas = atla_res_1
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_idea = atla_res_1
+						has_idea = atla_res_2
+					}
+				}
+				remove_ideas = atla_res_1
+				remove_ideas = atla_res_2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { atla_horde > 69 }
+			}
+			if = {
+				limit = {
+					NOT = { has_idea = atla_hor_2 }
+				}
+				remove_ideas = atla_hor_1
+				remove_ideas = atla_hor_2
+				add_ideas = atla_hor_2
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { atla_horde > 34 }
+			}
+			if = {
+				limit = {
+					NOT = { has_idea = atla_hor_1 }
+				}
+				remove_ideas = atla_hor_1
+				remove_ideas = atla_hor_2
+				add_ideas = atla_hor_1
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_idea = atla_hor_1
+						has_idea = atla_hor_2
+					}
+				}
+				remove_ideas = atla_hor_1
+				remove_ideas = atla_hor_2
+			}
+		}
+	}
+}
+
+atla_emp_monthly = {
+	if = {
+		limit = {
+			has_power_balance = { id = atla_tide_bop }
+			power_balance_value = { id = atla_tide_bop value > 0.55 }
+			NOT = { has_country_flag = atla_cd_knives }
+		}
+		random = {
+			chance = 25
+			set_country_flag = { flag = atla_cd_knives days = 500 value = 1 }
+			country_event = { id = atla_emp.16 days = 3 }
+		}
+	}
+	if = {
+		limit = {
+			has_idea = atla_emp_core
+			NOT = { has_cosmetic_tag = SWT_empire }
+		}
+		set_cosmetic_tag = SWT_empire
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+			check_variable = { atla_sokka_favor > 95 }
+		}
+		add_to_variable = { atla_sokka_favor = -1 }
+	}
+	if = {
+		limit = {
+			has_country_leader = { character = SWT_sokka ruling_only = yes }
+			NOT = { has_country_flag = atla_boat_sent }
+			has_country_flag = atla_crowned_2
+			has_country_flag = atla_heir_s
+		}
+		random = {
+			chance = 20
+			set_country_flag = atla_boat_sent
+			country_event = { id = atla_heir.81 days = 5 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_leader = { character = SWT_katara ruling_only = yes }
+			NOT = { has_country_flag = atla_boat_sent }
+			has_country_flag = atla_crowned_2
+			has_country_flag = atla_heir_k
+		}
+		random = {
+			chance = 20
+			set_country_flag = atla_boat_sent
+			country_event = { id = atla_heir.81 days = 5 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+			NOT = { has_country_flag = atla_prince_exile }
+			NOT = { has_country_flag = atla_prince_lost }
+			check_variable = { mtth:sokka_age > 13 }
+			NOT = { has_country_flag = atla_spoke }
+			has_country_flag = atla_heirs_met
+		}
+		random = {
+			chance = 14
+			set_country_flag = atla_spoke
+			country_event = { id = atla_heir.30 days = 4 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_heirs_met }
+		}
+		set_country_flag = atla_heirs_met
+		country_event = { id = atla_heir.10 days = 12 random_days = 8 }
+	}
+	if = {
+		limit = {
+			has_war = yes
+			check_variable = { atla_horde < 60 }
+		}
+		add_to_variable = { atla_horde = 1 }
+	}
+	else_if = {
+		limit = {
+			has_war = no
+			check_variable = { atla_horde > 10 }
+		}
+		add_to_variable = { atla_horde = -1 }
+	}
+	if = {
+		limit = {
+			num_subjects > 2
+			check_variable = { atla_resist < 90 }
+		}
+		add_to_variable = { atla_resist = 1 }
+	}
+	if = {
+		limit = {
+			has_power_balance = { id = atla_tide_bop }
+			power_balance_value = { id = atla_tide_bop value > 0.5 }
+			check_variable = { atla_resist < 95 }
+		}
+		add_to_variable = { atla_resist = 1 }
+	}
+	if = {
+		limit = {
+			has_power_balance = { id = atla_tide_bop }
+			power_balance_value = { id = atla_tide_bop value < -0.4 }
+			check_variable = { atla_resist > 2 }
+		}
+		add_to_variable = { atla_resist = -2 }
+	}
+	if = {
+		limit = {
+			check_variable = { atla_resist > 59 }
+			NOT = { has_global_flag = atla_coalition }
+			country_exists = EAR
+			EAR = {
+				is_subject = no
+			}
+		}
+		country_event = { id = atla_tide.30 days = 4 }
+	}
+	if = {
+		limit = {
+			has_global_flag = avatar_frozen
+			NOT = { has_country_flag = atla_ice_found }
+			NOT = { has_country_flag = atla_ice_sealed }
+		}
+		random = {
+			chance = 12
+			set_country_flag = atla_ice_found
+			country_event = { id = atla_tide.40 days = 5 }
+		}
+	}
+	if = {
+		limit = {
+			has_idea = atla_sealed_avatar
+			has_global_flag = avatar_thawed
+		}
+		remove_ideas = atla_sealed_avatar
+	}
+	clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+	clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+	clamp_variable = { var = atla_horde min = 0 max = 100 }
+	clamp_variable = { var = atla_resist min = 0 max = 100 }
+	clamp_variable = { var = atla_blood min = 0 max = 100 }
+	random = {
+		chance = 60
+		random_list = {
+			9 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_emp_10
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_leader = { character = SWT_hakoda ruling_only = yes }
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_emp_10 days = 1500 value = 1 }
+				country_event = { id = atla_emp.10 days = 1 random_days = 24 }
+			}
+			9 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_emp_11
+				}
+				set_country_flag = { flag = atla_cd_atla_emp_11 days = 1500 value = 1 }
+				country_event = { id = atla_emp.11 days = 1 random_days = 24 }
+			}
+			9 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_emp_12
+				}
+				set_country_flag = { flag = atla_cd_atla_emp_12 days = 2500 value = 1 }
+				country_event = { id = atla_emp.12 days = 1 random_days = 24 }
+			}
+			9 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_emp_13
+				}
+				set_country_flag = { flag = atla_cd_atla_emp_13 days = 2500 value = 1 }
+				country_event = { id = atla_emp.13 days = 1 random_days = 24 }
+			}
+			7 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_emp_14
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_leader = { character = SWT_hakoda ruling_only = yes }
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_emp_14 days = 5000 value = 1 }
+				country_event = { id = atla_emp.14 days = 1 random_days = 24 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_emp_15
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							num_subjects > 0
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_emp_15 days = 1500 value = 1 }
+				country_event = { id = atla_emp.15 days = 1 random_days = 24 }
+			}
+			8 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_emp_17
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							check_variable = { atla_e_road > 0 }
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_emp_17 days = 2500 value = 1 }
+				country_event = { id = atla_emp.17 days = 1 random_days = 24 }
+			}
+			8 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_emp_18
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							num_subjects > 1
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_emp_18 days = 2500 value = 1 }
+				country_event = { id = atla_emp.18 days = 1 random_days = 24 }
+			}
+			12 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_heir_13
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							NOT = {
+								has_country_leader = { character = SWT_sokka ruling_only = yes }
+							}
+							NOT = {
+								has_country_leader = { character = SWT_katara ruling_only = yes }
+							}
+							NOT = { has_country_flag = atla_prince_exile }
+							NOT = { has_country_flag = atla_prince_lost }
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_heir_13 days = 9000 value = 1 }
+				country_event = { id = atla_heir.13 days = 1 random_days = 24 }
+			}
+			12 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_heir_14
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							NOT = {
+								has_country_leader = { character = SWT_sokka ruling_only = yes }
+							}
+							NOT = {
+								has_country_leader = { character = SWT_katara ruling_only = yes }
+							}
+							NOT = { has_country_flag = atla_prince_exile }
+							NOT = { has_country_flag = atla_prince_lost }
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_heir_14 days = 9000 value = 1 }
+				country_event = { id = atla_heir.14 days = 1 random_days = 24 }
+			}
+			11 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_heir_15
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							NOT = {
+								has_country_leader = { character = SWT_sokka ruling_only = yes }
+							}
+							NOT = {
+								has_country_leader = { character = SWT_katara ruling_only = yes }
+							}
+							NOT = { has_country_flag = atla_prince_exile }
+							NOT = { has_country_flag = atla_prince_lost }
+							check_variable = { mtth:sokka_age > 12 }
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_heir_15 days = 9000 value = 1 }
+				country_event = { id = atla_heir.15 days = 1 random_days = 24 }
+			}
+			11 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_heir_24
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							NOT = {
+								has_country_leader = { character = SWT_sokka ruling_only = yes }
+							}
+							NOT = {
+								has_country_leader = { character = SWT_katara ruling_only = yes }
+							}
+							NOT = { has_country_flag = atla_prince_exile }
+							NOT = { has_country_flag = atla_prince_lost }
+							check_variable = { mtth:sokka_age > 13 }
+							has_war = yes
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_heir_24 days = 9000 value = 1 }
+				country_event = { id = atla_heir.24 days = 1 random_days = 24 }
+			}
+			11 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_heir_25
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							NOT = {
+								has_country_leader = { character = SWT_sokka ruling_only = yes }
+							}
+							NOT = {
+								has_country_leader = { character = SWT_katara ruling_only = yes }
+							}
+							check_variable = { mtth:katara_age > 13 }
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_heir_25 days = 9000 value = 1 }
+				country_event = { id = atla_heir.25 days = 1 random_days = 24 }
+			}
+			11 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_tide_32
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							check_variable = { atla_resist > 15 }
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_tide_32 days = 700 value = 1 }
+				country_event = { id = atla_tide.32 days = 1 random_days = 24 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_tide_33
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_war = yes
+							check_variable = { atla_resist > 10 }
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_tide_33 days = 1200 value = 1 }
+				country_event = { id = atla_tide.33 days = 1 random_days = 24 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_tide_34
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							num_subjects > 0
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_tide_34 days = 1500 value = 1 }
+				country_event = { id = atla_tide.34 days = 1 random_days = 24 }
+			}
+			9 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_north_3
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = atla_yue_rules
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_north_3 days = 1500 value = 1 }
+				country_event = { id = atla_north.3 days = 1 random_days = 24 }
+			}
+			8 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_north_4
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = atla_yue_rules
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_north_4 days = 9000 value = 1 }
+				country_event = { id = atla_north.4 days = 1 random_days = 24 }
+			}
+			9 = {
+				modifier = {
+					factor = 0
+					has_country_flag = atla_cd_atla_north_22
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = atla_sm_wed
+						}
+					}
+				}
+				set_country_flag = { flag = atla_cd_atla_north_22 days = 2500 value = 1 }
+				country_event = { id = atla_north.22 days = 1 random_days = 24 }
+			}
+			25 = { }
+		}
+	}
+	atla_emp_refresh = yes
+}

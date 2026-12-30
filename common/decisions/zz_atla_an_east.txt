@@ -1,0 +1,248 @@
+# The Air Nomads: the story of the show
+atla_an_a8_category = {
+
+	atla_e_apples = {
+		icon = farmland
+		priority = 95
+		allowed = {
+			tag = EAT
+		}
+		visible = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 10
+			}
+		}
+		custom_cost_text = expenses_10
+		days_re_enable = 70
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 10
+			}
+			add_to_variable = { var = atla_calm value = 5 tooltip = atla_calm_tt }
+			clamp_variable = { var = atla_calm min = 0 max = 100 }
+			add_to_variable = { var = atla_bison value = 4 tooltip = atla_bison_tt }
+			clamp_variable = { var = atla_bison min = 0 max = 60 }
+			add_equipment_to_stockpile = {
+				type = bison_equipment_1
+				amount = 6
+				producer = ROOT
+			}
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 30 }
+			}
+		}
+	}
+
+	atla_e_silence = {
+		icon = generic_political_discourse
+		priority = 93
+		allowed = {
+			tag = EAT
+		}
+		cost = 10
+		days_re_enable = 50
+		complete_effect = {
+			add_to_variable = { var = atla_calm value = 8 tooltip = atla_calm_tt }
+			clamp_variable = { var = atla_calm min = 0 max = 100 }
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 16 }
+	}
+
+	atla_e_bridges = {
+		icon = bricks_and_stones
+		priority = 88
+		allowed = {
+			tag = EAT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 30
+			}
+		}
+		custom_cost_text = expenses_30
+		fire_only_once = yes
+		days_remove = 40
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 30
+			}
+		}
+		remove_effect = {
+			add_to_variable = { var = atla_calm value = 5 tooltip = atla_calm_tt }
+			clamp_variable = { var = atla_calm min = 0 max = 100 }
+			add_ideas = atla_bridges
+			188 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 90 }
+			}
+		}
+	}
+
+	atla_e_hide = {
+		icon = siege_camp
+		priority = 90
+		allowed = {
+			tag = EAT
+		}
+		visible = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+			date > 12.4.1
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_calm value = 5 tooltip = atla_calm_tt }
+			clamp_variable = { var = atla_calm min = 0 max = 100 }
+			add_ideas = atla_highherd
+			country_event = { id = atla_aeast.2 days = 5 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_e_guru = {
+		icon = generic_civil_support
+		priority = 96
+		allowed = {
+			tag = EAT
+		}
+		visible = {
+			OR = {
+				has_country_leader_with_trait = extinguished_population
+				has_start_date > 13.1.1
+				has_country_flag = air_council_dissolved
+			}
+			NOT = { has_country_flag = atla_returned_a }
+			date > 100.1.1
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_calm value = 15 tooltip = atla_calm_tt }
+			clamp_variable = { var = atla_calm min = 0 max = 100 }
+			add_ideas = atla_guru
+			country_event = { id = atla_aeast.3 days = 5 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_e_letter = {
+		icon = rewriting
+		priority = 94
+		allowed = {
+			tag = EAT
+		}
+		visible = {
+			has_country_flag = atla_guru_here
+			date > 112.3.1
+			has_global_flag = avatar_thawed
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_calm value = 8 tooltip = atla_calm_tt }
+			clamp_variable = { var = atla_calm min = 0 max = 100 }
+			country_event = { id = atla_aeast.4 days = 8 }
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	atla_e_chakras = {
+		icon = green_scroll
+		priority = 99
+		allowed = {
+			tag = EAT
+		}
+		visible = {
+			has_country_flag = atla_letter
+		}
+		cost = 20
+		fire_only_once = yes
+		days_remove = 20
+		complete_effect = {
+			country_event = { id = atla_aeast.5 days = 2 }
+		}
+		remove_effect = {
+			country_event = { id = atla_aeast.7 days = 1 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_e_tea = {
+		icon = food
+		priority = 80
+		allowed = {
+			tag = EAT
+		}
+		visible = {
+			has_country_flag = atla_guru_here
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 5
+			}
+		}
+		custom_cost_text = expenses_5
+		days_re_enable = 80
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 5
+			}
+			add_to_variable = { var = atla_calm value = 5 tooltip = atla_calm_tt }
+			clamp_variable = { var = atla_calm min = 0 max = 100 }
+			add_to_variable = {
+				var = knowledge_variable
+				value = 4
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 15 }
+			}
+		}
+	}
+}

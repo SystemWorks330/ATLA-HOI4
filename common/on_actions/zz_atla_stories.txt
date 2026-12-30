@@ -1,0 +1,14 @@
+on_actions = {
+	on_monthly_FIR = {
+		effect = { atla_story_FIR = yes }
+	}
+	on_monthly_EAR = {
+		effect = { atla_story_EAR = yes }
+	}
+	on_monthly_NWT = {
+		effect = { atla_story_NWT = yes }
+	}
+	on_monthly_SWT = {
+		effect = { if = { limit = { NOT = { has_country_flag = atla_empire } } atla_story_SWT = yes } }
+	}
+}

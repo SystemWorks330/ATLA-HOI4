@@ -1,0 +1,296 @@
+# The Air Nomads: the story of the show
+add_namespace = atla_aempty
+
+country_event = {
+	id = atla_aempty.1
+	title = atla_aempty.1.t
+	desc = atla_aempty.1.desc
+	picture = GFX_report_event_atla_an_monks
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.1.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = atla_life value = 5 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		add_to_variable = { var = atla_spirit value = 3 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+	option = {
+		name = atla_aempty.1.b
+		ai_chance = { base = 35 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 8
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_aempty.2
+	title = atla_aempty.2.t
+	desc = atla_aempty.2.desc
+	picture = GFX_report_event_atla_an_lemur
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.2.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_life value = 4 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		add_to_variable = { var = atla_spirit value = 4 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_aempty.3
+	title = atla_aempty.3.t
+	desc = atla_aempty.3.desc
+	picture = GFX_report_event_atla_an_temple_s
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.3.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = atla_life value = 5 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		add_stability = 0.01
+	}
+	option = {
+		name = atla_aempty.3.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_life value = 3 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		add_to_variable = { var = money_variable value = 3 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+}
+
+country_event = {
+	id = atla_aempty.4
+	title = atla_aempty.4.t
+	desc = atla_aempty.4.desc
+	picture = GFX_report_event_fir_soldiers
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.4.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_life value = 3 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+	}
+	option = {
+		name = atla_aempty.4.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_life value = 6 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		add_to_variable = { var = atla_joy value = 3 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_aempty.5
+	title = atla_aempty.5.t
+	desc = atla_aempty.5.desc
+	picture = GFX_report_event_atla_an_appa_sky
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.5.a
+		ai_chance = { base = 100 }
+		set_country_flag = atla_home
+		add_to_variable = { var = atla_life value = 10 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		country_event = { id = atla_aempty.6 days = 2 }
+		custom_effect_tooltip = atla_home_tt
+	}
+}
+
+country_event = {
+	id = atla_aempty.6
+	title = atla_aempty.6.t
+	desc = atla_aempty.6.desc
+	picture = GFX_report_event_atla_an_airball
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.6.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_joy value = 10 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		add_to_variable = { var = atla_life value = 4 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		country_event = { id = atla_aempty.7 days = 2 }
+	}
+}
+
+country_event = {
+	id = atla_aempty.7
+	title = atla_aempty.7.t
+	desc = atla_aempty.7.desc
+	picture = GFX_report_event_atla_an_gyatso
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.7.a
+		ai_chance = { base = 100 }
+		set_country_flag = atla_gyatso_found
+		add_to_variable = { var = atla_life value = 5 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		add_war_support = 0.2
+		add_to_variable = { global.avatar_state = 5 }
+		add_to_variable = { global.base_avatar_opinion = 5 }
+	}
+}
+
+country_event = {
+	id = atla_aempty.8
+	title = atla_aempty.8.t
+	desc = atla_aempty.8.desc
+	picture = GFX_report_event_atla_an_flags
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.8.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_joy value = 8 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		add_to_variable = { var = atla_life value = 5 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		add_to_variable = { var = atla_spirit value = 5 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_aempty.9
+	title = atla_aempty.9.t
+	desc = atla_aempty.9.desc
+	picture = GFX_report_event_atla_an_sanctuary
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.9.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_joy value = 10 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		add_to_variable = { var = atla_life value = 5 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		set_country_flag = atla_momo
+		custom_effect_tooltip = atla_momo_tt
+	}
+}
+
+country_event = {
+	id = atla_aempty.10
+	title = atla_aempty.10.t
+	desc = atla_aempty.10.desc
+	picture = GFX_report_event_atla_an_temple_s
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.10.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_life value = 6 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		add_to_variable = { var = atla_spirit value = 6 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_to_variable = { var = atla_joy value = 4 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_aempty.11
+	title = atla_aempty.11.t
+	desc = atla_aempty.11.desc
+	picture = GFX_report_event_atla_an_appa_sky
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.11.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_life value = 3 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		add_to_variable = { var = atla_spirit value = 4 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+	option = {
+		name = atla_aempty.11.b
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_aempty.12
+	title = atla_aempty.12.t
+	desc = atla_aempty.12.desc
+	picture = GFX_report_event_dragon_attack
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.12.a
+		ai_chance = { base = 100 }
+		add_stability = 0.05
+		add_to_variable = { var = atla_life value = 6 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_aempty.13
+	title = atla_aempty.13.t
+	desc = atla_aempty.13.desc
+	picture = GFX_report_event_atla_an_flags
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.13.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_life value = 5 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		add_to_variable = { var = money_variable value = -3 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_aempty.13.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_spirit value = 5 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_to_variable = { var = atla_life value = 2 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_aempty.14
+	title = atla_aempty.14.t
+	desc = atla_aempty.14.desc
+	picture = GFX_report_event_atla_an_bison
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_aempty.14.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_life value = 5 tooltip = atla_life_tt }
+		clamp_variable = { var = atla_life min = 0 max = 100 }
+		add_stability = 0.01
+	}
+}

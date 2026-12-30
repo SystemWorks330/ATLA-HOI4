@@ -89,18 +89,39 @@ scripted_gui = {
 			}
 
 			zuko_visible = {
-				has_character = FIR_zuko
-				FIR_zuko = {
-					has_character_flag = character_born
-					NOT = { has_character_flag = FIR_character_death }
+				OR = {
+					AND = {
+						has_character = FIR_zuko
+						FIR_zuko = {
+							has_character_flag = character_born
+							NOT = { has_character_flag = FIR_character_death }
+						}
+					}
+					AND = {
+						NOT = { has_character = FIR_zuko }
+						has_country_flag = atla_zuko_lord
+						NOT = { has_country_flag = atla_moot_queen }
+					}
 				}
 			}
 
 			azula_visible = {
-				has_character = FIR_azula
-				FIR_azula = {
-					has_character_flag = character_born
-					NOT = { has_character_flag = FIR_character_death }
+				OR = {
+					AND = {
+						has_character = FIR_azula
+						FIR_azula = {
+							has_character_flag = character_born
+							NOT = { has_character_flag = FIR_character_death }
+						}
+						NOT = { has_country_flag = atla_azula_captive }
+					}
+					AND = {
+						NOT = { has_character = FIR_azula }
+						OR = {
+							has_country_flag = atla_kin_peace
+							has_country_flag = atla_moot_queen
+						}
+					}
 				}
 			}
 		}

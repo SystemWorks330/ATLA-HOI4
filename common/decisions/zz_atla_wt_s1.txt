@@ -1,0 +1,799 @@
+# Water Tribe roadmap: The Southern Raids
+atla_s1_category = {
+
+	atla_s1_lookouts = {
+		icon = visible
+		priority = 70
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_war_with = FIR
+		}
+		available = {
+			check_variable = { atla_raid_ready < 100 }
+		}
+		cost = 15
+		days_re_enable = 30
+		complete_effect = {
+			add_to_variable = {
+				var = atla_raid_ready
+				value = 10
+				tooltip = atla_raid_ready_tt
+			}
+			clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 0
+				check_variable = { atla_raid_ready > 80 }
+			}
+		}
+	}
+
+	atla_s1_bay = {
+		icon = water_protective
+		priority = 69
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_war_with = FIR
+		}
+		available = {
+			check_variable = { atla_hidden > 0 }
+			check_variable = { atla_raid_ready < 100 }
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			add_to_variable = {
+				var = atla_raid_ready
+				value = 15
+				tooltip = atla_raid_ready_tt
+			}
+			clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+			add_to_variable = { var = atla_secret value = -6 tooltip = atla_secret_tt }
+			clamp_variable = { var = atla_secret min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 0
+				check_variable = { atla_raid_ready > 80 }
+			}
+		}
+	}
+
+	atla_s1_tunnels = {
+		icon = generic_construction
+		priority = 68
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_war_with = FIR
+		}
+		available = {
+			check_variable = { atla_raid_ready < 100 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 25
+			}
+		}
+		custom_cost_text = expenses_25
+		days_remove = 30
+		days_re_enable = 30
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 25
+			}
+		}
+		remove_effect = {
+			add_to_variable = {
+				var = atla_raid_ready
+				value = 16
+				tooltip = atla_raid_ready_tt
+			}
+			clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 0
+				check_variable = { atla_raid_ready > 80 }
+			}
+		}
+	}
+
+	atla_s1_drill = {
+		icon = population_census
+		priority = 67
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_war_with = FIR
+		}
+		available = {
+			check_variable = { atla_raid_ready < 100 }
+		}
+		cost = 5
+		days_re_enable = 40
+		complete_effect = {
+			add_to_variable = {
+				var = atla_raid_ready
+				value = 6
+				tooltip = atla_raid_ready_tt
+			}
+			clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+			add_stability = -0.01
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				check_variable = { atla_raid_ready > 60 }
+			}
+		}
+	}
+
+	atla_s1_decoy = {
+		icon = generic_prepare_civil_war
+		priority = 66
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_war_with = FIR
+			NOT = { has_country_flag = atla_decoy }
+		}
+		cost = 30
+		days_remove = 20
+		days_re_enable = 300
+		complete_effect = { }
+		remove_effect = {
+			set_country_flag = atla_decoy
+			custom_effect_tooltip = atla_decoy_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s1_ambush = {
+		icon = attack_plan
+		priority = 75
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_war_with = FIR
+			NOT = { has_country_flag = atla_raids_over }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_ambush_tt
+				check_variable = { atla_raids_beaten > 2 }
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 29
+		}
+		custom_cost_text = atla_cp_30
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -30
+			}
+			country_event = { id = atla_sraid.9 days = 5 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_s1_raid = {
+		icon = riot
+		allowed = {
+			tag = SWT
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			always = no
+		}
+		selectable_mission = no
+		days_mission_timeout = 150
+		is_good = no
+		complete_effect = { }
+		timeout_effect = {
+			atla_raid_lands = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_s1_teach = {
+		icon = water_focus
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			OR = {
+				has_war_with = FIR
+				has_idea = water_raids_100
+			}
+			check_variable = { atla_hidden > 0 }
+		}
+		cost = 20
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = { var = atla_hidden value = 1 tooltip = atla_hidden_tt }
+			clamp_variable = { var = atla_hidden min = 0 max = 60 }
+			add_to_variable = { var = atla_secret value = -8 tooltip = atla_secret_tt }
+			clamp_variable = { var = atla_secret min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				check_variable = { atla_secret < 30 }
+			}
+		}
+	}
+
+	atla_s1_silence = {
+		icon = invisible
+		priority = 59
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			OR = {
+				has_war_with = FIR
+				has_idea = water_raids_100
+			}
+			check_variable = { atla_hidden > 0 }
+		}
+		available = {
+			check_variable = { atla_secret < 100 }
+		}
+		cost = 10
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = { var = atla_secret value = 12 tooltip = atla_secret_tt }
+			clamp_variable = { var = atla_secret min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				check_variable = { atla_secret > 60 }
+			}
+		}
+	}
+
+	atla_s1_cave = {
+		icon = flooded
+		priority = 58
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			OR = {
+				has_war_with = FIR
+				has_idea = water_raids_100
+			}
+			check_variable = { atla_hidden > 0 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 40
+			}
+		}
+		custom_cost_text = expenses_40
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 40
+			}
+			set_country_flag = atla_cave
+			add_to_variable = { var = atla_secret value = 25 tooltip = atla_secret_tt }
+			clamp_variable = { var = atla_secret min = 0 max = 100 }
+			custom_effect_tooltip = atla_cave_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s1_north = {
+		icon = convoy
+		priority = 57
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			OR = {
+				has_war_with = FIR
+				has_idea = water_raids_100
+			}
+			check_variable = { atla_hidden > 1 }
+		}
+		available = {
+			country_exists = NWT
+			NOT = { has_war_with = NWT }
+		}
+		cost = 15
+		days_re_enable = 420
+		complete_effect = {
+			add_to_variable = { var = atla_hidden value = -1 tooltip = atla_hidden_tt }
+			clamp_variable = { var = atla_hidden min = 0 max = 60 }
+			add_to_variable = { var = atla_north_inf value = 6 tooltip = atla_north_inf_tt }
+			clamp_variable = { var = atla_north_inf min = 0 max = 100 }
+			country_event = { id = atla_sraid.14 days = 420 random_days = 30 }
+			custom_effect_tooltip = atla_north_pupil_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_s1_reveal = {
+		icon = water_speech
+		priority = 62
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_idea = water_raids_100
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_reveal_tt
+				check_variable = { atla_hidden > 9 }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			remove_ideas = water_raids_100
+			add_to_variable = { bender_percentage = 0.03 }
+			add_to_variable = { var = atla_hidden value = -10 tooltip = atla_hidden_tt }
+			clamp_variable = { var = atla_hidden min = 0 max = 60 }
+			country_event = { id = atla_sraid.15 days = 1 }
+		}
+		ai_will_do = { factor = 80 }
+	}
+
+	atla_s1_pb_1 = {
+		icon = prison_rig
+		priority = 50
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_pb = 0 }
+			check_variable = { atla_captives > 0 }
+			date > 20.1.1
+			country_exists = FIR
+		}
+		cost = 25
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			country_event = { id = atla_sraid.20 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s1_pb_2 = {
+		icon = prison_rig
+		priority = 50
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_pb = 1 }
+			check_variable = { atla_captives > 0 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 40
+			}
+		}
+		custom_cost_text = expenses_40
+		days_remove = 45
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 40
+			}
+		}
+		remove_effect = {
+			country_event = { id = atla_sraid.21 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s1_pb_3 = {
+		icon = invisible
+		priority = 50
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_pb = 2 }
+			check_variable = { atla_captives > 0 }
+		}
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = atla_cp_25
+		days_remove = 10
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						OR = {
+							check_variable = { atla_pb_luck > 1 }
+							has_country_flag = atla_captain_held
+						}
+					}
+					random_list = {
+						80 = {
+							country_event = { id = atla_sraid.22 days = 1 }
+						}
+						20 = {
+							country_event = { id = atla_sraid.23 days = 1 }
+						}
+					}
+				}
+				else = {
+					random_list = {
+						55 = {
+							country_event = { id = atla_sraid.22 days = 1 }
+						}
+						45 = {
+							country_event = { id = atla_sraid.23 days = 1 }
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_s1_rebuild = {
+		icon = generic_construction
+		priority = 65
+		allowed = {
+			tag = SWT
+		}
+		state_target = any_owned_state
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = { modifier = atla_raided_village }
+			}
+		}
+		on_map_mode = map_and_decisions_view
+		visible = {
+			FROM = {
+				has_dynamic_modifier = { modifier = atla_raided_village }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		days_remove = 30
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+		}
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = {
+					modifier = atla_raided_village
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			SWT_unity_small_support = yes
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_s1_better = {
+		icon = generic_fortification
+		priority = 64
+		allowed = {
+			tag = SWT
+		}
+		state_target = any_owned_state
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = { modifier = atla_raided_village }
+			}
+		}
+		on_map_mode = map_and_decisions_view
+		visible = {
+			FROM = {
+				has_dynamic_modifier = { modifier = atla_raided_village }
+			}
+		}
+		cost = 30
+		days_remove = 60
+		complete_effect = { }
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = {
+					modifier = atla_raided_village
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = {
+				var = atla_raid_ready
+				value = 5
+				tooltip = atla_raid_ready_tt
+			}
+			clamp_variable = { var = atla_raid_ready min = 0 max = 100 }
+			SWT_unity_small_support = yes
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_s1_names_1 = {
+		icon = culture
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			date > 20.1.1
+			NOT = { has_idea = atla_remember_1 }
+			NOT = { has_idea = atla_remember_2 }
+			NOT = { has_idea = atla_remember_3 }
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = atla_remember_1
+			country_event = { id = atla_sraid.26 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s1_names_2 = {
+		icon = culture
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			date > 20.1.1
+			has_idea = atla_remember_1
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				remove_ideas = atla_remember_1
+			}
+			add_ideas = atla_remember_2
+			country_event = { id = atla_sraid.27 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s1_names_3 = {
+		icon = culture
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			date > 20.1.1
+			has_idea = atla_remember_2
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_names3_tt
+				OR = {
+					check_variable = { atla_raids_seen > 2 }
+					has_country_flag = atla_raids_over
+				}
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				remove_ideas = atla_remember_2
+			}
+			add_ideas = atla_remember_3
+			country_event = { id = atla_sraid.28 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s1_blood_1 = {
+		icon = riot
+		priority = 40
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_blood_step = 1 }
+		}
+		available = {
+			atla_is_full_moon = yes
+		}
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = atla_cp_25
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+			set_variable = { atla_blood_step = 2 }
+			add_ideas = atla_blood_1
+			add_to_variable = { var = atla_blood value = 20 tooltip = atla_blood_tt }
+			clamp_variable = { var = atla_blood min = 0 max = 100 }
+			country_event = { id = atla_sraid.31 days = 3 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_s1_blood_2 = {
+		icon = riot
+		priority = 40
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_blood_step = 2 }
+		}
+		available = {
+			atla_is_full_moon = yes
+		}
+		custom_cost_trigger = {
+			command_power > 34
+		}
+		custom_cost_text = atla_cp_35
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -35
+			}
+			set_variable = { atla_blood_step = 3 }
+			hidden_effect = {
+				remove_ideas = atla_blood_1
+			}
+			add_ideas = atla_blood_2
+			add_to_variable = { var = atla_blood value = 25 tooltip = atla_blood_tt }
+			clamp_variable = { var = atla_blood min = 0 max = 100 }
+			country_event = { id = atla_sraid.32 days = 3 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_s1_blood_3 = {
+		icon = riot
+		priority = 40
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_blood_step = 3 }
+		}
+		available = {
+			atla_is_full_moon = yes
+		}
+		custom_cost_trigger = {
+			command_power > 44
+		}
+		custom_cost_text = atla_cp_45
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -45
+			}
+			set_variable = { atla_blood_step = 4 }
+			hidden_effect = {
+				remove_ideas = atla_blood_2
+			}
+			add_ideas = atla_blood_3
+			add_to_variable = { var = atla_blood value = 30 tooltip = atla_blood_tt }
+			clamp_variable = { var = atla_blood min = 0 max = 100 }
+			country_event = { id = atla_sraid.33 days = 3 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_s1_blood_end = {
+		icon = generic_no
+		priority = 41
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_blood_step > 0 }
+			check_variable = { atla_blood_step < 5 }
+		}
+		cost = 25
+		complete_effect = {
+			set_variable = { atla_blood_step = 9 }
+			hidden_effect = {
+				remove_ideas = atla_blood_1
+				remove_ideas = atla_blood_2
+				remove_ideas = atla_blood_3
+			}
+			add_ideas = atla_blood_no
+			add_to_variable = { var = atla_blood value = -100 tooltip = atla_blood_tt }
+			clamp_variable = { var = atla_blood min = 0 max = 100 }
+			country_event = { id = atla_sraid.36 days = 2 }
+		}
+		ai_will_do = { factor = 50 }
+	}
+}

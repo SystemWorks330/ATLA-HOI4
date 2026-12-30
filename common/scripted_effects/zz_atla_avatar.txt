@@ -1,0 +1,297 @@
+# Avatar progression over the course of a game.
+# Called once a day from common/on_actions/avatar.txt (calculator country).
+
+atla_avatar_daily = {
+
+	# Southern Air Temple: Aang runs away alone and ends up in the ice
+	if = {
+		limit = {
+			has_global_flag = aang_ran_away
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			NOT = { has_global_flag = avatar_frozen }
+			NOT = { has_global_flag = avatar_thawed }
+		}
+		set_global_flag = avatar_frozen
+	}
+
+	if = {
+		limit = { has_global_flag = avatar_born_air }
+
+		if = {
+			limit = { has_global_flag = avatar_frozen }
+
+			# He does not age or learn while he is in the ice
+			set_variable = { global.avatar_birth = global.year }
+			subtract_from_variable = { global.avatar_birth = 12 }
+
+			# Safety net: if nobody found him, the ice breaks on its own
+			if = {
+				limit = { date > 112.1.1 }
+				atla_thaw = yes
+				set_variable = { global.avatar_location = 85.id }
+				atla_add_katara_sokka = yes
+				news_event = { id = atla_news.1 }
+			}
+		}
+		else = {
+			atla_avatar_train = yes
+			if = {
+				limit = { has_global_flag = avatar_thawed }
+				atla_avatar_story = yes
+			}
+		}
+	}
+
+	# The Avatar Cycle moved on: a new Avatar starts over
+	if = {
+		limit = {
+			has_global_flag = avatar_misu
+			NOT = { has_global_flag = atla_misu_reset }
+		}
+		set_global_flag = atla_misu_reset
+		set_variable = { global.avatar_birth = global.year }
+		clear_array = global.avatar_team
+		add_to_array = { global.avatar_team = token:SAT_aang }
+	}
+}
+
+atla_thaw = {
+	clr_global_flag = avatar_frozen
+	set_global_flag = avatar_thawed
+	set_variable = { global.avatar_thaw_day = global.num_days }
+	set_variable = { global.avatar_birth = global.year }
+	subtract_from_variable = { global.avatar_birth = 12 }
+}
+
+atla_add_katara_sokka = {
+	if = {
+		limit = { NOT = { is_in_array = { global.avatar_team = token:SWT_katara } } }
+		add_to_array = { global.avatar_team = token:SWT_katara }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { global.avatar_team = token:SWT_sokka } } }
+		add_to_array = { global.avatar_team = token:SWT_sokka }
+	}
+}
+
+# Slow daily growth of the Avatar's mastery
+atla_avatar_train = {
+	add_to_variable = { global.avatar_spirituality = 0.02 }
+	if = {
+		limit = { check_variable = { global.avatar_spirituality > 29 } }
+		add_to_variable = { global.avatar_state = 0.03 }
+	}
+
+	if = {
+		limit = { is_in_array = { global.avatar_team = token:SAT_monk_gyatso } }
+		add_to_variable = { global.avatar_airbender_skill = 0.02 }
+	}
+	if = {
+		limit = { is_in_array = { global.avatar_team = token:SWT_katara } }
+		add_to_variable = { global.avatar_waterbender_skill = 0.1 }
+	}
+	if = {
+		limit = { is_in_array = { global.avatar_team = token:GAO_toph } }
+		add_to_variable = { global.avatar_earthbender_skill = 0.12 }
+	}
+	if = {
+		limit = { is_in_array = { global.avatar_team = token:FIR_zuko } }
+		add_to_variable = { global.avatar_firebender_skill = 0.2 }
+	}
+	else_if = {
+		limit = { has_global_flag = atla_zuko_stayed }
+		# Without the prince he learns slowly from deserters
+		add_to_variable = { global.avatar_firebender_skill = 0.05 }
+	}
+
+	if = {
+		limit = { is_in_array = { global.avatar_team = token:KYI_suki } }
+		# The warriors of Kyoshi keep him disciplined
+		add_to_variable = { global.avatar_spirituality = 0.01 }
+	}
+
+	# An Avatar who never went into the ice looks for masters as he grows up
+	if = {
+		limit = { NOT = { has_global_flag = avatar_thawed } }
+		set_temp_variable = { atla_age = global.year }
+		subtract_from_temp_variable = { atla_age = global.avatar_birth }
+		if = {
+			limit = { check_variable = { atla_age > 15 } }
+			add_to_variable = { global.avatar_waterbender_skill = 0.01 }
+		}
+		if = {
+			limit = { check_variable = { atla_age > 19 } }
+			add_to_variable = { global.avatar_earthbender_skill = 0.01 }
+		}
+		if = {
+			limit = { check_variable = { atla_age > 25 } }
+			add_to_variable = { global.avatar_firebender_skill = 0.01 }
+		}
+	}
+}
+
+# Story chapters after the thaw
+atla_avatar_story = {
+	set_temp_variable = { atla_days = global.num_days }
+	subtract_from_temp_variable = { atla_days = global.avatar_thaw_day }
+
+	# The Northern Water Tribe
+	if = {
+		limit = {
+			NOT = { has_global_flag = atla_ch_north }
+			check_variable = { atla_days > 59 }
+		}
+		set_global_flag = atla_ch_north
+		if = {
+			limit = { country_exists = NWT }
+			NWT = { country_event = { id = atla_story.10 } }
+		}
+		else = {
+			add_to_variable = { global.avatar_waterbender_skill = 5 }
+		}
+	}
+
+	# Toph
+	if = {
+		limit = {
+			NOT = { has_global_flag = atla_ch_toph }
+			has_global_flag = atla_ch_north
+			OR = {
+				check_variable = { atla_days > 129 }
+				date > 112.3.15
+			}
+		}
+		set_global_flag = atla_ch_toph
+		if = {
+			limit = { country_exists = GAO }
+			GAO = { country_event = { id = atla_story.20 } }
+		}
+		else = {
+			atla_toph_joins = yes
+		}
+	}
+
+	# Zuko
+	if = {
+		limit = {
+			NOT = { has_global_flag = atla_ch_zuko }
+			OR = {
+				AND = {
+					has_global_flag = atla_ch_toph
+					OR = {
+						check_variable = { atla_days > 219 }
+						date > 112.6.20
+					}
+				}
+				# never later than this, so the choice is made before the comet
+				date > 112.8.1
+			}
+		}
+		set_global_flag = atla_ch_zuko
+		if = {
+			limit = {
+				country_exists = FIR
+				FIR = {
+					has_character = FIR_zuko
+					FIR_zuko = { NOT = { is_country_leader = yes } }
+				}
+			}
+			FIR = { country_event = { id = atla_story.30 } }
+		}
+		else_if = {
+			limit = {
+				country_exists = FIR
+				FIR = { has_character = FIR_zuko }
+			}
+			# A crowned Zuko does not leave his throne
+			set_global_flag = atla_zuko_stayed
+		}
+		else = {
+			atla_zuko_joins = yes
+		}
+	}
+
+	# Sozin's Comet
+	if = {
+		limit = {
+			NOT = { has_global_flag = atla_finale_done }
+			date > 112.8.24
+		}
+		set_global_flag = atla_finale_done
+		atla_comet_roll = yes
+		if = {
+			limit = {
+				country_exists = FIR
+				FIR = { atla_fire_keeps_peace = yes }
+			}
+			# Zuko already ended the war, so no army marches under the comet
+			set_global_flag = atla_avatar_victorious
+			add_to_variable = { global.base_avatar_opinion = 15 }
+			news_event = { id = atla_honor.3 }
+		}
+		else_if = {
+			limit = { has_global_flag = atla_comet_avatar_wins }
+			set_global_flag = atla_avatar_victorious
+			add_to_variable = { global.avatar_state = 25 }
+			add_to_variable = { global.base_avatar_opinion = 15 }
+			if = {
+				limit = { country_exists = FIR }
+				FIR = {
+					add_dynamic_modifier = { modifier = atla_sozins_defeat days = 730 }
+					atla_comet_fall = yes
+				}
+			}
+			news_event = { id = atla_news.40 }
+		}
+		else = {
+			if = {
+				limit = { country_exists = FIR }
+				FIR = {
+					add_dynamic_modifier = { modifier = atla_sozins_triumph days = 365 }
+					atla_comet_wins = yes
+				}
+			}
+			news_event = { id = atla_news.41 }
+		}
+	}
+}
+
+atla_toph_joins = {
+	if = {
+		limit = { NOT = { is_in_array = { global.avatar_team = token:GAO_toph } } }
+		add_to_array = { global.avatar_team = token:GAO_toph }
+		news_event = { id = atla_news.20 }
+	}
+}
+
+atla_zuko_joins = {
+	if = {
+		limit = { NOT = { is_in_array = { global.avatar_team = token:FIR_zuko } } }
+		add_to_array = { global.avatar_team = token:FIR_zuko }
+		if = {
+			limit = {
+				country_exists = FIR
+				FIR = { has_idea = banished_prince }
+			}
+			FIR = { remove_ideas = banished_prince }
+		}
+		# He leaves the Fire Nation: no longer a commander or family member there
+		if = {
+			limit = {
+				country_exists = FIR
+				FIR = { has_character = FIR_zuko }
+			}
+			FIR = { retire_character = FIR_zuko }
+		}
+		news_event = { id = atla_news.30 }
+		atla_girls_ask = yes
+	}
+}
+
+# Put the Avatar in a state shown in the Avatar menu
+atla_clear_travel_flags = {
+	clr_global_flag = avatar_captured
+	clr_global_flag = avatar_on_ship
+	clr_global_flag = avatar_en_route
+	clear_variable = global.avatar_destination
+}

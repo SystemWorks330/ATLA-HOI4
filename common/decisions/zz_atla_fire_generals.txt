@@ -1,0 +1,163 @@
+# Zuko and Azula can be appointed once they are grown, the same way as Iroh
+FIR_royal_family_category = {
+
+	zuko_general = {
+
+		icon = general
+
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_character = FIR_zuko
+			FIR_zuko = {
+				has_character_flag = character_born
+				NOT = {
+					has_character_flag = FIR_character_general
+					has_character_flag = in_exile
+					has_character_flag = FIR_character_death
+				}
+			}
+			NOT = { is_in_array = { global.avatar_team = token:FIR_zuko } }
+		}
+		available = {
+			FIR_zuko = {
+				custom_trigger_tooltip = {
+					tooltip = atla_general_age_14_tt
+					check_variable = { mtth:zuko_age > 13 }
+				}
+			}
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -50
+			}
+
+			FIR_zuko = {
+				set_character_flag = FIR_character_general
+				custom_effect_tooltip = becomes_general
+			}
+		}
+
+		custom_cost_trigger = {
+			command_power > 50
+		}
+		custom_cost_text = honour_cost_50
+
+		ai_will_do = {
+			factor = 110
+		}
+	}
+
+	azula_general = {
+
+		icon = general
+
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_character = FIR_azula
+			FIR_azula = {
+				has_character_flag = character_born
+				NOT = {
+					has_character_flag = FIR_character_general
+					has_character_flag = in_exile
+					has_character_flag = FIR_character_death
+				}
+			}
+		}
+		available = {
+			FIR_azula = {
+				custom_trigger_tooltip = {
+					tooltip = atla_general_age_14_tt
+					check_variable = { mtth:azula_age > 13 }
+				}
+			}
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -50
+			}
+
+			FIR_azula = {
+				set_character_flag = FIR_character_general
+				custom_effect_tooltip = becomes_general
+			}
+		}
+
+		custom_cost_trigger = {
+			command_power > 50
+		}
+		custom_cost_text = honour_cost_50
+
+		ai_will_do = {
+			factor = 110
+		}
+	}
+
+	# Iroh may follow his banished nephew; he returns (and is a general again) with Zuko
+	atla_iroh_joins_exile = {
+
+		icon = general
+
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_character = FIR_iroh
+			# Zuko is banished, or he already travels with the Avatar
+			OR = {
+				AND = {
+					has_character = FIR_zuko
+					FIR_zuko = {
+						has_character_flag = in_exile
+						NOT = { has_character_flag = FIR_character_death }
+					}
+				}
+				is_in_array = { global.avatar_team = token:FIR_zuko }
+			}
+			NOT = { atla_zuko_rules = yes }
+			FIR_iroh = {
+				has_character_flag = character_born
+				NOT = {
+					has_character_flag = in_exile
+					has_character_flag = FIR_character_death
+					is_country_leader = yes
+				}
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = atla_iroh_joins_exile_tt
+			# Ozai is rid of his brother's shadow: the court closes ranks behind the throne
+			add_political_power = 100
+			add_war_support = 0.10
+			custom_effect_tooltip = atla_iroh_authority_tt
+			hidden_effect = {
+				# authority = 100 - centralisation_variable
+				subtract_from_variable = { centralisation_variable = 10 }
+				clamp_variable = { var = centralisation_variable min = 0 max = 100 }
+			}
+			hidden_effect = {
+				if = {
+					limit = { FIR_iroh = { has_character_flag = FIR_character_general } }
+					FIR_iroh = {
+						set_character_flag = atla_iroh_was_general
+						clr_character_flag = FIR_character_general
+					}
+				}
+				FIR_iroh = {
+					set_character_flag = in_exile
+					set_character_flag = atla_iroh_with_zuko
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 50
+		}
+	}
+}

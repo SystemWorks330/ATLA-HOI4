@@ -1,0 +1,15 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			FIR = {
+				if = {
+					limit = { exists = yes }
+					atla_odds_calc = yes
+				}
+			}
+		}
+	}
+	on_weekly_FIR = {
+		effect = { atla_odds_calc = yes }
+	}
+}

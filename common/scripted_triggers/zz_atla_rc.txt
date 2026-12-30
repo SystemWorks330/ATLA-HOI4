@@ -1,0 +1,37 @@
+# The quarrel over the old colonies
+atla_rc_fireside = {
+	OR = {
+		tag = FIR
+		is_subject_of = FIR
+	}
+}
+
+atla_rc_earthside = {
+	NOT = { tag = FIR }
+	NOT = { is_subject_of = FIR }
+	OR = {
+		tag = EAR
+		is_subject_of = EAR
+		is_in_faction_with = EAR
+	}
+}
+
+atla_rc_avatar = {
+	has_global_flag = avatar_thawed
+	NOT = { has_global_flag = avatar_cycle_broken }
+	NOT = { has_global_flag = avatar_captured }
+}
+
+atla_rc_possible = {
+	atla_zuko_rules = yes
+	has_country_flag = atla_honor_restored
+	NOT = { atla_moot_open = yes }
+	NOT = { has_country_flag = atla_total_war }
+	NOT = { has_country_flag = atla_clan_war }
+	NOT = { has_country_flag = atla_fir_fallen }
+	country_exists = EAR
+	EAR = {
+		NOT = { is_subject_of = FIR }
+	}
+	NOT = { has_war_with = EAR }
+}

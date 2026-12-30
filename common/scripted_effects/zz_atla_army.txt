@@ -1,0 +1,93 @@
+# The Council of Five and the other commanders of Ba Sing Se are there from the start (from the year 105 on)
+atla_army_ear = {
+	hidden_effect = {
+		if = {
+			limit = {
+				original_tag = EAR
+				date > 105.1.1
+				NOT = { has_country_flag = atla_army_shown }
+			}
+			set_country_flag = atla_army_shown
+			if = {
+				limit = { has_character = EAR_how }
+				EAR_how = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_sud }
+				EAR_sud = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_yiming }
+				EAR_yiming = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_lie }
+				EAR_lie = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_yung }
+				EAR_yung = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_c_sung }
+				EAR_c_sung = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_c_bao }
+				EAR_c_bao = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_c_tieshan }
+				EAR_c_tieshan = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_c_gan }
+				EAR_c_gan = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_c_renshu }
+				EAR_c_renshu = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_c_wei }
+				EAR_c_wei = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_c_lanh }
+				EAR_c_lanh = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_c_boqin }
+				EAR_c_boqin = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_c_tong }
+				EAR_c_tong = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_c_dahai }
+				EAR_c_dahai = { set_character_flag = atla_here }
+			}
+			if = {
+				limit = { has_character = EAR_c_haoyu }
+				EAR_c_haoyu = { set_character_flag = atla_here }
+			}
+		}
+	}
+}
+
+# A player who leads Kyoshi Island may change the division template; the AI keeps the ready-made one
+atla_army_kyi = {
+	hidden_effect = {
+		if = {
+			limit = {
+				original_tag = KYI
+				is_ai = no
+				NOT = { has_country_flag = atla_kyi_designer }
+			}
+			set_country_flag = atla_kyi_designer
+			country_lock_all_division_template = no
+			army_experience = 150
+		}
+	}
+}

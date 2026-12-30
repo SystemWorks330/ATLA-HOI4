@@ -1,0 +1,154 @@
+add_namespace = atla_moon
+
+country_event = {
+	id = atla_moon.1
+	title = atla_moon.1.t
+	desc = atla_moon.1.d
+	picture = GFX_report_event_water_birth
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_moon.1.a
+		ai_chance = { factor = 60 }
+		add_stability = 0.05
+	}
+	option = {
+		name = atla_moon.1.b
+		ai_chance = { factor = 40 }
+		add_political_power = 40
+		NWT_unity_small_support = yes
+	}
+}
+
+country_event = {
+	id = atla_moon.10
+	title = atla_moon.10.t
+	desc = atla_moon.10.d
+	picture = GFX_report_event_nwt_riots
+	trigger = {
+		original_tag = NWT
+		country_exists = FIR
+		has_capitulated = no
+		NOT = { is_in_faction_with = FIR }
+		NOT = { has_country_flag = atla_yue_rules }
+		NOT = { has_global_flag = atla_moon_dead }
+		# Admiral Zhao is still gathering his fleet: the siege waits for him
+		NOT = { has_global_flag = atla_zhao_armada }
+		OR = {
+			AND = {
+				has_war_with = FIR
+				date > 112.1.1
+			}
+			date > 112.4.1
+		}
+		date < 115.1.1
+	}
+	mean_time_to_happen = { days = 20 }
+	fire_only_once = yes
+
+	option = {
+		name = atla_moon.10.a
+		trigger = {
+			OR = {
+				has_country_flag = atla_moon_oasis_warded
+				has_country_flag = atla_saga_nwt_4_done
+			}
+		}
+		ai_chance = { factor = 70 }
+		set_country_flag = atla_moon_crisis_done
+		add_ideas = atla_moon_living
+		army_experience = 25
+		if = {
+			limit = { FIR = { NOT = { has_country_flag = atla_sailed } } }
+			FIR = { country_event = { id = atla_moon.51 days = 2 } }
+		}
+	}
+	option = {
+		name = atla_moon.10.b
+		ai_chance = { factor = 30 }
+		set_country_flag = atla_moon_crisis_done
+		set_country_flag = atla_moon_yue_gone
+		add_ideas = atla_moon_yue_blessing
+		if = {
+			limit = { FIR = { NOT = { has_country_flag = atla_sailed } } }
+			FIR = { country_event = { id = atla_moon.50 days = 2 } }
+		}
+		if = {
+			limit = { country_exists = SWT }
+			SWT = { country_event = { id = atla_moon.12 days = 20 } }
+		}
+	}
+	option = {
+		name = atla_moon.10.c
+		ai_chance = { factor = 0 }
+		set_country_flag = atla_moon_crisis_done
+		set_country_flag = atla_moon_dark
+		add_ideas = atla_moon_darkness_idea
+	}
+}
+
+country_event = {
+	id = atla_moon.11
+	title = atla_moon.11.t
+	desc = atla_moon.11.d
+	picture = GFX_report_event_water_birth
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_moon.11.a
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = atla_moon.12
+	title = atla_moon.12.t
+	desc = atla_moon.12.d
+	picture = GFX_report_event_nwt_support
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_moon.12.a
+		ai_chance = { factor = 60 }
+		add_war_support = 0.08
+		SWT_unity_small_support = yes
+	}
+	option = {
+		name = atla_moon.12.b
+		ai_chance = { factor = 40 }
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = atla_moon.50
+	title = atla_moon.50.t
+	desc = atla_moon.50.d
+	picture = GFX_report_event_nwt_riots
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_moon.50.a
+		add_timed_idea = { idea = atla_moon_ocean_wrath days = 180 }
+		add_war_support = -0.05
+	}
+}
+
+country_event = {
+	id = atla_moon.51
+	title = atla_moon.51.t
+	desc = atla_moon.51.d
+	picture = GFX_report_event_nwt_riots
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_moon.51.a
+		add_timed_idea = { idea = atla_moon_ocean_wrath days = 90 }
+	}
+}
+

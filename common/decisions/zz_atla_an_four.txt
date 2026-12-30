@@ -1,0 +1,310 @@
+# The Air Nomads: the story of the show
+atla_an_a3_category = {
+
+	atla_a3_post = {
+		icon = convoy
+		priority = 95
+		allowed = {
+			tag = SAT
+		}
+		cost = 10
+		days_re_enable = 40
+		complete_effect = {
+			add_to_variable = { var = atla_bonds value = 8 tooltip = atla_bonds_tt }
+			clamp_variable = { var = atla_bonds min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 16 }
+	}
+
+	atla_a3_east = {
+		icon = eastern_air_temple
+		priority = 90
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			country_exists = EAT
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_bonds value = 8 tooltip = atla_bonds_tt }
+			clamp_variable = { var = atla_bonds min = 0 max = 100 }
+			add_to_variable = { var = atla_bison value = 4 tooltip = atla_bison_tt }
+			clamp_variable = { var = atla_bison min = 0 max = 60 }
+			if = {
+				limit = {
+					country_exists = EAT
+				}
+				EAT = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_sisters
+					}
+				}
+			}
+			country_event = { id = atla_afour.1 days = 7 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_a3_west = {
+		icon = western_air_temple
+		priority = 88
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			country_exists = WAT
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_bonds value = 8 tooltip = atla_bonds_tt }
+			clamp_variable = { var = atla_bonds min = 0 max = 100 }
+			add_to_variable = {
+				var = knowledge_variable
+				value = 8
+				tooltip = atla_knowledge_tt
+			}
+			if = {
+				limit = {
+					country_exists = WAT
+				}
+				WAT = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_sisters
+					}
+				}
+			}
+			country_event = { id = atla_afour.2 days = 7 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_a3_north = {
+		icon = northern_air_temple
+		priority = 86
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			country_exists = NAT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+			add_to_variable = { var = atla_bonds value = 8 tooltip = atla_bonds_tt }
+			clamp_variable = { var = atla_bonds min = 0 max = 100 }
+			add_to_variable = { var = atla_joy value = 5 tooltip = atla_joy_tt }
+			clamp_variable = { var = atla_joy min = 0 max = 100 }
+			if = {
+				limit = {
+					country_exists = NAT
+				}
+				NAT = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_sisters
+					}
+				}
+			}
+			country_event = { id = atla_afour.3 days = 9 }
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 60 }
+			}
+		}
+	}
+
+	atla_a3_guru = {
+		icon = generic_political_discourse
+		priority = 84
+		allowed = {
+			tag = SAT
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_spirit value = 8 tooltip = atla_spirit_tt }
+			clamp_variable = { var = atla_spirit min = 0 max = 100 }
+			add_to_variable = { var = atla_bonds value = 5 tooltip = atla_bonds_tt }
+			clamp_variable = { var = atla_bonds min = 0 max = 100 }
+			country_event = { id = atla_afour.4 days = 10 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_a3_water = {
+		icon = siege_camp
+		priority = 80
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			country_exists = SWT
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			if = {
+				limit = {
+					country_exists = SWT
+				}
+				SWT = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_guests
+					}
+				}
+			}
+			add_to_variable = { var = atla_bonds value = 3 tooltip = atla_bonds_tt }
+			clamp_variable = { var = atla_bonds min = 0 max = 100 }
+			add_to_variable = { var = atla_safe value = 6 tooltip = atla_safe_tt }
+			clamp_variable = { var = atla_safe min = 0 max = 100 }
+			add_opinion_modifier = {
+				target = SWT
+				modifier = atla_an_guests
+			}
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	atla_a3_omashu = {
+		icon = trade_icon
+		priority = 78
+		allowed = {
+			tag = SAT
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = money_variable value = 30 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			add_to_variable = { var = atla_bonds value = 3 tooltip = atla_bonds_tt }
+			clamp_variable = { var = atla_bonds min = 0 max = 100 }
+			add_to_variable = { var = atla_safe value = 6 tooltip = atla_safe_tt }
+			clamp_variable = { var = atla_safe min = 0 max = 100 }
+			if = {
+				limit = {
+					country_exists = OMS
+				}
+				OMS = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_guests
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_exists = KYI
+				}
+				KYI = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_guests
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	atla_a3_caldera = {
+		icon = fire_sphere
+		priority = 76
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			country_exists = FIR
+			NOT = { has_global_flag = sozins_comet_first }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_vigil value = 10 tooltip = atla_vigil_tt }
+			clamp_variable = { var = atla_vigil min = 0 max = 100 }
+			country_event = { id = atla_afour.5 days = 10 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_a3_elders = {
+		icon = peasant_speech
+		priority = 99
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_bonds60
+				check_variable = { atla_bonds > 59 }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = atla_onewind
+			country_event = { id = atla_afour.6 days = 6 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_a3_exchange = {
+		icon = book
+		priority = 74
+		allowed = {
+			tag = SAT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 15
+			}
+		}
+		custom_cost_text = expenses_15
+		days_re_enable = 80
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 15
+			}
+			add_to_variable = { var = atla_bonds value = 6 tooltip = atla_bonds_tt }
+			clamp_variable = { var = atla_bonds min = 0 max = 100 }
+			army_experience = 6
+			add_to_variable = { var = atla_training value = 3 tooltip = atla_training_tt }
+			clamp_variable = { var = atla_training min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 45 }
+			}
+		}
+	}
+}

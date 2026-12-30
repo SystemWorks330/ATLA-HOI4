@@ -175,6 +175,12 @@ permanent_spirits_and_modifiers = yes
 
 106.2.4 ={
 	OOB="YFC_106"
+
+	# coastal fleet
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_naval_oob = "YFC_106_naval_mtg"
+	}
 }
 
  ## #####  ##  ###  #####       #   #   #

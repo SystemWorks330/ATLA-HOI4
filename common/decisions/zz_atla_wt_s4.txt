@@ -1,0 +1,890 @@
+# Water Tribe roadmap: Children of the Ice
+atla_s4_category = {
+
+	atla_s4_watch = {
+		icon = visible
+		priority = 70
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_light_seen
+			has_global_flag = avatar_frozen
+		}
+		cost = 10
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = {
+				var = atla_iceberg_trust
+				value = 12
+				tooltip = atla_iceberg_trust_tt
+			}
+			clamp_variable = { var = atla_iceberg_trust min = 0 max = 100 }
+			country_event = { id = atla_sice.2 days = 2 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_s4_kat_heal = {
+		icon = health
+		priority = 65
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_katara
+			SWT_katara = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			NOT = { has_country_flag = atla_kat_chosen }
+			check_variable = { mtth:katara_age > 9 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_kat_age_tt
+				check_variable = { mtth:katara_age > 11 }
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			set_country_flag = atla_kat_chosen
+		}
+		remove_effect = {
+			set_country_flag = atla_kat_heal
+			add_ideas = atla_kat_heal
+			hidden_effect = {
+				if = {
+					limit = {
+						SWT_katara = {
+							is_unit_leader = yes
+						}
+					}
+					SWT_katara = {
+						add_unit_leader_trait = atla_kat_t_heal
+						gain_xp = 300
+					}
+				}
+			}
+			country_event = { id = atla_sice.10 days = 1 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_s4_kat_war = {
+		icon = war
+		priority = 65
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_katara
+			SWT_katara = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			NOT = { has_country_flag = atla_kat_chosen }
+			check_variable = { mtth:katara_age > 9 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_kat_age_tt
+				check_variable = { mtth:katara_age > 11 }
+			}
+		}
+		custom_cost_trigger = {
+			has_army_experience > 14
+		}
+		custom_cost_text = atla_axp_15
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			army_experience = -15
+			set_country_flag = atla_kat_chosen
+		}
+		remove_effect = {
+			set_country_flag = atla_kat_war
+			add_ideas = atla_kat_war
+			hidden_effect = {
+				if = {
+					limit = {
+						SWT_katara = {
+							is_unit_leader = yes
+						}
+					}
+					SWT_katara = {
+						add_unit_leader_trait = atla_kat_t_war
+						gain_xp = 300
+					}
+				}
+			}
+			country_event = { id = atla_sice.11 days = 1 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_s4_kat_master = {
+		icon = water_focus
+		priority = 65
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_katara
+			SWT_katara = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			NOT = { has_country_flag = atla_kat_chosen }
+			check_variable = { mtth:katara_age > 9 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_kat_age_tt
+				check_variable = { mtth:katara_age > 11 }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = knowledge_cost_20
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 20
+			}
+			set_country_flag = atla_kat_chosen
+		}
+		remove_effect = {
+			set_country_flag = atla_kat_master
+			add_ideas = atla_kat_master
+			hidden_effect = {
+				if = {
+					limit = {
+						SWT_katara = {
+							is_unit_leader = yes
+						}
+					}
+					SWT_katara = {
+						add_unit_leader_trait = atla_kat_t_master
+						gain_xp = 300
+					}
+				}
+			}
+			country_event = { id = atla_sice.12 days = 1 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_s4_kat_end = {
+		icon = water_speech
+		priority = 64
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_katara
+			SWT_katara = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			has_country_flag = atla_kat_chosen
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_kat_16_tt
+				check_variable = { mtth:katara_age > 14 }
+			}
+			OR = {
+				has_country_flag = atla_kat_heal
+				has_country_flag = atla_kat_war
+				has_country_flag = atla_kat_master
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = { }
+		remove_effect = {
+			set_country_flag = atla_kat_full
+			hidden_effect = {
+				remove_ideas = atla_kat_heal
+				remove_ideas = atla_kat_war
+				remove_ideas = atla_kat_master
+			}
+			add_ideas = atla_kat_all
+			hidden_effect = {
+				if = {
+					limit = {
+						SWT_katara = {
+							is_unit_leader = yes
+						}
+					}
+					SWT_katara = {
+						add_skill_level = 1
+						add_attack = 1
+						add_defense = 1
+					}
+				}
+			}
+			country_event = { id = atla_sice.13 days = 1 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_s4_inv_sea1 = {
+		icon = invisible
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_sokka
+			SWT_sokka = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			check_variable = { mtth:sokka_age > 9 }
+			check_variable = { atla_inv_sea = 0 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_sok_age_tt
+				check_variable = { mtth:sokka_age > 11 }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 15
+			}
+		}
+		custom_cost_text = knowledge_cost_15
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 15
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_inv_sea = 1 }
+			add_ideas = atla_inv_sea1
+			country_event = { id = atla_sice.20 days = 1 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_s4_inv_sea2 = {
+		icon = iron
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_sokka
+			SWT_sokka = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			check_variable = { mtth:sokka_age > 9 }
+			check_variable = { atla_inv_sea = 1 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_sok_age_tt
+				check_variable = { mtth:sokka_age > 11 }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = knowledge_cost_20
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 20
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_inv_sea = 2 }
+			hidden_effect = {
+				remove_ideas = atla_inv_sea1
+			}
+			add_ideas = atla_inv_sea2
+			country_event = { id = atla_sice.21 days = 1 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_s4_inv_sea3 = {
+		icon = water_factory
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_sokka
+			SWT_sokka = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			check_variable = { mtth:sokka_age > 9 }
+			check_variable = { atla_inv_sea = 2 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_sok_age_tt
+				check_variable = { mtth:sokka_age > 11 }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 25
+			}
+		}
+		custom_cost_text = knowledge_cost_25
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 25
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_inv_sea = 3 }
+			hidden_effect = {
+				remove_ideas = atla_inv_sea2
+			}
+			add_ideas = atla_inv_sea3
+			create_ship = {
+				type = watertribe_canoe_hull_1
+				equipment_variant = "Fisher Canoe"
+				name = "The Whale"
+				amount = 1
+			}
+			country_event = { id = atla_sice.22 days = 1 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_s4_inv_sky1 = {
+		icon = visible
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_sokka
+			SWT_sokka = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			check_variable = { mtth:sokka_age > 9 }
+			check_variable = { atla_inv_sky = 0 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_sok_age_tt
+				check_variable = { mtth:sokka_age > 11 }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 15
+			}
+		}
+		custom_cost_text = knowledge_cost_15
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 15
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_inv_sky = 1 }
+			add_ideas = atla_inv_sky1
+			country_event = { id = atla_sice.23 days = 1 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_s4_inv_sky2 = {
+		icon = supply_bases
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_sokka
+			SWT_sokka = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			check_variable = { mtth:sokka_age > 9 }
+			check_variable = { atla_inv_sky = 1 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_sok_age_tt
+				check_variable = { mtth:sokka_age > 11 }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = knowledge_cost_20
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 20
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_inv_sky = 2 }
+			hidden_effect = {
+				remove_ideas = atla_inv_sky1
+			}
+			add_ideas = atla_inv_sky2
+			country_event = { id = atla_sice.24 days = 1 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_s4_inv_sky3 = {
+		icon = visible
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_sokka
+			SWT_sokka = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			check_variable = { mtth:sokka_age > 9 }
+			check_variable = { atla_inv_sky = 2 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_sok_age_tt
+				check_variable = { mtth:sokka_age > 11 }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 25
+			}
+		}
+		custom_cost_text = knowledge_cost_25
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 25
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_inv_sky = 3 }
+			hidden_effect = {
+				remove_ideas = atla_inv_sky2
+			}
+			add_ideas = atla_inv_sky3
+			country_event = { id = atla_sice.25 days = 1 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_s4_inv_land1 = {
+		icon = xp_change
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_sokka
+			SWT_sokka = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			check_variable = { mtth:sokka_age > 9 }
+			check_variable = { atla_inv_land = 0 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_sok_age_tt
+				check_variable = { mtth:sokka_age > 11 }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 15
+			}
+		}
+		custom_cost_text = knowledge_cost_15
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 15
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_inv_land = 1 }
+			add_ideas = atla_inv_land1
+			country_event = { id = atla_sice.26 days = 1 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_s4_inv_land2 = {
+		icon = weapon_stand
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_sokka
+			SWT_sokka = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			check_variable = { mtth:sokka_age > 9 }
+			check_variable = { atla_inv_land = 1 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_sok_age_tt
+				check_variable = { mtth:sokka_age > 11 }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = knowledge_cost_20
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 20
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_inv_land = 2 }
+			hidden_effect = {
+				remove_ideas = atla_inv_land1
+			}
+			add_ideas = atla_inv_land2
+			country_event = { id = atla_sice.27 days = 1 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_s4_inv_land3 = {
+		icon = attack_plan
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_sokka
+			SWT_sokka = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			check_variable = { mtth:sokka_age > 9 }
+			check_variable = { atla_inv_land = 2 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_sok_age_tt
+				check_variable = { mtth:sokka_age > 11 }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 25
+			}
+		}
+		custom_cost_text = knowledge_cost_25
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 25
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_inv_land = 3 }
+			hidden_effect = {
+				remove_ideas = atla_inv_land2
+			}
+			add_ideas = atla_inv_land3
+			country_event = { id = atla_sice.28 days = 1 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_s4_hut = {
+		icon = research_boost
+		priority = 61
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_character = SWT_sokka
+			SWT_sokka = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+			check_variable = { atla_inv_sea > 2 }
+			check_variable = { atla_inv_sky > 2 }
+			check_variable = { atla_inv_land > 2 }
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = atla_inventor
+			country_event = { id = atla_sice.29 days = 3 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_s4_par_food = {
+		icon = food
+		priority = 50
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_global_flag = avatar_thawed
+			NOT = { has_global_flag = atla_finale_done }
+		}
+		available = {
+			atla_avatar_is_free = yes
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 15
+			}
+		}
+		custom_cost_text = expenses_15
+		days_re_enable = 75
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 15
+			}
+			add_to_variable = { atla_parcels = 1 }
+			add_to_variable = { global.avatar_waterbender_skill = 2 }
+			custom_effect_tooltip = atla_parcel_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_s4_par_coat = {
+		icon = fur
+		priority = 50
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_global_flag = avatar_thawed
+			NOT = { has_global_flag = atla_finale_done }
+		}
+		available = {
+			atla_avatar_is_free = yes
+		}
+		cost = 10
+		days_re_enable = 75
+		complete_effect = {
+			add_to_variable = { atla_parcels = 1 }
+			add_to_variable = { global.avatar_spirituality = 2 }
+			add_stability = 0.01
+			custom_effect_tooltip = atla_parcel_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_s4_par_map = {
+		icon = green_scroll
+		priority = 50
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_global_flag = avatar_thawed
+			NOT = { has_global_flag = atla_finale_done }
+		}
+		available = {
+			atla_avatar_is_free = yes
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 10
+			}
+		}
+		custom_cost_text = knowledge_cost_10
+		days_re_enable = 75
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 10
+			}
+			add_to_variable = { atla_parcels = 1 }
+			add_to_variable = { global.avatar_earthbender_skill = 1 }
+			add_to_variable = { global.avatar_waterbender_skill = 1 }
+			add_to_variable = { var = atla_inv_plan value = 3 tooltip = atla_inv_plan_tt }
+			clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+			custom_effect_tooltip = atla_parcel_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_s4_gen_1 = {
+		icon = water_focus
+		priority = 45
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_gen = 0 }
+			NOT = { has_idea = water_raids_100 }
+		}
+		cost = 25
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			set_variable = { atla_gen = 1 }
+			add_ideas = atla_gen_1
+			country_event = { id = atla_sice.70 days = 1 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_s4_gen_2 = {
+		icon = water_focus
+		priority = 45
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_gen = 1 }
+			NOT = { has_idea = water_raids_100 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_gen = 2 }
+			hidden_effect = {
+				remove_ideas = atla_gen_1
+			}
+			add_ideas = atla_gen_2
+			country_event = { id = atla_sice.71 days = 1 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_s4_gen_3 = {
+		icon = water_focus
+		priority = 45
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_gen = 2 }
+			NOT = { has_idea = water_raids_100 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gen3_tt
+				OR = {
+					has_country_flag = atla_school_built
+					has_country_flag = atla_kat_full
+				}
+			}
+		}
+		cost = 60
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			set_variable = { atla_gen = 3 }
+			hidden_effect = {
+				remove_ideas = atla_gen_2
+			}
+			add_ideas = atla_gen_3
+			country_event = { id = atla_sice.72 days = 1 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+}

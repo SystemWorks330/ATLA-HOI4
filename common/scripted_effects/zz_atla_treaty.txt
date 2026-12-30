@@ -1,0 +1,594 @@
+# The Agreement of the Lake: Ba Sing Se leaves the war, the north surrenders, the south fights on
+atla_treaty_let_go = {
+	hidden_effect = {
+		every_other_country = {
+			limit = {
+				has_country_flag = atla_south_lead
+			}
+			clr_country_flag = atla_south_lead
+		}
+		if = {
+			limit = {
+				is_in_faction = no
+				any_other_country = {
+					is_subject_of = EAR
+					has_war_with = FIR
+				}
+			}
+			create_faction = Earth_Kingdom
+		}
+		every_other_country = {
+			limit = {
+				is_subject_of = EAR
+				is_government_in_exile = no
+			}
+			if = {
+				limit = {
+					EAR = {
+						is_faction_leader = yes
+					}
+					NOT = { is_in_faction_with = EAR }
+					is_in_faction = no
+				}
+				EAR = {
+					add_to_faction = PREV
+				}
+			}
+			if = {
+				limit = {
+					has_war_with = FIR
+				}
+				EAR = {
+					set_autonomy = {
+						target = PREV
+						autonomy_state = autonomy_free
+						end_wars = no
+						end_civil_wars = no
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_faction_leader = yes
+			}
+			if = {
+				limit = {
+					country_exists = OMS
+					OMS = {
+						has_war_with = FIR
+						is_in_faction_with = EAR
+					}
+				}
+				OMS = {
+					set_faction_leader = yes
+					set_country_flag = atla_south_lead
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = GAO
+					GAO = {
+						has_war_with = FIR
+						is_in_faction_with = EAR
+					}
+				}
+				GAO = {
+					set_faction_leader = yes
+					set_country_flag = atla_south_lead
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = MPO
+					MPO = {
+						has_war_with = FIR
+						is_in_faction_with = EAR
+					}
+				}
+				MPO = {
+					set_faction_leader = yes
+					set_country_flag = atla_south_lead
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = NCB
+					NCB = {
+						has_war_with = FIR
+						is_in_faction_with = EAR
+					}
+				}
+				NCB = {
+					set_faction_leader = yes
+					set_country_flag = atla_south_lead
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = YON
+					YON = {
+						has_war_with = FIR
+						is_in_faction_with = EAR
+					}
+				}
+				YON = {
+					set_faction_leader = yes
+					set_country_flag = atla_south_lead
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = GOU
+					GOU = {
+						has_war_with = FIR
+						is_in_faction_with = EAR
+					}
+				}
+				GOU = {
+					set_faction_leader = yes
+					set_country_flag = atla_south_lead
+				}
+			}
+			else = {
+				random_other_country = {
+					limit = {
+						is_in_faction_with = EAR
+						has_war_with = FIR
+						is_subject = no
+						NOT = { atla_treaty_north_tag = yes }
+					}
+					set_faction_leader = yes
+					set_country_flag = atla_south_lead
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_in_faction = yes
+			}
+			leave_faction = yes
+		}
+		every_enemy_country = {
+			limit = {
+				OR = {
+					tag = FIR
+					is_subject_of = FIR
+					is_in_faction_with = FIR
+				}
+			}
+			white_peace = EAR
+		}
+	}
+}
+
+atla_treaty_split = {
+	atla_treaty_let_go = yes
+	hidden_effect = {
+		every_other_country = {
+			limit = {
+				has_country_flag = atla_south_lead
+			}
+			country_event = { id = atla_treaty.2 days = 2 }
+		}
+		if = {
+			limit = {
+				country_exists = FIR
+			}
+			FIR = {
+				diplomatic_relation = {
+					country = EAR
+					relation = non_aggression_pact
+					active = yes
+				}
+				set_country_flag = atla_treaty_due
+				set_variable = { atla_treaty_weeks = 0 }
+			}
+		}
+	}
+}
+
+atla_gates_follow = {
+	hidden_effect = {
+		every_other_country = {
+			limit = {
+				is_ai = yes
+				has_war_with = FIR
+				is_subject = no
+				is_government_in_exile = no
+				NOT = { original_tag = OMS }
+				NOT = { original_tag = GAO }
+				OR = {
+					atla_treaty_south_tag = yes
+					atla_treaty_north_tag = yes
+				}
+			}
+			if = {
+				limit = {
+					country_exists = GAO
+					GAO = {
+						has_war_with = FIR
+						is_subject = no
+						is_government_in_exile = no
+					}
+					OR = {
+						original_tag = ZIN
+						original_tag = YII
+						original_tag = GAR
+						original_tag = NAN
+						original_tag = ZAO
+						original_tag = SWA
+						original_tag = ISL
+						original_tag = CHN
+						original_tag = NCB
+					}
+				}
+				GAO = {
+					set_autonomy = {
+						target = PREV
+						autonomy_state = autonomy_county
+						end_wars = no
+						end_civil_wars = no
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = OMS
+					OMS = {
+						has_war_with = FIR
+						is_subject = no
+						is_government_in_exile = no
+					}
+				}
+				OMS = {
+					set_autonomy = {
+						target = PREV
+						autonomy_state = autonomy_county
+						end_wars = no
+						end_civil_wars = no
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = GAO
+					GAO = {
+						has_war_with = FIR
+						is_subject = no
+						is_government_in_exile = no
+					}
+				}
+				GAO = {
+					set_autonomy = {
+						target = PREV
+						autonomy_state = autonomy_county
+						end_wars = no
+						end_civil_wars = no
+					}
+				}
+			}
+		}
+		every_other_country = {
+			limit = {
+				has_war_with = FIR
+				is_subject = no
+				OR = {
+					has_country_flag = atla_south_lead
+					original_tag = OMS
+					original_tag = GAO
+				}
+			}
+			country_event = { id = atla_treaty.4 days = 2 }
+		}
+	}
+}
+
+atla_treaty_conference = {
+	hidden_effect = {
+		clr_country_flag = atla_treaty_due
+		if = {
+			limit = {
+				any_other_country = {
+					atla_treaty_loser_now = yes
+				}
+			}
+			if = {
+				limit = {
+					country_exists = DAW
+					DAW = {
+						atla_treaty_loser_now = yes
+					}
+				}
+				DAW = {
+					set_country_flag = atla_north_lead
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = DIN
+					DIN = {
+						atla_treaty_loser_now = yes
+					}
+				}
+				DIN = {
+					set_country_flag = atla_north_lead
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = WBA
+					WBA = {
+						atla_treaty_loser_now = yes
+					}
+				}
+				WBA = {
+					set_country_flag = atla_north_lead
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = EBA
+					EBA = {
+						atla_treaty_loser_now = yes
+					}
+				}
+				EBA = {
+					set_country_flag = atla_north_lead
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = HEB
+					HEB = {
+						atla_treaty_loser_now = yes
+					}
+				}
+				HEB = {
+					set_country_flag = atla_north_lead
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = FMB
+					FMB = {
+						atla_treaty_loser_now = yes
+					}
+				}
+				FMB = {
+					set_country_flag = atla_north_lead
+				}
+			}
+			else = {
+				random_other_country = {
+					limit = {
+						atla_treaty_loser_now = yes
+					}
+					set_country_flag = atla_north_lead
+				}
+			}
+			random_other_country = {
+				limit = {
+					has_country_flag = atla_north_lead
+				}
+				if = {
+					limit = {
+						is_in_faction = yes
+					}
+					leave_faction = yes
+				}
+				if = {
+					limit = {
+						is_subject = yes
+					}
+					OVERLORD = {
+						set_autonomy = {
+							target = PREV
+							autonomy_state = autonomy_free
+							end_wars = no
+							end_civil_wars = no
+						}
+					}
+				}
+				every_other_country = {
+					limit = {
+						atla_treaty_loser_now = yes
+						NOT = { has_country_flag = atla_north_lead }
+					}
+					PREV = {
+						set_autonomy = {
+							target = PREV
+							autonomy_state = autonomy_county
+							end_wars = no
+							end_civil_wars = no
+						}
+					}
+				}
+				FIR = {
+					start_peace_conference = {
+						tag = PREV
+						score_factor = 1
+						winner_scope = LIMITED_FACTION
+						loser_scope = LIMITED
+					}
+				}
+				clr_country_flag = atla_north_lead
+			}
+			set_country_flag = atla_treaty_watch
+			country_event = { id = atla_treaty.1 hours = 12 }
+			news_event = { id = atla_treaty.3 days = 2 }
+		}
+	}
+}
+
+atla_treaty_weekly = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_country_flag = atla_treaty_watch
+			}
+			add_to_variable = { atla_treaty_weeks = 1 }
+			if = {
+				limit = {
+					check_variable = { atla_treaty_weeks = 4 }
+				}
+				every_other_country = {
+					limit = {
+						atla_treaty_loser_now = yes
+						is_subject = no
+					}
+					FIR = {
+						start_peace_conference = {
+							tag = PREV
+							score_factor = 1
+							winner_scope = LIMITED_FACTION
+							loser_scope = LIMITED
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { atla_treaty_weeks > 7 }
+				}
+				clr_country_flag = atla_treaty_watch
+				every_other_country = {
+					limit = {
+						atla_treaty_loser_now = yes
+					}
+					FIR = {
+						annex_country = {
+							target = PREV
+							transfer_troops = no
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+atla_treaty_void = {
+	clr_country_flag = atla_b_pact
+	clr_country_flag = atla_b_talks
+	clr_country_flag = atla_b_terms
+	if = {
+		limit = {
+			has_idea = atla_b_pact_i
+		}
+		remove_ideas = atla_b_pact_i
+	}
+	if = {
+		limit = {
+			has_idea = atla_b_weather
+		}
+		remove_ideas = atla_b_weather
+	}
+	set_variable = { atla_lakepact = 0 }
+	hidden_effect = {
+		diplomatic_relation = {
+			country = FIR
+			relation = non_aggression_pact
+			active = no
+		}
+	}
+}
+
+atla_lotus_frees = {
+	hidden_effect = {
+		clr_global_flag = atla_lotus_pact
+		atla_lotus_pack_up = yes
+		if = {
+			limit = {
+				country_exists = EAR
+			}
+			EAR = {
+				if = {
+					limit = {
+						OR = {
+							has_country_flag = atla_b_state
+							has_country_flag = atla_lf_rules
+						}
+					}
+					atla_b_giveback = yes
+				}
+				else = {
+					set_country_flag = atla_lf_gone
+					if = {
+						limit = {
+							has_power_balance = { id = atla_throne_bop }
+						}
+						add_power_balance_value = { id = atla_throne_bop value = -0.8 }
+					}
+					atla_king_is_free = yes
+					atla_bsbop_refresh = yes
+				}
+				country_event = { id = atla_lotus.22 hours = 6 }
+			}
+		}
+	}
+}
+
+atla_lotus_gives_up = {
+	hidden_effect = {
+		clr_global_flag = atla_lotus_pact
+		atla_lotus_pack_up = yes
+		if = {
+			limit = {
+				country_exists = EAR
+			}
+			EAR = {
+				country_event = { id = atla_lotus.23 days = 1 }
+			}
+		}
+	}
+}
+
+atla_lotus_pact_daily = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_global_flag = atla_lotus_pact
+				has_global_flag = atla_lotus_active
+				country_exists = SPI
+			}
+			if = {
+				limit = {
+					179 = {
+						is_controlled_by = SPI
+					}
+				}
+				atla_lotus_frees = yes
+			}
+			else_if = {
+				limit = {
+					country_exists = EAR
+					EAR = {
+						has_war_with = SPI
+						surrender_progress > 0.4
+					}
+				}
+				atla_lotus_frees = yes
+			}
+		}
+	}
+}
+
+atla_lotus_pact_weekly = {
+	hidden_effect = {
+		add_to_variable = { atla_lotus_weeks = 1 }
+		if = {
+			limit = {
+				OR = {
+					NOT = { country_exists = SPI }
+					NOT = { country_exists = EAR }
+					check_variable = { atla_lotus_weeks > 25 }
+					EAR = {
+						NOT = { has_war_with = SPI }
+					}
+				}
+			}
+			atla_lotus_gives_up = yes
+		}
+	}
+}

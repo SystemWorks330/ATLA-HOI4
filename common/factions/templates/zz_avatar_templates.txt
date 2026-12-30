@@ -1,0 +1,21 @@
+# 1.20 uyumu: mod vanilla ittifak sablonlarini bos dosyalarla kapatiyor, ama oyun
+# create_faction icin FACTION_DEFAULT_TEMPLATE (faction_template_generic) sablonunu ariyor.
+faction_template_generic = {
+	manifest = faction_manifest_strength_in_unity
+	can_leader_join_other_factions = yes
+	icon = GFX_faction_logo_generic
+	visible = {
+		always = no
+	}
+	goals = {
+		atla_goal_short_unity
+		atla_goal_medium_industry
+		atla_goal_long_order
+	}
+	default_rules = {
+		joining_rule_neighbors_only
+		joining_rule_has_no_offensive_war
+		dismissal_rule_offensive_war
+		change_leader_rule_manpower
+	}
+}

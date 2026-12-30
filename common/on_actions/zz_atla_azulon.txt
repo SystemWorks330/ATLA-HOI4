@@ -1,0 +1,50 @@
+# Repairs saves in which the infant Azulon had died and Rhya was the heir
+on_actions = {
+	on_monthly_FIR = {
+		effect = {
+			if = {
+				limit = {
+					has_character = FIR_azulon
+					OR = {
+						has_country_flag = the_prince_for_a_day
+						has_idea = spirit_princess_rhya
+						has_country_leader = { character = FIR_rhya ruling_only = yes }
+						FIR_azulon = { has_character_flag = FIR_character_death }
+					}
+				}
+				clr_country_flag = the_prince_for_a_day
+				if = {
+					limit = { has_idea = spirit_princess_rhya }
+					remove_ideas = spirit_princess_rhya
+				}
+				FIR_azulon = {
+					clr_character_flag = FIR_character_death
+					set_character_flag = character_born
+					set_character_flag = claim_to_the_throne
+				}
+				set_variable = { azulon_birth_event = 12 }
+				set_variable = { azulon_x = 300 }
+				set_variable = { azulon_y = 116 }
+				if = {
+					limit = {
+						NOT = { has_idea = spirit_prince_azulon }
+						NOT = { has_country_leader = { character = FIR_azulon ruling_only = yes } }
+					}
+					add_ideas = spirit_prince_azulon
+				}
+				if = {
+					limit = { has_country_leader = { character = FIR_rhya ruling_only = yes } }
+					add_country_leader_role = {
+						character = FIR_empty_throne
+						promote_leader = yes
+						country_leader = {
+							ideology = nationalism
+							expire = "111.1.1.1"
+							traits = { no_leader }
+						}
+					}
+				}
+			}
+		}
+	}
+}

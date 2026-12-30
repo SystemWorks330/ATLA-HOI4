@@ -1,0 +1,88 @@
+# EAR, 30 days after "Abandon the Mandate of Heaven"
+atla_mandate_release = {
+	if = {
+		limit = {
+			is_ai = yes
+			country_exists = FIR
+			has_war_with = FIR
+		}
+		hidden_effect = {
+			every_country = {
+				limit = {
+					is_subject_of = EAR
+					is_ai = yes
+					NOT = { is_in_faction_with = EAR }
+				}
+				FIR = {
+					annex_country = {
+						target = PREV
+						transfer_troops = no
+					}
+				}
+			}
+			FIR = {
+				set_country_flag = atla_mandate_done
+				country_event = { id = atla_mandate.1 days = 1 }
+			}
+		}
+	}
+	every_country = {
+		limit = {
+			is_subject_of = EAR
+		}
+		if = {
+			limit = {
+				EAR = {
+					is_faction_leader = yes
+				}
+				NOT = { is_in_faction_with = EAR }
+			}
+			EAR = {
+				add_to_faction = PREV
+			}
+		}
+		EAR = {
+			set_autonomy = {
+				target = PREV
+				autonomy_state = autonomy_free
+				end_wars = no
+				end_civil_wars = no
+			}
+		}
+		add_ideas = destroyed_morale_EAR
+		country_event = earthkingdom.2
+	}
+}
+atla_mandate_repair = {
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = atla_mandate_done }
+				NOT = { has_country_flag = atla_zuko_lord }
+				NOT = { has_idea = atla_broken_empire }
+				country_exists = EAR
+				EAR = {
+					is_ai = yes
+					has_idea = EAR_idea_abandoned_capital
+				}
+				NOT = { has_global_flag = atla_comet_avatar_wins }
+				any_other_country = {
+					atla_mandate_orphan = yes
+				}
+			}
+			set_country_flag = atla_mandate_done
+			every_other_country = {
+				limit = {
+					atla_mandate_orphan = yes
+				}
+				FIR = {
+					annex_country = {
+						target = PREV
+						transfer_troops = no
+					}
+				}
+			}
+			country_event = { id = atla_mandate.1 days = 1 }
+		}
+	}
+}

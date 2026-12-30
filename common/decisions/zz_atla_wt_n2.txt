@@ -1,0 +1,415 @@
+# Water Tribe roadmap: Tui and La
+atla_moon_category = {
+
+	atla_n2_calendar = {
+		icon = green_scroll
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_idea = atla_moon_calendar }
+			NOT = { has_country_flag = atla_moon_dark }
+		}
+		cost = 30
+		complete_effect = {
+			add_ideas = atla_moon_calendar
+			if = {
+				limit = {
+					has_power_balance = { id = atla_moon_ocean_bop }
+				}
+				add_power_balance_value = { id = atla_moon_ocean_bop value = -0.05 }
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	atla_n2_calendar_off = {
+		icon = generic_no
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_idea = atla_moon_calendar
+		}
+		cost = 10
+		complete_effect = {
+			remove_ideas = atla_moon_calendar
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_n2_lanterns = {
+		icon = spare_the_nomads
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_country_flag = atla_moon_dark }
+		}
+		cost = 20
+		days_re_enable = 60
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_moon_ocean_bop }
+				}
+				add_power_balance_value = { id = atla_moon_ocean_bop value = -0.12 }
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 6
+				power_balance_value = { id = atla_moon_ocean_bop value > 0.25 }
+			}
+		}
+	}
+
+	atla_n2_harbour = {
+		icon = convoy
+		allowed = {
+			tag = NWT
+		}
+		cost = 20
+		days_re_enable = 60
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_moon_ocean_bop }
+				}
+				add_power_balance_value = { id = atla_moon_ocean_bop value = 0.12 }
+			}
+			add_war_support = 0.02
+			navy_experience = 3
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 6
+				power_balance_value = { id = atla_moon_ocean_bop value < -0.25 }
+			}
+		}
+	}
+
+	atla_n2_dance = {
+		icon = water_speech
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_country_flag = atla_moon_dark }
+			has_power_balance = { id = atla_moon_ocean_bop }
+		}
+		available = {
+			is_power_balance_in_range = {
+				id = atla_moon_ocean_bop
+				range = atla_bop_dance_range
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 150
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_timed_idea = {
+				idea = atla_dance_idea
+				days = 60
+			}
+			NWT_unity_small_support = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n2_guard = {
+		icon = generic_fortification
+		allowed = {
+			tag = NWT
+		}
+		available = {
+			check_variable = { atla_oasis < 100 }
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			add_to_variable = { var = atla_oasis value = 12 tooltip = atla_oasis_tt }
+			clamp_variable = { var = atla_oasis min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				check_variable = { atla_oasis > 70 }
+			}
+		}
+	}
+
+	atla_n2_healers = {
+		icon = health
+		allowed = {
+			tag = NWT
+		}
+		available = {
+			check_variable = { atla_oasis < 100 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+			add_to_variable = { var = atla_oasis value = 8 tooltip = atla_oasis_tt }
+			clamp_variable = { var = atla_oasis min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_moon_ocean_bop }
+				}
+				add_power_balance_value = { id = atla_moon_ocean_bop value = -0.03 }
+			}
+		}
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				factor = 0
+				check_variable = { atla_oasis > 70 }
+			}
+		}
+	}
+
+	atla_n2_door = {
+		icon = fortify
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_country_flag = atla_oasis_door }
+		}
+		cost = 40
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			set_country_flag = atla_oasis_door
+			add_to_variable = { var = atla_oasis value = 20 tooltip = atla_oasis_tt }
+			clamp_variable = { var = atla_oasis min = 0 max = 100 }
+			custom_effect_tooltip = atla_oasis_door_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n2_vial = {
+		icon = water_focus
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_country_flag = atla_moon_dark }
+			NOT = { has_country_flag = atla_vial_year }
+		}
+		available = {
+			atla_is_full_moon = yes
+		}
+		cost = 15
+		complete_effect = {
+			set_country_flag = { flag = atla_vial_year days = 340 value = 1 }
+			country_event = { id = atla_ntui.10 days = 1 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_n2_open_vial = {
+		icon = health
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_vials > 0 }
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			add_to_variable = { var = atla_vials value = -1 tooltip = atla_vials_tt }
+			clamp_variable = { var = atla_vials min = 0 max = 60 }
+			add_timed_idea = {
+				idea = atla_vial_heart
+				days = 180
+			}
+			add_manpower = 1500
+			add_war_support = 0.05
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 10
+				surrender_progress > 0.2
+			}
+		}
+	}
+
+	atla_n2_pale_moon = {
+		icon = water_focus
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_country_flag = atla_moon_dark
+			NOT = { has_global_flag = atla_moon_dead }
+			check_variable = { atla_vials > 1 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_vials value = -2 tooltip = atla_vials_tt }
+			clamp_variable = { var = atla_vials min = 0 max = 60 }
+			clr_country_flag = atla_moon_dark
+			set_country_flag = atla_moon_pale
+			remove_ideas = atla_moon_darkness_idea
+			add_timed_idea = {
+				idea = atla_pale_moon
+				days = 540
+			}
+			country_event = { id = atla_ntui.12 days = 1 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_n2_wrath = {
+		icon = flooded
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_war_with = FIR
+			has_power_balance = { id = atla_moon_ocean_bop }
+		}
+		available = {
+			is_power_balance_side_active = {
+				id = atla_moon_ocean_bop
+				side = atla_bop_la
+			}
+			NOT = { has_country_flag = atla_moon_dark }
+		}
+		custom_cost_trigger = {
+			command_power > 49
+		}
+		custom_cost_text = atla_cp_50
+		days_re_enable = 1500
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -50
+			}
+			country_event = { id = atla_ntui.30 hours = 12 }
+			hidden_effect = {
+				damage_units = {
+					region = 46
+					limit = {
+						tag = FIR
+					}
+					damage = 0.6
+					ratio = yes
+					navy = yes
+				}
+				damage_units = {
+					region = 47
+					limit = {
+						tag = FIR
+					}
+					damage = 0.5
+					ratio = yes
+					navy = yes
+				}
+				damage_units = {
+					region = 56
+					limit = {
+						tag = FIR
+					}
+					damage = 0.4
+					ratio = yes
+					navy = yes
+				}
+				if = {
+					limit = {
+						country_exists = FIR
+					}
+					FIR = {
+						add_timed_idea = {
+							idea = atla_moon_ocean_wrath
+							days = 120
+						}
+						country_event = { id = atla_ntui.31 days = 2 }
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 100
+				has_country_flag = atla_siege_on
+				check_variable = { atla_wall < 35 }
+			}
+		}
+	}
+
+	atla_n2_lights = {
+		icon = visible
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			OR = {
+				check_variable = { global.calendar_month > 10.5 }
+				check_variable = { global.calendar_month < 2.5 }
+			}
+		}
+		cost = 10
+		days_re_enable = 200
+		complete_effect = {
+			random_list = {
+				25 = {
+					country_event = { id = atla_ntui.40 days = 3 }
+				}
+				25 = {
+					country_event = { id = atla_ntui.41 days = 3 }
+				}
+				25 = {
+					country_event = { id = atla_ntui.42 days = 3 }
+				}
+				15 = {
+					country_event = { id = atla_ntui.43 days = 3 }
+				}
+				10 = {
+					country_event = { id = atla_ntui.44 days = 3 }
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+}

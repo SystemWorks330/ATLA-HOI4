@@ -184,7 +184,7 @@ guiTypes = {
 
 					iconType = {
 						name = "create_faction_icon"
-`						position = { x = 4 y = 0}
+						position = { x = 4 y = 0}
 						alwaystransparent = yes
 					}														
 				}
@@ -326,7 +326,17 @@ guiTypes = {
 			size = { width = 255 height = 60 }
 			clipping = no
 
+			
+	containerWindowType = {
+				name = "backgroundwrapper"
+				position = { x = -9000 y = 0 }
+				size = { width = 230 height = 50 }
 			background = {
+				name = "Background"		
+				quadTextureSprite ="GFX_mini_bg"
+			}
+		}
+background = {
 				name = "Background"		
 				quadTextureSprite ="GFX_subject_overlay"
 			}
@@ -403,7 +413,31 @@ guiTypes = {
 				position = { x = 20 y = 10 }
 				quadTextureSprite = "GFX_autonomy_unknown_icon"
 			}
-		}
+		
+	buttonType = {
+			name = "autonomy_country_flag"
+			quadTextureSprite ="GFX_flag_small2"
+			position = { x = 250 y = -232 }
+			Orientation = "UPPER_LEFT"
+			}
+
+	iconType ={
+			name ="country_flag_frame"
+			spriteType = "GFX_small_flag_frame_thin2"
+			position = { x = 245 y = -236 }
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+			}
+
+	instantTextboxType = {
+			name = "overlord_name"	
+			font = "hoi_16mbs"
+			position = { x = 100 y = -232 }
+			maxWidth = 180
+			maxHeight = 40
+			fixedsize = yes
+			}
+}
 		
 #		buttonType = {
 #			name = "show_subjects_button"
@@ -947,7 +981,7 @@ guiTypes = {
 		size = { width = 231 height = 74 }
 		clipping = no
 			
-		background = {
+		buttonType = {
 			name = "idea_entry_bg"
 			position = { x = 3 y = 0 }
 			spriteType = "GFX_idea_entry_bg_2"
@@ -1029,7 +1063,7 @@ guiTypes = {
 		size = { width = 462 height = 74 }
 		clipping = no
 			
-		background = {
+		buttonType = {
 			name = "idea_entry_bg"
 			position = { x = 3 y = 0 }
 			spriteType = "GFX_idea_entry_bg_3"
@@ -1872,5 +1906,19 @@ guiTypes = {
 			alwaystransparent = yes
 		}		
 		
+	}
+
+	containerWindowType = {
+		name = "industrial_org_entry"
+		size = { width = 53 height = 53 }
+		clipping = no
+
+		buttonType = {
+			name = "open_roster_button"
+			position = { x = 31 y = 31 }
+			spriteType = "GFX_add_pol_idea_button"
+			centerposition = yes
+			clicksound = click_default
+		}
 	}
 }

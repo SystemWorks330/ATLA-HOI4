@@ -1,0 +1,431 @@
+# The Air Nomads: the story of the show
+atla_an_a10_category = {
+
+	atla_n_polo = {
+		icon = battle
+		priority = 95
+		allowed = {
+			tag = NAT
+		}
+		visible = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 15
+			}
+		}
+		custom_cost_text = expenses_15
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 15
+			}
+			add_to_variable = { var = atla_craft value = 3 tooltip = atla_craft_tt }
+			clamp_variable = { var = atla_craft min = 0 max = 100 }
+			add_stability = 0.03
+			add_war_support = 0.03
+			add_to_variable = { var = atla_bonds value = 3 tooltip = atla_bonds_tt }
+			clamp_variable = { var = atla_bonds min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 45 }
+			}
+		}
+	}
+
+	atla_n_peaks = {
+		icon = siege_camp
+		priority = 90
+		allowed = {
+			tag = NAT
+		}
+		cost = 10
+		days_re_enable = 50
+		complete_effect = {
+			add_to_variable = { var = atla_vigil value = 8 tooltip = atla_vigil_tt }
+			clamp_variable = { var = atla_vigil min = 0 max = 100 }
+			army_experience = 3
+		}
+		ai_will_do = { factor = 16 }
+	}
+
+	atla_n_statues = {
+		icon = rewriting
+		priority = 92
+		allowed = {
+			tag = NAT
+		}
+		visible = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+			date > 12.4.1
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_mural
+			add_to_variable = { var = atla_vigil value = 5 tooltip = atla_vigil_tt }
+			clamp_variable = { var = atla_vigil min = 0 max = 100 }
+			add_stability = 0.02
+			add_to_variable = {
+				var = knowledge_variable
+				value = 3
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_n_glider = {
+		icon = research_boost
+		priority = 99
+		allowed = {
+			tag = NAT
+		}
+		visible = {
+			has_country_leader = { character = NAT_mechanist ruling_only = yes }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 10
+			}
+		}
+		custom_cost_text = knowledge_cost_10
+		days_re_enable = 90
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 10
+			}
+			add_to_variable = { var = atla_craft value = 9 tooltip = atla_craft_tt }
+			clamp_variable = { var = atla_craft min = 0 max = 100 }
+			add_equipment_to_stockpile = {
+				type = glider_equipment_1
+				amount = 25
+				producer = ROOT
+			}
+		}
+		ai_will_do = { factor = 24 }
+	}
+
+	atla_n_pipes = {
+		icon = factory_investment
+		priority = 97
+		allowed = {
+			tag = NAT
+		}
+		visible = {
+			has_country_leader = { character = NAT_mechanist ruling_only = yes }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 40
+			}
+		}
+		custom_cost_text = expenses_40
+		fire_only_once = yes
+		days_remove = 40
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 40
+			}
+		}
+		remove_effect = {
+			add_to_variable = { var = atla_craft value = 12 tooltip = atla_craft_tt }
+			clamp_variable = { var = atla_craft min = 0 max = 100 }
+			add_ideas = atla_pipes
+			316 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 25
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 120 }
+			}
+		}
+	}
+
+	atla_n_candle = {
+		icon = generic_research
+		priority = 94
+		allowed = {
+			tag = NAT
+		}
+		visible = {
+			has_country_leader = { character = NAT_mechanist ruling_only = yes }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 5
+			}
+		}
+		custom_cost_text = knowledge_cost_5
+		fire_only_once = yes
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 5
+			}
+			add_to_variable = { var = atla_craft value = 6 tooltip = atla_craft_tt }
+			clamp_variable = { var = atla_craft min = 0 max = 100 }
+			add_to_variable = {
+				var = knowledge_variable
+				value = 8
+				tooltip = atla_knowledge_tt
+			}
+			country_event = { id = atla_anorth.3 days = 3 }
+		}
+		ai_will_do = { factor = 22 }
+	}
+
+	atla_n_deliver = {
+		icon = convoy
+		priority = 96
+		allowed = {
+			tag = NAT
+		}
+		visible = {
+			has_country_leader = { character = NAT_mechanist ruling_only = yes }
+			has_country_flag = atla_blackmail
+			NOT = { has_country_flag = atla_refused }
+		}
+		cost = 5
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { var = money_variable value = 80 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			add_to_variable = { var = atla_craft value = 4 tooltip = atla_craft_tt }
+			clamp_variable = { var = atla_craft min = 0 max = 100 }
+			add_stability = -0.04
+			if = {
+				limit = {
+					country_exists = FIR
+				}
+				FIR = {
+					add_equipment_to_stockpile = {
+						type = light_airship_equipment_1
+						amount = 5
+						producer = FIR
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_n_refuse = {
+		icon = generic_no
+		priority = 98
+		allowed = {
+			tag = NAT
+		}
+		visible = {
+			has_country_leader = { character = NAT_mechanist ruling_only = yes }
+			has_country_flag = atla_blackmail
+			NOT = { has_country_flag = atla_refused }
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_refused
+			add_stability = 0.08
+			add_war_support = 0.15
+			add_to_variable = { var = atla_vigil value = 10 tooltip = atla_vigil_tt }
+			clamp_variable = { var = atla_vigil min = 0 max = 100 }
+			country_event = { id = atla_anorth.5 days = 6 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_n_balloon = {
+		icon = generic_industry
+		priority = 93
+		allowed = {
+			tag = NAT
+		}
+		visible = {
+			has_country_leader = { character = NAT_mechanist ruling_only = yes }
+			has_country_flag = atla_refused
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			add_to_variable = { var = atla_craft value = 15 tooltip = atla_craft_tt }
+			clamp_variable = { var = atla_craft min = 0 max = 100 }
+			add_ideas = atla_balloon
+			add_equipment_to_stockpile = {
+				type = air_balloon_equipment_1
+				amount = 30
+				producer = ROOT
+			}
+			add_to_variable = {
+				var = knowledge_variable
+				value = 6
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = {
+			factor = 40
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 150 }
+			}
+		}
+	}
+
+	atla_n_bombs = {
+		icon = ear_production_resources
+		priority = 91
+		allowed = {
+			tag = NAT
+		}
+		visible = {
+			has_country_leader = { character = NAT_mechanist ruling_only = yes }
+			has_country_flag = atla_refused
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 30
+			}
+		}
+		custom_cost_text = expenses_30
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 30
+			}
+			add_to_variable = { var = atla_craft value = 5 tooltip = atla_craft_tt }
+			clamp_variable = { var = atla_craft min = 0 max = 100 }
+			army_experience = 15
+			add_ideas = atla_bombs
+		}
+		ai_will_do = {
+			factor = 35
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 90 }
+			}
+		}
+	}
+
+	atla_n_people = {
+		icon = general
+		priority = 89
+		allowed = {
+			tag = NAT
+		}
+		visible = {
+			has_country_leader = { character = NAT_mechanist ruling_only = yes }
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			add_manpower = 200
+			army_experience = 6
+			add_to_variable = { var = atla_craft value = 3 tooltip = atla_craft_tt }
+			clamp_variable = { var = atla_craft min = 0 max = 100 }
+			add_to_variable = { var = atla_vigil value = 4 tooltip = atla_vigil_tt }
+			clamp_variable = { var = atla_vigil min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_n_sanctuary = {
+		icon = castle_construction
+		priority = 87
+		allowed = {
+			tag = NAT
+		}
+		visible = {
+			has_country_leader = { character = NAT_mechanist ruling_only = yes }
+			has_global_flag = avatar_thawed
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+			add_to_variable = { var = atla_life value = 10 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			add_stability = 0.05
+			add_to_variable = { global.base_avatar_opinion = 5 }
+		}
+		ai_will_do = {
+			factor = 30
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 60 }
+			}
+		}
+	}
+}

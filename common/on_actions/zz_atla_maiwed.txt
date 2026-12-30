@@ -1,0 +1,28 @@
+# The wedding of Zuko and Mai, once both are adults
+on_actions = {
+	on_weekly_FIR = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					atla_zuko_rules = yes
+					check_variable = { mtth:zuko_age > 18 }
+					NOT = { has_country_flag = atla_mai_married }
+					NOT = { has_country_flag = atla_yue_married }
+					NOT = { has_country_flag = atla_maiwed_asked }
+					NOT = { has_country_flag = atla_total_war }
+					NOT = {
+						AND = {
+							has_character = FIR_mai
+							FIR_mai = {
+								has_character_flag = FIR_character_death
+							}
+						}
+					}
+				}
+				set_country_flag = atla_maiwed_asked
+				country_event = { id = atla_kin.55 days = 5 }
+			}
+		}
+	}
+}

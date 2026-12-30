@@ -1,0 +1,31 @@
+on_actions = {
+	on_daily_FIR = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = atla_total_war
+						has_country_flag = atla_clan_war
+					}
+				}
+				atla_capital_falls = yes
+			}
+		}
+	}
+	on_weekly_FIR = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = atla_rc_republic
+					country_exists = YFC
+					YFC = {
+						NOT = { has_country_flag = atla_council_done }
+					}
+				}
+				YFC = {
+					atla_first_council = yes
+				}
+			}
+		}
+	}
+}

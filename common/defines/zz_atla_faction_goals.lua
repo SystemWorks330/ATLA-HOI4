@@ -1,0 +1,3 @@
+-- Intentionally empty. Goal slots used to be set to 0 here to stop an AI crash,
+-- which the faction screen could not handle. Real goals now live in
+-- common/factions/goals/zz_atla_goals.txt, so the game's own slot counts apply.

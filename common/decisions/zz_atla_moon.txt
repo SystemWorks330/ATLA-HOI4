@@ -1,0 +1,95 @@
+atla_moon_category = {
+	atla_moon_yue = {
+		visible = {
+			OR = {
+				has_start_date > 13.1.1
+				date > 95.1.1
+			}
+		}
+		icon = generic_political_discourse
+		cost = 20
+		fire_only_once = yes
+		visible = { NOT = { has_country_flag = atla_moon_crisis_done } }
+		complete_effect = {
+			set_country_flag = atla_moon_yue_known
+			country_event = { id = atla_moon.1 days = 1 }
+		}
+		ai_will_do = { base = 30 }
+	}
+	atla_moon_rite = {
+		icon = generic_political_discourse
+		cost = 15
+		days_re_enable = 90
+		fire_only_once = no
+		visible = { NOT = { has_country_flag = atla_moon_dark } }
+		available = { atla_is_full_moon = yes }
+		complete_effect = {
+			add_timed_idea = { idea = atla_moon_rite_idea days = 30 }
+			NWT_unity_small_support = yes
+			add_war_support = 0.02
+		}
+		ai_will_do = { base = 10 }
+	}
+	atla_moon_healers = {
+		icon = generic_army_support
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			add_ideas = atla_moon_healers_idea
+		}
+		ai_will_do = { base = 15 }
+	}
+	atla_moon_ward = {
+		icon = generic_fortification
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		visible = {
+			NOT = { has_country_flag = atla_moon_crisis_done }
+			NOT = { has_country_flag = atla_saga_nwt_4_done }
+		}
+		available = { has_country_flag = atla_moon_yue_known }
+		remove_effect = {
+			set_country_flag = atla_moon_oasis_warded
+		}
+		ai_will_do = { base = 25 }
+	}
+	atla_moon_offensive = {
+		icon = generic_prepare_civil_war
+		cost = 35
+		days_re_enable = 90
+		fire_only_once = no
+		visible = {
+			has_war = yes
+			NOT = { has_country_flag = atla_moon_dark }
+		}
+		available = { atla_is_full_moon = yes }
+		complete_effect = {
+			add_timed_idea = { idea = atla_moon_offensive_idea days = 14 }
+		}
+		ai_will_do = { base = 10 }
+	}
+	atla_moon_sacrifice = {
+		icon = generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_moon_dark
+			NOT = { has_global_flag = atla_moon_dead }
+		}
+		complete_effect = {
+			clr_country_flag = atla_moon_dark
+			set_country_flag = atla_moon_yue_gone
+			remove_ideas = atla_moon_darkness_idea
+			add_ideas = atla_moon_yue_blessing
+			country_event = { id = atla_moon.11 days = 1 }
+			FIR = { country_event = { id = atla_moon.50 days = 2 } }
+			if = {
+				limit = { country_exists = SWT }
+				SWT = { country_event = { id = atla_moon.12 days = 20 } }
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
+}

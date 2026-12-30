@@ -1,0 +1,86 @@
+# Fire Nation roadmap: triggers
+atla_duel_ready = {
+	custom_trigger_tooltip = {
+		tooltip = atla_duel_ready_tt
+		NOT = { has_idea = atla_burned_leader }
+		OR = {
+			has_country_leader = { character = FIR_sozin ruling_only = yes }
+			has_country_leader = { character = FIR_azulon ruling_only = yes }
+			has_country_leader = { character = FIR_iroh ruling_only = yes }
+			has_country_leader = { character = FIR_ozai ruling_only = yes }
+			AND = {
+				has_country_leader = { character = FIR_zuko ruling_only = yes }
+				check_variable = { mtth:zuko_age > 15 }
+			}
+			AND = {
+				has_country_leader = { character = FIR_azula ruling_only = yes }
+				check_variable = { mtth:azula_age > 15 }
+			}
+		}
+	}
+}
+
+atla_duel_lightning = {
+	OR = {
+		has_country_leader = { character = FIR_ozai ruling_only = yes }
+		has_country_leader = { character = FIR_iroh ruling_only = yes }
+		has_country_leader = { character = FIR_azula ruling_only = yes }
+		has_country_leader = { character = FIR_azulon ruling_only = yes }
+		AND = {
+			has_country_leader = { character = FIR_zuko ruling_only = yes }
+			FIR_zuko = {
+				has_trait = lightning_bender_trait
+			}
+		}
+	}
+}
+
+atla_avatar_is_free = {
+	custom_trigger_tooltip = {
+		tooltip = atla_avatar_free_tt
+		NOT = { has_global_flag = avatar_frozen }
+		NOT = { has_global_flag = avatar_captured }
+		NOT = { has_global_flag = avatar_cycle_broken }
+	}
+}
+
+atla_roku_can_open = {
+	custom_trigger_tooltip = {
+		tooltip = atla_roku_can_open_tt
+		OR = {
+			has_country_flag = fire_no_genocide
+			has_country_flag = atla_honor_restored
+			has_country_flag = atla_roku_truth
+			has_country_leader = { character = FIR_zuko ruling_only = yes }
+			has_country_leader = { character = FIR_iroh ruling_only = yes }
+		}
+	}
+}
+
+atla_levy_ready = {
+	custom_trigger_tooltip = {
+		tooltip = atla_levy_ready_tt
+		check_variable = { atla_seats_loyal < 15 }
+		NOT = {
+			check_variable = { atla_levies > 1 }
+		}
+	}
+}
+
+atla_dragons_alive = {
+	custom_trigger_tooltip = {
+		tooltip = atla_dragons_alive_tt
+		OR = {
+			any_state = {
+				has_dynamic_modifier = { modifier = dragon_herd }
+			}
+			AND = {
+				has_global_flag = sun_warriors_revealed
+				country_exists = SNW
+				SNW = {
+					has_idea = ran_and_shaw
+				}
+			}
+		}
+	}
+}

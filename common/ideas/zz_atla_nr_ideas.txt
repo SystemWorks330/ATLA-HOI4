@@ -1,0 +1,118 @@
+ideas = {
+	country = {
+		atla_nobles_calm = {
+			picture = nobility_joined_revolt
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.1
+				conscription_factor = 0.05
+				nobility_opinion = 10
+			}
+		}
+
+		atla_nobles_gates = {
+			picture = nobility_joined_revolt
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.1
+				political_power_factor = -0.2
+				conscription_factor = -0.12
+				taxation_efficiency = -0.12
+				nobility_opinion = -20
+			}
+		}
+
+		atla_n1_front = {
+			picture = fire_exceptional
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				modifier_army_sub_unit_firebender_attack_factor = 0.08
+			}
+		}
+
+		atla_n1_ships = {
+			picture = large_shipyards
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.12
+				naval_speed_factor = 0.08
+				navy_org_factor = 0.05
+			}
+		}
+
+		atla_n2_wrong = {
+			picture = nobility_joined_revolt
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.1
+				stability_factor = -0.05
+				command_power_gain_mult = -0.1
+			}
+		}
+
+		atla_n2_right = {
+			picture = fire_supremacy_idea
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.12
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+
+		atla_phoenix_oath = {
+			picture = fire_supremacy_idea
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.08
+				conscription_factor = 0.06
+				army_attack_factor = 0.05
+				army_org_factor = 0.04
+			}
+		}
+	}
+}

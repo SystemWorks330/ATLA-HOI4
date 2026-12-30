@@ -1,0 +1,16 @@
+atla_grant_category = {
+	icon = GFX_decision_category_atla_f4
+	picture = GFX_decision_cat_fir_colonies
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		atla_gr_any_colony = yes
+		NOT = { has_country_flag = atla_fir_fallen }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 57
+	}
+}

@@ -1,0 +1,456 @@
+# Water Tribe roadmap: One Southern Tribe
+atla_s2_category = {
+
+	atla_s2_invite = {
+		icon = water_speech
+		priority = 70
+		allowed = {
+			tag = SWT
+		}
+		state_target = any_owned_state
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = { modifier = atla_far_village }
+			}
+		}
+		on_map_mode = map_and_decisions_view
+		visible = {
+			FROM = {
+				has_dynamic_modifier = { modifier = atla_far_village }
+			}
+		}
+		cost = 20
+		days_remove = 25
+		complete_effect = { }
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = {
+					modifier = atla_far_village
+				}
+			}
+			add_to_variable = { atla_villages = 1 }
+			custom_effect_tooltip = atla_village_tt
+			SWT_unity_small_support = yes
+			add_manpower = 400
+			hidden_effect = {
+				if = {
+					limit = {
+						FROM = {
+							state = 406
+						}
+					}
+					country_event = { id = atla_stribe.1 hours = 12 }
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							state = 60
+						}
+					}
+					country_event = { id = atla_stribe.2 hours = 12 }
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							state = 67
+						}
+					}
+					country_event = { id = atla_stribe.3 hours = 12 }
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							state = 74
+						}
+					}
+					country_event = { id = atla_stribe.4 hours = 12 }
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							state = 58
+						}
+					}
+					country_event = { id = atla_stribe.5 hours = 12 }
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							state = 396
+						}
+					}
+					country_event = { id = atla_stribe.6 hours = 12 }
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							state = 109
+						}
+					}
+					country_event = { id = atla_stribe.7 hours = 12 }
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							state = 443
+						}
+					}
+					country_event = { id = atla_stribe.8 hours = 12 }
+				}
+			}
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_s2_order = {
+		icon = water_anti_riot
+		priority = 69
+		allowed = {
+			tag = SWT
+		}
+		state_target = any_owned_state
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = { modifier = atla_far_village }
+			}
+		}
+		on_map_mode = map_and_decisions_view
+		visible = {
+			FROM = {
+				has_dynamic_modifier = { modifier = atla_far_village }
+			}
+			has_power_balance = { id = atla_villages_chief_bop }
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_remove = 10
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+		}
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = {
+					modifier = atla_far_village
+				}
+			}
+			add_to_variable = { atla_villages = 1 }
+			custom_effect_tooltip = atla_village_tt
+			SWT_unity_small_opposition = yes
+			add_manpower = 300
+			if = {
+				limit = {
+					has_power_balance = { id = atla_villages_chief_bop }
+				}
+				add_power_balance_value = { id = atla_villages_chief_bop value = 0.12 }
+			}
+			country_event = { id = atla_stribe.9 days = 3 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_s2_feud = {
+		icon = appoint_minister
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		available = {
+			check_variable = { atla_villages > 1 }
+		}
+		cost = 15
+		days_re_enable = 90
+		complete_effect = {
+			random_list = {
+				25 = {
+					country_event = { id = atla_stribe.20 days = 2 }
+				}
+				25 = {
+					country_event = { id = atla_stribe.21 days = 2 }
+				}
+				25 = {
+					country_event = { id = atla_stribe.22 days = 2 }
+				}
+				25 = {
+					country_event = { id = atla_stribe.23 days = 2 }
+				}
+			}
+			add_to_variable = { atla_feuds = 1 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_s2_circle = {
+		icon = culture
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_power_balance = { id = atla_villages_chief_bop }
+		}
+		cost = 15
+		days_re_enable = 60
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_villages_chief_bop }
+				}
+				add_power_balance_value = { id = atla_villages_chief_bop value = -0.12 }
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 6
+				power_balance_value = { id = atla_villages_chief_bop value > 0.25 }
+			}
+		}
+	}
+
+	atla_s2_feather = {
+		icon = general
+		priority = 54
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_power_balance = { id = atla_villages_chief_bop }
+		}
+		cost = 15
+		days_re_enable = 60
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_villages_chief_bop }
+				}
+				add_power_balance_value = { id = atla_villages_chief_bop value = 0.12 }
+			}
+			add_political_power = 5
+			add_war_support = 0.02
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 6
+				power_balance_value = { id = atla_villages_chief_bop value < -0.25 }
+			}
+		}
+	}
+
+	atla_s2_stage_1 = {
+		icon = unity_2
+		priority = 80
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_stage = 0 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_stage1_need_tt
+				check_variable = { atla_villages > 2 }
+			}
+		}
+		cost = 30
+		fire_only_once = yes
+		days_remove = 20
+		complete_effect = { }
+		remove_effect = {
+			set_variable = { atla_stage = 1 }
+			add_ideas = atla_stage_1
+			SWT_unity_large_support = yes
+			country_event = { id = atla_stribe.30 days = 1 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_s2_stage_2 = {
+		icon = unity_3
+		priority = 80
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_stage = 1 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_stage2_need_tt
+				check_variable = { atla_villages > 4 }
+				check_variable = { atla_feuds > 1 }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 20
+		complete_effect = { }
+		remove_effect = {
+			set_variable = { atla_stage = 2 }
+			hidden_effect = {
+				remove_ideas = atla_stage_1
+			}
+			add_ideas = atla_stage_2
+			SWT_unity_large_support = yes
+			country_event = { id = atla_stribe.31 days = 1 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_s2_stage_3 = {
+		icon = unity_4
+		priority = 80
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_stage = 2 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_stage3_need_tt
+				check_variable = { atla_villages > 7 }
+			}
+		}
+		cost = 75
+		fire_only_once = yes
+		days_remove = 20
+		complete_effect = { }
+		remove_effect = {
+			set_variable = { atla_stage = 3 }
+			hidden_effect = {
+				remove_ideas = atla_stage_2
+			}
+			add_ideas = atla_stage_3
+			SWT_unity_extreme_support = yes
+			hidden_effect = {
+				set_variable = { SWT_unity_support = 100 }
+				SWT_recalc_unity_icon_frames = yes
+				SWT_recalc_spirit = yes
+				SWT_recalc_spirit = yes
+				SWT_recalc_spirit = yes
+			}
+			custom_effect_tooltip = atla_one_tribe_tt
+			country_event = { id = atla_stribe.32 days = 1 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_s2_dodge = {
+		icon = convoy
+		priority = 50
+		allowed = {
+			tag = SWT
+		}
+		available = {
+			any_army_leader = {
+				NOT = { has_trait = atla_mark_wise }
+				NOT = { has_trait = atla_mark_brave }
+				NOT = { has_trait = atla_mark_trusted }
+			}
+		}
+		custom_cost_trigger = {
+			has_army_experience > 19
+		}
+		custom_cost_text = atla_axp_20
+		days_re_enable = 120
+		complete_effect = {
+			army_experience = -20
+			hidden_effect = {
+				random_army_leader = {
+					limit = {
+						NOT = { has_trait = atla_mark_wise }
+						NOT = { has_trait = atla_mark_brave }
+						NOT = { has_trait = atla_mark_trusted }
+					}
+					save_global_event_target_as = atla_dodger
+				}
+			}
+			country_event = { id = atla_stribe.40 days = 2 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_s2_swamp_1 = {
+		icon = book
+		priority = 45
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_swamp = 0 }
+		}
+		available = {
+			country_exists = SWA
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_stribe.50 days = 3 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_s2_swamp_2 = {
+		icon = convoy
+		priority = 45
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_swamp = 1 }
+		}
+		available = {
+			country_exists = SWA
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 25
+			}
+		}
+		custom_cost_text = expenses_25
+		fire_only_once = yes
+		days_remove = 35
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 25
+			}
+		}
+		remove_effect = {
+			country_event = { id = atla_stribe.51 days = 1 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_s2_swamp_3 = {
+		icon = water_speech
+		priority = 45
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_swamp = 2 }
+		}
+		available = {
+			country_exists = SWA
+			NOT = { has_war_with = SWA }
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_stribe.52 days = 5 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+}

@@ -1,0 +1,147 @@
+# The capitals of the civil war, Ozai's cell, the First Council and a wedding
+atla_capital_falls = {
+	hidden_effect = {
+		if = {
+			limit = {
+				country_exists = TEJ
+				TEJ = {
+					has_war_with = FIR
+				}
+				has_country_flag = atla_total_war
+				NOT = { has_country_flag = atla_tw_asked }
+				controls_province = 8445
+			}
+			set_country_flag = atla_tw_asked
+			country_event = { id = atla_twar.3 hours = 1 }
+		}
+		if = {
+			limit = {
+				country_exists = KEO
+				KEO = {
+					has_war_with = FIR
+				}
+				NOT = { has_country_flag = atla_clan_KEO_asked }
+				controls_province = 4979
+			}
+			set_country_flag = atla_clan_KEO_asked
+			country_event = { id = atla_clan.51 hours = 1 }
+		}
+		if = {
+			limit = {
+				country_exists = TEJ
+				country_exists = KEO
+				TEJ = {
+					has_war_with = KEO
+					controls_province = 4979
+				}
+			}
+			TEJ = {
+				annex_country = {
+					target = KEO
+					transfer_troops = yes
+				}
+				country_event = { id = atla_twar.20 hours = 1 }
+			}
+		}
+		if = {
+			limit = {
+				country_exists = SAO
+				SAO = {
+					has_war_with = FIR
+				}
+				NOT = { has_country_flag = atla_clan_SAO_asked }
+				controls_province = 3556
+			}
+			set_country_flag = atla_clan_SAO_asked
+			country_event = { id = atla_clan.52 hours = 1 }
+		}
+		if = {
+			limit = {
+				country_exists = TEJ
+				country_exists = SAO
+				TEJ = {
+					has_war_with = SAO
+					controls_province = 3556
+				}
+			}
+			TEJ = {
+				annex_country = {
+					target = SAO
+					transfer_troops = yes
+				}
+				country_event = { id = atla_twar.20 hours = 1 }
+			}
+		}
+		if = {
+			limit = {
+				country_exists = SEI
+				SEI = {
+					has_war_with = FIR
+				}
+				NOT = { has_country_flag = atla_clan_SEI_asked }
+				controls_province = 8427
+			}
+			set_country_flag = atla_clan_SEI_asked
+			country_event = { id = atla_clan.53 hours = 1 }
+		}
+		if = {
+			limit = {
+				country_exists = TEJ
+				country_exists = SEI
+				TEJ = {
+					has_war_with = SEI
+					controls_province = 8427
+				}
+			}
+			TEJ = {
+				annex_country = {
+					target = SEI
+					transfer_troops = yes
+				}
+				country_event = { id = atla_twar.20 hours = 1 }
+			}
+		}
+		if = {
+			limit = {
+				country_exists = BHA
+				BHA = {
+					has_war_with = FIR
+				}
+				NOT = { has_country_flag = atla_clan_BHA_asked }
+				controls_province = 431
+			}
+			set_country_flag = atla_clan_BHA_asked
+			country_event = { id = atla_clan.54 hours = 1 }
+		}
+		if = {
+			limit = {
+				country_exists = TEJ
+				country_exists = BHA
+				TEJ = {
+					has_war_with = BHA
+					controls_province = 431
+				}
+			}
+			TEJ = {
+				annex_country = {
+					target = BHA
+					transfer_troops = yes
+				}
+				country_event = { id = atla_twar.20 hours = 1 }
+			}
+		}
+	}
+}
+
+atla_first_council = {
+	hidden_effect = {
+		set_country_flag = atla_council_done
+		create_country_leader = {
+			name = "atla_name_council"
+			picture = "GFX_atla_first_council"
+			expire = "300.1.1.1"
+			ideology = republican
+			traits = { }
+		}
+	}
+}

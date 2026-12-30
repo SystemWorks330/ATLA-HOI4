@@ -1,0 +1,73 @@
+# The year 12: every nation before and after the first coming of the comet
+add_namespace = atla_toms
+
+country_event = {
+	id = atla_toms.1
+	title = atla_toms.1.t
+	desc = atla_toms.1.desc
+	picture = GFX_report_event_aang_and_gyatso_omashu
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_toms.1.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_t_boy value = 25 tooltip = atla_t_boy_tt }
+		clamp_variable = { var = atla_t_boy min = 0 max = 100 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_toms.1.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_t_boy value = 10 tooltip = atla_t_boy_tt }
+		clamp_variable = { var = atla_t_boy min = 0 max = 100 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = atla_toms.2
+	title = atla_toms.2.t
+	desc = atla_toms.2.desc
+	picture = GFX_report_event_atla_fe_wallnight
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_toms.2.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_t_boy value = 20 tooltip = atla_t_boy_tt }
+		clamp_variable = { var = atla_t_boy min = 0 max = 100 }
+		add_war_support = 0.05
+	}
+	option = {
+		name = atla_toms.2.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		add_to_variable = { var = atla_t_boy value = 8 tooltip = atla_t_boy_tt }
+		clamp_variable = { var = atla_t_boy min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_toms.3
+	title = atla_toms.3.t
+	desc = atla_toms.3.desc
+	picture = GFX_report_event_castle_start
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_toms.3.a
+		ai_chance = { base = 80 }
+		add_political_power = 60
+		add_to_variable = {
+			var = knowledge_variable
+			value = 15
+			tooltip = atla_knowledge_tt
+		}
+		add_war_support = 0.03
+	}
+	option = {
+		name = atla_toms.3.b
+		ai_chance = { base = 20 }
+		add_stability = 0.04
+	}
+}

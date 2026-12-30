@@ -1,0 +1,584 @@
+# Water Tribe roadmap: The Polar Fleet
+atla_n5_category = {
+
+	atla_n5_lay = {
+		icon = coastline
+		allowed = {
+			tag = NWT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		days_remove = 80
+		days_re_enable = 20
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+		}
+		remove_effect = {
+			create_ship = {
+				type = watertribe_cutter_hull_1
+				equipment_variant = "Expedition Cutter"
+				amount = 2
+			}
+			navy_experience = 3
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_n5_canoes = {
+		icon = convoy
+		allowed = {
+			tag = NWT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_remove = 45
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+		}
+		remove_effect = {
+			create_ship = {
+				type = watertribe_canoe_hull_1
+				equipment_variant = "Fisher Canoe"
+				amount = 4
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_n5_program_1 = {
+		icon = water_factory
+		priority = 50
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_program = 0 }
+			NOT = { has_active_mission = atla_n5_program }
+		}
+		cost = 25
+		complete_effect = {
+			set_variable = { atla_fleet_goal = num_ships }
+			add_to_variable = { atla_fleet_goal = 6 }
+			activate_mission = atla_n5_program
+			if = {
+				limit = {
+					check_variable = { atla_program > 0 }
+				}
+				add_days_mission_timeout = {
+					mission = atla_n5_program
+					days = 0
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n5_program_2 = {
+		icon = water_factory
+		priority = 50
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_program = 1 }
+			NOT = { has_active_mission = atla_n5_program }
+		}
+		cost = 25
+		complete_effect = {
+			set_variable = { atla_fleet_goal = num_ships }
+			add_to_variable = { atla_fleet_goal = 10 }
+			activate_mission = atla_n5_program
+			if = {
+				limit = {
+					check_variable = { atla_program > 0 }
+				}
+				add_days_mission_timeout = {
+					mission = atla_n5_program
+					days = 60
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n5_program_3 = {
+		icon = water_factory
+		priority = 50
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_program = 2 }
+			NOT = { has_active_mission = atla_n5_program }
+		}
+		cost = 25
+		complete_effect = {
+			set_variable = { atla_fleet_goal = num_ships }
+			add_to_variable = { atla_fleet_goal = 15 }
+			activate_mission = atla_n5_program
+			if = {
+				limit = {
+					check_variable = { atla_program > 0 }
+				}
+				add_days_mission_timeout = {
+					mission = atla_n5_program
+					days = 180
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n5_program = {
+		icon = water_factory
+		allowed = {
+			tag = NWT
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_program_tt
+				NOT = {
+					check_variable = { num_ships < atla_fleet_goal }
+				}
+			}
+		}
+		selectable_mission = no
+		days_mission_timeout = 360
+		is_good = no
+		complete_effect = {
+			country_event = { id = atla_nfleet.1 hours = 6 }
+		}
+		timeout_effect = {
+			country_event = { id = atla_nfleet.2 hours = 6 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_n5_passage = {
+		icon = water_focus
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_idea = atla_frozen_sea
+		}
+		custom_cost_trigger = {
+			has_navy_experience > 14
+		}
+		custom_cost_text = atla_nxp_15
+		complete_effect = {
+			navy_experience = -15
+			remove_ideas = atla_frozen_sea
+			set_country_flag = { flag = atla_passage_cut days = 150 value = 1 }
+			country_event = { id = atla_nfleet.10 days = 4 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_n5_icebreaker = {
+		icon = iron
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_idea = atla_icebreaker }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 150
+			}
+		}
+		custom_cost_text = expenses_150
+		fire_only_once = yes
+		days_remove = 120
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 150
+			}
+		}
+		remove_effect = {
+			add_ideas = atla_icebreaker
+			remove_ideas = atla_frozen_sea
+			country_event = { id = atla_nfleet.11 days = 1 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_n5_sub_1 = {
+		icon = green_scroll
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_subplan = 0 }
+		}
+		available = {
+			check_variable = { knowledge_variable > 15 }
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = {
+				var = knowledge_variable
+				value = -10
+				tooltip = atla_knowledge_tt
+			}
+			country_event = { id = atla_nfleet.20 days = 3 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_n5_sub_2 = {
+		icon = water_factory
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_subplan = 1 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 75
+			}
+		}
+		custom_cost_text = expenses_75
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 75
+			}
+		}
+		remove_effect = {
+			country_event = { id = atla_nfleet.21 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n5_sub_3 = {
+		icon = invisible
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_subplan = 2 }
+		}
+		custom_cost_trigger = {
+			has_navy_experience > 14
+		}
+		custom_cost_text = atla_nxp_15
+		days_re_enable = 60
+		complete_effect = {
+			navy_experience = -15
+			hidden_effect = {
+				random_list = {
+					70 = {
+						country_event = { id = atla_nfleet.22 days = 1 }
+					}
+					30 = {
+						country_event = { id = atla_nfleet.23 days = 1 }
+					}
+				}
+			}
+			custom_effect_tooltip = atla_sub_tt
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_n5_salvage = {
+		icon = iron
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_wrecks > 0 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		days_remove = 30
+		days_re_enable = 10
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+			add_to_variable = { var = atla_wrecks value = -1 tooltip = atla_wrecks_tt }
+			clamp_variable = { var = atla_wrecks min = 0 max = 60 }
+		}
+		remove_effect = {
+			add_to_variable = { var = atla_engines value = 1 tooltip = atla_engines_tt }
+			clamp_variable = { var = atla_engines min = 0 max = 60 }
+			add_to_variable = {
+				var = knowledge_variable
+				value = 6
+				tooltip = atla_knowledge_tt
+			}
+			add_equipment_to_stockpile = {
+				type = heavy_armor_equipment_1
+				amount = 60
+				producer = NWT
+			}
+			navy_experience = 4
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_n5_steam = {
+		icon = water_factory
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_engines > 2 }
+			NOT = { has_idea = atla_steam_cutters }
+			NOT = { has_idea = atla_iron_hulls }
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_nfleet.30 days = 5 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_n5_whale = {
+		icon = fur
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_whales > 14 }
+		}
+		custom_cost_trigger = {
+			has_navy_experience > 4
+		}
+		custom_cost_text = atla_nxp_5
+		days_remove = 30
+		days_re_enable = 20
+		complete_effect = {
+			navy_experience = -5
+		}
+		remove_effect = {
+			add_to_variable = { var = money_variable value = 45 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			add_to_variable = { var = atla_whales value = -12 tooltip = atla_whales_tt }
+			clamp_variable = { var = atla_whales min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_moon_ocean_bop }
+				}
+				add_power_balance_value = { id = atla_moon_ocean_bop value = 0.02 }
+			}
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				check_variable = { atla_whales < 40 }
+			}
+		}
+	}
+
+	atla_n5_rest = {
+		icon = coastline
+		allowed = {
+			tag = NWT
+		}
+		cost = 15
+		days_remove = 90
+		days_re_enable = 60
+		modifier = {
+			industrial_capacity_dockyard = -0.03
+		}
+		complete_effect = { }
+		remove_effect = {
+			add_to_variable = { var = atla_whales value = 16 tooltip = atla_whales_tt }
+			clamp_variable = { var = atla_whales min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_moon_ocean_bop }
+				}
+				add_power_balance_value = { id = atla_moon_ocean_bop value = -0.04 }
+			}
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				check_variable = { atla_whales > 60 }
+			}
+		}
+	}
+
+	atla_n5_fur_ek = {
+		icon = trade_icon
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_gate > 1 }
+		}
+		available = {
+			country_exists = EAR
+			NOT = { has_war_with = EAR }
+			check_variable = { atla_whales > 10 }
+		}
+		cost = 10
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { var = money_variable value = 40 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			add_to_variable = { var = atla_whales value = -4 tooltip = atla_whales_tt }
+			clamp_variable = { var = atla_whales min = 0 max = 100 }
+			hidden_effect = {
+				EAR = {
+					add_opinion_modifier = {
+						target = NWT
+						modifier = atla_wt_trade
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n5_fur_fir = {
+		icon = trade_icon
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			country_exists = FIR
+			NOT = { has_war_with = FIR }
+			check_variable = { atla_gate > 0 }
+		}
+		available = {
+			check_variable = { atla_whales > 10 }
+		}
+		cost = 5
+		days_re_enable = 150
+		complete_effect = {
+			add_to_variable = { var = money_variable value = 80 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			add_to_variable = { var = atla_whales value = -6 tooltip = atla_whales_tt }
+			clamp_variable = { var = atla_whales min = 0 max = 100 }
+			atla_seat_yng = yes
+			add_stability = -0.02
+			add_to_variable = { var = atla_wall value = -4 tooltip = atla_wall_tt }
+			clamp_variable = { var = atla_wall min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_n5_hunt = {
+		icon = convoy
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_war = yes
+			NOT = { has_active_mission = atla_n5_season }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_summer_tt
+				check_variable = { global.calendar_month > 3.5 }
+				check_variable = { global.calendar_month < 9.5 }
+			}
+		}
+		custom_cost_trigger = {
+			has_navy_experience > 9
+		}
+		custom_cost_text = atla_nxp_10
+		days_re_enable = 240
+		complete_effect = {
+			navy_experience = -10
+			add_timed_idea = {
+				idea = atla_hunt_idea
+				days = 120
+			}
+			set_variable = { atla_prize_goal = atla_prizes }
+			add_to_variable = { atla_prize_goal = 3 }
+			activate_mission = atla_n5_season
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_n5_season = {
+		icon = convoy
+		allowed = {
+			tag = NWT
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_season_tt
+				NOT = {
+					check_variable = { atla_prizes < atla_prize_goal }
+				}
+			}
+		}
+		selectable_mission = no
+		days_mission_timeout = 120
+		is_good = no
+		complete_effect = {
+			country_event = { id = atla_nfleet.55 hours = 12 }
+		}
+		timeout_effect = {
+			add_political_power = -10
+			add_stability = -0.01
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

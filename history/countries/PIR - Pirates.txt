@@ -73,6 +73,7 @@ if = {
 		}
 	}
 
+	set_naval_oob = "PIR_12_naval_mtg"
 }
 
 bender_conscription_effect = yes
@@ -104,6 +105,34 @@ permanent_spirits_and_modifiers = yes
 106.2.4 ={
 
 
+
+	# coastal fleet
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		create_equipment_variant = {
+			name = "War Junk"
+			type = junk_hull_1
+			allow_without_tech = yes
+			modules = {
+				fixed_ship_armor_slot = light_hull_reinforcement_1
+				fixed_ship_crew_slot = ship_archers_1
+				fixed_ship_sails_slot = sails_1
+				fixed_ship_mast_slot = crows_nest_1
+				aftercastle_custom_slot = boarding_crew_1
+			}
+		}
+		create_equipment_variant = {
+			name = "Coast Galley"
+			type = galley_hull_1
+			allow_without_tech = yes
+			modules = {
+				fixed_ship_armor_slot = light_hull_reinforcement_1
+				fixed_ship_crew_slot = boarding_crew_1
+				fixed_ship_mast_slot = sails_1
+			}
+		}
+		set_naval_oob = "PIR_106_naval_mtg"
+	}
 }
 
  ## #####  ##  ###  #####       #   #   #

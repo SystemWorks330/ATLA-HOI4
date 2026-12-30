@@ -1,0 +1,236 @@
+# The Air Nomads: the story of the show
+atla_an_a9_category = {
+
+	atla_w_echo = {
+		icon = generic_political_discourse
+		priority = 95
+		allowed = {
+			tag = WAT
+		}
+		cost = 10
+		days_re_enable = 50
+		complete_effect = {
+			add_to_variable = { var = atla_echo value = 8 tooltip = atla_echo_tt }
+			clamp_variable = { var = atla_echo min = 0 max = 100 }
+			add_to_variable = {
+				var = knowledge_variable
+				value = 3
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = { factor = 16 }
+	}
+
+	atla_w_paisho = {
+		icon = generic_research
+		priority = 90
+		allowed = {
+			tag = WAT
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_echo value = 6 tooltip = atla_echo_tt }
+			clamp_variable = { var = atla_echo min = 0 max = 100 }
+			add_ideas = atla_bigtable
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_w_ropes = {
+		icon = wood_and_planks
+		priority = 88
+		allowed = {
+			tag = WAT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+		}
+		remove_effect = {
+			add_ideas = atla_ropes
+			add_to_variable = { var = atla_echo value = 4 tooltip = atla_echo_tt }
+			clamp_variable = { var = atla_echo min = 0 max = 100 }
+			208 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 60 }
+			}
+		}
+	}
+
+	atla_w_fog = {
+		icon = siege_camp
+		priority = 92
+		allowed = {
+			tag = WAT
+		}
+		visible = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+			date > 12.3.1
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			add_to_variable = { var = atla_echo value = 5 tooltip = atla_echo_tt }
+			clamp_variable = { var = atla_echo min = 0 max = 100 }
+			add_ideas = atla_goats
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_w_guests = {
+		icon = reveal_ourselves
+		priority = 99
+		allowed = {
+			tag = WAT
+		}
+		visible = {
+			OR = {
+				has_country_leader_with_trait = extinguished_population
+				has_start_date > 13.1.1
+				has_country_flag = air_council_dissolved
+			}
+			NOT = { has_country_flag = atla_returned_a }
+			has_global_flag = avatar_thawed
+			date > 112.6.20
+			date < 112.8.20
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 15
+			}
+		}
+		custom_cost_text = expenses_15
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 15
+			}
+			add_to_variable = { var = atla_echo value = 12 tooltip = atla_echo_tt }
+			clamp_variable = { var = atla_echo min = 0 max = 100 }
+			set_country_flag = atla_hideout
+			add_ideas = atla_hideout
+			if = {
+				limit = {
+					country_exists = FIR
+				}
+				FIR = {
+					hidden_effect = {
+						add_to_variable = { atla_trail = -20 }
+						clamp_variable = { var = atla_trail min = 0 max = 100 }
+					}
+				}
+			}
+			country_event = { id = atla_awest.2 days = 4 }
+		}
+		ai_will_do = {
+			factor = 60
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 45 }
+			}
+		}
+	}
+
+	atla_w_fire = {
+		icon = dragon_rampage
+		priority = 94
+		allowed = {
+			tag = WAT
+		}
+		visible = {
+			has_country_flag = atla_zuko_here
+		}
+		custom_cost_trigger = {
+			command_power > 4
+		}
+		custom_cost_text = atla_cp_5
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -5
+			}
+			add_to_variable = { var = atla_echo value = 6 tooltip = atla_echo_tt }
+			clamp_variable = { var = atla_echo min = 0 max = 100 }
+			add_to_variable = { global.avatar_firebender_skill = 8 }
+			country_event = { id = atla_awest.5 days = 6 }
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	atla_w_fountain = {
+		icon = bricks_and_stones
+		priority = 84
+		allowed = {
+			tag = WAT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 10
+			}
+		}
+		custom_cost_text = expenses_10
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 10
+			}
+			add_to_variable = { var = atla_echo value = 5 tooltip = atla_echo_tt }
+			clamp_variable = { var = atla_echo min = 0 max = 100 }
+			add_stability = 0.03
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 30 }
+			}
+		}
+	}
+}

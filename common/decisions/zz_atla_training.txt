@@ -1,0 +1,253 @@
+# Training for Sokka and Katara, and Zuko's road to lightning
+atla_saga_swt_category = {
+
+	atla_sokka_commander = {
+		icon = generic_political_discourse
+		allowed = { original_tag = SWT }
+		visible = {
+			has_character = SWT_sokka
+			date > 110.1.1
+			SWT_sokka = { NOT = { has_character_flag = character_general } NOT = { has_character_flag = character_death } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			SWT_sokka = {
+				set_character_flag = character_born
+				set_character_flag = character_general
+				set_character_flag = character_general
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_katara_commander = {
+		icon = generic_political_discourse
+		allowed = { original_tag = SWT }
+		visible = {
+			has_character = SWT_katara
+			date > 111.1.1
+			SWT_katara = { NOT = { has_character_flag = character_general } NOT = { has_character_flag = character_death } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			SWT_katara = {
+				set_character_flag = character_born
+				set_character_flag = character_general
+				set_character_flag = character_general
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_sokka_sword = {
+		icon = generic_army_support
+		allowed = { original_tag = SWT }
+		visible = {
+			has_character = SWT_sokka
+			date > 108.1.1
+			SWT_sokka = { NOT = { has_character_flag = atla_sword_training } NOT = { has_character_flag = character_death } }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			SWT_sokka = {
+				set_character_flag = character_born
+				set_character_flag = atla_sword_training
+				add_attack = 1
+				add_defense = 1
+				add_skill_level = 1
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_sokka_warplans = {
+		icon = generic_army_support
+		allowed = { original_tag = SWT }
+		visible = {
+			has_character = SWT_sokka
+			date > 109.1.1
+			SWT_sokka = { NOT = { has_character_flag = atla_warplan_training } NOT = { has_character_flag = character_death } }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			SWT_sokka = {
+				set_character_flag = character_born
+				set_character_flag = atla_warplan_training
+				add_planning = 1
+				add_logistics = 1
+				add_skill_level = 1
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_katara_waterbending = {
+		icon = generic_army_support
+		allowed = { original_tag = SWT }
+		visible = {
+			has_character = SWT_katara
+			date > 109.1.1
+			SWT_katara = { NOT = { has_character_flag = atla_water_training } NOT = { has_character_flag = character_death } }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			SWT_katara = {
+				set_character_flag = character_born
+				set_character_flag = atla_water_training
+				add_attack = 1
+				add_defense = 1
+				add_skill_level = 1
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_katara_healing = {
+		icon = generic_army_support
+		allowed = { original_tag = SWT }
+		visible = {
+			has_character = SWT_katara
+			date > 110.1.1
+			SWT_katara = { NOT = { has_character_flag = atla_healing_training } NOT = { has_character_flag = character_death } }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			SWT_katara = {
+				set_character_flag = character_born
+				set_character_flag = atla_healing_training
+				add_defense = 1
+				add_logistics = 1
+				add_skill_level = 1
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+}
+
+FIR_royal_family_category = {
+
+	# Calling Zuko home. Once the Avatar is awake it is a gamble: he joins the Avatar or he comes home
+	atla_zuko_return_home = {
+		icon = generic_political_discourse
+		allowed = { tag = FIR }
+		visible = {
+			has_character = FIR_zuko
+			FIR_zuko = {
+				has_character_flag = character_born
+				has_character_flag = in_exile
+				NOT = { has_character_flag = FIR_character_death }
+			}
+			NOT = { is_in_array = { global.avatar_team = token:FIR_zuko } }
+		}
+		available = {
+			FIR_zuko = {
+				custom_trigger_tooltip = {
+					tooltip = atla_age_16_tt
+					check_variable = { mtth:zuko_age > 15 }
+				}
+			}
+			# In the first weeks of the 111 scenario the Avatar is still in the ice
+			custom_trigger_tooltip = {
+				tooltip = atla_zcall_ice_tt
+				OR = {
+					has_global_flag = avatar_thawed
+					date < 111.10.1
+					date > 112.3.1
+				}
+			}
+		}
+		cost = 150
+		complete_effect = {
+			if = {
+				limit = {
+					has_global_flag = avatar_thawed
+					NOT = { has_global_flag = atla_ch_zuko }
+					NOT = { has_global_flag = atla_finale_done }
+				}
+				hidden_effect = { set_global_flag = atla_ch_zuko }
+				random_list = {
+					50 = {
+						custom_effect_tooltip = atla_zcall_join_tt
+						add_war_support = -0.05
+						hidden_effect = {
+							atla_clear_travel_flags = yes
+							set_variable = { global.avatar_location = 208.id }
+							atla_zuko_joins = yes
+							country_event = { id = atla_zcall.1 }
+						}
+					}
+					50 = {
+						custom_effect_tooltip = atla_zuko_return_home_tt
+						hidden_effect = {
+							set_global_flag = atla_zuko_stayed
+							atla_zuko_comes_home = yes
+							country_event = { id = atla_zcall.2 }
+						}
+					}
+				}
+			}
+			else = {
+				custom_effect_tooltip = atla_zuko_return_home_tt
+				hidden_effect = { atla_zuko_comes_home = yes }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# Only for a Zuko who seized the throne or came back from exile; rarely works
+	atla_zuko_lightning = {
+		icon = fire_violence
+		allowed = { tag = FIR }
+		visible = {
+			has_character = FIR_zuko
+			FIR_zuko = {
+				has_character_flag = character_born
+				NOT = {
+					has_character_flag = atla_zuko_lightning
+					has_character_flag = FIR_character_death
+				}
+			}
+			OR = {
+				has_country_flag = atla_zuko_took_throne
+				FIR_zuko = { has_character_flag = atla_zuko_returned }
+			}
+		}
+		available = {
+			FIR_zuko = {
+				NOT = { has_character_flag = in_exile }
+				custom_trigger_tooltip = {
+					tooltip = atla_age_16_tt
+					check_variable = { mtth:zuko_age > 15 }
+				}
+			}
+		}
+		cost = 50
+		days_re_enable = 30
+		complete_effect = {
+			custom_effect_tooltip = atla_zuko_lightning_tt
+			hidden_effect = {
+				random_list = {
+					20 = {
+						FIR_zuko = {
+							set_character_flag = atla_zuko_lightning
+							add_unit_leader_trait = lightning_bender_trait
+							add_attack = 1
+							add_skill_level = 1
+						}
+						country_event = { id = atla_training.1 }
+					}
+					80 = {
+						country_event = { id = atla_training.2 }
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+}

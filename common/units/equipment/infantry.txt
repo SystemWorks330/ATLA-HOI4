@@ -3,6 +3,8 @@
 equipments = {
 
 	infantry_equipment = {
+		# no firearms in this world: never producible
+		active = no
 		year = 1936
 	
 		is_archetype = yes
@@ -13,7 +15,6 @@ equipments = {
 		
 		interface_category = interface_category_land
 		
-		active = yes
 		
 		#Misc Abilities
 		reliability = 0.9
@@ -42,10 +43,12 @@ equipments = {
 	}
 
 	infantry_equipment_0 = {
+		# no firearms in this world: never producible
+		active = no
+		can_be_produced = { always = no }
 		year = 1918
 	
 		archetype = infantry_equipment
-		active = yes
 		priority = 05
 		visual_level = 0
 	}
@@ -54,6 +57,9 @@ equipments = {
 
 	# Regular infantry  1936
 	infantry_equipment_1 = {
+		# no firearms in this world: never producible
+		active = no
+		can_be_produced = { always = no }
 		year = 1936
 	
 		archetype = infantry_equipment
@@ -76,6 +82,9 @@ equipments = {
 
 	# Improved weapons  ~1939
 	infantry_equipment_2 = {
+		# no firearms in this world: never producible
+		active = no
+		can_be_produced = { always = no }
 		year = 1939
 	
 		archetype = infantry_equipment
@@ -102,6 +111,9 @@ equipments = {
 	
 	# Advanced weapons  ~1942
 	infantry_equipment_3 = {
+		# no firearms in this world: never producible
+		active = no
+		can_be_produced = { always = no }
 		year = 1942
 	
 		archetype = infantry_equipment

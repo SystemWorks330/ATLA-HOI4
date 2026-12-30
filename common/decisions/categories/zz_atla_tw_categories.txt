@@ -1,0 +1,17 @@
+# The total civil war of the Fire Nation: the crown, its rival (tag TEJ) and the four clans, all against all
+atla_c3_category = {
+	icon = GFX_decision_category_fire_clans
+	picture = GFX_decision_cat_fir_battle
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		has_country_flag = atla_total_war
+		country_exists = TEJ
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 371
+	}
+}

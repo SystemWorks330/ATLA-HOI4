@@ -1,0 +1,1057 @@
+# Zuko on the throne: his generals, his sister, their mother, and the end of the great houses
+atla_zuko_commands = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_character = FIR_zuko
+			}
+			if = {
+				limit = {
+					FIR_zuko = {
+						has_character_flag = character_born
+						NOT = { has_character_flag = FIR_character_death }
+						NOT = { has_character_flag = in_exile }
+						NOT = { has_character_flag = FIR_character_general }
+					}
+					check_variable = { mtth:zuko_age > 13 }
+				}
+				FIR_zuko = {
+					set_character_flag = FIR_character_general
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = atla_zm_made }
+				NOT = {
+					any_army_leader = {
+						include_invisible = yes
+						has_trait = atla_zuko_marshal
+					}
+				}
+			}
+			set_country_flag = { flag = atla_zm_made days = 365 value = 1 }
+			generate_character = {
+				token_base = FIR_lord_zuko
+				name = atla_name_zuko_marshal
+				portraits = {
+					civilian = {
+						large = "GFX_atla_zuko_firelord"
+					}
+					army = {
+						large = "GFX_atla_zuko_firelord"
+						small = "GFX_Portrait_Zuko_small"
+					}
+				}
+				field_marshal = {
+					traits = {
+						brave
+						firebender_trait
+						atla_zuko_marshal
+					}
+					skill = 6
+					attack_skill = 5
+					defense_skill = 5
+					planning_skill = 4
+					logistics_skill = 4
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_army_leader = {
+							include_invisible = yes
+							has_trait = atla_zuko_marshal
+						}
+					}
+				}
+				create_field_marshal = {
+					name = atla_name_zuko_marshal
+					portrait_path = "gfx/leaders/FIR/Portrait_Firenation_Zuko_Firelord.dds"
+					traits = {
+						brave
+						firebender_trait
+						atla_zuko_marshal
+					}
+					skill = 6
+					attack_skill = 5
+					defense_skill = 5
+					planning_skill = 4
+					logistics_skill = 4
+				}
+			}
+		}
+	}
+}
+
+atla_iroh_commands = {
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { has_character = FIR_iroh }
+			}
+			if = {
+				limit = {
+					TEJ = {
+						has_character = FIR_iroh
+					}
+				}
+				TEJ = {
+					FIR_iroh = {
+						set_nationality = FIR
+					}
+				}
+			}
+			if = {
+				limit = {
+					KEO = {
+						has_character = FIR_iroh
+					}
+				}
+				KEO = {
+					FIR_iroh = {
+						set_nationality = FIR
+					}
+				}
+			}
+			if = {
+				limit = {
+					SAO = {
+						has_character = FIR_iroh
+					}
+				}
+				SAO = {
+					FIR_iroh = {
+						set_nationality = FIR
+					}
+				}
+			}
+			if = {
+				limit = {
+					SEI = {
+						has_character = FIR_iroh
+					}
+				}
+				SEI = {
+					FIR_iroh = {
+						set_nationality = FIR
+					}
+				}
+			}
+			if = {
+				limit = {
+					BHA = {
+						has_character = FIR_iroh
+					}
+				}
+				BHA = {
+					FIR_iroh = {
+						set_nationality = FIR
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character = FIR_iroh
+				FIR_iroh = {
+					has_character_flag = character_born
+					NOT = { has_character_flag = FIR_character_death }
+				}
+				FIR_iroh = {
+					OR = {
+						has_trait = consumed_by_grief
+						has_character_flag = in_exile
+						has_character_flag = away_from_home
+						NOT = { has_character_flag = FIR_character_general }
+					}
+				}
+				NOT = {
+					has_country_leader = { character = FIR_iroh ruling_only = yes }
+				}
+			}
+			FIR_iroh = {
+				clr_character_flag = in_exile
+				clr_character_flag = away_from_home
+				clr_character_flag = atla_iroh_with_zuko
+				clr_character_flag = atla_iroh_was_general
+				set_character_flag = FIR_character_general
+				if = {
+					limit = {
+						has_trait = consumed_by_grief
+					}
+					remove_unit_leader_trait = consumed_by_grief
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character = FIR_iroh
+				FIR_iroh = {
+					has_character_flag = character_born
+					NOT = { has_character_flag = FIR_character_death }
+				}
+				NOT = { has_country_flag = atla_iroh_serves }
+				NOT = { has_country_flag = atla_total_war }
+			}
+			set_country_flag = atla_iroh_serves
+			country_event = { id = atla_kin.2 days = 2 }
+		}
+	}
+}
+
+atla_kin_capture = {
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = atla_azula_captive }
+				NOT = { has_country_flag = atla_kin_peace }
+			}
+			set_country_flag = atla_azula_captive
+			set_variable = { atla_kin_trust = 20 }
+			set_variable = { atla_kin_trail = 0 }
+			set_variable = { atla_society = 0 }
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = atla_ty_lee_stayed
+						has_country_flag = atla_girls_stayed
+					}
+				}
+				add_to_variable = { atla_kin_trust = 5 }
+			}
+			if = {
+				limit = {
+					check_variable = { atla_sibling_bond > 0 }
+				}
+				add_to_variable = { atla_kin_trust = 10 }
+			}
+			if = {
+				limit = {
+					has_character = FIR_azula
+				}
+				FIR_azula = {
+					set_character_flag = in_exile
+					clr_character_flag = FIR_character_general
+				}
+			}
+		}
+	}
+}
+
+atla_kin_make_peace = {
+	hidden_effect = {
+		set_country_flag = atla_kin_peace
+		if = {
+			limit = {
+				has_active_mission = atla_moot
+			}
+			remove_mission = atla_moot
+			set_country_flag = atla_moot_done
+			set_country_flag = atla_moot_zuko
+		}
+		set_country_flag = atla_siblings_reconciled
+		clr_country_flag = atla_azula_captive
+		clr_country_flag = atla_kin_apart
+		if = {
+			limit = {
+				has_dynamic_modifier = { modifier = atla_sibling_rivalry }
+			}
+			remove_dynamic_modifier = {
+				modifier = atla_sibling_rivalry
+			}
+		}
+		if = {
+			limit = {
+				has_idea = atla_kin_travel
+			}
+			remove_ideas = atla_kin_travel
+		}
+		add_ideas = atla_kin_family
+		if = {
+			limit = {
+				has_character = FIR_azula
+			}
+			FIR_azula = {
+				clr_character_flag = in_exile
+				set_character_flag = FIR_character_general
+			}
+		}
+		else = {
+			generate_character = {
+				token_base = FIR_general_azula
+				name = atla_name_azula_marshal
+				portraits = {
+					civilian = {
+						large = "GFX_Portrait_Azula"
+					}
+					army = {
+						large = "GFX_Portrait_Azula"
+						small = "GFX_Portrait_Azula_small"
+					}
+				}
+				field_marshal = {
+					traits = {
+						brilliant_tactician
+						firebender_trait
+						lightning_bender_trait
+						atla_azula_marshal
+					}
+					skill = 7
+					attack_skill = 6
+					defense_skill = 4
+					planning_skill = 6
+					logistics_skill = 4
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_army_leader = {
+							include_invisible = yes
+							has_trait = atla_azula_marshal
+						}
+					}
+				}
+				create_field_marshal = {
+					name = atla_name_azula_marshal
+					portrait_path = "gfx/leaders/FIR/Portrait_Firenation_Azula.dds"
+					traits = {
+						brilliant_tactician
+						firebender_trait
+						lightning_bender_trait
+						atla_azula_marshal
+					}
+					skill = 7
+					attack_skill = 6
+					defense_skill = 4
+					planning_skill = 6
+					logistics_skill = 4
+				}
+			}
+		}
+		country_event = { id = atla_kin.45 days = 1 }
+		news_event = { id = atla_kin.46 days = 3 }
+	}
+}
+
+atla_clans_abolish = {
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = atla_clans_gone }
+			}
+			set_country_flag = atla_clans_gone
+			set_country_flag = atla_clans_settled
+			set_country_flag = atla_moot_done
+			if = {
+				limit = {
+					has_active_mission = atla_nr_crisis
+				}
+				remove_mission = atla_nr_crisis
+			}
+			if = {
+				limit = {
+					has_active_mission = atla_clan_brink
+				}
+				remove_mission = atla_clan_brink
+			}
+			if = {
+				limit = {
+					has_active_mission = atla_moot
+				}
+				remove_mission = atla_moot
+			}
+			if = {
+				limit = {
+					has_active_mission = atla_n2_patience
+				}
+				remove_mission = atla_n2_patience
+			}
+			if = {
+				limit = {
+					has_idea = atla_nobles_calm
+				}
+				remove_ideas = atla_nobles_calm
+			}
+			if = {
+				limit = {
+					has_idea = atla_nobles_angry
+				}
+				remove_ideas = atla_nobles_angry
+			}
+			if = {
+				limit = {
+					has_idea = atla_nobles_gates
+				}
+				remove_ideas = atla_nobles_gates
+			}
+			if = {
+				limit = {
+					has_idea = atla_n1_front
+				}
+				remove_ideas = atla_n1_front
+			}
+			if = {
+				limit = {
+					has_idea = atla_n1_ships
+				}
+				remove_ideas = atla_n1_ships
+			}
+			if = {
+				limit = {
+					has_idea = atla_n2_wrong
+				}
+				remove_ideas = atla_n2_wrong
+			}
+			if = {
+				limit = {
+					has_idea = atla_n2_right
+				}
+				remove_ideas = atla_n2_right
+			}
+			if = {
+				limit = {
+					has_idea = atla_phoenix_oath
+				}
+				remove_ideas = atla_phoenix_oath
+			}
+			if = {
+				limit = {
+					has_idea = atla_c1_sailors
+				}
+				remove_ideas = atla_c1_sailors
+			}
+			if = {
+				limit = {
+					has_idea = atla_c1_duelists
+				}
+				remove_ideas = atla_c1_duelists
+			}
+			if = {
+				limit = {
+					has_idea = atla_c1_workshops
+				}
+				remove_ideas = atla_c1_workshops
+			}
+			if = {
+				limit = {
+					has_idea = atla_hs_keo_up
+				}
+				remove_ideas = atla_hs_keo_up
+			}
+			if = {
+				limit = {
+					has_idea = atla_hs_keo_dn
+				}
+				remove_ideas = atla_hs_keo_dn
+			}
+			if = {
+				limit = {
+					has_idea = atla_hs_sao_up
+				}
+				remove_ideas = atla_hs_sao_up
+			}
+			if = {
+				limit = {
+					has_idea = atla_hs_sao_dn
+				}
+				remove_ideas = atla_hs_sao_dn
+			}
+			if = {
+				limit = {
+					has_idea = atla_hs_sei_up
+				}
+				remove_ideas = atla_hs_sei_up
+			}
+			if = {
+				limit = {
+					has_idea = atla_hs_sei_dn
+				}
+				remove_ideas = atla_hs_sei_dn
+			}
+			if = {
+				limit = {
+					has_idea = atla_hs_bha_up
+				}
+				remove_ideas = atla_hs_bha_up
+			}
+			if = {
+				limit = {
+					has_idea = atla_hs_bha_dn
+				}
+				remove_ideas = atla_hs_bha_dn
+			}
+			if = {
+				limit = {
+					has_idea = atla_hs_cal_up
+				}
+				remove_ideas = atla_hs_cal_up
+			}
+			if = {
+				limit = {
+					has_idea = atla_hs_cal_dn
+				}
+				remove_ideas = atla_hs_cal_dn
+			}
+			if = {
+				limit = {
+					has_idea = atla_hs_col_up
+				}
+				remove_ideas = atla_hs_col_up
+			}
+			if = {
+				limit = {
+					has_idea = atla_hs_col_dn
+				}
+				remove_ideas = atla_hs_col_dn
+			}
+			if = {
+				limit = {
+					has_idea = atla_c1_unity
+				}
+				remove_ideas = atla_c1_unity
+			}
+			if = {
+				limit = {
+					has_idea = atla_ch_keo
+				}
+				remove_ideas = atla_ch_keo
+			}
+			if = {
+				limit = {
+					has_idea = atla_ch_sao
+				}
+				remove_ideas = atla_ch_sao
+			}
+			if = {
+				limit = {
+					has_idea = atla_ch_sei
+				}
+				remove_ideas = atla_ch_sei
+			}
+			if = {
+				limit = {
+					has_idea = atla_ch_bha
+				}
+				remove_ideas = atla_ch_bha
+			}
+			if = {
+				limit = {
+					has_idea = atla_ch_cal
+				}
+				remove_ideas = atla_ch_cal
+			}
+			if = {
+				limit = {
+					has_idea = atla_ch_col
+				}
+				remove_ideas = atla_ch_col
+			}
+			if = {
+				limit = {
+					has_idea = atla_soc_high
+				}
+				remove_ideas = atla_soc_high
+			}
+			if = {
+				limit = {
+					has_idea = atla_soc_mid
+				}
+				remove_ideas = atla_soc_mid
+			}
+			if = {
+				limit = {
+					has_idea = atla_moot_defied
+				}
+				remove_ideas = atla_moot_defied
+			}
+			if = {
+				limit = {
+					has_idea = atla_levy_keo
+				}
+				remove_ideas = atla_levy_keo
+			}
+			if = {
+				limit = {
+					has_idea = atla_levy_sao
+				}
+				remove_ideas = atla_levy_sao
+			}
+			if = {
+				limit = {
+					has_idea = atla_levy_sei
+				}
+				remove_ideas = atla_levy_sei
+			}
+			if = {
+				limit = {
+					has_idea = atla_levy_bha
+				}
+				remove_ideas = atla_levy_bha
+			}
+			if = {
+				limit = {
+					has_idea = atla_united_fire_nation
+				}
+				remove_ideas = atla_united_fire_nation
+			}
+			if = {
+				limit = {
+					has_idea = atla_one_throne
+				}
+				remove_ideas = atla_one_throne
+			}
+			if = {
+				limit = {
+					has_idea = atla_command_clan
+				}
+				remove_ideas = atla_command_clan
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_fire_clans_bop }
+				}
+				remove_power_balance = { id = atla_fire_clans_bop }
+			}
+			if = {
+				limit = {
+					country_exists = KEO
+					KEO = {
+						is_subject_of = FIR
+					}
+				}
+				annex_country = {
+					target = KEO
+					transfer_troops = yes
+				}
+			}
+			if = {
+				limit = {
+					country_exists = SAO
+					SAO = {
+						is_subject_of = FIR
+					}
+				}
+				annex_country = {
+					target = SAO
+					transfer_troops = yes
+				}
+			}
+			if = {
+				limit = {
+					country_exists = SEI
+					SEI = {
+						is_subject_of = FIR
+					}
+				}
+				annex_country = {
+					target = SEI
+					transfer_troops = yes
+				}
+			}
+			if = {
+				limit = {
+					country_exists = BHA
+					BHA = {
+						is_subject_of = FIR
+					}
+				}
+				annex_country = {
+					target = BHA
+					transfer_troops = yes
+				}
+			}
+			set_variable = { atla_hs_keo = 100 }
+			set_variable = { atla_hs_sao = 100 }
+			set_variable = { atla_hs_sei = 100 }
+			set_variable = { atla_hs_bha = 100 }
+			set_variable = { atla_hs_cal = 100 }
+			set_variable = { atla_hs_col = 100 }
+			set_variable = { atla_noble_resistance = 0 }
+			if = {
+				limit = {
+					check_variable = { atla_centralization < 50 }
+				}
+				set_variable = { atla_centralization = 50 }
+			}
+			add_ideas = atla_no_houses
+			country_event = { id = atla_kin.60 days = 6 }
+		}
+	}
+}
+
+atla_tw_finished = {
+	hidden_effect = {
+		set_country_flag = atla_total_war_past
+		atla_clans_abolish = yes
+		if = {
+			limit = {
+				atla_zuko_rules = yes
+			}
+			clr_country_flag = atla_cities_returned
+			clr_country_flag = atla_colonies_returned
+			if = {
+				limit = {
+					NOT = { has_country_flag = atla_honor_restored }
+				}
+				atla_restore_honor_effect = yes
+			}
+		}
+	}
+}
+
+atla_kin_taken = {
+	hidden_effect = {
+		set_country_flag = atla_total_war_past
+		if = {
+			limit = {
+				NOT = { has_country_flag = atla_azula_captive }
+				NOT = { has_country_flag = atla_kin_peace }
+			}
+			atla_kin_capture = yes
+			country_event = { id = atla_kin.1 days = 3 }
+			news_event = { id = atla_kin.5 days = 5 }
+		}
+	}
+}
+
+atla_cities_go_home = {
+	set_country_flag = atla_cities_returned
+	hidden_effect = {
+		if = {
+			limit = {
+				OR = {
+					country_exists = OMC
+					country_exists = FGC
+					country_exists = FMC
+					country_exists = FCC
+				}
+			}
+			news_event = { id = atla_return.2 days = 4 }
+		}
+		every_state = {
+			limit = {
+				OR = {
+					is_owned_by = OMC
+					AND = {
+						is_owned_by = FIR
+						is_core_of = OMS
+						NOT = { is_core_of = FIR }
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_owned_by = OMC
+				}
+				atla_home_earth_pop = yes
+			}
+			remove_core_of = OMC
+			if = {
+				limit = {
+					is_core_of = OMS
+				}
+				OMS = {
+					transfer_state = PREV
+				}
+			}
+			else = {
+				random_country = {
+					limit = {
+						exists = yes
+						NOT = { tag = FIR }
+						NOT = { is_subject_of = FIR }
+						PREV = {
+							is_core_of = PREV
+						}
+					}
+					transfer_state = PREV
+				}
+				if = {
+					limit = {
+						is_owned_by = OMC
+					}
+					OMS = {
+						transfer_state = PREV
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				country_exists = OMS
+				OMS = {
+					controls_state = 205
+				}
+			}
+			OMS = {
+				set_capital = {
+					state = 205
+				}
+			}
+		}
+		every_state = {
+			limit = {
+				OR = {
+					is_owned_by = FGC
+					AND = {
+						is_owned_by = FIR
+						is_core_of = GAO
+						NOT = { is_core_of = FIR }
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_owned_by = FGC
+				}
+				atla_home_earth_pop = yes
+			}
+			remove_core_of = FGC
+			if = {
+				limit = {
+					is_core_of = GAO
+				}
+				GAO = {
+					transfer_state = PREV
+				}
+			}
+			else = {
+				random_country = {
+					limit = {
+						exists = yes
+						NOT = { tag = FIR }
+						NOT = { is_subject_of = FIR }
+						PREV = {
+							is_core_of = PREV
+						}
+					}
+					transfer_state = PREV
+				}
+				if = {
+					limit = {
+						is_owned_by = FGC
+					}
+					GAO = {
+						transfer_state = PREV
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				country_exists = GAO
+				GAO = {
+					controls_state = 29
+				}
+			}
+			GAO = {
+				set_capital = {
+					state = 29
+				}
+			}
+		}
+		every_state = {
+			limit = {
+				OR = {
+					is_owned_by = FMC
+					AND = {
+						is_owned_by = FIR
+						is_core_of = FMB
+						NOT = { is_core_of = FIR }
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_owned_by = FMC
+				}
+				atla_home_earth_pop = yes
+			}
+			remove_core_of = FMC
+			if = {
+				limit = {
+					is_core_of = FMB
+				}
+				FMB = {
+					transfer_state = PREV
+				}
+			}
+			else = {
+				random_country = {
+					limit = {
+						exists = yes
+						NOT = { tag = FIR }
+						NOT = { is_subject_of = FIR }
+						PREV = {
+							is_core_of = PREV
+						}
+					}
+					transfer_state = PREV
+				}
+				if = {
+					limit = {
+						is_owned_by = FMC
+					}
+					FMB = {
+						transfer_state = PREV
+					}
+				}
+			}
+		}
+		every_state = {
+			limit = {
+				OR = {
+					is_owned_by = FCC
+					AND = {
+						is_owned_by = FIR
+						is_core_of = NCB
+						NOT = { is_core_of = FIR }
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_owned_by = FCC
+				}
+				atla_home_earth_pop = yes
+			}
+			remove_core_of = FCC
+			if = {
+				limit = {
+					is_core_of = NCB
+				}
+				NCB = {
+					transfer_state = PREV
+				}
+			}
+			else = {
+				random_country = {
+					limit = {
+						exists = yes
+						NOT = { tag = FIR }
+						NOT = { is_subject_of = FIR }
+						PREV = {
+							is_core_of = PREV
+						}
+					}
+					transfer_state = PREV
+				}
+				if = {
+					limit = {
+						is_owned_by = FCC
+					}
+					NCB = {
+						transfer_state = PREV
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				country_exists = NCB
+				NCB = {
+					controls_state = 209
+				}
+			}
+			NCB = {
+				set_capital = {
+					state = 209
+				}
+			}
+		}
+	}
+}
+
+atla_kin_weekly = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_character = FIR_zuko
+				NOT = {
+					is_in_array = { global.avatar_team = token:FIR_zuko }
+				}
+				FIR_zuko = {
+					has_character_flag = character_born
+					has_character_flag = atla_zuko_returned
+					NOT = { has_character_flag = atla_zuko_back }
+					NOT = { has_character_flag = in_exile }
+					NOT = { has_character_flag = FIR_character_death }
+				}
+				check_variable = { mtth:zuko_age > 13 }
+			}
+			FIR_zuko = {
+				set_character_flag = atla_zuko_back
+				set_character_flag = FIR_character_general
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = atla_will_soc
+					has_idea = atla_tw_after
+				}
+				NOT = { has_country_flag = atla_total_war }
+				NOT = { has_country_flag = atla_clan_war }
+				NOT = { has_country_flag = atla_clans_gone }
+				NOT = { country_exists = TEJ }
+			}
+			atla_tw_finished = yes
+			if = {
+				limit = {
+					atla_zuko_rules = yes
+				}
+				atla_kin_taken = yes
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = atla_clans_gone
+			}
+			set_variable = { atla_noble_resistance = 0 }
+		}
+		if = {
+			limit = {
+				atla_zuko_rules = yes
+			}
+			atla_zuko_commands = yes
+			atla_iroh_commands = yes
+			if = {
+				limit = {
+					has_country_flag = atla_honor_restored
+					NOT = { has_country_flag = atla_cities_returned }
+					NOT = { has_country_flag = atla_total_war }
+				}
+				atla_cities_go_home = yes
+			}
+		}
+		if = {
+			limit = {
+				atla_zuko_rules = yes
+				has_country_flag = atla_kin_peace
+				NOT = { has_country_flag = atla_ty_lee_married }
+				NOT = { has_country_flag = atla_kin_wed_asked }
+				check_variable = { mtth:azula_age > 17 }
+				NOT = {
+					AND = {
+						has_character = FIR_ty_lee
+						FIR_ty_lee = {
+							has_character_flag = FIR_character_death
+						}
+					}
+				}
+			}
+			set_country_flag = atla_kin_wed_asked
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				country_event = { id = atla_kin.50 days = 10 }
+			}
+			else = {
+				country_event = { id = atla_kin.51 days = 5 }
+			}
+		}
+	}
+}

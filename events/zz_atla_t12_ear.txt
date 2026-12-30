@@ -1,0 +1,342 @@
+# The year 12: every nation before and after the first coming of the comet
+add_namespace = atla_tear
+
+country_event = {
+	id = atla_tear.1
+	title = atla_tear.1.t
+	desc = atla_tear.1.desc
+	picture = GFX_report_event_atla_fe_harbour_f
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tear.1.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_t_west value = 15 tooltip = atla_t_west_tt }
+		clamp_variable = { var = atla_t_west min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = -0.04 }
+		}
+	}
+	option = {
+		name = atla_tear.1.b
+		ai_chance = { base = 40 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = 0.04 }
+		}
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_tear.2
+	title = atla_tear.2.t
+	desc = atla_tear.2.desc
+	picture = GFX_report_event_atla_fe_rings
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tear.2.a
+		ai_chance = { base = 60 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = -0.06 }
+		}
+	}
+	option = {
+		name = atla_tear.2.b
+		ai_chance = { base = 40 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = 0.1 }
+		}
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_tear.3
+	title = atla_tear.3.t
+	desc = atla_tear.3.desc
+	picture = GFX_report_event_atla_bs_table
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tear.3.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_t_west value = 15 tooltip = atla_t_west_tt }
+		clamp_variable = { var = atla_t_west min = 0 max = 100 }
+		add_war_support = 0.04
+	}
+	option = {
+		name = atla_tear.3.b
+		ai_chance = { base = 40 }
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = atla_tear.4
+	title = atla_tear.4.t
+	desc = atla_tear.4.desc
+	picture = GFX_report_event_refugees
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tear.4.a
+		ai_chance = { base = 65 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = -0.1 }
+		}
+		add_war_support = 0.05
+		set_country_flag = atla_t_monks
+	}
+	option = {
+		name = atla_tear.4.b
+		ai_chance = { base = 35 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = 0.08 }
+		}
+		add_stability = 0.02
+		set_country_flag = atla_t_monks
+	}
+}
+
+country_event = {
+	id = atla_tear.5
+	title = atla_tear.5.t
+	desc = atla_tear.5.desc
+	picture = GFX_report_event_atla_bs_letters
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tear.5.a
+		ai_chance = { base = 65 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = -0.12 }
+		}
+		add_war_support = 0.1
+		add_stability = -0.03
+	}
+	option = {
+		name = atla_tear.5.b
+		ai_chance = { base = 35 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = 0.15 }
+		}
+		add_stability = 0.05
+		add_war_support = -0.08
+	}
+}
+
+country_event = {
+	id = atla_tear.6
+	title = atla_tear.6.t
+	desc = atla_tear.6.desc
+	picture = GFX_report_event_dai_li
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tear.6.a
+		ai_chance = { base = 60 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = -0.08 }
+		}
+	}
+	option = {
+		name = atla_tear.6.b
+		ai_chance = { base = 40 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = 0.15 }
+		}
+		add_to_variable = {
+			var = knowledge_variable
+			value = 8
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_tear.7
+	title = atla_tear.7.t
+	desc = atla_tear.7.desc
+	picture = GFX_report_event_dai_li
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tear.7.a
+		ai_chance = { base = 70 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = -0.25 }
+		}
+		add_political_power = -30
+	}
+	option = {
+		name = atla_tear.7.b
+		ai_chance = { base = 30 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = 0.1 }
+		}
+		add_stability = 0.04
+	}
+}
+
+country_event = {
+	id = atla_tear.10
+	title = atla_tear.10.t
+	desc = atla_tear.10.desc
+	picture = GFX_report_event_atla_fe_lower
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tear.10.a
+		ai_chance = { base = 60 }
+		add_stability = 0.03
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = -0.03 }
+		}
+	}
+	option = {
+		name = atla_tear.10.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.03
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = atla_tear.11
+	title = atla_tear.11.t
+	desc = atla_tear.11.desc
+	picture = GFX_report_event_atla_fe_harbour_e
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tear.11.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = atla_t_west value = 12 tooltip = atla_t_west_tt }
+		clamp_variable = { var = atla_t_west min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_tear.11.b
+		ai_chance = { base = 35 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = atla_tear.12
+	title = atla_tear.12.t
+	desc = atla_tear.12.desc
+	picture = GFX_report_event_cabbage_merchant
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tear.12.a
+		ai_chance = { base = 60 }
+		add_stability = 0.01
+	}
+	option = {
+		name = atla_tear.12.b
+		ai_chance = { base = 40 }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = atla_tear.13
+	title = atla_tear.13.t
+	desc = atla_tear.13.desc
+	picture = GFX_report_event_atla_bs_letters
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tear.13.a
+		ai_chance = { base = 70 }
+		add_political_power = 15
+		if = {
+			limit = {
+				has_power_balance = { id = atla_court_bop }
+			}
+			add_power_balance_value = { id = atla_court_bop value = -0.02 }
+		}
+	}
+	option = {
+		name = atla_tear.13.b
+		ai_chance = { base = 30 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = atla_tear.20
+	title = atla_tear.20.t
+	desc = atla_tear.20.desc
+	picture = GFX_report_event_atla_bs_hill
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tear.20.a
+		ai_chance = { base = 70 }
+		add_timed_idea = {
+			idea = atla_t_exile
+			days = 720
+		}
+		add_political_power = 60
+	}
+	option = {
+		name = atla_tear.20.b
+		ai_chance = { base = 30 }
+		add_timed_idea = {
+			idea = atla_t_exile
+			days = 540
+		}
+		add_stability = 0.05
+	}
+}

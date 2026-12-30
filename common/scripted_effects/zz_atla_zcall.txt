@@ -1,0 +1,12 @@
+# FIR scope: the exile of Zuko ends
+atla_zuko_comes_home = {
+	FIR_zuko = {
+		clr_character_flag = in_exile
+		set_character_flag = atla_zuko_returned
+	}
+	if = {
+		limit = { has_idea = banished_prince }
+		remove_ideas = banished_prince
+	}
+	atla_iroh_exile_check = yes
+}

@@ -1,0 +1,298 @@
+# The Air Nomads: the story of the show
+add_namespace = atla_astorm
+
+country_event = {
+	id = atla_astorm.1
+	title = atla_astorm.1.t
+	desc = atla_astorm.1.desc
+	picture = GFX_report_event_anti_sozin_pact
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_astorm.1.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_vigil value = 10 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+	}
+	option = {
+		name = atla_astorm.1.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_spirit value = 3 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_to_variable = { var = atla_vigil value = 4 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+		add_to_variable = { var = atla_safe value = 3 tooltip = atla_safe_tt }
+		clamp_variable = { var = atla_safe min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_astorm.2
+	title = atla_astorm.2.t
+	desc = atla_astorm.2.desc
+	picture = GFX_invention_event_011
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_astorm.2.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_vigil value = 15 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_astorm.2.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_vigil value = 3 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_astorm.3
+	title = atla_astorm.3.t
+	desc = atla_astorm.3.desc
+	picture = GFX_report_event_atla_an_bison
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_astorm.3.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_safe value = 6 tooltip = atla_safe_tt }
+		clamp_variable = { var = atla_safe min = 0 max = 100 }
+		add_to_variable = { var = atla_spirit value = 2 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+	option = {
+		name = atla_astorm.3.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_safe value = 4 tooltip = atla_safe_tt }
+		clamp_variable = { var = atla_safe min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 3
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_astorm.4
+	title = atla_astorm.4.t
+	desc = atla_astorm.4.desc
+	picture = GFX_report_event_atla_wt_coast
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_astorm.4.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = atla_safe value = 12 tooltip = atla_safe_tt }
+		clamp_variable = { var = atla_safe min = 0 max = 100 }
+		add_manpower = -40
+	}
+	option = {
+		name = atla_astorm.4.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_safe value = 5 tooltip = atla_safe_tt }
+		clamp_variable = { var = atla_safe min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 6
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_astorm.5
+	title = atla_astorm.5.t
+	desc = atla_astorm.5.desc
+	picture = GFX_report_event_atla_an_gyatso
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_astorm.5.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_spirit value = 5 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_to_variable = { var = atla_vigil value = 6 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_astorm.6
+	title = atla_astorm.6.t
+	desc = atla_astorm.6.desc
+	picture = GFX_report_event_dragon_attack
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_astorm.6.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_vigil value = 20 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+		add_war_support = 0.3
+		add_to_variable = { var = atla_spirit value = -5 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+	option = {
+		name = atla_astorm.6.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_safe value = 20 tooltip = atla_safe_tt }
+		clamp_variable = { var = atla_safe min = 0 max = 100 }
+		add_war_support = 0.15
+	}
+}
+
+country_event = {
+	id = atla_astorm.7
+	title = atla_astorm.7.t
+	desc = atla_astorm.7.desc
+	picture = GFX_report_event_air_genocide
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_astorm.7.a
+		ai_chance = { base = 60 }
+		army_experience = 15
+		add_to_variable = { var = atla_safe value = 8 tooltip = atla_safe_tt }
+		clamp_variable = { var = atla_safe min = 0 max = 100 }
+		add_war_support = 0.1
+	}
+	option = {
+		name = atla_astorm.7.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_safe value = 18 tooltip = atla_safe_tt }
+		clamp_variable = { var = atla_safe min = 0 max = 100 }
+		add_manpower = -100
+	}
+}
+
+country_event = {
+	id = atla_astorm.8
+	title = atla_astorm.8.t
+	desc = atla_astorm.8.desc
+	picture = GFX_report_event_atla_an_gyatso
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_astorm.8.a
+		ai_chance = { base = 100 }
+		atla_a_gyatso_dies = yes
+		add_to_variable = { var = atla_spirit value = 10 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_to_variable = { var = atla_safe value = 15 tooltip = atla_safe_tt }
+		clamp_variable = { var = atla_safe min = 0 max = 100 }
+		add_war_support = 0.2
+	}
+}
+
+country_event = {
+	id = atla_astorm.9
+	title = atla_astorm.9.t
+	desc = atla_astorm.9.desc
+	picture = GFX_report_event_atla_an_temple_s
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_astorm.9.a
+		ai_chance = { base = 100 }
+		add_stability = 0.1
+		add_war_support = 0.2
+		add_to_variable = { var = atla_spirit value = 10 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		custom_effect_tooltip = atla_still_tt
+	}
+}
+
+country_event = {
+	id = atla_astorm.10
+	title = atla_astorm.10.t
+	desc = atla_astorm.10.desc
+	picture = GFX_report_event_atla_an_monks
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_astorm.10.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_vigil value = 8 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+	}
+	option = {
+		name = atla_astorm.10.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_vigil value = 3 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+		add_to_variable = { var = atla_safe value = 5 tooltip = atla_safe_tt }
+		clamp_variable = { var = atla_safe min = 0 max = 100 }
+		add_to_variable = { var = atla_training value = 2 tooltip = atla_training_tt }
+		clamp_variable = { var = atla_training min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_astorm.11
+	title = atla_astorm.11.t
+	desc = atla_astorm.11.desc
+	picture = GFX_report_event_atla_an_flags
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_astorm.11.a
+		ai_chance = { base = 55 }
+		army_experience = 8
+		add_to_variable = { var = atla_vigil value = 5 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+	}
+	option = {
+		name = atla_astorm.11.b
+		ai_chance = { base = 45 }
+		add_to_variable = { var = atla_spirit value = 6 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 3
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_astorm.12
+	title = atla_astorm.12.t
+	desc = atla_astorm.12.desc
+	picture = GFX_report_event_fir_ambassador
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_astorm.12.a
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_vigil value = 10 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+	}
+	option = {
+		name = atla_astorm.12.b
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_vigil value = 10 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+		add_to_variable = { var = atla_joy value = 3 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		add_to_variable = { var = atla_spirit value = 3 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+}

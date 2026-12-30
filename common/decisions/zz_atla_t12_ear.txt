@@ -1,0 +1,268 @@
+# The year 12: every nation before and after the first coming of the comet
+atla_t1_category = {
+
+	atla_t_letters = {
+		icon = book
+		priority = 90
+		allowed = {
+			tag = EAR
+		}
+		cost = 15
+		days_re_enable = 120
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_court_bop }
+				}
+				add_power_balance_value = { id = atla_court_bop value = -0.06 }
+			}
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_audience = {
+		icon = generic_civil_support
+		priority = 88
+		allowed = {
+			tag = EAR
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_court_bop }
+				}
+				add_power_balance_value = { id = atla_court_bop value = -0.08 }
+			}
+			country_event = { id = atla_tear.10 days = 5 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_oath = {
+		icon = green_scroll
+		priority = 86
+		allowed = {
+			tag = EAR
+		}
+		cost = 20
+		days_re_enable = 200
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_court_bop }
+				}
+				add_power_balance_value = { id = atla_court_bop value = -0.05 }
+			}
+			add_political_power = 10
+			add_war_support = 0.01
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_thieves = {
+		icon = reveal_ourselves
+		priority = 84
+		allowed = {
+			tag = EAR
+		}
+		cost = 15
+		days_re_enable = 120
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_court_bop }
+				}
+				add_power_balance_value = { id = atla_court_bop value = 0.06 }
+			}
+			add_to_variable = {
+				var = knowledge_variable
+				value = 4
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_lamps = {
+		icon = generic_political_discourse
+		priority = 82
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		days_re_enable = 200
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_court_bop }
+				}
+				add_power_balance_value = { id = atla_court_bop value = 0.1 }
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 180 }
+			}
+		}
+	}
+
+	atla_t_bells = {
+		icon = ear_castle_wall
+		priority = 80
+		allowed = {
+			tag = EAR
+		}
+		available = {
+			check_variable = { atla_t_west < 100 }
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_to_variable = { var = atla_t_west value = 12 tooltip = atla_t_west_tt }
+			clamp_variable = { var = atla_t_west min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_yudao = {
+		icon = pohuai_harbour
+		priority = 78
+		allowed = {
+			tag = EAR
+		}
+		available = {
+			country_exists = FIR
+			NOT = { has_war_with = FIR }
+		}
+		cost = 30
+		days_re_enable = 180
+		complete_effect = {
+			add_to_variable = { var = atla_t_west value = 8 tooltip = atla_t_west_tt }
+			clamp_variable = { var = atla_t_west min = 0 max = 100 }
+			country_event = { id = atla_tear.11 days = 8 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_lords = {
+		icon = landowners
+		priority = 76
+		allowed = {
+			tag = EAR
+		}
+		cost = 40
+		days_re_enable = 240
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_court_bop }
+				}
+				add_power_balance_value = { id = atla_court_bop value = -0.05 }
+			}
+			add_to_variable = { var = atla_t_west value = 6 tooltip = atla_t_west_tt }
+			clamp_variable = { var = atla_t_west min = 0 max = 100 }
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_train = {
+		icon = ear_castle_supply
+		priority = 74
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 250
+			}
+		}
+		custom_cost_text = expenses_250
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 250
+			}
+			add_political_power = 25
+			add_to_variable = {
+				var = knowledge_variable
+				value = 10
+				tooltip = atla_knowledge_tt
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_court_bop }
+				}
+				add_power_balance_value = { id = atla_court_bop value = -0.04 }
+			}
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 750 }
+			}
+		}
+	}
+
+	atla_t_general = {
+		icon = battle
+		priority = 72
+		allowed = {
+			tag = EAR
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_t_west40
+				check_variable = { atla_t_west > 39 }
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = atla_cp_25
+		days_re_enable = 200
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+			add_to_variable = { var = atla_t_west value = 10 tooltip = atla_t_west_tt }
+			clamp_variable = { var = atla_t_west min = 0 max = 100 }
+			army_experience = 20
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

@@ -1,0 +1,28 @@
+on_actions = {
+	on_weekly_FIR = {
+		effect = {
+			if = {
+				limit = {
+					atla_y111_early = yes
+					NOT = { has_country_flag = atla_y111_told }
+					NOT = { has_country_flag = atla_fir_fallen }
+				}
+				set_country_flag = atla_y111_told
+				country_event = { id = atla_y111.1 days = 1 }
+			}
+			if = {
+				limit = {
+					is_ai = no
+					has_start_date < 111.1.1
+					has_global_flag = avatar_thawed
+					NOT = { has_global_flag = atla_finale_done }
+					NOT = { has_country_flag = atla_y111_avatar }
+					NOT = { has_country_flag = atla_fir_fallen }
+					atla_ozai_line_rules = yes
+				}
+				set_country_flag = atla_y111_avatar
+				country_event = { id = atla_y111.2 days = 2 }
+			}
+		}
+	}
+}

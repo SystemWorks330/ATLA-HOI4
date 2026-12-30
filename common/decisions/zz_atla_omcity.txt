@@ -1,0 +1,238 @@
+# Azula takes Omashu first, Ba Sing Se afterwards
+atla_f3_category = {
+
+	atla_o_march = {
+		icon = confront_the_firenation
+		priority = 94
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_az_ship
+			NOT = { has_country_flag = atla_az_east }
+			NOT = { has_country_flag = atla_o_open }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_o_war
+				205 = {
+					NOT = { atla_fire_holds = yes }
+					CONTROLLER = {
+						has_war_with = FIR
+					}
+				}
+			}
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_o_open
+			add_to_variable = { var = atla_omg value = 10 tooltip = atla_omg_tt }
+			clamp_variable = { var = atla_omg min = 0 max = 100 }
+			country_event = { id = atla_omcity.1 days = 2 }
+			hidden_effect = {
+				if = {
+					limit = {
+						country_exists = OMS
+						OMS = {
+							has_war_with = FIR
+						}
+					}
+					OMS = {
+						country_event = { id = atla_omcity.11 days = 4 }
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_o_chutes = {
+		icon = green_scroll
+		priority = 93
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_o_open
+			NOT = { has_country_flag = atla_az_east }
+		}
+		cost = 15
+		days_re_enable = 20
+		complete_effect = {
+			add_to_variable = { var = atla_omg value = 14 tooltip = atla_omg_tt }
+			clamp_variable = { var = atla_omg min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_o_gate = {
+		icon = trade_icon
+		priority = 92
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_o_open
+			NOT = { has_country_flag = atla_az_east }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		days_re_enable = 30
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+			add_to_variable = { var = atla_omg value = 16 tooltip = atla_omg_tt }
+			clamp_variable = { var = atla_omg min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 25
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 180 }
+			}
+		}
+	}
+
+	atla_o_girls = {
+		icon = fire_helmet
+		priority = 91
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_o_open
+			NOT = { has_country_flag = atla_az_east }
+		}
+		available = {
+			OR = {
+				has_idea = atla_azula_team
+				has_idea = atla_azula_team_half
+			}
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			if = {
+				limit = {
+					has_idea = atla_azula_team
+				}
+				add_to_variable = { var = atla_omg value = 22 tooltip = atla_omg_tt }
+				clamp_variable = { var = atla_omg min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { var = atla_omg value = 11 tooltip = atla_omg_tt }
+				clamp_variable = { var = atla_omg min = 0 max = 100 }
+			}
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_o_train = {
+		icon = industrial_nation
+		priority = 90
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_o_open
+			NOT = { has_country_flag = atla_az_east }
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_to_variable = { var = atla_omg value = 18 tooltip = atla_omg_tt }
+			clamp_variable = { var = atla_omg min = 0 max = 100 }
+			hidden_effect = {
+				if = {
+					limit = {
+						country_exists = OMS
+						OMS = {
+							has_war_with = FIR
+						}
+					}
+					OMS = {
+						add_war_support = -0.05
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 35 }
+	}
+
+	atla_o_strike = {
+		icon = fire_ozai_coronation
+		priority = 99
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_o_open
+			NOT = { has_country_flag = atla_az_east }
+			NOT = { has_country_flag = atla_omashu_done }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_o_grip60
+				check_variable = { atla_omg > 59 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_o_war
+				205 = {
+					NOT = { atla_fire_holds = yes }
+					CONTROLLER = {
+						has_war_with = FIR
+					}
+				}
+			}
+		}
+		cost = 50
+		days_re_enable = 30
+		complete_effect = {
+			custom_effect_tooltip = atla_o_strike_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { atla_omg > 84.9 }
+					}
+					random_list = {
+						90 = {
+							country_event = { id = atla_omcity.2 days = 1 }
+						}
+						10 = {
+							country_event = { id = atla_omcity.3 days = 1 }
+						}
+					}
+				}
+				else = {
+					random_list = {
+						70 = {
+							country_event = { id = atla_omcity.2 days = 1 }
+						}
+						30 = {
+							country_event = { id = atla_omcity.3 days = 1 }
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 200 }
+	}
+}

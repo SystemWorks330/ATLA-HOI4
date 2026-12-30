@@ -105,6 +105,15 @@ scripted_gui = {
 			team_6_portrait_visible = {
 				check_variable = { global.avatar_team^num > 6 }
 			}
+			team_7_portrait_visible = {
+				check_variable = { global.avatar_team^num > 7 }
+			}
+			team_8_portrait_visible = {
+				check_variable = { global.avatar_team^num > 8 }
+			}
+			team_9_portrait_visible = {
+				check_variable = { global.avatar_team^num > 9 }
+			}
 
 		}
 
@@ -113,7 +122,7 @@ scripted_gui = {
 				image = "GFX_Portrait_[?global.avatar.GetTokenKey]"
 			}
 			avatar_location = {
-				image = "GFX_terrain_[?global.avatar_location.GetID]"
+				image = "[GetAtlaAvatarLocationSprite]"
 			}
 
 			team_1_portrait = {
@@ -133,6 +142,15 @@ scripted_gui = {
 			}
 			team_6_portrait = {
 				image = "GFX_Portrait_[?global.avatar_team^6.GetTokenKey]_small"
+			}
+			team_7_portrait = {
+				image = "GFX_Portrait_[?global.avatar_team^7.GetTokenKey]_small"
+			}
+			team_8_portrait = {
+				image = "GFX_Portrait_[?global.avatar_team^8.GetTokenKey]_small"
+			}
+			team_9_portrait = {
+				image = "GFX_Portrait_[?global.avatar_team^9.GetTokenKey]_small"
 			}
 
 			spirituality = {

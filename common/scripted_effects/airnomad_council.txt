@@ -204,7 +204,7 @@ AIR_mission_type_generator = {
 }
 
 
-AIR_generate_specific_mission = {
+AIR_roll_specific_mission = {
 	set_variable = { air_specific_mission = 0 }
 	if = {
 		limit = { check_variable = { AIR_mission_type = 1}}
@@ -444,13 +444,25 @@ AIR_generate_specific_mission = {
 				set_variable = { air_specific_mission = 5 }
 			}
 	}
+}
+
+# up to three more tries, written out: an effect that calls itself can hang the game
+AIR_generate_specific_mission = {
+	AIR_roll_specific_mission = yes
 	if = {
-		limit = { AND = {
-			check_variable = { air_specific_mission = 0 }
-			check_variable = { repeat < 3}
-			}}
-		add_to_variable = { repeat = 1}
-		AIR_generate_specific_mission = yes
+		limit = { check_variable = { air_specific_mission = 0 } }
+		add_to_variable = { repeat = 1 }
+		AIR_roll_specific_mission = yes
+	}
+	if = {
+		limit = { check_variable = { air_specific_mission = 0 } }
+		add_to_variable = { repeat = 1 }
+		AIR_roll_specific_mission = yes
+	}
+	if = {
+		limit = { check_variable = { air_specific_mission = 0 } }
+		add_to_variable = { repeat = 1 }
+		AIR_roll_specific_mission = yes
 	}
 }
 

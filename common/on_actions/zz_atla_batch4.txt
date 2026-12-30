@@ -1,0 +1,45 @@
+on_actions = {
+	on_monthly_FIR = {
+		effect = {
+			# Ask a new Fire Lord Zuko once
+			if = {
+				limit = {
+					has_country_leader = { character = FIR_zuko ruling_only = yes }
+					NOT = { has_country_flag = atla_honor_restored }
+					NOT = { has_country_flag = atla_honor_asked }
+				}
+				set_country_flag = atla_honor_asked
+				country_event = { id = atla_honor.1 days = 3 }
+			}
+		}
+	}
+	on_monthly_SNW = {
+		effect = {
+			if = {
+				limit = { NOT = { has_country_flag = atla_sun_intro } }
+				set_country_flag = atla_sun_intro
+				country_event = { id = atla_sun.4 days = 2 }
+			}
+			# The dragon egg
+			if = {
+				limit = { NOT = { has_country_flag = atla_sun_egg } }
+				random = {
+					chance = 4
+					set_country_flag = atla_sun_egg
+					country_event = { id = atla_sun.5 days = 2 }
+				}
+			}
+			# Aang and Zuko search for the first firebenders
+			if = {
+				limit = {
+					NOT = { has_global_flag = atla_sun_visit }
+					has_global_flag = avatar_thawed
+					is_in_array = { global.avatar_team = token:FIR_zuko }
+					is_in_array = { global.avatar_team = token:SAT_aang }
+				}
+				set_global_flag = atla_sun_visit
+				country_event = { id = atla_sun.1 days = 5 }
+			}
+		}
+	}
+}

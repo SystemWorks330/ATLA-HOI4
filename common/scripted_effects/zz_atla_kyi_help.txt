@@ -1,0 +1,65 @@
+# Under the Water Empire Kyoshi Island trains no divisions: every template is locked and may not be recruited
+atla_kyi_ban = {
+	if = {
+		limit = {
+			atla_kyi_under_empire = yes
+			NOT = { has_idea = atla_kyi_folded_fans }
+		}
+		add_ideas = atla_kyi_folded_fans
+		hidden_effect = {
+			country_lock_all_division_template = yes
+			if = {
+				limit = { has_template = "Kyoshi Warriors" }
+				set_division_force_allow_recruiting = { division_template = "Kyoshi Warriors" force_allow_recruiting = no }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = atla_kyi_folded_fans
+			NOT = { atla_kyi_under_empire = yes }
+		}
+		remove_ideas = atla_kyi_folded_fans
+		hidden_effect = {
+			if = {
+				limit = { has_template = "Kyoshi Warriors" }
+				set_division_force_allow_recruiting = { division_template = "Kyoshi Warriors" force_allow_recruiting = yes }
+			}
+			if = {
+				limit = { is_ai = no }
+				country_lock_all_division_template = no
+			}
+		}
+	}
+}
+
+# The island sends volunteers with the game's own volunteer system (common/ai_strategy/zz_atla_kyoshi.txt).
+# Its divisions are never handed over to Ba Sing Se.
+atla_kyi_send = {
+	hidden_effect = {
+		# savegames from before: the divisions that were handed over are disbanded once
+		if = {
+			limit = {
+				has_country_flag = atla_kyi_sent_once
+				NOT = { has_country_flag = atla_kyi_taken_back }
+			}
+			set_country_flag = atla_kyi_taken_back
+			if = {
+				limit = {
+					country_exists = EAR
+					EAR = { has_template = "Kyoshi Warriors" }
+				}
+				EAR = { delete_unit_template_and_units = { division_template = "Kyoshi Warriors" disband = yes } }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = atla_kyi_vol_news }
+				country_exists = EAR
+				EAR = { has_volunteers_amount_from = { tag = KYI count > 0 } }
+			}
+			set_country_flag = atla_kyi_vol_news
+			EAR = { country_event = { id = atla_kyi_help.1 hours = 6 } }
+		}
+	}
+}

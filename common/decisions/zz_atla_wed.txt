@@ -1,0 +1,244 @@
+# The capitals of the civil war, Ozai's cell, the First Council and a wedding
+FIR_royal_family_category = {
+
+	atla_ozai_jail = {
+		icon = prison_rig
+		priority = 120
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			atla_zuko_rules = yes
+			OR = {
+				has_country_flag = atla_agni_won
+				has_country_flag = atla_zuko_took_throne
+				has_country_flag = atla_zuko_lord
+			}
+			NOT = { has_country_flag = atla_ozai_jailed }
+			NOT = {
+				has_country_leader = { character = FIR_ozai ruling_only = yes }
+			}
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = atla_ozai_jail_tt
+			set_country_flag = atla_ozai_jailed
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character = FIR_ozai
+					}
+					retire_character = FIR_ozai
+				}
+				if = {
+					limit = {
+						check_variable = { atla_society > 0 }
+					}
+					add_to_variable = { atla_society = -10 }
+					clamp_variable = { var = atla_society min = 0 max = 100 }
+				}
+			}
+			add_ideas = atla_ozai_cell
+			country_event = { id = atla_kin.70 days = 2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+}
+
+atla_kin_category = {
+
+	atla_kin_ozai = {
+		icon = prison_rig
+		priority = 85
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_ozai_jailed
+			has_country_flag = atla_azula_captive
+			NOT = { has_country_flag = atla_kin_found }
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_kin_trail value = 20 tooltip = atla_kin_trail_tt }
+			clamp_variable = { var = atla_kin_trail min = 0 max = 100 }
+			add_to_variable = { var = atla_kin_trust value = -3 tooltip = atla_kin_trust_tt }
+			clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+}
+
+atla_wed_category = {
+
+	atla_wed_dress = {
+		icon = consumption_tax
+		priority = 90
+		allowed = {
+			tag = FIR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 40
+			}
+		}
+		custom_cost_text = expenses_40
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 40
+			}
+			add_to_variable = { var = atla_wed value = 20 tooltip = atla_wed_tt }
+			clamp_variable = { var = atla_wed min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 50
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 120 }
+			}
+		}
+		visible = {
+			has_country_flag = atla_wed_open
+			NOT = { has_country_flag = atla_ty_lee_married }
+			check_variable = { mtth:azula_age > 17 }
+		}
+	}
+
+	atla_wed_guests = {
+		icon = rewriting
+		priority = 89
+		allowed = {
+			tag = FIR
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_wed value = 20 tooltip = atla_wed_tt }
+			clamp_variable = { var = atla_wed min = 0 max = 100 }
+			add_to_variable = { var = atla_concord value = 4 tooltip = atla_concord_tt }
+			clamp_variable = { var = atla_concord min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 50 }
+		visible = {
+			has_country_flag = atla_wed_open
+			NOT = { has_country_flag = atla_ty_lee_married }
+			check_variable = { mtth:azula_age > 17 }
+		}
+	}
+
+	atla_wed_circus = {
+		icon = culture
+		priority = 88
+		allowed = {
+			tag = FIR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 30
+			}
+		}
+		custom_cost_text = expenses_30
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 30
+			}
+			add_to_variable = { var = atla_wed value = 20 tooltip = atla_wed_tt }
+			clamp_variable = { var = atla_wed min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 50
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 90 }
+			}
+		}
+		visible = {
+			has_country_flag = atla_wed_open
+			NOT = { has_country_flag = atla_ty_lee_married }
+			check_variable = { mtth:azula_age > 17 }
+		}
+	}
+
+	atla_wed_mother = {
+		icon = generic_civil_support
+		priority = 87
+		allowed = {
+			tag = FIR
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_wed value = 20 tooltip = atla_wed_tt }
+			clamp_variable = { var = atla_wed min = 0 max = 100 }
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 50 }
+		visible = {
+			has_country_flag = atla_wed_open
+			NOT = { has_country_flag = atla_ty_lee_married }
+			check_variable = { mtth:azula_age > 17 }
+		}
+	}
+
+	atla_wed_speech = {
+		icon = peasant_speech
+		priority = 86
+		allowed = {
+			tag = FIR
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_wed value = 20 tooltip = atla_wed_tt }
+			clamp_variable = { var = atla_wed min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 50 }
+		visible = {
+			has_country_flag = atla_wed_open
+			NOT = { has_country_flag = atla_ty_lee_married }
+			check_variable = { mtth:azula_age > 17 }
+		}
+	}
+
+	atla_wed_day = {
+		icon = fire_iroh_coronation
+		priority = 100
+		allowed = {
+			tag = FIR
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_wed100
+				check_variable = { atla_wed > 99.9 }
+			}
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_ty_lee_married
+			country_event = { id = atla_kin.52 days = 1 }
+		}
+		ai_will_do = { factor = 100 }
+		visible = {
+			has_country_flag = atla_wed_open
+			NOT = { has_country_flag = atla_ty_lee_married }
+			check_variable = { mtth:azula_age > 17 }
+		}
+	}
+}

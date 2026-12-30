@@ -1,0 +1,210 @@
+# Childhood lessons for the start dates before 111
+atla_zuko_childhood_category = {
+
+	atla_zuko_ursa_lessons = {
+		icon = book
+		allowed = { tag = FIR }
+		visible = {
+			has_character = FIR_zuko
+			FIR_zuko = { has_character_flag = character_born }
+			has_character = FIR_ursa
+			FIR_ursa = { NOT = { has_character_flag = in_exile } }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_zuko_ursa_lessons_age_tt
+				check_variable = { mtth:zuko_age > 7 }
+			}
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			FIR_zuko = { add_planning = 1 }
+			atla_zuko_lesson = yes
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_zuko_dual_swords = {
+		icon = generic_army_support
+		allowed = { tag = FIR }
+		visible = {
+			has_character = FIR_zuko
+			FIR_zuko = { has_character_flag = character_born }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_zuko_dual_swords_age_tt
+				check_variable = { mtth:zuko_age > 8 }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			FIR_zuko = { add_attack = 1 }
+			atla_zuko_lesson = yes
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_zuko_iroh_breath = {
+		icon = fire_violence
+		allowed = { tag = FIR }
+		visible = {
+			has_character = FIR_zuko
+			FIR_zuko = { has_character_flag = character_born }
+			has_character = FIR_iroh
+			FIR_iroh = {
+				NOT = {
+					has_character_flag = away_from_home
+					has_character_flag = in_exile
+				}
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_zuko_iroh_breath_age_tt
+				check_variable = { mtth:zuko_age > 7 }
+			}
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			FIR_zuko = { add_defense = 1 }
+			atla_zuko_lesson = yes
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_zuko_spar_azula = {
+		icon = fire_violence
+		allowed = { tag = FIR }
+		visible = {
+			has_character = FIR_zuko
+			FIR_zuko = { has_character_flag = character_born }
+			has_character = FIR_azula
+			FIR_azula = { has_character_flag = character_born }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_zuko_spar_azula_age_tt
+				check_variable = { mtth:zuko_age > 8 }
+			}
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = atla_zuko_spar_azula_tt
+			hidden_effect = {
+				random_list = {
+					50 = {
+						FIR_zuko = { add_attack = 1 }
+						atla_zuko_lesson = yes
+						country_event = { id = atla_106.4 }
+					}
+					50 = {
+						FIR_azula = { add_attack = 1 }
+						country_event = { id = atla_106.5 }
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+}
+
+atla_saga_swt_category = {
+
+	atla_katara_ice_practice = {
+		icon = generic_army_support
+		allowed = { original_tag = SWT }
+		visible = {
+			has_start_date < 111.1.1
+			date > 106.1.1
+			date < 110.1.1
+			has_character = SWT_katara
+			SWT_katara = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			SWT_katara = {
+				add_attack = 1
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_katara_gran_gran = {
+		icon = generic_army_support
+		allowed = { original_tag = SWT }
+		visible = {
+			has_start_date < 111.1.1
+			date > 106.1.1
+			date < 110.1.1
+			has_character = SWT_katara
+			SWT_katara = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			SWT_katara = {
+				add_logistics = 1
+				add_defense = 1
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_sokka_boomerang = {
+		icon = generic_army_support
+		allowed = { original_tag = SWT }
+		visible = {
+			has_start_date < 111.1.1
+			date > 106.1.1
+			date < 110.1.1
+			has_character = SWT_sokka
+			SWT_sokka = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			SWT_sokka = {
+				add_attack = 1
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_sokka_little_warriors = {
+		icon = generic_army_support
+		allowed = { original_tag = SWT }
+		visible = {
+			has_start_date < 111.1.1
+			date > 107.1.1
+			date < 110.1.1
+			has_character = SWT_sokka
+			SWT_sokka = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = character_death }
+			}
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			SWT_sokka = {
+				add_planning = 1
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+}

@@ -1,0 +1,580 @@
+# The Air Nomads: the story of the show
+add_namespace = atla_aboy
+
+country_event = {
+	id = atla_aboy.1
+	title = atla_aboy.1.t
+	desc = atla_aboy.1.desc
+	picture = GFX_report_event_atla_an_aang
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.1.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_joy value = 6 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		add_to_variable = { var = atla_spirit value = 5 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_aboy.1.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_training value = 4 tooltip = atla_training_tt }
+		clamp_variable = { var = atla_training min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = 0.05 }
+		}
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = atla_aboy.2
+	title = atla_aboy.2.t
+	desc = atla_aboy.2.desc
+	picture = GFX_report_event_atla_an_airball
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.2.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = atla_training value = 5 tooltip = atla_training_tt }
+		clamp_variable = { var = atla_training min = 0 max = 100 }
+		add_to_variable = { var = atla_joy value = 4 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_aboy.2.b
+		ai_chance = { base = 35 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = 0.04 }
+		}
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = atla_aboy.3
+	title = atla_aboy.3.t
+	desc = atla_aboy.3.desc
+	picture = GFX_report_event_atla_an_gyatso
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.3.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_joy value = 4 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		add_stability = 0.02
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = -0.04 }
+		}
+	}
+	option = {
+		name = atla_aboy.3.b
+		ai_chance = { base = 30 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = 0.05 }
+		}
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = atla_aboy.4
+	title = atla_aboy.4.t
+	desc = atla_aboy.4.desc
+	picture = GFX_report_event_quest_008
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.4.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_joy value = 3 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		if = {
+			limit = {
+				country_exists = OMS
+			}
+			OMS = {
+				add_opinion_modifier = {
+					target = SAT
+					modifier = atla_an_guests
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_aboy.4.b
+		ai_chance = { base = 35 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		add_to_variable = { var = atla_joy value = 2 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_aboy.5
+	title = atla_aboy.5.t
+	desc = atla_aboy.5.desc
+	picture = GFX_report_event_core_state
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.5.a
+		ai_chance = { base = 55 }
+		add_to_variable = { var = atla_joy value = 5 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_aboy.5.b
+		ai_chance = { base = 45 }
+		add_to_variable = { var = atla_vigil value = 12 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 3
+			tooltip = atla_knowledge_tt
+		}
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = 0.03 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_aboy.6
+	title = atla_aboy.6.t
+	desc = atla_aboy.6.desc
+	picture = GFX_report_event_atla_wt_snowfield
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.6.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = money_variable value = -5 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_joy value = 3 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		add_to_variable = { var = atla_safe value = 4 tooltip = atla_safe_tt }
+		clamp_variable = { var = atla_safe min = 0 max = 100 }
+	}
+	option = {
+		name = atla_aboy.6.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_safe value = 8 tooltip = atla_safe_tt }
+		clamp_variable = { var = atla_safe min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 2
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_aboy.7
+	title = atla_aboy.7.t
+	desc = atla_aboy.7.desc
+	picture = GFX_report_event_atla_an_council
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.7.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_joy value = 6 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = -0.05 }
+		}
+	}
+	option = {
+		name = atla_aboy.7.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_training value = 5 tooltip = atla_training_tt }
+		clamp_variable = { var = atla_training min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = 0.05 }
+		}
+		add_to_variable = { var = atla_vigil value = 5 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_aboy.8
+	title = atla_aboy.8.t
+	desc = atla_aboy.8.desc
+	picture = GFX_report_event_atla_an_council
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.8.a
+		ai_chance = { base = 55 }
+		add_to_variable = { var = atla_joy value = 5 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = -0.08 }
+		}
+	}
+	option = {
+		name = atla_aboy.8.b
+		ai_chance = { base = 45 }
+		add_to_variable = { var = atla_training value = 8 tooltip = atla_training_tt }
+		clamp_variable = { var = atla_training min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = 0.08 }
+		}
+		add_to_variable = { var = atla_joy value = -8 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_aboy.9
+	title = atla_aboy.9.t
+	desc = atla_aboy.9.desc
+	picture = GFX_report_event_atla_an_sanctuary
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.9.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_spirit value = 6 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_to_variable = { var = atla_joy value = 3 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+	}
+	option = {
+		name = atla_aboy.9.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_training value = 6 tooltip = atla_training_tt }
+		clamp_variable = { var = atla_training min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = 0.04 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_aboy.10
+	title = atla_aboy.10.t
+	desc = atla_aboy.10.desc
+	picture = GFX_report_event_atla_an_airball
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.10.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_joy value = 6 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = -0.06 }
+		}
+	}
+	option = {
+		name = atla_aboy.10.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_training value = 6 tooltip = atla_training_tt }
+		clamp_variable = { var = atla_training min = 0 max = 100 }
+		add_to_variable = { var = atla_joy value = -6 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = 0.08 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_aboy.11
+	title = atla_aboy.11.t
+	desc = atla_aboy.11.desc
+	picture = GFX_report_event_atla_an_council
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.11.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_joy value = 4 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = -0.1 }
+		}
+		add_political_power = -15
+	}
+	option = {
+		name = atla_aboy.11.b
+		ai_chance = { base = 50 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = 0.1 }
+		}
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = atla_aboy.12
+	title = atla_aboy.12.t
+	desc = atla_aboy.12.desc
+	picture = GFX_report_event_atla_an_storm
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.12.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_vigil value = 8 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+		add_to_variable = { var = atla_spirit value = -10 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_stability = -0.05
+		add_manpower = -30
+	}
+	option = {
+		name = atla_aboy.12.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_spirit value = -6 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = atla_aboy.13
+	title = atla_aboy.13.t
+	desc = atla_aboy.13.desc
+	picture = GFX_report_event_gyatso_and_aang
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.13.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = atla_spirit value = 5 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = -0.2 }
+		}
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_aboy.13.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_vigil value = 5 tooltip = atla_vigil_tt }
+		clamp_variable = { var = atla_vigil min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = 0.1 }
+		}
+		add_political_power = -10
+	}
+}
+
+country_event = {
+	id = atla_aboy.14
+	title = atla_aboy.14.t
+	desc = atla_aboy.14.desc
+	picture = GFX_report_event_atla_an_airball
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.14.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_joy value = 15 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		add_to_variable = { var = atla_spirit value = 6 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = -0.1 }
+		}
+		add_stability = 0.05
+	}
+	option = {
+		name = atla_aboy.14.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_training value = 12 tooltip = atla_training_tt }
+		clamp_variable = { var = atla_training min = 0 max = 100 }
+		add_to_variable = { var = atla_joy value = 4 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = atla_aboy.15
+	title = atla_aboy.15.t
+	desc = atla_aboy.15.desc
+	picture = GFX_report_event_atla_an_airball
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.15.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_joy value = 5 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+	}
+	option = {
+		name = atla_aboy.15.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_training value = 5 tooltip = atla_training_tt }
+		clamp_variable = { var = atla_training min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 2
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_aboy.16
+	title = atla_aboy.16.t
+	desc = atla_aboy.16.desc
+	picture = GFX_report_event_atla_an_gyatso
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.16.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_spirit value = 4 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		add_to_variable = { var = atla_joy value = 3 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+	}
+	option = {
+		name = atla_aboy.16.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_spirit value = 3 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_boy_bop }
+			}
+			add_power_balance_value = { id = atla_boy_bop value = 0.02 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_aboy.17
+	title = atla_aboy.17.t
+	desc = atla_aboy.17.desc
+	picture = GFX_report_event_atla_an_bison
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.17.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_joy value = 4 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		add_to_variable = { var = money_variable value = 10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_aboy.17.b
+		ai_chance = { base = 40 }
+		add_political_power = 10
+		add_to_variable = { var = atla_spirit value = 2 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_aboy.18
+	title = atla_aboy.18.t
+	desc = atla_aboy.18.desc
+	picture = GFX_report_event_atla_an_lemur
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_aboy.18.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_joy value = 3 tooltip = atla_joy_tt }
+		clamp_variable = { var = atla_joy min = 0 max = 100 }
+		add_to_variable = { var = atla_spirit value = 2 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+	option = {
+		name = atla_aboy.18.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.02
+		add_to_variable = { var = atla_spirit value = 3 tooltip = atla_spirit_tt }
+		clamp_variable = { var = atla_spirit min = 0 max = 100 }
+	}
+}

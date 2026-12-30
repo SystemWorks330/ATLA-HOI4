@@ -1,0 +1,575 @@
+# Water Tribe roadmap: The Frozen Citadel
+atla_n1_category = {
+
+	atla_n1_raise = {
+		icon = generic_construction
+		priority = 60
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_country_flag = atla_siege_on }
+		}
+		available = {
+			check_variable = { atla_wall < 100 }
+		}
+		cost = 25
+		days_remove = 30
+		days_re_enable = 10
+		complete_effect = { }
+		remove_effect = {
+			add_to_variable = { var = atla_wall value = 10 tooltip = atla_wall_tt }
+			clamp_variable = { var = atla_wall min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 12
+			modifier = {
+				factor = 0
+				check_variable = { atla_wall > 85 }
+			}
+		}
+	}
+
+	atla_n1_night = {
+		icon = water_focus
+		priority = 58
+		allowed = {
+			tag = NWT
+		}
+		available = {
+			check_variable = { atla_wall < 100 }
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 40
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_to_variable = { var = atla_wall value = 12 tooltip = atla_wall_tt }
+			clamp_variable = { var = atla_wall min = 0 max = 100 }
+			add_timed_idea = {
+				idea = atla_tired_benders
+				days = 45
+			}
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 5
+				check_variable = { atla_wall < 40 }
+			}
+			modifier = {
+				factor = 0
+				check_variable = { atla_wall > 80 }
+			}
+		}
+	}
+
+	atla_n1_timber = {
+		icon = generic_fortification
+		priority = 56
+		allowed = {
+			tag = NWT
+		}
+		available = {
+			check_variable = { atla_wall < 100 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_re_enable = 30
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			add_to_variable = { var = atla_wall value = 8 tooltip = atla_wall_tt }
+			clamp_variable = { var = atla_wall min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				check_variable = { atla_wall > 85 }
+			}
+		}
+	}
+
+	atla_n1_close = {
+		icon = fortify
+		priority = 80
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_country_flag = atla_siege_on
+		}
+		available = {
+			check_variable = { atla_wall < 45 }
+		}
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = atla_cp_25
+		days_re_enable = 15
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+			add_to_variable = { var = atla_wall value = 18 tooltip = atla_wall_tt }
+			clamp_variable = { var = atla_wall min = 0 max = 100 }
+			add_manpower = -300
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_n1_canal_flood = {
+		icon = flooded
+		priority = 50
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_idea = atla_canals_flood }
+		}
+		available = {
+			NOT = { has_country_flag = atla_canal_moved }
+		}
+		cost = 15
+		complete_effect = {
+			hidden_effect = {
+				remove_ideas = atla_canals_freeze
+				remove_ideas = atla_canals_hold
+			}
+			add_ideas = atla_canals_flood
+			set_country_flag = { flag = atla_canal_moved days = 30 value = 1 }
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 25
+				has_country_flag = atla_siege_on
+			}
+		}
+	}
+
+	atla_n1_canal_freeze = {
+		icon = water_protective
+		priority = 50
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_idea = atla_canals_freeze }
+		}
+		available = {
+			NOT = { has_country_flag = atla_canal_moved }
+		}
+		cost = 15
+		complete_effect = {
+			hidden_effect = {
+				remove_ideas = atla_canals_flood
+				remove_ideas = atla_canals_hold
+			}
+			add_ideas = atla_canals_freeze
+			set_country_flag = { flag = atla_canal_moved days = 30 value = 1 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_n1_canal_hold = {
+		icon = coastline
+		priority = 50
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_idea = atla_canals_hold }
+		}
+		available = {
+			NOT = { has_country_flag = atla_canal_moved }
+		}
+		cost = 15
+		complete_effect = {
+			hidden_effect = {
+				remove_ideas = atla_canals_flood
+				remove_ideas = atla_canals_freeze
+			}
+			add_ideas = atla_canals_hold
+			set_country_flag = { flag = atla_canal_moved days = 30 value = 1 }
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 5
+				NOT = { has_country_flag = atla_siege_on }
+			}
+		}
+	}
+
+	atla_n1_watch_1 = {
+		icon = visible
+		priority = 45
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_watch = 0 }
+		}
+		cost = 30
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			add_ideas = atla_watch_1
+			hidden_effect = {
+				set_variable = { atla_watch = 1 }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n1_watch_2 = {
+		icon = visible
+		priority = 45
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_watch = 1 }
+		}
+		cost = 40
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			hidden_effect = {
+				remove_ideas = atla_watch_1
+			}
+			add_ideas = atla_watch_2
+			hidden_effect = {
+				set_variable = { atla_watch = 2 }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n1_watch_3 = {
+		icon = visible
+		priority = 45
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_watch = 2 }
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			hidden_effect = {
+				remove_ideas = atla_watch_2
+			}
+			add_ideas = atla_watch_3
+			hidden_effect = {
+				set_variable = { atla_watch = 3 }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n1_chain = {
+		icon = iron
+		priority = 40
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_idea = atla_harbour_chain }
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = { }
+		remove_effect = {
+			add_ideas = atla_harbour_chain
+			add_to_variable = { var = atla_wall value = 5 tooltip = atla_wall_tt }
+			clamp_variable = { var = atla_wall min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n1_mines = {
+		icon = convoy
+		priority = 38
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_war = yes
+		}
+		custom_cost_trigger = {
+			has_navy_experience > 14
+		}
+		custom_cost_text = atla_nxp_15
+		days_re_enable = 180
+		complete_effect = {
+			navy_experience = -15
+			add_mines = {
+				region = 46
+				amount = 200
+			}
+			add_mines = {
+				region = 47
+				amount = 120
+			}
+			add_timed_idea = {
+				idea = atla_ice_mines_idea
+				days = 180
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n1_moon_raid = {
+		icon = attack_plan
+		priority = 42
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_war_with = FIR
+			NOT = { has_country_flag = atla_moon_dark }
+		}
+		available = {
+			atla_is_full_moon = yes
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_re_enable = 25
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			hidden_effect = {
+				random_list = {
+					40 = {
+						country_event = { id = atla_nwall.20 days = 1 }
+					}
+					35 = {
+						country_event = { id = atla_nwall.21 days = 1 }
+					}
+					25 = {
+						country_event = { id = atla_nwall.22 days = 1 }
+					}
+				}
+			}
+			custom_effect_tooltip = atla_n1_raid_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_n1_stand = {
+		icon = weapon_stand
+		priority = 90
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			OR = {
+				has_active_mission = atla_n1_streets
+				surrender_progress > 0.3
+				AND = {
+					has_country_flag = atla_siege_on
+					check_variable = { atla_wall < 25 }
+				}
+			}
+		}
+		cost = 25
+		days_re_enable = 700
+		complete_effect = {
+			add_manpower = 3000
+			add_stability = -0.05
+			add_timed_idea = {
+				idea = atla_last_stand
+				days = 90
+			}
+			add_to_variable = { var = atla_wall value = 25 tooltip = atla_wall_tt }
+			clamp_variable = { var = atla_wall min = 0 max = 100 }
+			country_event = { id = atla_nwall.11 days = 1 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	atla_n1_prep_children = {
+		icon = health
+		priority = 85
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_active_mission = atla_n1_black_snow
+			NOT = { has_country_flag = atla_prep_children }
+		}
+		cost = 15
+		complete_effect = {
+			set_country_flag = { flag = atla_prep_children days = 150 value = 1 }
+			hidden_effect = {
+				add_to_variable = { atla_siege_prep = 1 }
+			}
+			add_to_variable = { var = atla_wall value = 6 tooltip = atla_wall_tt }
+			clamp_variable = { var = atla_wall min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 80 }
+	}
+
+	atla_n1_prep_stores = {
+		icon = food
+		priority = 85
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_active_mission = atla_n1_black_snow
+			NOT = { has_country_flag = atla_prep_stores }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+			set_country_flag = { flag = atla_prep_stores days = 150 value = 1 }
+			hidden_effect = {
+				add_to_variable = { atla_siege_prep = 1 }
+			}
+			add_to_variable = { var = atla_wall value = 6 tooltip = atla_wall_tt }
+			clamp_variable = { var = atla_wall min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 80 }
+	}
+
+	atla_n1_prep_blades = {
+		icon = weapon_stand
+		priority = 85
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_active_mission = atla_n1_black_snow
+			NOT = { has_country_flag = atla_prep_blades }
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			set_country_flag = { flag = atla_prep_blades days = 150 value = 1 }
+			hidden_effect = {
+				add_to_variable = { atla_siege_prep = 1 }
+			}
+			add_to_variable = { var = atla_wall value = 6 tooltip = atla_wall_tt }
+			clamp_variable = { var = atla_wall min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 80 }
+	}
+
+	atla_n1_black_snow = {
+		icon = battle
+		allowed = {
+			tag = NWT
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			always = no
+		}
+		selectable_mission = no
+		days_mission_timeout = 30
+		is_good = no
+		complete_effect = { }
+		timeout_effect = {
+			atla_siege_begin = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_n1_siege = {
+		icon = generic_fortification
+		allowed = {
+			tag = NWT
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_n1_siege_tt
+				check_variable = { atla_siege_week_n > 4 }
+				has_naval_control = 46
+			}
+		}
+		selectable_mission = no
+		days_mission_timeout = 90
+		is_good = yes
+		complete_effect = {
+			atla_siege_win = yes
+		}
+		timeout_effect = {
+			atla_siege_win = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_n1_streets = {
+		icon = riot
+		allowed = {
+			tag = NWT
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			check_variable = { atla_wall > 20 }
+		}
+		selectable_mission = no
+		days_mission_timeout = 30
+		is_good = no
+		complete_effect = {
+			add_war_support = 0.05
+			atla_siege_win = yes
+		}
+		timeout_effect = {
+			country_event = { id = atla_nwall.9 hours = 6 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

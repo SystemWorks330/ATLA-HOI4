@@ -1,0 +1,165 @@
+# The Order of the White Lotus outside Ba Sing Se, under the comet (tag SPI, which the mod never used)
+add_namespace = atla_lotus
+
+news_event = {
+	id = atla_lotus.1
+	title = atla_lotus.1.t
+	desc = atla_lotus.1.desc
+	picture = GFX_far_news_event_008
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_lotus.1.a
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = atla_lotus.2
+	title = atla_lotus.2.t
+	desc = {
+		text = atla_lotus.2.desc1
+		trigger = {
+			has_global_flag = atla_lotus_iroh
+		}
+	}
+	desc = {
+		text = atla_lotus.2.desc2
+		trigger = {
+			has_character = FIR_iroh
+			FIR_iroh = {
+				NOT = { has_character_flag = in_exile }
+				NOT = { has_character_flag = FIR_character_death }
+			}
+			NOT = {
+				has_country_leader = { character = FIR_iroh ruling_only = yes }
+			}
+		}
+	}
+	desc = {
+		text = atla_lotus.2.desc3
+		trigger = { }
+	}
+	picture = GFX_report_event_atla_fe_lotusfire
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_lotus.2.a
+		ai_chance = { base = 70 }
+		add_war_support = 0.04
+	}
+	option = {
+		name = atla_lotus.2.b
+		ai_chance = { base = 30 }
+		add_political_power = 25
+		add_war_support = -0.02
+	}
+}
+
+country_event = {
+	id = atla_lotus.3
+	title = atla_lotus.3.t
+	desc = atla_lotus.3.desc
+	picture = GFX_report_event_atla_fe_paisho
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_lotus.3.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.08
+	}
+	option = {
+		name = atla_lotus.3.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = money_variable value = -40 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		custom_effect_tooltip = atla_lotus_help_tt
+		hidden_effect = {
+			SPI = {
+				add_manpower = 3000
+				army_experience = 20
+				add_war_support = 0.1
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_lotus.4
+	title = atla_lotus.4.t
+	desc = atla_lotus.4.desc
+	picture = GFX_report_event_atla_bs_camp
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_lotus.4.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = atla_lotus.10
+	title = atla_lotus.10.t
+	desc = {
+		text = atla_lotus.10.desc1
+		trigger = {
+			has_global_flag = atla_lotus_iroh
+		}
+	}
+	desc = {
+		text = atla_lotus.10.desc2
+		trigger = { }
+	}
+	picture = GFX_report_event_atla_fe_cell
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_lotus.10.a
+		ai_chance = { base = 60 }
+		add_political_power = 50
+		add_war_support = 0.05
+	}
+	option = {
+		name = atla_lotus.10.b
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 8
+			tooltip = atla_knowledge_tt
+		}
+		add_stability = -0.02
+	}
+}
+
+news_event = {
+	id = atla_lotus.11
+	title = atla_lotus.11.t
+	desc = atla_lotus.11.desc
+	picture = GFX_far_news_event_008
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_lotus.11.a
+		ai_chance = { base = 50 }
+	}
+}
+
+news_event = {
+	id = atla_lotus.12
+	title = atla_lotus.12.t
+	desc = atla_lotus.12.desc
+	picture = GFX_avatar_news_event_006
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_lotus.12.a
+		ai_chance = { base = 50 }
+	}
+}

@@ -1,0 +1,28 @@
+atla_siblings_at_home = {
+	has_character = FIR_zuko
+	has_character = FIR_azula
+	FIR_zuko = {
+		has_character_flag = character_born
+		NOT = {
+			has_character_flag = in_exile
+			has_character_flag = FIR_character_death
+		}
+	}
+	FIR_azula = {
+		has_character_flag = character_born
+		NOT = {
+			has_character_flag = in_exile
+			has_character_flag = FIR_character_death
+		}
+	}
+}
+
+# Reconciled siblings do not overthrow each other
+atla_siblings_protect_zuko = {
+	has_country_flag = atla_siblings_reconciled
+	has_country_leader = { character = FIR_zuko ruling_only = yes }
+}
+atla_siblings_protect_azula = {
+	has_country_flag = atla_siblings_reconciled
+	has_country_leader = { character = FIR_azula ruling_only = yes }
+}

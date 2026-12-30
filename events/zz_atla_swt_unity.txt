@@ -1,0 +1,89 @@
+add_namespace = atla_swt
+
+country_event = {
+	id = atla_swt.1
+	title = atla_swt.1.t
+	desc = atla_swt.1.d
+	picture = GFX_report_event_tribe_unification
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_swt.1.a
+		ai_chance = { factor = 60 }
+		add_war_support = 0.05
+		SWT_unity_medium_support = yes
+	}
+	option = {
+		name = atla_swt.1.b
+		ai_chance = { factor = 40 }
+		add_stability = 0.05
+		SWT_unity_medium_support = yes
+	}
+}
+
+country_event = {
+	id = atla_swt.2
+	title = atla_swt.2.t
+	desc = atla_swt.2.d
+	picture = GFX_report_event_nwt_support
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_swt.2.a
+		add_manpower = 500
+	}
+}
+
+country_event = {
+	id = atla_swt.3
+	title = atla_swt.3.t
+	desc = atla_swt.3.d
+	picture = GFX_report_event_water_birth
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_swt.3.a
+		add_war_support = 0.05
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_swt.4
+	title = atla_swt.4.t
+	desc = atla_swt.4.d
+	picture = GFX_report_event_tribe_unification
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_swt.4.a
+		add_political_power = 75
+	}
+}
+
+country_event = {
+	id = atla_swt.5
+	title = atla_swt.5.t
+	desc = atla_swt.5.d
+	picture = GFX_report_event_nwt_riots
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_swt.5.a
+		ai_chance = { factor = 75 }
+		add_political_power = -25
+		SWT_unity_medium_support = yes
+	}
+	option = {
+		name = atla_swt.5.b
+		ai_chance = { factor = 25 }
+		SWT_unity_medium_opposition = yes
+		add_manpower = 300
+	}
+}
+

@@ -1,0 +1,36 @@
+# The Agreement of the Lake: Ba Sing Se leaves the war, the north surrenders, the south fights on
+on_actions = {
+	on_daily_FIR = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = atla_treaty_due
+				}
+				atla_treaty_conference = yes
+			}
+			if = {
+				limit = {
+					has_global_flag = atla_lotus_pact
+				}
+				atla_lotus_pact_daily = yes
+			}
+		}
+	}
+	on_weekly_FIR = {
+		effect = {
+			atla_treaty_weekly = yes
+		}
+	}
+	on_weekly_EAR = {
+		effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						atla_pact_holds = yes
+					}
+					add_to_variable = { atla_pact_weeks = 1 }
+				}
+			}
+		}
+	}
+}

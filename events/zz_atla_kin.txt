@@ -1,0 +1,481 @@
+# Zuko on the throne: his generals, his sister, their mother, and the end of the great houses
+add_namespace = atla_kin
+add_namespace = atla_return
+
+country_event = {
+	id = atla_kin.1
+	title = atla_kin.1.t
+	desc = {
+		text = atla_kin.1.desc1
+		trigger = {
+			has_country_flag = atla_total_war_past
+		}
+	}
+	desc = {
+		text = atla_kin.1.desc2
+		trigger = { }
+	}
+	picture = GFX_report_event_atla_fe_cell
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.1.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_kin_trust value = 6 tooltip = atla_kin_trust_tt }
+		clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+	}
+	option = {
+		name = atla_kin.1.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		add_to_variable = { var = atla_kin_trust value = -3 tooltip = atla_kin_trust_tt }
+		clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+	}
+}
+
+news_event = {
+	id = atla_kin.5
+	title = atla_kin.5.t
+	desc = atla_kin.5.desc
+	picture = GFX_avatar_news_event_006
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_kin.5.a
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = atla_kin.2
+	title = atla_kin.2.t
+	desc = atla_kin.2.desc
+	picture = GFX_report_event_atla_fe_teashop
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.2.a
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = atla_iroh_serves_tt
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = atla_kin.4
+	title = atla_kin.4.t
+	desc = atla_kin.4.desc
+	picture = GFX_report_event_atla_fe_harbour_f
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.4.a
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = atla_kin.4.b
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = atla_kin.12
+	title = atla_kin.12.t
+	desc = atla_kin.12.desc
+	picture = GFX_report_event_atla_fe_flowers
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.12.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_kin_trust value = 5 tooltip = atla_kin_trust_tt }
+		clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+	}
+	option = {
+		name = atla_kin.12.b
+		ai_chance = { base = 30 }
+		add_political_power = 10
+		add_to_variable = { var = atla_kin_trust value = 2 tooltip = atla_kin_trust_tt }
+		clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_kin.13
+	title = atla_kin.13.t
+	desc = atla_kin.13.desc
+	picture = GFX_report_event_ursas_conspiracy
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.13.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = atla_kin_trust value = 12 tooltip = atla_kin_trust_tt }
+		clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+	}
+	option = {
+		name = atla_kin.13.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_kin_trust value = 4 tooltip = atla_kin_trust_tt }
+		clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+		add_to_variable = { var = atla_kin_trail value = 12 tooltip = atla_kin_trail_tt }
+		clamp_variable = { var = atla_kin_trail min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_kin.20
+	title = atla_kin.20.t
+	desc = atla_kin.20.desc
+	picture = GFX_report_event_atla_fe_cell
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.20.a
+		ai_chance = { base = 70 }
+		custom_effect_tooltip = atla_kin_ask_tt
+		hidden_effect = {
+			random_list = {
+				55 = {
+					modifier = {
+						add = 25
+						check_variable = { atla_kin_trust > 59.9 }
+					}
+					modifier = {
+						add = 45
+						check_variable = { atla_kin_trust > 79.9 }
+					}
+					modifier = {
+						add = 25
+						check_variable = { atla_kin_trail > 9.9 }
+					}
+					country_event = { id = atla_kin.21 days = 1 }
+				}
+				45 = {
+					country_event = { id = atla_kin.22 days = 1 }
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_kin.20.b
+		ai_chance = { base = 30 }
+		add_political_power = -15
+		custom_effect_tooltip = atla_kin_ask_tt
+		hidden_effect = {
+			random_list = {
+				75 = {
+					modifier = {
+						add = 25
+						check_variable = { atla_kin_trust > 59.9 }
+					}
+					modifier = {
+						add = 45
+						check_variable = { atla_kin_trust > 79.9 }
+					}
+					modifier = {
+						add = 25
+						check_variable = { atla_kin_trail > 9.9 }
+					}
+					country_event = { id = atla_kin.21 days = 1 }
+				}
+				45 = {
+					country_event = { id = atla_kin.22 days = 1 }
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_kin.21
+	title = atla_kin.21.t
+	desc = atla_kin.21.desc
+	picture = GFX_report_event_atla_fe_valley
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.21.a
+		ai_chance = { base = 100 }
+		set_country_flag = atla_kin_journey
+		add_ideas = atla_kin_travel
+		custom_effect_tooltip = atla_kin_go_tt
+	}
+}
+
+country_event = {
+	id = atla_kin.22
+	title = atla_kin.22.t
+	desc = atla_kin.22.desc
+	picture = GFX_report_event_atla_fe_cell
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.22.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_kin_trust value = -6 tooltip = atla_kin_trust_tt }
+		clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_kin.32
+	title = atla_kin.32.t
+	desc = atla_kin.32.desc
+	picture = GFX_report_event_atla_fe_forest
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.32.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_kin_trust value = 10 tooltip = atla_kin_trust_tt }
+		clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+	}
+	option = {
+		name = atla_kin.32.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_kin_trust value = 13 tooltip = atla_kin_trust_tt }
+		clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+		add_stability = -0.01
+	}
+}
+
+country_event = {
+	id = atla_kin.40
+	title = atla_kin.40.t
+	desc = atla_kin.40.desc
+	picture = GFX_report_event_ursas_conspiracy_2
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.40.a
+		ai_chance = { base = 60 }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_idea = atla_kin_travel
+				}
+				remove_ideas = atla_kin_travel
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character = FIR_ursa
+				}
+				FIR_ursa = {
+					clr_character_flag = in_exile
+					set_character_flag = character_available
+				}
+			}
+		}
+		add_stability = 0.05
+		country_event = { id = atla_kin.41 days = 6 }
+	}
+	option = {
+		name = atla_kin.40.b
+		ai_chance = { base = 40 }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_idea = atla_kin_travel
+				}
+				remove_ideas = atla_kin_travel
+			}
+		}
+		add_to_variable = { var = atla_kin_trust value = 12 tooltip = atla_kin_trust_tt }
+		clamp_variable = { var = atla_kin_trust min = 0 max = 100 }
+		add_political_power = 50
+		country_event = { id = atla_kin.41 days = 10 }
+	}
+}
+
+country_event = {
+	id = atla_kin.41
+	title = atla_kin.41.t
+	desc = atla_kin.41.desc
+	picture = GFX_report_event_atla_fe_flowers
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.41.a
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = atla_kin_peace_tt
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						add = 40
+						check_variable = { atla_kin_trust > 59.9 }
+					}
+					modifier = {
+						add = 120
+						check_variable = { atla_kin_trust > 79.9 }
+					}
+					atla_kin_make_peace = yes
+				}
+				30 = {
+					modifier = {
+						factor = 0
+						check_variable = { atla_kin_trust > 94.9 }
+					}
+					country_event = { id = atla_kin.43 days = 1 }
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_kin.43
+	title = atla_kin.43.t
+	desc = atla_kin.43.desc
+	picture = GFX_report_event_atla_fe_harbour_f
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.43.a
+		ai_chance = { base = 100 }
+		set_country_flag = atla_kin_apart
+		custom_effect_tooltip = atla_kin_apart_tt
+	}
+}
+
+country_event = {
+	id = atla_kin.44
+	title = atla_kin.44.t
+	desc = atla_kin.44.desc
+	picture = GFX_report_event_atla_fe_letterbox
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.44.a
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = atla_kin_peace_tt
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						add = 40
+						check_variable = { atla_kin_trust > 59.9 }
+					}
+					modifier = {
+						add = 120
+						check_variable = { atla_kin_trust > 79.9 }
+					}
+					atla_kin_make_peace = yes
+				}
+				30 = {
+					modifier = {
+						factor = 0
+						check_variable = { atla_kin_trust > 94.9 }
+					}
+					country_event = { id = atla_kin.43 days = 1 }
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_kin.45
+	title = atla_kin.45.t
+	desc = atla_kin.45.desc
+	picture = GFX_report_event_atla_fe_azula
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.45.a
+		ai_chance = { base = 60 }
+		custom_effect_tooltip = atla_azula_general_tt
+		army_experience = 40
+	}
+	option = {
+		name = atla_kin.45.b
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = atla_azula_general_tt
+		add_stability = 0.03
+	}
+}
+
+news_event = {
+	id = atla_kin.46
+	title = atla_kin.46.t
+	desc = atla_kin.46.desc
+	picture = GFX_avatar_news_event_006
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_kin.46.a
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = atla_kin.50
+	title = atla_kin.50.t
+	desc = atla_kin.50.desc
+	picture = GFX_report_event_fire_wedding
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.50.a
+		ai_chance = { base = 60 }
+		hidden_effect = {
+			set_country_flag = atla_ty_lee_married
+		}
+		add_ideas = atla_kin_wedding
+		add_political_power = -20
+		add_stability = 0.05
+	}
+	option = {
+		name = atla_kin.50.b
+		ai_chance = { base = 40 }
+		hidden_effect = {
+			set_country_flag = atla_ty_lee_married
+		}
+		add_ideas = atla_kin_wedding
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = atla_kin.60
+	title = atla_kin.60.t
+	desc = atla_kin.60.desc
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.60.a
+		ai_chance = { base = 60 }
+		custom_effect_tooltip = atla_clans_gone_tt
+		add_stability = 0.05
+	}
+	option = {
+		name = atla_kin.60.b
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = atla_clans_gone_tt
+		add_war_support = 0.05
+	}
+}
+
+news_event = {
+	id = atla_return.2
+	title = atla_return.2.t
+	desc = atla_return.2.desc
+	picture = GFX_avatar_news_event_015
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_return.2.a
+		ai_chance = { base = 50 }
+	}
+}

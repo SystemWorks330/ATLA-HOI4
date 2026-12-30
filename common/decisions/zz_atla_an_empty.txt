@@ -1,0 +1,317 @@
+# The Air Nomads: the story of the show
+atla_an_a6_category = {
+
+	atla_a6_sweep = {
+		icon = generic_civil_support
+		priority = 95
+		allowed = {
+			tag = SAT
+		}
+		cost = 10
+		days_re_enable = 45
+		complete_effect = {
+			add_to_variable = { var = atla_life value = 6 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_a6_orchard = {
+		icon = farmland
+		priority = 93
+		allowed = {
+			tag = SAT
+		}
+		cost = 10
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = { var = atla_life value = 6 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			add_to_variable = { var = money_variable value = 8 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	atla_a6_pilgrims = {
+		icon = convoy
+		priority = 90
+		allowed = {
+			tag = SAT
+		}
+		cost = 15
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = { var = atla_life value = 8 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			add_manpower = 60
+			if = {
+				limit = {
+					country_exists = SWT
+				}
+				SWT = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_guests
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	atla_a6_refugees = {
+		icon = generic_civil_support
+		priority = 88
+		allowed = {
+			tag = SAT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+			add_to_variable = { var = atla_life value = 10 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			add_manpower = 220
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 60 }
+			}
+		}
+	}
+
+	atla_a6_keeper = {
+		icon = generic_political_discourse
+		priority = 86
+		allowed = {
+			tag = SAT
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_life value = 10 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			add_ideas = atla_keeper
+			country_event = { id = atla_aempty.1 days = 8 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_a6_chimes = {
+		icon = wood_and_planks
+		priority = 80
+		allowed = {
+			tag = SAT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 5
+			}
+		}
+		custom_cost_text = expenses_5
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 5
+			}
+			add_to_variable = { var = atla_life value = 6 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			add_stability = 0.03
+			add_ideas = atla_chimes
+		}
+		ai_will_do = {
+			factor = 22
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 15 }
+			}
+		}
+	}
+
+	atla_a6_collectors = {
+		icon = hunt_bandits
+		priority = 78
+		allowed = {
+			tag = SAT
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 150
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			add_to_variable = { var = atla_life value = 5 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			add_war_support = 0.05
+			add_to_variable = {
+				var = knowledge_variable
+				value = 2
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_a6_hawk = {
+		icon = reveal_avatar
+		priority = 97
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_global_flag = avatar_thawed
+			NOT = { has_country_flag = atla_home }
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_life value = 8 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			country_event = { id = atla_aempty.5 days = 3 }
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	atla_a6_gyatso = {
+		icon = castle_construction
+		priority = 96
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_home
+			NOT = { has_country_flag = atla_gyatso_buried }
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_gyatso_buried
+			add_to_variable = { var = atla_life value = 10 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			add_ideas = atla_gyatso_tree
+			add_to_variable = { global.base_avatar_opinion = 10 }
+			country_event = { id = atla_aempty.8 days = 3 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_a6_sanctuary = {
+		icon = generic_research
+		priority = 95
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_home
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_life value = 10 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			add_to_variable = {
+				var = knowledge_variable
+				value = 15
+				tooltip = atla_knowledge_tt
+			}
+			country_event = { id = atla_aempty.9 days = 3 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_a6_scrolls = {
+		icon = book
+		priority = 92
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_home
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 10
+			}
+		}
+		custom_cost_text = knowledge_cost_10
+		fire_only_once = yes
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 10
+			}
+			add_to_variable = {
+				var = knowledge_variable
+				value = 20
+				tooltip = atla_knowledge_tt
+			}
+			add_to_variable = { var = atla_life value = 5 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_a6_statue = {
+		icon = bricks_and_stones
+		priority = 70
+		allowed = {
+			tag = SAT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+			add_to_variable = { var = atla_life value = 8 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 60 }
+			}
+		}
+	}
+}

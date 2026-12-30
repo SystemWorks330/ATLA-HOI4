@@ -50,9 +50,19 @@ recruit_character = SWT_head_of_intelligence_5
 recruit_character = SWT_head_of_intelligence_6
 
 recruit_character = SWT_generic
+# commanders of the year 12
+recruit_character = SWT_y12_qilaq
+recruit_character = SWT_y12_amaruq
+recruit_character = SWT_y12_kallik
+recruit_character = SWT_y12_sesi
+recruit_character = SWT_y12_nukilik
+recruit_character = SWT_y12_aput
+recruit_character = SWT_y12_tarkik
+recruit_character = SWT_y12_pukiq
 
 recruit_character = SWT_sokka
 recruit_character = SWT_katara
+recruit_character = SWT_suki
 
 set_stability = 0.4
 set_war_support = 0.4
@@ -219,5 +229,11 @@ permanent_spirits_and_modifiers = yes
 		}
 		set_technology = {
 		}
+	}
+
+	# coastal fleet
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_naval_oob = "SWT_106_naval_mtg"
 	}
 }

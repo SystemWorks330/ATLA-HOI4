@@ -1,0 +1,459 @@
+# Fire Nation and Earth Kingdom: the story of the show
+atla_r1_category = {
+
+	atla_r1_barley = {
+		icon = food
+		priority = 90
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 40
+			}
+		}
+		custom_cost_text = expenses_40
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 40
+			}
+			add_to_variable = { var = atla_misery value = -10 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 12
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 120 }
+			}
+		}
+	}
+
+	atla_r1_storey = {
+		icon = ba_sing_se_buildup
+		priority = 88
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 120
+			}
+		}
+		custom_cost_text = expenses_120
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 120
+			}
+		}
+		remove_effect = {
+			add_to_variable = { var = atla_ferry value = -14 tooltip = atla_ferry_tt }
+			clamp_variable = { var = atla_ferry min = 0 max = 100 }
+			add_to_variable = { var = atla_misery value = -4 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+			add_manpower = 800
+		}
+		ai_will_do = {
+			factor = 12
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 360 }
+			}
+		}
+	}
+
+	atla_r1_boats = {
+		icon = convoy
+		priority = 86
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			add_to_variable = { var = atla_ferry value = -12 tooltip = atla_ferry_tt }
+			clamp_variable = { var = atla_ferry min = 0 max = 100 }
+			add_to_variable = { var = atla_misery value = 5 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+			add_manpower = 1500
+		}
+		ai_will_do = {
+			factor = 12
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 150 }
+			}
+		}
+	}
+
+	atla_r1_paper = {
+		icon = rewriting
+		priority = 84
+		allowed = {
+			tag = EAR
+		}
+		cost = 15
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = { var = atla_ferry value = 6 tooltip = atla_ferry_tt }
+			clamp_variable = { var = atla_ferry min = 0 max = 100 }
+			add_to_variable = { var = money_variable value = 40 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.05 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_r1_field = {
+		icon = farmland
+		priority = 82
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 80
+			}
+		}
+		custom_cost_text = expenses_80
+		days_remove = 50
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 80
+			}
+		}
+		remove_effect = {
+			add_to_variable = { var = atla_misery value = -10 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 240 }
+			}
+		}
+	}
+
+	atla_r1_train = {
+		icon = bricks_and_stones
+		priority = 80
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 150
+			}
+		}
+		custom_cost_text = expenses_150
+		fire_only_once = yes
+		days_remove = 70
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 150
+			}
+		}
+		remove_effect = {
+			add_ideas = atla_train
+			179 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			174 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 12
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 450 }
+			}
+		}
+	}
+
+	atla_r1_uni = {
+		icon = green_scroll
+		priority = 78
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		days_re_enable = 200
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+			add_to_variable = {
+				var = knowledge_variable
+				value = 22
+				tooltip = atla_knowledge_tt
+			}
+			country_event = { id = atla_erings.13 days = 5 }
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 300 }
+			}
+		}
+	}
+
+	atla_r1_lantern = {
+		icon = generic_civil_support
+		priority = 76
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_re_enable = 330
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			add_stability = 0.05
+			add_to_variable = { var = atla_misery value = -6 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 12
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 150 }
+			}
+		}
+	}
+
+	atla_r1_watch = {
+		icon = general
+		priority = 74
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			add_to_variable = { var = atla_misery value = -4 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+			add_stability = 0.02
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = -0.03 }
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_r1_tax = {
+		icon = consumption_tax
+		priority = 72
+		allowed = {
+			tag = EAR
+		}
+		cost = 10
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { var = money_variable value = 110 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			add_to_variable = { var = atla_misery value = 9 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_r1_zoo = {
+		icon = generic_research
+		priority = 70
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			date > 112.3.1
+			has_global_flag = avatar_thawed
+			NOT = { has_country_flag = atla_bss_fallen }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+			country_event = { id = atla_erings.10 days = 4 }
+		}
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 180 }
+			}
+		}
+	}
+
+	atla_r1_day = {
+		icon = peasant_speech
+		priority = 92
+		allowed = {
+			tag = EAR
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_kingside
+				OR = {
+					date < 105.1.1
+					has_power_balance = { id = atla_throne_bop }
+					power_balance_value = { id = atla_throne_bop value < 0 }
+				}
+			}
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_misery value = -25 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+			add_ideas = atla_gateday
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = -0.1 }
+			}
+			country_event = { id = atla_erings.14 days = 7 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_r1_dragon = {
+		icon = generic_political_discourse
+		priority = 68
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			date > 112.3.20
+			NOT = { has_country_flag = atla_bss_fallen }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 30
+			}
+		}
+		custom_cost_text = expenses_30
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 30
+			}
+			country_event = { id = atla_erings.15 days = 5 }
+		}
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 90 }
+			}
+		}
+	}
+}

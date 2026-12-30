@@ -1,0 +1,393 @@
+# The Air Nomads: the story of the show
+atla_an_a1_category = {
+
+	atla_a1_airball = {
+		icon = battle
+		priority = 95
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			date < 13.1.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			NOT = { has_global_flag = avatar_iceberg }
+		}
+		cost = 10
+		days_re_enable = 30
+		complete_effect = {
+			add_to_variable = { var = atla_joy value = 7 tooltip = atla_joy_tt }
+			clamp_variable = { var = atla_joy min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_boy_bop }
+				}
+				add_power_balance_value = { id = atla_boy_bop value = -0.05 }
+			}
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_a1_pies = {
+		icon = food
+		priority = 93
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			date < 13.1.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			NOT = { has_global_flag = avatar_iceberg }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 10
+			}
+		}
+		custom_cost_text = expenses_10
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 10
+			}
+			add_to_variable = { var = atla_joy value = 6 tooltip = atla_joy_tt }
+			clamp_variable = { var = atla_joy min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_boy_bop }
+				}
+				add_power_balance_value = { id = atla_boy_bop value = -0.04 }
+			}
+			country_event = { id = atla_aboy.3 days = 2 }
+		}
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 30 }
+			}
+		}
+	}
+
+	atla_a1_scrolls = {
+		icon = book
+		priority = 90
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			date < 13.1.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			NOT = { has_global_flag = avatar_iceberg }
+		}
+		cost = 10
+		days_re_enable = 30
+		complete_effect = {
+			add_to_variable = { var = atla_training value = 7 tooltip = atla_training_tt }
+			clamp_variable = { var = atla_training min = 0 max = 100 }
+			add_to_variable = { var = atla_joy value = -3 tooltip = atla_joy_tt }
+			clamp_variable = { var = atla_joy min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_boy_bop }
+				}
+				add_power_balance_value = { id = atla_boy_bop value = 0.05 }
+			}
+			add_to_variable = {
+				var = knowledge_variable
+				value = 2
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_a1_gliding = {
+		icon = green_scroll
+		priority = 88
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			date < 13.1.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			NOT = { has_global_flag = avatar_iceberg }
+		}
+		custom_cost_trigger = {
+			command_power > 4
+		}
+		custom_cost_text = atla_cp_5
+		days_re_enable = 40
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -5
+			}
+			add_to_variable = { var = atla_training value = 8 tooltip = atla_training_tt }
+			clamp_variable = { var = atla_training min = 0 max = 100 }
+			add_to_variable = { var = atla_joy value = 2 tooltip = atla_joy_tt }
+			clamp_variable = { var = atla_joy min = 0 max = 100 }
+			army_experience = 3
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_a1_paisho = {
+		icon = generic_political_discourse
+		priority = 86
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			date < 13.1.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			NOT = { has_global_flag = avatar_iceberg }
+		}
+		cost = 5
+		days_re_enable = 35
+		complete_effect = {
+			add_to_variable = { var = atla_joy value = 5 tooltip = atla_joy_tt }
+			clamp_variable = { var = atla_joy min = 0 max = 100 }
+			add_to_variable = { var = atla_spirit value = 3 tooltip = atla_spirit_tt }
+			clamp_variable = { var = atla_spirit min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_boy_bop }
+				}
+				add_power_balance_value = { id = atla_boy_bop value = -0.03 }
+			}
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_a1_scooter = {
+		icon = research_boost
+		priority = 84
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			date < 13.1.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			NOT = { has_global_flag = avatar_iceberg }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 10
+			}
+		}
+		custom_cost_text = knowledge_cost_10
+		fire_only_once = yes
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 10
+			}
+			add_to_variable = { var = atla_joy value = 6 tooltip = atla_joy_tt }
+			clamp_variable = { var = atla_joy min = 0 max = 100 }
+			add_to_variable = { var = atla_training value = 8 tooltip = atla_training_tt }
+			clamp_variable = { var = atla_training min = 0 max = 100 }
+			country_event = { id = atla_aboy.2 days = 3 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_a1_omashu = {
+		icon = trade_icon
+		priority = 82
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			date < 13.1.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			NOT = { has_global_flag = avatar_iceberg }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 10
+			}
+		}
+		custom_cost_text = expenses_10
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 10
+			}
+			add_to_variable = { var = atla_joy value = 10 tooltip = atla_joy_tt }
+			clamp_variable = { var = atla_joy min = 0 max = 100 }
+			add_to_variable = { var = atla_bonds value = 3 tooltip = atla_bonds_tt }
+			clamp_variable = { var = atla_bonds min = 0 max = 100 }
+			country_event = { id = atla_aboy.4 days = 8 }
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 30 }
+			}
+		}
+	}
+
+	atla_a1_kuzon = {
+		icon = dragon_rampage
+		priority = 80
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			date < 13.1.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			NOT = { has_global_flag = avatar_iceberg }
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_joy value = 8 tooltip = atla_joy_tt }
+			clamp_variable = { var = atla_joy min = 0 max = 100 }
+			add_to_variable = { var = atla_vigil value = 6 tooltip = atla_vigil_tt }
+			clamp_variable = { var = atla_vigil min = 0 max = 100 }
+			country_event = { id = atla_aboy.5 days = 10 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_a1_poles = {
+		icon = siege_camp
+		priority = 78
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			date < 13.1.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			NOT = { has_global_flag = avatar_iceberg }
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_joy value = 9 tooltip = atla_joy_tt }
+			clamp_variable = { var = atla_joy min = 0 max = 100 }
+			if = {
+				limit = {
+					country_exists = SWT
+				}
+				SWT = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_guests
+					}
+				}
+			}
+			country_event = { id = atla_aboy.6 days = 9 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_a1_master = {
+		icon = reveal_avatar
+		priority = 99
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			date < 13.1.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			NOT = { has_global_flag = avatar_iceberg }
+			custom_trigger_tooltip = {
+				tooltip = atla_train50
+				check_variable = { atla_training > 49 }
+			}
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_young_master
+			add_ideas = atla_young_master
+			add_to_variable = { global.avatar_airbender_skill = 5 }
+			country_event = { id = atla_aboy.1 days = 4 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_a1_sanctuary = {
+		icon = generic_research
+		priority = 76
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_global_flag = monks_revealed_aang
+		}
+		available = {
+			date < 13.1.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			NOT = { has_global_flag = avatar_iceberg }
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_training value = 8 tooltip = atla_training_tt }
+			clamp_variable = { var = atla_training min = 0 max = 100 }
+			add_to_variable = { var = atla_spirit value = 5 tooltip = atla_spirit_tt }
+			clamp_variable = { var = atla_spirit min = 0 max = 100 }
+			country_event = { id = atla_aboy.9 days = 3 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_a1_friends = {
+		icon = generic_civil_support
+		priority = 94
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_global_flag = monks_revealed_aang
+		}
+		available = {
+			date < 13.1.1
+			NOT = { has_global_flag = aang_ran_away }
+			NOT = { has_global_flag = gyatso_and_aang_flee }
+			NOT = { has_global_flag = avatar_iceberg }
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_joy value = 12 tooltip = atla_joy_tt }
+			clamp_variable = { var = atla_joy min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_boy_bop }
+				}
+				add_power_balance_value = { id = atla_boy_bop value = -0.05 }
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 30 }
+	}
+}

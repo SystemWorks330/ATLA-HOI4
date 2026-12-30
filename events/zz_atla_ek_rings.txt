@@ -1,0 +1,665 @@
+# Fire Nation and Earth Kingdom: the story of the show
+add_namespace = atla_erings
+
+country_event = {
+	id = atla_erings.1
+	title = atla_erings.1.t
+	desc = atla_erings.1.desc
+	picture = GFX_report_event_atla_fe_ferry
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.1.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_ferry value = 4 tooltip = atla_ferry_tt }
+		clamp_variable = { var = atla_ferry min = 0 max = 100 }
+		add_political_power = 15
+	}
+	option = {
+		name = atla_erings.1.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_ferry value = -8 tooltip = atla_ferry_tt }
+		clamp_variable = { var = atla_ferry min = 0 max = 100 }
+		add_to_variable = { var = atla_misery value = 3 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_erings.2
+	title = atla_erings.2.t
+	desc = atla_erings.2.desc
+	picture = GFX_report_event_atla_fe_serpent
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.2.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_misery value = 1 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_stability = 0.04
+		add_to_variable = { var = atla_hope value = 6 tooltip = atla_hope_tt }
+		clamp_variable = { var = atla_hope min = 0 max = 100 }
+	}
+	option = {
+		name = atla_erings.2.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_ferry value = 8 tooltip = atla_ferry_tt }
+		clamp_variable = { var = atla_ferry min = 0 max = 100 }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = atla_erings.3
+	title = atla_erings.3.t
+	desc = atla_erings.3.desc
+	picture = GFX_report_event_atla_fe_teashop_low
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.3.a
+		ai_chance = { base = 70 }
+		add_stability = 0.02
+		add_to_variable = { var = atla_misery value = -3 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+	}
+	option = {
+		name = atla_erings.3.b
+		ai_chance = { base = 30 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = 0.03 }
+		}
+		add_to_variable = {
+			var = knowledge_variable
+			value = 3
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_erings.4
+	title = atla_erings.4.t
+	desc = atla_erings.4.desc
+	picture = GFX_report_event_dai_li
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.4.a
+		ai_chance = { base = 60 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = 0.08 }
+		}
+		add_to_variable = { var = atla_longfeng value = 8 tooltip = atla_longfeng_tt }
+		clamp_variable = { var = atla_longfeng min = 0 max = 100 }
+		set_country_flag = atla_jet_taken
+	}
+	option = {
+		name = atla_erings.4.b
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.04 }
+		}
+		set_country_flag = atla_jet_taken
+	}
+}
+
+country_event = {
+	id = atla_erings.5
+	title = atla_erings.5.t
+	desc = atla_erings.5.desc
+	picture = GFX_report_event_atla_fe_bison_poster
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.5.a
+		ai_chance = { base = 50 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = 0.05 }
+		}
+		add_to_variable = { var = atla_longfeng value = 5 tooltip = atla_longfeng_tt }
+		clamp_variable = { var = atla_longfeng min = 0 max = 100 }
+	}
+	option = {
+		name = atla_erings.5.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_misery value = -3 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_stability = 0.02
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.03 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_erings.6
+	title = atla_erings.6.t
+	desc = atla_erings.6.desc
+	picture = GFX_report_event_atla_fe_lower
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.6.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = money_variable value = -15 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_misery value = -6 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+	}
+	option = {
+		name = atla_erings.6.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_misery value = -2 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = 0.03 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_erings.7
+	title = atla_erings.7.t
+	desc = atla_erings.7.desc
+	picture = GFX_report_event_atla_fe_lower
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.7.a
+		ai_chance = { base = 55 }
+		add_to_variable = { var = atla_misery value = 4 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_erings.7.b
+		ai_chance = { base = 45 }
+		add_to_variable = { var = atla_misery value = 7 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_to_variable = { var = atla_ferry value = -6 tooltip = atla_ferry_tt }
+		clamp_variable = { var = atla_ferry min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_erings.8
+	title = atla_erings.8.t
+	desc = atla_erings.8.desc
+	picture = GFX_report_event_atla_fe_poets
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.8.a
+		ai_chance = { base = 50 }
+		add_political_power = 15
+		add_to_variable = {
+			var = knowledge_variable
+			value = 3
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_erings.8.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_misery value = -4 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = atla_erings.9
+	title = atla_erings.9.t
+	desc = atla_erings.9.desc
+	picture = GFX_report_event_atla_fe_lower
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.9.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = money_variable value = -20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 6
+			tooltip = atla_knowledge_tt
+		}
+		add_to_variable = { var = atla_misery value = -4 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+	}
+	option = {
+		name = atla_erings.9.b
+		ai_chance = { base = 35 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = 0.04 }
+		}
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = atla_erings.10
+	title = atla_erings.10.t
+	desc = atla_erings.10.desc
+	picture = GFX_report_event_atla_fe_zoo
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.10.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_misery value = -6 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_stability = 0.05
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_erings.10.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = money_variable value = 20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_erings.11
+	title = atla_erings.11.t
+	desc = atla_erings.11.desc
+	picture = GFX_report_event_ear_feast
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.11.a
+		ai_chance = { base = 55 }
+		add_to_variable = { var = atla_misery value = -3 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.03 }
+		}
+		add_political_power = -5
+	}
+	option = {
+		name = atla_erings.11.b
+		ai_chance = { base = 45 }
+		add_to_variable = { var = money_variable value = 50 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_misery value = 6 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_erings.12
+	title = atla_erings.12.t
+	desc = atla_erings.12.desc
+	picture = GFX_report_event_atla_fe_train
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.12.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_misery value = -7 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_stability = 0.03
+		add_political_power = -10
+	}
+	option = {
+		name = atla_erings.12.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_misery value = 5 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = 0.04 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_erings.13
+	title = atla_erings.13.t
+	desc = atla_erings.13.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.13.a
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 6
+			tooltip = atla_knowledge_tt
+		}
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_erings.13.b
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 10
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_erings.14
+	title = atla_erings.14.t
+	desc = atla_erings.14.desc
+	picture = GFX_report_event_fir_colony_compromise
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.14.a
+		ai_chance = { base = 80 }
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_to_variable = { var = atla_misery value = -5 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_stability = 0.04
+	}
+	option = {
+		name = atla_erings.14.b
+		ai_chance = { base = 20 }
+		add_to_variable = { var = atla_misery value = 2 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = atla_erings.15
+	title = atla_erings.15.t
+	desc = atla_erings.15.desc
+	picture = GFX_report_event_atla_fe_teashop
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.15.a
+		ai_chance = { base = 60 }
+		add_stability = 0.04
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.05 }
+		}
+	}
+	option = {
+		name = atla_erings.15.b
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 6
+			tooltip = atla_knowledge_tt
+		}
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = 0.03 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_erings.16
+	title = atla_erings.16.t
+	desc = atla_erings.16.desc
+	picture = GFX_report_event_dai_li
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.16.a
+		ai_chance = { base = 45 }
+		add_to_variable = { var = atla_longfeng value = 6 tooltip = atla_longfeng_tt }
+		clamp_variable = { var = atla_longfeng min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = 0.04 }
+		}
+	}
+	option = {
+		name = atla_erings.16.b
+		ai_chance = { base = 55 }
+		set_country_flag = atla_knows_lake
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.05 }
+		}
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_erings.17
+	title = atla_erings.17.t
+	desc = atla_erings.17.desc
+	picture = GFX_report_event_ear_feast_no
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.17.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_misery value = 3 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_political_power = 10
+	}
+	option = {
+		name = atla_erings.17.b
+		ai_chance = { base = 40 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = 0.03 }
+		}
+		add_to_variable = { var = atla_misery value = 6 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_erings.18
+	title = atla_erings.18.t
+	desc = atla_erings.18.desc
+	picture = GFX_report_event_atla_fe_ferry
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.18.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = atla_ferry value = -5 tooltip = atla_ferry_tt }
+		clamp_variable = { var = atla_ferry min = 0 max = 100 }
+		add_to_variable = { var = atla_misery value = 6 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_manpower = 2000
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_erings.18.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_ferry value = 14 tooltip = atla_ferry_tt }
+		clamp_variable = { var = atla_ferry min = 0 max = 100 }
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = atla_erings.19
+	title = atla_erings.19.t
+	desc = atla_erings.19.desc
+	picture = GFX_report_event_refugees
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.19.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_ferry value = -8 tooltip = atla_ferry_tt }
+		clamp_variable = { var = atla_ferry min = 0 max = 100 }
+		add_political_power = -10
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_erings.19.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_ferry value = -4 tooltip = atla_ferry_tt }
+		clamp_variable = { var = atla_ferry min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_erings.20
+	title = atla_erings.20.t
+	desc = atla_erings.20.desc
+	picture = GFX_report_event_core_state
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.20.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_misery value = -4 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_erings.20.b
+		ai_chance = { base = 30 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = 0.03 }
+		}
+		add_to_variable = {
+			var = knowledge_variable
+			value = 3
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_erings.21
+	title = atla_erings.21.t
+	desc = atla_erings.21.desc
+	picture = GFX_report_event_rebells
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.21.a
+		ai_chance = { base = 55 }
+		add_to_variable = { var = atla_misery value = -18 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.08 }
+		}
+		add_political_power = -40
+	}
+	option = {
+		name = atla_erings.21.b
+		ai_chance = { base = 45 }
+		add_to_variable = { var = atla_misery value = -6 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = 0.1 }
+		}
+		add_stability = -0.06
+		add_manpower = -400
+	}
+}
+
+country_event = {
+	id = atla_erings.22
+	title = atla_erings.22.t
+	desc = atla_erings.22.desc
+	picture = GFX_report_event_atla_fe_rings
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_erings.22.a
+		ai_chance = { base = 70 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.06 }
+		}
+		add_to_variable = { var = atla_misery value = -5 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_stability = 0.04
+	}
+	option = {
+		name = atla_erings.22.b
+		ai_chance = { base = 30 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = 0.03 }
+		}
+	}
+}

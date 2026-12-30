@@ -1,0 +1,19 @@
+# Iroh was sent to the siege and nothing ever brought him home again
+on_actions = {
+	on_weekly_FIR = {
+		effect = {
+			if = {
+				limit = {
+					has_character = FIR_iroh
+					FIR_iroh = { has_character_flag = away_from_home }
+					OR = {
+						has_country_flag = iroh_returns_home
+						has_global_flag = fall_of_ba_sing_se
+						NOT = { has_active_mission = ba_sing_se_conquest_expectations }
+					}
+				}
+				FIR_iroh = { clr_character_flag = away_from_home }
+			}
+		}
+	}
+}

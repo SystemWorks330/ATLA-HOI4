@@ -160,6 +160,7 @@ FIR_royal_family_category = {
 			tag = FIR
 		}
 		visible = {	
+			always = no
 			has_country_leader = {
 				character = FIR_sozin
 				ruling_only = yes
@@ -785,6 +786,7 @@ FIR_royal_family_category = {
 				has_character_flag = character_born
 				NOT = {
 					has_character_flag = FIR_character_general
+					has_character_flag = in_exile
 				}
 			}
 		}
@@ -874,6 +876,7 @@ FIR_royal_family_category = {
 			}
 			FIR_iroh = {
 				has_character_flag = character_born
+				NOT = { has_character_flag = in_exile }
 			}
 			has_character = FIR_iroh
 		}
@@ -883,16 +886,19 @@ FIR_royal_family_category = {
 				ruling_only = yes
 			}
 			FIR_iroh = {
+				# A general at the front may come home for his own coronation; the claim was missing from the 106 start
 				has_character_flag = character_born
-				is_available_for_coronation = yes
+				NOT = { has_character_flag = in_exile }
 			}
 		}
 
 		complete_effect = {
-			promote_character = FIR_iroh
-			add_trait = {
-				character = FIR_iroh
-				trait = firelord
+			atla_crown_iroh_effect = yes
+			hidden_effect = {
+				FIR_iroh = {
+					set_character_flag = claim_to_the_throne
+					clr_character_flag = away_from_home
+				}
 			}
 			remove_ideas = spirit_prince_iroh
 
@@ -903,6 +909,10 @@ FIR_royal_family_category = {
 		fire_only_once = yes
 		ai_will_do = {
 			factor = 110
+			modifier = {
+				factor = 0
+				NOT = { FIR_iroh = { is_available_for_coronation = yes } }
+			}
 		}
 	}
 
@@ -1109,17 +1119,15 @@ FIR_royal_family_category = {
 		allowed = {
 			tag = FIR
 		}
-		visible = {	
+		visible = {
 			has_character = FIR_ozai
 			FIR_ozai = {
 				has_character_flag = character_born
 				NOT = {
 					has_character_flag = FIR_character_general
-					is_country_leader = yes
+					has_character_flag = FIR_character_death
+					has_character_flag = in_exile
 				}
-			}
-			NOT = {
-				has_idea = spirit_ozai_representative_prince
 			}
 		}
 		available = {
@@ -1137,6 +1145,13 @@ FIR_royal_family_category = {
 			}
 
 			set_country_flag = FIR_ozai_general
+
+			# a general leaves his post as the home representative
+			if = {
+				limit = { has_idea = spirit_ozai_representative_prince }
+				remove_ideas = spirit_ozai_representative_prince
+				clr_country_flag = FIR_ozai_home_representative
+			}
 
 			FIR_ozai = {
 				set_character_flag = FIR_character_general
@@ -1307,9 +1322,11 @@ FIR_royal_family_category = {
 		}
 
 		complete_effect = {
+			atla_end_child_reign = yes
 			promote_character = FIR_ozai
 			add_trait = {
 				character = FIR_ozai
+				ideology = colonialism
 				trait = firelord
 			}
 			remove_ideas = spirit_prince_ozai
@@ -1416,6 +1433,7 @@ FIR_royal_family_category = {
 		}
 
 		complete_effect = {
+			atla_zuko_lesson = yes
 			FIR_zuko = {
 				add_attack = 1
 				add_defense = 1
@@ -1461,6 +1479,7 @@ FIR_royal_family_category = {
 		cost = 20
 		
 		complete_effect = {
+			atla_zuko_lesson = yes
 			country_event = {
 				id = fir_character.zuko.3
 				days = 12
@@ -1729,14 +1748,14 @@ FIR_royal_family_category = {
 				has_country_leader_with_trait = divine_ruler
 				has_country_leader_with_trait = personality_cult
 			}
-			has_country_leader_with_trait = firelord
+			atla_fire_sovereign = yes
 		}
 		available = {
 			NOT = {
 				has_country_leader_with_trait = divine_ruler
 				has_country_leader_with_trait = personality_cult
 			}
-			has_country_leader_with_trait = firelord
+			atla_fire_sovereign = yes
 			custom_trigger_tooltip = {
 				tooltip = check_authority_60_tooltip		
 				check_variable = {
@@ -1789,11 +1808,11 @@ FIR_royal_family_category = {
 		}
 		visible = {
 			has_country_leader_with_trait = divine_ruler
-			has_country_leader_with_trait = firelord
+			atla_fire_sovereign = yes
 		}
 		available = {
 			has_country_leader_with_trait = divine_ruler
-			has_country_leader_with_trait = firelord
+			atla_fire_sovereign = yes
 			custom_trigger_tooltip = {
 				tooltip = check_authority_80_tooltip		
 				check_variable = {
@@ -1968,7 +1987,7 @@ FIR_royal_family_category = {
 		}
 		visible = {	
 			has_country_leader = {
-				name = "Sozin"
+				character = FIR_sozin
 				ruling_only = yes
 			}
 			NOT = {

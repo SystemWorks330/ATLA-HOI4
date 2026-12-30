@@ -1,0 +1,251 @@
+# The year 12: every nation before and after the first coming of the comet
+add_namespace = atla_tfir
+
+country_event = {
+	id = atla_tfir.1
+	title = atla_tfir.1.t
+	desc = atla_tfir.1.desc
+	picture = GFX_report_event_fire_garden_walk
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tfir.1.a
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_t_doubt value = 12 tooltip = atla_t_doubt_tt }
+		clamp_variable = { var = atla_t_doubt min = 0 max = 100 }
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_tfir.1.b
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_t_doubt value = 5 tooltip = atla_t_doubt_tt }
+		clamp_variable = { var = atla_t_doubt min = 0 max = 100 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = atla_tfir.2
+	title = atla_tfir.2.t
+	desc = atla_tfir.2.desc
+	picture = GFX_report_event_fire_supremacy
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tfir.2.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_t_comet value = 10 tooltip = atla_t_comet_tt }
+		clamp_variable = { var = atla_t_comet min = 0 max = 100 }
+		add_to_variable = { var = atla_t_doubt value = 6 tooltip = atla_t_doubt_tt }
+		clamp_variable = { var = atla_t_doubt min = 0 max = 100 }
+	}
+	option = {
+		name = atla_tfir.2.b
+		ai_chance = { base = 30 }
+		add_political_power = 15
+		add_war_support = -0.02
+	}
+}
+
+country_event = {
+	id = atla_tfir.3
+	title = atla_tfir.3.t
+	desc = {
+		text = atla_tfir.3.desc1
+		trigger = {
+			check_variable = { atla_t_comet > 59 }
+		}
+	}
+	desc = {
+		text = atla_tfir.3.desc2
+		trigger = { }
+	}
+	picture = GFX_report_event_fire_operation
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tfir.3.a
+		ai_chance = { base = 70 }
+		if = {
+			limit = {
+				check_variable = { atla_t_comet > 59 }
+			}
+			add_timed_idea = {
+				idea = atla_t_ready
+				days = 365
+			}
+		}
+		else = {
+			add_timed_idea = {
+				idea = atla_t_unready
+				days = 240
+			}
+		}
+		add_war_support = 0.05
+	}
+	option = {
+		name = atla_tfir.3.b
+		ai_chance = { base = 30 }
+		if = {
+			limit = {
+				check_variable = { atla_t_comet > 59 }
+			}
+			add_timed_idea = {
+				idea = atla_t_ready
+				days = 240
+			}
+		}
+		else = {
+			add_timed_idea = {
+				idea = atla_t_unready
+				days = 180
+			}
+		}
+		add_to_variable = { var = atla_t_doubt value = 15 tooltip = atla_t_doubt_tt }
+		clamp_variable = { var = atla_t_doubt min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_tfir.4
+	title = atla_tfir.4.t
+	desc = atla_tfir.4.desc
+	picture = GFX_report_event_child_labour
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tfir.4.a
+		ai_chance = { base = 65 }
+		add_war_support = 0.05
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_tfir.4.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_t_doubt value = 8 tooltip = atla_t_doubt_tt }
+		clamp_variable = { var = atla_t_doubt min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 6
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_tfir.5
+	title = atla_tfir.5.t
+	desc = atla_tfir.5.desc
+	picture = GFX_report_event_atla_fe_hunters
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tfir.5.a
+		ai_chance = { base = 70 }
+		add_political_power = 30
+		add_war_support = 0.04
+		add_to_variable = { var = atla_t_doubt value = 5 tooltip = atla_t_doubt_tt }
+		clamp_variable = { var = atla_t_doubt min = 0 max = 100 }
+	}
+	option = {
+		name = atla_tfir.5.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_t_doubt value = 12 tooltip = atla_t_doubt_tt }
+		clamp_variable = { var = atla_t_doubt min = 0 max = 100 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_tfir.6
+	title = atla_tfir.6.t
+	desc = atla_tfir.6.desc
+	picture = GFX_report_event_fir_colony_request
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tfir.6.a
+		ai_chance = { base = 60 }
+		add_political_power = 25
+		add_manpower = 1000
+	}
+	option = {
+		name = atla_tfir.6.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+		add_to_variable = { var = atla_t_doubt value = 4 tooltip = atla_t_doubt_tt }
+		clamp_variable = { var = atla_t_doubt min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_tfir.7
+	title = atla_tfir.7.t
+	desc = atla_tfir.7.desc
+	picture = GFX_report_event_atla_fe_temple
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tfir.7.a
+		ai_chance = { base = 60 }
+		add_timed_idea = {
+			idea = atla_t_doubt_i
+			days = 300
+		}
+		add_to_variable = {
+			var = knowledge_variable
+			value = 15
+			tooltip = atla_knowledge_tt
+		}
+		add_to_variable = { var = atla_t_doubt value = -20 tooltip = atla_t_doubt_tt }
+		clamp_variable = { var = atla_t_doubt min = 0 max = 100 }
+	}
+	option = {
+		name = atla_tfir.7.b
+		ai_chance = { base = 40 }
+		add_political_power = 40
+		add_stability = -0.03
+		add_to_variable = { var = atla_t_doubt value = -10 tooltip = atla_t_doubt_tt }
+		clamp_variable = { var = atla_t_doubt min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_tfir.10
+	title = atla_tfir.10.t
+	desc = atla_tfir.10.desc
+	picture = GFX_report_event_fire_training
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tfir.10.a
+		ai_chance = { base = 60 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_tfir.10.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = money_variable value = 40 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+}
+
+country_event = {
+	id = atla_tfir.11
+	title = atla_tfir.11.t
+	desc = atla_tfir.11.desc
+	picture = GFX_report_event_volcano
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tfir.11.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_t_doubt value = 6 tooltip = atla_t_doubt_tt }
+		clamp_variable = { var = atla_t_doubt min = 0 max = 100 }
+	}
+	option = {
+		name = atla_tfir.11.b
+		ai_chance = { base = 50 }
+		add_political_power = 15
+	}
+}

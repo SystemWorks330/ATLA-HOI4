@@ -1,0 +1,30 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			FIR = {
+				if = {
+					limit = {
+						exists = yes
+						NOT = { has_country_flag = atla_rm_started }
+					}
+					atla_rm_init = yes
+				}
+			}
+		}
+	}
+	on_monthly_FIR = {
+		effect = {
+			atla_rm_monthly = yes
+		}
+	}
+	on_weekly_FIR = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = atla_clan_war
+				}
+				atla_clan_war_weekly = yes
+			}
+		}
+	}
+}

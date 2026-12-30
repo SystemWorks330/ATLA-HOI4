@@ -1,0 +1,24 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			EAR = {
+				if = {
+					limit = { exists = yes }
+					atla_army_ear = yes
+				}
+			}
+			KYI = {
+				if = {
+					limit = { exists = yes }
+					atla_army_kyi = yes
+				}
+			}
+		}
+	}
+	on_weekly_EAR = {
+		effect = { atla_army_ear = yes }
+	}
+	on_weekly_KYI = {
+		effect = { atla_army_kyi = yes }
+	}
+}

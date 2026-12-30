@@ -1,0 +1,185 @@
+# Avatar story chapters that follow the Mining Village
+add_namespace = atla_story
+add_namespace = atla_news
+
+# The boy joins Katara and Sokka when no banished prince is hunting him
+country_event = {
+	id = atla_story.2
+	title = atla_story.2.t
+	desc = atla_story.2.d
+	picture = GFX_report_event_quest_003
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = atla_story.2.a
+		hidden_effect = {
+			atla_add_katara_sokka = yes
+			set_global_flag = avatar_en_route
+			set_variable = { global.avatar_destination = 329.id }
+			329 = {
+				owner = { country_event = { id = avatar_hidden.2 days = 2 } }
+			}
+		}
+		custom_effect_tooltip = atla_katara_sokka_join_tt
+		ai_chance = { base = 100 }
+	}
+}
+
+# A master in the north
+country_event = {
+	id = atla_story.10
+	title = atla_story.10.t
+	desc = atla_story.10.d
+	picture = GFX_report_event_water_birth
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+
+	immediate = {
+		hidden_effect = {
+			atla_clear_travel_flags = yes
+			set_variable = { global.avatar_location = 17.id }
+		}
+	}
+
+	option = {
+		name = atla_story.10.a
+		add_to_variable = { global.avatar_waterbender_skill = 10 tooltip = atla_water_gain_tt }
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = atla_story.10.b
+		add_to_variable = { global.avatar_waterbender_skill = 5 tooltip = atla_water_gain_tt }
+		ai_chance = { base = 20 }
+	}
+}
+
+# The Blind Bandit
+country_event = {
+	id = atla_story.20
+	title = atla_story.20.t
+	desc = atla_story.20.d
+	picture = GFX_report_event_quest_007
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+
+	immediate = {
+		hidden_effect = {
+			atla_clear_travel_flags = yes
+			set_variable = { global.avatar_location = 29.id }
+		}
+	}
+
+	option = {
+		name = atla_story.20.a
+		custom_effect_tooltip = atla_toph_join_tt
+		hidden_effect = { atla_toph_joins = yes }
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = atla_story.20.b
+		add_stability = -0.03
+		custom_effect_tooltip = atla_toph_runs_tt
+		hidden_effect = { atla_toph_joins = yes }
+		ai_chance = { base = 20 }
+	}
+}
+
+# The Prince's doubts
+country_event = {
+	id = atla_story.30
+	title = atla_story.30.t
+	desc = atla_story.30.d
+	picture = GFX_report_event_zukos_war_meeting
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+
+	option = {
+		name = atla_story.30.a
+		add_war_support = -0.05
+		custom_effect_tooltip = atla_zuko_join_tt
+		hidden_effect = {
+			atla_clear_travel_flags = yes
+			set_variable = { global.avatar_location = 208.id }
+			atla_zuko_joins = yes
+		}
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = atla_story.30.b
+		add_stability = -0.05
+		custom_effect_tooltip = atla_zuko_stays_tt
+		hidden_effect = {
+			set_global_flag = atla_zuko_stayed
+			# Home from exile, so he can be appointed as a general
+			FIR_zuko = { clr_character_flag = in_exile set_character_flag = atla_zuko_returned }
+			atla_iroh_exile_check = yes
+			if = {
+				limit = { has_idea = banished_prince }
+				remove_ideas = banished_prince
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 2
+				FIR_zuko = { has_character_flag = FIR_character_general }
+			}
+		}
+	}
+}
+
+##### News seen by every country
+
+news_event = {
+	id = atla_news.1
+	title = atla_news.1.t
+	desc = atla_news.1.d
+	picture = GFX_news_event_quest_001
+	major = yes
+	is_triggered_only = yes
+	option = { name = atla_news.1.a }
+}
+
+news_event = {
+	id = atla_news.20
+	title = atla_news.20.t
+	desc = atla_news.20.d
+	picture = GFX_avatar_news_event_011
+	major = yes
+	is_triggered_only = yes
+	option = { name = atla_news.20.a }
+}
+
+news_event = {
+	id = atla_news.30
+	title = atla_news.30.t
+	desc = atla_news.30.d
+	picture = GFX_avatar_news_event_012
+	major = yes
+	is_triggered_only = yes
+	option = { name = atla_news.30.a }
+}
+
+news_event = {
+	id = atla_news.40
+	title = atla_news.40.t
+	desc = atla_news.40.d
+	picture = GFX_avatar_news_event_001
+	major = yes
+	is_triggered_only = yes
+	option = { name = atla_news.40.a }
+}
+
+news_event = {
+	id = atla_news.41
+	title = atla_news.41.t
+	desc = atla_news.41.d
+	picture = GFX_avatar_news_event_002
+	major = yes
+	is_triggered_only = yes
+	option = { name = atla_news.41.a }
+}

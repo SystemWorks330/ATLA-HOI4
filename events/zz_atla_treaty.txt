@@ -1,0 +1,163 @@
+# The Agreement of the Lake: Ba Sing Se leaves the war, the north surrenders, the south fights on
+add_namespace = atla_treaty
+add_namespace = atla_lotus
+
+country_event = {
+	id = atla_treaty.1
+	title = atla_treaty.1.t
+	desc = atla_treaty.1.desc
+	picture = GFX_report_event_ear_ek_join_denied
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_treaty.1.a
+		ai_chance = { base = 70 }
+		add_political_power = 40
+	}
+	option = {
+		name = atla_treaty.1.b
+		ai_chance = { base = 30 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = atla_treaty.2
+	title = atla_treaty.2.t
+	desc = atla_treaty.2.desc
+	picture = GFX_report_event_atla_bs_table
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_treaty.2.a
+		ai_chance = { base = 80 }
+		add_war_support = 0.1
+		add_political_power = 50
+	}
+	option = {
+		name = atla_treaty.2.b
+		ai_chance = { base = 20 }
+		add_stability = 0.03
+		army_experience = 25
+	}
+}
+
+news_event = {
+	id = atla_treaty.3
+	title = atla_treaty.3.t
+	desc = atla_treaty.3.desc
+	picture = GFX_avatar_news_event_006
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_treaty.3.a
+		ai_chance = { base = 50 }
+	}
+}
+
+news_event = {
+	id = atla_lotus.21
+	title = atla_lotus.21.t
+	desc = atla_lotus.21.desc
+	picture = GFX_far_news_event_008
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_lotus.21.a
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = atla_lotus.20
+	title = atla_lotus.20.t
+	desc = atla_lotus.20.desc
+	picture = GFX_report_event_atla_bs_camp
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_lotus.20.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.05
+		add_to_variable = { var = atla_wallguard value = 15 tooltip = atla_wallguard_tt }
+		clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+	}
+	option = {
+		name = atla_lotus.20.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_glove value = 5 tooltip = atla_glove_tt }
+		clamp_variable = { var = atla_glove min = 0 max = 100 }
+		add_stability = -0.03
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = atla_lotus.22
+	title = atla_lotus.22.t
+	desc = atla_lotus.22.desc
+	picture = GFX_report_event_atla_bs_crowned
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_lotus.22.a
+		ai_chance = { base = 70 }
+		atla_b_torn = yes
+	}
+	option = {
+		name = atla_lotus.22.b
+		ai_chance = { base = 30 }
+		atla_treaty_void = yes
+		add_stability = 0.05
+		add_to_variable = { var = atla_hope value = 10 tooltip = atla_hope_tt }
+		clamp_variable = { var = atla_hope min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_lotus.23
+	title = atla_lotus.23.t
+	desc = atla_lotus.23.desc
+	picture = GFX_report_event_atla_bs_monday
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_lotus.23.a
+		ai_chance = { base = 60 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = 0.1 }
+		}
+		add_stability = 0.05
+	}
+	option = {
+		name = atla_lotus.23.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_glove value = 6 tooltip = atla_glove_tt }
+		clamp_variable = { var = atla_glove min = 0 max = 100 }
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = atla_treaty.4
+	title = atla_treaty.4.t
+	desc = atla_treaty.4.desc
+	picture = GFX_report_event_atla_fe_rings
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_treaty.4.a
+		ai_chance = { base = 70 }
+		add_war_support = 0.15
+		add_political_power = 75
+	}
+	option = {
+		name = atla_treaty.4.b
+		ai_chance = { base = 30 }
+		army_experience = 40
+		add_stability = 0.05
+	}
+}

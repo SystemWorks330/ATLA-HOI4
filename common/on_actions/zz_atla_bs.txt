@@ -1,0 +1,40 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			EAR = {
+				if = {
+					limit = {
+						exists = yes
+					}
+					atla_bs_init = yes
+					atla_bs_refresh = yes
+				}
+			}
+		}
+	}
+	on_weekly_EAR = {
+		effect = {
+			atla_bs_init = yes
+			atla_bs_refresh = yes
+			if = {
+				limit = {
+					has_country_flag = atla_bs_ready
+					NOT = { has_global_flag = atla_distorted }
+				}
+				atla_bs_timeline = yes
+			}
+		}
+	}
+	on_monthly_EAR = {
+		effect = {
+			atla_bs_init = yes
+			if = {
+				limit = {
+					has_country_flag = atla_bs_ready
+					NOT = { has_global_flag = atla_distorted }
+				}
+				atla_bs_monthly = yes
+			}
+		}
+	}
+}

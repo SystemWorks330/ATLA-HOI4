@@ -1,0 +1,245 @@
+# Ba Sing Se: the throne, the Dai Li, the pact and the closed city
+atla_b6_category = {
+
+	atla_b6_ration = {
+		icon = food
+		priority = 95
+		allowed = {
+			tag = EAR
+		}
+		cost = 15
+		days_re_enable = 45
+		complete_effect = {
+			add_to_variable = { var = atla_siege value = 8 tooltip = atla_siege_tt }
+			clamp_variable = { var = atla_siege min = 0 max = 100 }
+			add_to_variable = { var = atla_misery value = -3 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+			add_stability = -0.01
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_b6_stones = {
+		icon = quarry
+		priority = 94
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			add_to_variable = { var = atla_siege value = 7 tooltip = atla_siege_tt }
+			clamp_variable = { var = atla_siege min = 0 max = 100 }
+			add_to_variable = { var = atla_wallguard value = 8 tooltip = atla_wallguard_tt }
+			clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 25
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 150 }
+			}
+		}
+	}
+
+	atla_b6_horses = {
+		icon = attack_plan
+		priority = 93
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_to_variable = { var = atla_siege value = 5 tooltip = atla_siege_tt }
+			clamp_variable = { var = atla_siege min = 0 max = 100 }
+			army_experience = 12
+			if = {
+				limit = {
+					country_exists = FIR
+				}
+				FIR = {
+					add_war_support = -0.02
+				}
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = -0.03 }
+			}
+		}
+		ai_will_do = { factor = 22 }
+	}
+
+	atla_b6_tunnels = {
+		icon = siege_camp
+		priority = 92
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_to_variable = { var = atla_siege value = 12 tooltip = atla_siege_tt }
+			clamp_variable = { var = atla_siege min = 0 max = 100 }
+			add_to_variable = { var = atla_wallguard value = 10 tooltip = atla_wallguard_tt }
+			clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+			country_event = { id = atla_bsiege.4 days = 5 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_b6_choir = {
+		icon = generic_nationalism
+		priority = 91
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 40
+			}
+		}
+		custom_cost_text = expenses_40
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 40
+			}
+			add_to_variable = { var = atla_siege value = 5 tooltip = atla_siege_tt }
+			clamp_variable = { var = atla_siege min = 0 max = 100 }
+			add_war_support = 0.04
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = -0.03 }
+			}
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 120 }
+			}
+		}
+	}
+
+	atla_b6_hush = {
+		icon = no_war_in_ba_sing
+		priority = 90
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_b_told }
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_b_hush
+			add_to_variable = { var = atla_siege value = -5 tooltip = atla_siege_tt }
+			clamp_variable = { var = atla_siege min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.12 }
+			}
+			add_to_variable = { var = atla_glove value = 10 tooltip = atla_glove_tt }
+			clamp_variable = { var = atla_glove min = 0 max = 100 }
+			add_stability = 0.05
+			add_war_support = -0.05
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_b6_tell = {
+		icon = peasant_speech
+		priority = 89
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_b_hush }
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_b_told
+			add_to_variable = { var = atla_siege value = 12 tooltip = atla_siege_tt }
+			clamp_variable = { var = atla_siege min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = -0.12 }
+			}
+			add_to_variable = { var = atla_crown value = 12 tooltip = atla_crown_tt }
+			clamp_variable = { var = atla_crown min = 0 max = 100 }
+			add_to_variable = { var = atla_misery value = -5 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+			add_war_support = 0.08
+			set_country_flag = atla_king_knows
+			country_event = { id = atla_bsiege.5 days = 3 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_b6_general = {
+		icon = generic_break_treaty
+		priority = 88
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			date > 106.9.1
+			date < 107.6.1
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_lines60
+				check_variable = { atla_siege > 59 }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_bsiege.6 days = 6 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+}

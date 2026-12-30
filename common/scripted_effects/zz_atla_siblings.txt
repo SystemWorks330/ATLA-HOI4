@@ -1,0 +1,188 @@
+# Every sibling moment that brings them closer; three are enough to reconcile
+atla_sibling_closer = {
+	add_to_variable = { var = atla_sibling_bond value = 1 }
+	if = {
+		limit = {
+			check_variable = { atla_sibling_bond > 2 }
+			NOT = { has_country_flag = atla_siblings_reconciled }
+		}
+		set_country_flag = atla_siblings_reconciled
+		remove_dynamic_modifier = { modifier = atla_sibling_rivalry }
+		add_dynamic_modifier = { modifier = atla_siblings_united }
+		country_event = { id = atla_siblings.5 days = 3 }
+	}
+}
+
+# FIR scope, monthly
+atla_siblings_monthly = {
+	if = {
+		limit = {
+			NOT = {
+				has_country_flag = atla_rivalry_started
+				has_country_flag = atla_siblings_reconciled
+			}
+			atla_siblings_at_home = yes
+			check_variable = { mtth:azula_age > 7 }
+		}
+		set_country_flag = atla_rivalry_started
+		add_dynamic_modifier = { modifier = atla_sibling_rivalry }
+	}
+
+	# Childhood friendships
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_mai_garden }
+			date < 111.1.1
+			has_character = FIR_zuko
+			FIR_zuko = { has_character_flag = character_born NOT = { has_character_flag = in_exile } }
+			has_character = FIR_mai
+			check_variable = { mtth:zuko_age > 9 }
+		}
+		set_country_flag = atla_mai_garden
+		country_event = { id = atla_siblings.30 days = 12 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_ty_lee_tumbling }
+			date < 111.1.1
+			has_character = FIR_azula
+			FIR_azula = { has_character_flag = character_born NOT = { has_character_flag = in_exile } }
+			has_character = FIR_ty_lee
+			check_variable = { mtth:azula_age > 8 }
+		}
+		set_country_flag = atla_ty_lee_tumbling
+		country_event = { id = atla_siblings.31 days = 18 }
+	}
+
+	# Rivalry before 111
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_azula_performs }
+			date < 111.1.1
+			NOT = { has_country_flag = atla_siblings_reconciled }
+			atla_siblings_at_home = yes
+			has_character = FIR_ozai
+			check_variable = { mtth:zuko_age > 10 }
+			check_variable = { mtth:azula_age > 8 }
+		}
+		set_country_flag = atla_azula_performs
+		country_event = { id = atla_siblings.10 days = 8 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_favored_child }
+			date < 111.1.1
+			NOT = { has_country_flag = atla_siblings_reconciled }
+			atla_siblings_at_home = yes
+			has_character = FIR_ozai
+			check_variable = { mtth:zuko_age > 13 }
+			NOT = { has_country_leader = { character = FIR_zuko ruling_only = yes } }
+			NOT = { has_country_leader = { character = FIR_azula ruling_only = yes } }
+		}
+		set_country_flag = atla_favored_child
+		country_event = { id = atla_siblings.11 days = 8 }
+	}
+
+	# Rivalry from 111 (the two duels below work in any year)
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_two_heirs }
+			date > 111.1.1
+			NOT = { has_country_flag = atla_siblings_reconciled }
+			atla_siblings_at_home = yes
+			FIR_zuko = { has_character_flag = atla_zuko_returned }
+			NOT = { has_country_leader = { character = FIR_zuko ruling_only = yes } }
+			NOT = { has_country_leader = { character = FIR_azula ruling_only = yes } }
+		}
+		set_country_flag = atla_two_heirs
+		country_event = { id = atla_siblings.22 days = 20 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_last_agni_kai }
+			NOT = { has_country_flag = atla_siblings_reconciled }
+			atla_siblings_at_home = yes
+			has_country_leader = { character = FIR_zuko ruling_only = yes }
+			check_variable = { mtth:azula_age > 13 }
+		}
+		set_country_flag = { flag = atla_last_agni_kai days = 730 value = 1 }
+		country_event = { id = atla_siblings.23 days = 60 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_zuko_strikes }
+			NOT = { has_country_flag = atla_siblings_reconciled }
+			atla_siblings_at_home = yes
+			NOT = { is_in_array = { global.avatar_team = token:FIR_zuko } }
+			has_country_leader = { character = FIR_azula ruling_only = yes }
+			check_variable = { mtth:zuko_age > 15 }
+		}
+		set_country_flag = { flag = atla_zuko_strikes days = 730 value = 1 }
+		country_event = { id = atla_siblings.26 days = 60 }
+	}
+
+	# Partners, only once they are grown
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_zuko_mai_asked }
+			NOT = { has_country_flag = atla_mai_married }
+			check_variable = { mtth:zuko_age > 16 }
+			OR = {
+				AND = {
+					has_character = FIR_zuko
+					has_character = FIR_mai
+					FIR_zuko = { has_character_flag = character_born NOT = { has_character_flag = in_exile } }
+					NOT = {
+						AND = {
+							has_country_flag = atla_zuko_took_throne
+							has_country_leader = { character = FIR_zuko ruling_only = yes }
+						}
+					}
+				}
+				AND = {
+					is_in_array = { global.avatar_team = token:FIR_zuko }
+					is_in_array = { global.avatar_team = token:FIR_mai }
+				}
+			}
+		}
+		set_country_flag = atla_zuko_mai_asked
+		country_event = { id = atla_siblings.32 days = 6 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_azula_ty_lee_asked }
+			has_character = FIR_azula
+			FIR_azula = { has_character_flag = character_born NOT = { has_character_flag = in_exile } }
+			has_character = FIR_ty_lee
+			check_variable = { mtth:azula_age > 16 }
+		}
+		set_country_flag = atla_azula_ty_lee_asked
+		country_event = { id = atla_siblings.33 days = 9 }
+	}
+	if = {
+		limit = {
+			# A player prepares this wedding in the tab "A Royal Wedding"
+			is_ai = yes
+			NOT = { has_country_flag = atla_wedding_asked }
+			has_country_flag = atla_zuko_took_throne
+			NOT = { has_country_flag = atla_mai_married }
+			has_country_leader = { character = FIR_zuko ruling_only = yes }
+			has_character = FIR_mai
+			check_variable = { mtth:zuko_age > 17 }
+		}
+		set_country_flag = atla_wedding_asked
+		country_event = { id = atla_girls.4 days = 5 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_azula_wedding_asked }
+			has_country_flag = atla_azula_took_throne
+			NOT = { has_country_flag = atla_girls_left }
+			has_country_leader = { character = FIR_azula ruling_only = yes }
+			has_character = FIR_ty_lee
+			check_variable = { mtth:azula_age > 17 }
+		}
+		set_country_flag = atla_azula_wedding_asked
+		country_event = { id = atla_girls.6 days = 5 }
+	}
+}

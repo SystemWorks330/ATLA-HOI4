@@ -22,6 +22,9 @@ EAR_clamp_dld = {
 				value = 90 
 				compare = greater_than_or_equals
 			}
+			# from 105 on the balance of power decides on the coup
+			NOT = { has_power_balance = { id = atla_throne_bop } }
+			NOT = { has_power_balance = { id = atla_court_bop } }
 		}
 		activate_mission = EAR_dai_li_coup
 	}

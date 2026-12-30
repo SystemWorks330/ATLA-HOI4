@@ -52,6 +52,12 @@ permanent_spirits_and_modifiers = yes
 		enemy = EAR
 	}
 	OOB="GFC_106"
+
+	# coastal fleet
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_naval_oob = "GFC_106_naval_mtg"
+	}
 }
 
  ## #####  ##  ###  #####       #   #   #

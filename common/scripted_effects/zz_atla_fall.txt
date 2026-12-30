@@ -1,0 +1,238 @@
+# What happens to the Fire Nation when the Avatar wins on the day of the comet
+
+# FIR scope, called once from the finale (zz_atla_avatar.txt)
+atla_comet_fall = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_comet_fell }
+			OR = {
+				has_country_leader = { character = FIR_ozai ruling_only = yes }
+				has_country_leader = { character = FIR_azula ruling_only = yes }
+				AND = {
+					is_ai = no
+					has_country_leader = { character = FIR_iroh ruling_only = yes }
+				}
+			}
+		}
+		set_country_flag = atla_comet_fell
+		add_timed_idea = { idea = atla_broken_empire days = 540 }
+		if = {
+			limit = {
+				has_country_leader = { character = FIR_ozai ruling_only = yes }
+				atla_azula_can_rule = yes
+			}
+			atla_crown_azula_effect = yes
+			# Ozai has lost his fire and his throne
+			retire_character = FIR_ozai
+			country_event = { id = atla_fall.1 hours = 12 }
+		}
+		else_if = {
+			limit = {
+				has_country_leader = { character = FIR_iroh ruling_only = yes }
+				atla_azula_can_rule = yes
+			}
+			# Iroh lost against the Avatar and puts the crown down himself
+			atla_crown_azula_effect = yes
+			country_event = { id = atla_y111.3 hours = 12 }
+		}
+		if = {
+			limit = {
+				is_in_array = { global.avatar_team = token:FIR_zuko }
+				has_country_leader = { character = FIR_azula ruling_only = yes }
+			}
+			country_event = { id = atla_fall.2 days = 5 }
+		}
+		else_if = {
+			# No Azula, no duel
+			limit = { is_in_array = { global.avatar_team = token:FIR_zuko } }
+			country_event = { id = atla_fall.3 days = 5 }
+		}
+		else = {
+			country_event = { id = atla_fall.5 days = 5 }
+		}
+	}
+}
+
+# FIR scope: Zuko won the Agni Kai. He was retired when he joined the Avatar, so he comes back as a new ruler
+atla_zuko_wins_crown = {
+	set_country_flag = atla_agni_won
+	atla_end_child_reign = yes
+	create_country_leader = {
+		name = "atla_name_lord_zuko"
+		picture = "GFX_atla_zuko_firelord"
+		expire = "300.1.1.1"
+		ideology = colonialism
+		traits = { firelord }
+	}
+	set_country_flag = atla_zuko_lord
+	# The war is over, so the collapse stops as well
+	if = {
+		limit = { has_idea = atla_broken_empire }
+		remove_ideas = atla_broken_empire
+	}
+	if = {
+		limit = { has_character = FIR_azula }
+		retire_character = FIR_azula
+	}
+	if = {
+		limit = { has_character = FIR_ozai }
+		retire_character = FIR_ozai
+	}
+	atla_restore_honor_effect = yes
+	# Zuko and Iroh lead the army from now on
+	atla_zuko_commands = yes
+	atla_iroh_commands = yes
+}
+
+# EAR scope
+atla_landing_ear = {
+	if = {
+		limit = { NOT = { has_template = "Eastern Landing Force" } }
+		division_template = {
+			name = "Eastern Landing Force"
+			regiments = {
+				earthbender = { x = 0 y = 0 }
+				earthbender = { x = 0 y = 1 }
+				earthbender = { x = 0 y = 2 }
+				pikemen = { x = 1 y = 0 }
+				pikemen = { x = 1 y = 1 }
+				pikemen = { x = 1 y = 2 }
+				archers = { x = 2 y = 0 }
+				archers = { x = 2 y = 1 }
+			}
+		}
+	}
+	255 = {
+		if = {
+			limit = { is_controlled_by = FIR }
+			set_state_controller_to = EAR
+		}
+		create_unit = {
+			division = "name = \"Eastern Landing Force\" division_template = \"Eastern Landing Force\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+			owner = EAR
+			count = 10
+			allow_spawning_on_enemy_provs = yes
+		}
+	}
+	atla_landing_common = yes
+}
+
+# NWT scope
+atla_landing_nwt = {
+	if = {
+		limit = { NOT = { has_template = "Northern Landing Force" } }
+		division_template = {
+			name = "Northern Landing Force"
+			regiments = {
+				waterbender = { x = 0 y = 0 }
+				waterbender = { x = 0 y = 1 }
+				waterbender = { x = 0 y = 2 }
+				swordsmen = { x = 1 y = 0 }
+				swordsmen = { x = 1 y = 1 }
+				swordsmen = { x = 1 y = 2 }
+				archers = { x = 2 y = 0 }
+				archers = { x = 2 y = 1 }
+			}
+		}
+	}
+	387 = {
+		if = {
+			limit = { is_controlled_by = FIR }
+			set_state_controller_to = NWT
+		}
+		create_unit = {
+			division = "name = \"Northern Landing Force\" division_template = \"Northern Landing Force\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+			owner = NWT
+			count = 6
+			allow_spawning_on_enemy_provs = yes
+		}
+	}
+	atla_landing_common = yes
+}
+
+# SWT scope
+atla_landing_swt = {
+	if = {
+		limit = { NOT = { has_template = "Southern Landing Force" } }
+		division_template = {
+			name = "Southern Landing Force"
+			regiments = {
+				waterbender = { x = 0 y = 0 }
+				waterbender = { x = 0 y = 1 }
+				waterbender = { x = 0 y = 2 }
+				swordsmen = { x = 1 y = 0 }
+				swordsmen = { x = 1 y = 1 }
+				swordsmen = { x = 1 y = 2 }
+				archers = { x = 2 y = 0 }
+				archers = { x = 2 y = 1 }
+			}
+		}
+	}
+	272 = {
+		if = {
+			limit = { is_controlled_by = FIR }
+			set_state_controller_to = SWT
+		}
+		create_unit = {
+			division = "name = \"Southern Landing Force\" division_template = \"Southern Landing Force\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+			owner = SWT
+			count = 6
+			allow_spawning_on_enemy_provs = yes
+		}
+	}
+	atla_landing_common = yes
+}
+
+atla_landing_common = {
+	add_timed_idea = { idea = atla_landing_spirit days = 180 }
+	add_war_support = 0.1
+	add_ai_strategy = {
+		type = invade
+		id = "FIR"
+		value = 200
+	}
+	country_event = { id = atla_fall.6 hours = 6 }
+}
+
+atla_land_everybody = {
+	if = {
+		limit = { EAR = { atla_can_land = yes } }
+		EAR = { atla_landing_ear = yes }
+	}
+	if = {
+		limit = { NWT = { atla_can_land = yes } }
+		NWT = { atla_landing_nwt = yes }
+	}
+	if = {
+		limit = { SWT = { atla_can_land = yes } }
+		SWT = { atla_landing_swt = yes }
+	}
+}
+
+# FIR scope, called once from the finale: the Avatar was too weak and Ozai (or Azula) wins
+atla_comet_wins = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_comet_won }
+			OR = {
+				has_country_leader = { character = FIR_ozai ruling_only = yes }
+				has_country_leader = { character = FIR_azula ruling_only = yes }
+				AND = {
+					is_ai = no
+					has_country_leader = { character = FIR_iroh ruling_only = yes }
+				}
+			}
+		}
+		set_country_flag = atla_comet_won
+		add_ideas = atla_world_on_fire
+		every_country = {
+			limit = {
+				NOT = { tag = FIR }
+				NOT = { is_subject_of = FIR }
+			}
+			add_ideas = atla_resistance
+		}
+		country_event = { id = atla_fall.8 days = 1 }
+		news_event = { id = atla_fall.9 days = 3 }
+	}
+}

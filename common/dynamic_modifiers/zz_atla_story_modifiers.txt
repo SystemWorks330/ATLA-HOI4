@@ -1,0 +1,49 @@
+# Outcome of the day Sozin's Comet returns
+
+atla_sozins_defeat = {
+	enable = { always = yes }
+	icon = GFX_idea_sozins_comet_1
+
+	stability_factor = -0.2
+	war_support_factor = -0.2
+	modifier_army_sub_unit_firebender_attack_factor = -0.25
+	modifier_army_sub_unit_firebender_defence_factor = -0.25
+}
+
+atla_sozins_triumph = {
+	enable = { always = yes }
+	icon = GFX_idea_sozins_comet_1
+
+	stability_factor = 0.1
+	war_support_factor = 0.15
+	modifier_army_sub_unit_firebender_attack_factor = 0.2
+	modifier_army_sub_unit_firebender_defence_factor = 0.2
+}
+
+# Damage left behind by local calendar events (state modifiers)
+
+atla_flooded = {
+	enable = { always = yes }
+	icon = GFX_spring_icon
+
+	local_supplies = -0.3
+	local_resources_factor = -0.25
+	army_speed_factor_for_controller = -0.2
+}
+
+atla_storm_damage = {
+	enable = { always = yes }
+	icon = GFX_fall_icon
+
+	local_supplies = -0.2
+	state_production_speed_buildings_factor = -0.25
+}
+
+atla_quake_damage = {
+	enable = { always = yes }
+	icon = GFX_modifiers_refugees
+
+	local_supplies = -0.2
+	local_manpower = -0.1
+	state_production_speed_buildings_factor = -0.3
+}

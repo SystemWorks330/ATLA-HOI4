@@ -1,0 +1,404 @@
+# Fire Nation and Earth Kingdom: the story of the show
+atla_r4_category = {
+
+	atla_r4_letter = {
+		icon = rewriting
+		priority = 95
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			date > 105.1.1
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_hope value = 8 tooltip = atla_hope_tt }
+			clamp_variable = { var = atla_hope min = 0 max = 100 }
+			country_event = { id = atla_eroad.1 days = 8 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_r4_shelter = {
+		icon = generic_civil_support
+		priority = 90
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 40
+			}
+		}
+		custom_cost_text = expenses_40
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 40
+			}
+			add_to_variable = { var = atla_hope value = 9 tooltip = atla_hope_tt }
+			clamp_variable = { var = atla_hope min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 12
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 120 }
+			}
+		}
+	}
+
+	atla_r4_fighters = {
+		icon = hunt_bandits
+		priority = 88
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			date > 111.6.1
+			date < 112.4.1
+			NOT = { has_country_flag = atla_bss_fallen }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 80
+			}
+		}
+		custom_cost_text = expenses_80
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 80
+			}
+			add_to_variable = { var = atla_hope value = 10 tooltip = atla_hope_tt }
+			clamp_variable = { var = atla_hope min = 0 max = 100 }
+			set_country_flag = atla_jet_armed
+			country_event = { id = atla_eroad.2 days = 8 }
+		}
+		ai_will_do = {
+			factor = 12
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 240 }
+			}
+		}
+	}
+
+	atla_r4_rig = {
+		icon = ear_castle_harbour
+		priority = 86
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			date > 111.12.1
+			date < 112.6.1
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_to_variable = { var = atla_hope value = 12 tooltip = atla_hope_tt }
+			clamp_variable = { var = atla_hope min = 0 max = 100 }
+			add_manpower = 1200
+			army_experience = 10
+			country_event = { id = atla_eroad.3 days = 6 }
+		}
+		ai_will_do = { factor = 14 }
+	}
+
+	atla_r4_swamp = {
+		icon = farmland
+		priority = 84
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			date > 105.1.1
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_hope value = 6 tooltip = atla_hope_tt }
+			clamp_variable = { var = atla_hope min = 0 max = 100 }
+			add_to_variable = {
+				var = knowledge_variable
+				value = 6
+				tooltip = atla_knowledge_tt
+			}
+			country_event = { id = atla_eroad.4 days = 8 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_r4_library = {
+		icon = book
+		priority = 94
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			date > 111.6.1
+			date < 112.5.1
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 15
+			}
+		}
+		custom_cost_text = knowledge_cost_15
+		fire_only_once = yes
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 15
+			}
+			set_country_flag = atla_zei
+			country_event = { id = atla_eroad.5 days = 12 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_r4_sand = {
+		icon = trade_icon
+		priority = 80
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			date > 105.1.1
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+			add_to_variable = { var = atla_hope value = 4 tooltip = atla_hope_tt }
+			clamp_variable = { var = atla_hope min = 0 max = 100 }
+			add_equipment_to_stockpile = {
+				type = sandbender_equipment_1
+				amount = 200
+				producer = EAR
+			}
+			country_event = { id = atla_eroad.6 days = 8 }
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 180 }
+			}
+		}
+	}
+
+	atla_r4_rumble = {
+		visible = {
+			OR = {
+				has_start_date > 13.1.1
+				date > 105.1.1
+			}
+		}
+		icon = battle
+		priority = 78
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_re_enable = 200
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			army_experience = 12
+			add_manpower = 600
+			random_list = {
+				50 = {
+					country_event = { id = atla_eroad.7 days = 3 }
+				}
+				50 = {
+					country_event = { id = atla_eroad.8 days = 3 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 150 }
+			}
+		}
+	}
+
+	atla_r4_beacon = {
+		icon = siege_camp
+		priority = 76
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_to_variable = { var = atla_hope value = 8 tooltip = atla_hope_tt }
+			clamp_variable = { var = atla_hope min = 0 max = 100 }
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_r4_avatar = {
+		icon = reveal_avatar
+		priority = 92
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_global_flag = avatar_thawed
+			NOT = { has_global_flag = atla_finale_done }
+		}
+		cost = 30
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { var = atla_hope value = 8 tooltip = atla_hope_tt }
+			clamp_variable = { var = atla_hope min = 0 max = 100 }
+			add_to_variable = { global.base_avatar_opinion = 5 }
+			if = {
+				limit = {
+					country_exists = FIR
+				}
+				FIR = {
+					hidden_effect = {
+						add_to_variable = { atla_trail = -12 }
+						clamp_variable = { var = atla_trail min = 0 max = 100 }
+					}
+				}
+			}
+			custom_effect_tooltip = atla_roof_tt
+		}
+		ai_will_do = { factor = 14 }
+	}
+
+	atla_r4_lotus = {
+		icon = generic_political_discourse
+		priority = 82
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			date > 112.2.1
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_hope value = 8 tooltip = atla_hope_tt }
+			clamp_variable = { var = atla_hope min = 0 max = 100 }
+			set_country_flag = atla_lotus
+			add_to_variable = { var = atla_rising value = 8 tooltip = atla_rising_tt }
+			clamp_variable = { var = atla_rising min = 0 max = 100 }
+			country_event = { id = atla_eroad.14 days = 8 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_r4_uprising = {
+		icon = peasant_uprising
+		priority = 98
+		allowed = {
+			tag = EAR
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_hope40
+				check_variable = { atla_hope > 39 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_fir_war
+				has_war_with = FIR
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = atla_cp_25
+		days_re_enable = 150
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+			add_to_variable = { var = atla_hope value = -30 tooltip = atla_hope_tt }
+			clamp_variable = { var = atla_hope min = 0 max = 100 }
+			add_war_support = 0.05
+			every_core_state = {
+				limit = {
+					is_controlled_by = FIR
+				}
+				add_resistance = 25
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+			}
+			if = {
+				limit = {
+					country_exists = FIR
+				}
+				FIR = {
+					add_timed_idea = {
+						idea = atla_villages_i
+						days = 90
+					}
+					country_event = { id = atla_eroad.30 days = 2 }
+				}
+			}
+		}
+		ai_will_do = { factor = 15 }
+	}
+}

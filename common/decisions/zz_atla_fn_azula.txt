@@ -1,0 +1,526 @@
+# Fire Nation and Earth Kingdom: the story of the show
+atla_f3_category = {
+
+	atla_f3_mission = {
+		icon = fire_royal_guard
+		priority = 95
+		allowed = {
+			tag = FIR
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_inside value = 5 tooltip = atla_inside_tt }
+			clamp_variable = { var = atla_inside min = 0 max = 100 }
+			set_country_flag = atla_az_ship
+			# Only if the Prince and the General are really on the run
+			if = {
+				limit = {
+					has_character = FIR_zuko
+					FIR_zuko = {
+						has_character_flag = in_exile
+					}
+					NOT = {
+						has_country_leader = { character = FIR_iroh ruling_only = yes }
+					}
+				}
+				country_event = { id = atla_fazula.1 days = 8 }
+			}
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_f3_team = {
+		icon = fire_helmet
+		priority = 92
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_az_ship
+			NOT = { atla_mai_left_azula = yes }
+		}
+		available = {
+			has_character = FIR_mai
+			has_character = FIR_ty_lee
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_inside value = 10 tooltip = atla_inside_tt }
+			clamp_variable = { var = atla_inside min = 0 max = 100 }
+			add_ideas = atla_azula_team
+			set_country_flag = atla_team_called
+			country_event = { id = atla_fazula.3 days = 5 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_f3_team_half = {
+		icon = fire_helmet
+		priority = 92
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_az_ship
+			atla_mai_left_azula = yes
+			NOT = { has_country_flag = atla_team_called }
+			NOT = { has_idea = atla_azula_team_half }
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_inside value = 5 tooltip = atla_inside_tt }
+			clamp_variable = { var = atla_inside min = 0 max = 100 }
+			add_ideas = atla_azula_team_half
+			set_country_flag = atla_team_called
+			if = {
+				limit = {
+					has_character = FIR_ty_lee
+				}
+				country_event = { id = atla_fazula.3 days = 5 }
+			}
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_f3_scouts = {
+		icon = green_scroll
+		priority = 70
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_az_ship
+			NOT = { has_country_flag = atla_bss_done }
+			has_country_flag = atla_az_east
+		}
+		available = {
+			check_variable = { atla_inside < 100 }
+		}
+		cost = 15
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = { var = atla_inside value = 7 tooltip = atla_inside_tt }
+			clamp_variable = { var = atla_inside min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_f3_refugees = {
+		icon = population_census
+		priority = 68
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_az_ship
+			NOT = { has_country_flag = atla_bss_done }
+			has_country_flag = atla_az_east
+		}
+		available = {
+			has_war_with = EAR
+			check_variable = { atla_inside < 100 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			add_to_variable = { var = atla_inside value = 10 tooltip = atla_inside_tt }
+			clamp_variable = { var = atla_inside min = 0 max = 100 }
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					hidden_effect = {
+						add_to_variable = { atla_ferry = 6 }
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 150 }
+			}
+		}
+	}
+
+	atla_f3_drill = {
+		icon = fire_industry
+		priority = 66
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_az_ship
+			NOT = { has_country_flag = atla_bss_done }
+			has_global_flag = atla_saga_drill
+			has_country_flag = atla_az_east
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_inside value = 12 tooltip = atla_inside_tt }
+			clamp_variable = { var = atla_inside min = 0 max = 100 }
+			add_to_variable = {
+				var = knowledge_variable
+				value = 8
+				tooltip = atla_knowledge_tt
+			}
+			country_event = { id = atla_fazula.6 days = 3 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_f3_dresses = {
+		icon = reveal_avatar
+		priority = 90
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_az_ship
+			NOT = { has_country_flag = atla_bss_done }
+			NOT = { atla_mai_left_azula = yes }
+			has_country_flag = atla_az_east
+		}
+		available = {
+			date > 112.3.1
+			has_idea = atla_azula_team
+			country_exists = EAR
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_to_variable = { var = atla_inside value = 20 tooltip = atla_inside_tt }
+			clamp_variable = { var = atla_inside min = 0 max = 100 }
+			set_country_flag = atla_dresses
+			set_global_flag = atla_dresses
+			country_event = { id = atla_fazula.7 days = 5 }
+			if = {
+				limit = {
+					country_exists = KYI
+				}
+				KYI = {
+					country_event = { id = atla_fazula.20 days = 10 }
+				}
+			}
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					set_country_flag = atla_green_girls
+					country_event = { id = atla_elake.19 days = 8 }
+				}
+			}
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_f3_dresses_half = {
+		icon = reveal_avatar
+		priority = 90
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_az_ship
+			NOT = { has_country_flag = atla_bss_done }
+			atla_mai_left_azula = yes
+			NOT = { has_country_flag = atla_dresses }
+			has_country_flag = atla_az_east
+		}
+		available = {
+			date > 112.3.1
+			country_exists = EAR
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_to_variable = { var = atla_inside value = 10 tooltip = atla_inside_tt }
+			clamp_variable = { var = atla_inside min = 0 max = 100 }
+			set_country_flag = atla_dresses
+			set_global_flag = atla_dresses
+			country_event = { id = atla_zcall.3 days = 5 }
+			if = {
+				limit = {
+					country_exists = KYI
+				}
+				KYI = {
+					country_event = { id = atla_fazula.20 days = 10 }
+				}
+			}
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					set_country_flag = atla_green_girls
+					country_event = { id = atla_elake.19 days = 8 }
+				}
+			}
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_f3_audience = {
+		icon = fire_succession_crisis
+		priority = 88
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_dresses
+			NOT = { has_country_flag = atla_bss_done }
+		}
+		available = {
+			has_war_with = EAR
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_inside value = 15 tooltip = atla_inside_tt }
+			clamp_variable = { var = atla_inside min = 0 max = 100 }
+			set_country_flag = atla_knows_sun
+			add_to_variable = {
+				var = knowledge_variable
+				value = 10
+				tooltip = atla_knowledge_tt
+			}
+			country_event = { id = atla_fazula.8 days = 3 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_f3_daili = {
+		icon = prison_rig
+		priority = 86
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_knows_sun
+			NOT = { has_country_flag = atla_bss_done }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_inside value = 20 tooltip = atla_inside_tt }
+			clamp_variable = { var = atla_inside min = 0 max = 100 }
+			set_country_flag = atla_daili_ours
+			country_event = { id = atla_fazula.9 days = 4 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_f3_coup = {
+		icon = fire_ozai_coronation
+		priority = 99
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_dresses
+			NOT = { has_country_flag = atla_bss_done }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_inside70
+				check_variable = { atla_inside > 69 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_ear_war
+				country_exists = EAR
+				has_war_with = EAR
+			}
+			179 = {
+				NOT = { atla_fire_holds = yes }
+			}
+		}
+		cost = 100
+		days_re_enable = 120
+		complete_effect = {
+			random_list = {
+				60 = {
+					modifier = {
+						factor = 1.5
+						check_variable = { atla_inside > 89 }
+					}
+					modifier = {
+						factor = 1.4
+						has_country_flag = atla_daili_ours
+					}
+					modifier = {
+						factor = 0.4
+						EAR = {
+							has_country_flag = atla_girls_watched
+						}
+					}
+					modifier = {
+						factor = 0.6
+						EAR = {
+							has_country_flag = atla_daili_sworn
+						}
+					}
+					country_event = { id = atla_fazula.10 days = 1 }
+				}
+				40 = {
+					country_event = { id = atla_fazula.12 days = 1 }
+				}
+			}
+			custom_effect_tooltip = atla_coup_tt
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_f3_joodee = {
+		icon = spare_the_nomads
+		priority = 60
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_bss_done
+		}
+		available = {
+			179 = {
+				atla_fire_holds = yes
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 75
+			}
+		}
+		custom_cost_text = expenses_75
+		days_re_enable = 180
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 75
+			}
+			179 = {
+				add_compliance = 8
+			}
+			174 = {
+				add_compliance = 8
+			}
+			173 = {
+				add_compliance = 8
+			}
+			189 = {
+				add_compliance = 6
+			}
+			187 = {
+				add_compliance = 6
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 12
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 225 }
+			}
+		}
+	}
+
+	atla_f3_wall = {
+		icon = attack_plan
+		priority = 58
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_bss_done
+		}
+		available = {
+			OR = {
+				145 = {
+					is_controlled_by = FIR
+				}
+				129 = {
+					is_controlled_by = FIR
+				}
+				213 = {
+					is_controlled_by = FIR
+				}
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_war_support = 0.06
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					add_war_support = -0.1
+				}
+			}
+			145 = {
+				damage_building = {
+					type = wall
+					damage = 6
+				}
+				damage_building = {
+					type = infrastructure
+					damage = 2
+				}
+			}
+			129 = {
+				damage_building = {
+					type = wall
+					damage = 6
+				}
+			}
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					hidden_effect = {
+						add_to_variable = { atla_hope = -10 }
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+}

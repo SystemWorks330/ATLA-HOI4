@@ -1,0 +1,182 @@
+# Standing of every country: more political power, honour, knowledge and money, and more room for all of them
+# country scope; the starting population of the later scenarios is scaled up by the mod, so it is scaled back here
+atla_standing_update = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_capitulated = no
+			}
+			set_variable = { atla_standing_score = max_manpower_k }
+			if = {
+				limit = {
+					has_start_date > 110.1.1
+				}
+				divide_variable = {
+					atla_standing_score = 1.638
+				}
+			}
+			else_if = {
+				limit = {
+					has_start_date > 54.1.1
+				}
+				divide_variable = {
+					atla_standing_score = 1.598
+				}
+			}
+			else_if = {
+				limit = {
+					has_start_date > 13.1.1
+				}
+				divide_variable = {
+					atla_standing_score = 1.22
+				}
+			}
+			set_temp_variable = { atla_fac = num_of_military_factories }
+			add_to_temp_variable = {
+				atla_fac = num_of_naval_factories
+			}
+			add_to_temp_variable = {
+				atla_fac = num_of_civilian_factories
+			}
+			multiply_temp_variable = {
+				atla_fac = 3
+			}
+			add_to_variable = { atla_standing_score = atla_fac }
+			if = {
+				limit = {
+					check_variable = {
+						var = atla_standing_score
+						value = 350
+						compare = greater_than_or_equals
+					}
+				}
+				set_variable = { atla_standing_now = 1 }
+			}
+			else_if = {
+				limit = {
+					check_variable = {
+						var = atla_standing_score
+						value = 100
+						compare = greater_than_or_equals
+					}
+				}
+				set_variable = { atla_standing_now = 2 }
+			}
+			else_if = {
+				limit = {
+					check_variable = {
+						var = atla_standing_score
+						value = 45
+						compare = greater_than_or_equals
+					}
+				}
+				set_variable = { atla_standing_now = 3 }
+			}
+			else_if = {
+				limit = {
+					check_variable = {
+						var = atla_standing_score
+						value = 20
+						compare = greater_than_or_equals
+					}
+				}
+				set_variable = { atla_standing_now = 4 }
+			}
+			else = {
+				set_variable = { atla_standing_now = 5 }
+			}
+			if = {
+				limit = {
+					OR = {
+						NOT = {
+							check_variable = { atla_standing_now = atla_standing_had }
+						}
+						NOT = { has_country_flag = atla_standing_given }
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = atla_standing_1 }
+					}
+					remove_dynamic_modifier = {
+						modifier = atla_standing_1
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = atla_standing_2 }
+					}
+					remove_dynamic_modifier = {
+						modifier = atla_standing_2
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = atla_standing_3 }
+					}
+					remove_dynamic_modifier = {
+						modifier = atla_standing_3
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = atla_standing_4 }
+					}
+					remove_dynamic_modifier = {
+						modifier = atla_standing_4
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = atla_standing_5 }
+					}
+					remove_dynamic_modifier = {
+						modifier = atla_standing_5
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { atla_standing_now = 1 }
+					}
+					add_dynamic_modifier = {
+						modifier = atla_standing_1
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { atla_standing_now = 2 }
+					}
+					add_dynamic_modifier = {
+						modifier = atla_standing_2
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { atla_standing_now = 3 }
+					}
+					add_dynamic_modifier = {
+						modifier = atla_standing_3
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { atla_standing_now = 4 }
+					}
+					add_dynamic_modifier = {
+						modifier = atla_standing_4
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { atla_standing_now = 5 }
+					}
+					add_dynamic_modifier = {
+						modifier = atla_standing_5
+					}
+				}
+				set_variable = { atla_standing_had = atla_standing_now }
+				set_country_flag = atla_standing_given
+			}
+		}
+	}
+}

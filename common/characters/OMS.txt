@@ -20,6 +20,7 @@ characters={
 			civilian={
 				large="gfx/leaders/OMS/Portrait_Omashu_Young_Bumi.dds"
 			}
+			army = { large = "gfx/leaders/OMS/Portrait_Omashu_Young_Bumi.dds" }
 		}
 		country_leader={
 			
@@ -27,6 +28,20 @@ characters={
 			traits={ king }
 			expire = "130.1.1"
 			id=-1
+		}
+		field_marshal = {
+			visible = {
+				OR = {
+					has_start_date > 13.1.1
+					date > 40.1.1
+				}
+			}
+			traits = { strategical_genius brilliant_strategist earthbender_trait }
+			skill = 7
+			attack_skill = 5
+			defense_skill = 6
+			planning_skill = 6
+			logistics_skill = 3
 		}
 	}
 	OMS_generic={

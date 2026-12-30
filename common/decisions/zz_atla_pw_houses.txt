@@ -1,0 +1,462 @@
+# After the war: the six houses, the New Ozai Society, the moot and the Harmony Restoration
+atla_clan_category = {
+
+	atla_c1_keo_gift = {
+		icon = fire_navy
+		priority = 80
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+			check_variable = { atla_hs_keo < 90 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 75
+			}
+		}
+		custom_cost_text = expenses_75
+		days_re_enable = 100
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 75
+			}
+			add_to_variable = { var = atla_hs_keo value = 14 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sao value = -4 tooltip = atla_hs_sao_tt }
+			clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 225 }
+			}
+		}
+	}
+
+	atla_c1_sao_gift = {
+		icon = trade_icon
+		priority = 79
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+			check_variable = { atla_hs_sao < 90 }
+		}
+		cost = 35
+		days_re_enable = 100
+		complete_effect = {
+			add_to_variable = { var = atla_hs_sao value = 14 tooltip = atla_hs_sao_tt }
+			clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_col value = -4 tooltip = atla_hs_col_tt }
+			clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_c1_sei_gift = {
+		icon = fire_violence
+		priority = 78
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+			check_variable = { atla_hs_sei < 90 }
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 100
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_to_variable = { var = atla_hs_sei value = 14 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_bha value = -4 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_c1_bha_gift = {
+		icon = health
+		priority = 77
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+			check_variable = { atla_hs_bha < 90 }
+		}
+		cost = 30
+		days_re_enable = 100
+		complete_effect = {
+			add_to_variable = { var = atla_hs_bha value = 14 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = -4 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_c1_cal_gift = {
+		icon = appoint_minister
+		priority = 76
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+			check_variable = { atla_hs_cal < 90 }
+		}
+		cost = 40
+		days_re_enable = 100
+		complete_effect = {
+			add_to_variable = { var = atla_hs_cal value = 14 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_keo value = -4 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_c1_col_gift = {
+		icon = fir_colony
+		priority = 75
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+			check_variable = { atla_hs_col < 90 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		days_re_enable = 100
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+			add_to_variable = { var = atla_hs_col value = 14 tooltip = atla_hs_col_tt }
+			clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_cal value = -4 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 300 }
+			}
+		}
+	}
+
+	atla_c1_keo_call = {
+		icon = fire_navy
+		priority = 60
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+			check_variable = { atla_hs_keo > 49 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_fav60
+				check_variable = { atla_hs_keo > 59 }
+			}
+		}
+		cost = 10
+		days_re_enable = 240
+		complete_effect = {
+			add_to_variable = { var = atla_hs_keo value = -12 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+			navy_experience = 25
+			add_timed_idea = {
+				idea = atla_c1_sailors
+				days = 240
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_c1_sao_call = {
+		icon = trade_icon
+		priority = 59
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+			check_variable = { atla_hs_sao > 49 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_fav60
+				check_variable = { atla_hs_sao > 59 }
+			}
+		}
+		cost = 10
+		days_re_enable = 240
+		complete_effect = {
+			add_to_variable = { var = atla_hs_sao value = -12 tooltip = atla_hs_sao_tt }
+			clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+			add_to_variable = { var = money_variable value = 150 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_c1_sei_call = {
+		icon = fire_violence
+		priority = 58
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+			check_variable = { atla_hs_sei > 49 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_fav60
+				check_variable = { atla_hs_sei > 59 }
+			}
+		}
+		cost = 10
+		days_re_enable = 240
+		complete_effect = {
+			add_to_variable = { var = atla_hs_sei value = -12 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+			army_experience = 25
+			add_timed_idea = {
+				idea = atla_c1_duelists
+				days = 240
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_c1_bha_call = {
+		icon = health
+		priority = 57
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+			check_variable = { atla_hs_bha > 49 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_fav60
+				check_variable = { atla_hs_bha > 59 }
+			}
+		}
+		cost = 10
+		days_re_enable = 240
+		complete_effect = {
+			add_to_variable = { var = atla_hs_bha value = -12 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+			add_stability = 0.06
+			add_manpower = 4000
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_c1_cal_call = {
+		icon = appoint_minister
+		priority = 56
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+			check_variable = { atla_hs_cal > 49 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_fav60
+				check_variable = { atla_hs_cal > 59 }
+			}
+		}
+		cost = 10
+		days_re_enable = 240
+		complete_effect = {
+			add_to_variable = { var = atla_hs_cal value = -12 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_political_power = 100
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_c1_col_call = {
+		icon = fir_colony
+		priority = 55
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+			check_variable = { atla_hs_col > 49 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_fav60
+				check_variable = { atla_hs_col > 59 }
+			}
+		}
+		cost = 10
+		days_re_enable = 240
+		complete_effect = {
+			add_to_variable = { var = atla_hs_col value = -12 tooltip = atla_hs_col_tt }
+			clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+			add_to_variable = {
+				var = knowledge_variable
+				value = 15
+				tooltip = atla_knowledge_tt
+			}
+			add_timed_idea = {
+				idea = atla_c1_workshops
+				days = 240
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_c1_chancellor = {
+		icon = rewriting
+		priority = 90
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+		}
+		cost = 60
+		days_re_enable = 365
+		complete_effect = {
+			country_event = { id = atla_house.1 days = 2 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_c1_council = {
+		icon = generic_civil_support
+		priority = 89
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+		}
+		cost = 80
+		days_re_enable = 300
+		complete_effect = {
+			add_to_variable = { var = atla_hs_keo value = 6 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sao value = 6 tooltip = atla_hs_sao_tt }
+			clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = 6 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_bha value = 6 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_cal value = 6 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_col value = 6 tooltip = atla_hs_col_tt }
+			clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_c1_levy = {
+		icon = consumption_tax
+		priority = 88
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+		}
+		cost = 15
+		days_re_enable = 300
+		complete_effect = {
+			add_to_variable = { var = money_variable value = 140 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			add_to_variable = { var = atla_hs_keo value = -7 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sao value = -9 tooltip = atla_hs_sao_tt }
+			clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = -5 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_bha value = -4 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_cal value = -9 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_col value = -6 tooltip = atla_hs_col_tt }
+			clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_c1_break = {
+		icon = generic_prepare_civil_war
+		priority = 95
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_hr_ready
+			NOT = { has_country_flag = atla_total_war }
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_fir_fallen }
+			NOT = { has_country_flag = atla_kin_peace }
+		}
+		cost = 25
+		complete_effect = {
+			custom_effect_tooltip = atla_tw_tt
+			hidden_effect = {
+				atla_tw_start = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

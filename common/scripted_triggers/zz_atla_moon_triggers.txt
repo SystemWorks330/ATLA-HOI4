@@ -1,0 +1,12 @@
+atla_is_full_moon = {
+	custom_trigger_tooltip = {
+		tooltip = atla_full_moon_tt
+		NOT = { has_global_flag = atla_moon_dead }
+		set_temp_variable = { atla_moon_phase = global.num_days }
+		modulo_temp_variable = { atla_moon_phase = 29 }
+		OR = {
+			check_variable = { atla_moon_phase < 3 }
+			check_variable = { atla_moon_phase > 26 }
+		}
+	}
+}

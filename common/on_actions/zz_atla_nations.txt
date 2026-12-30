@@ -1,0 +1,65 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			FIR = {
+				if = {
+					limit = {
+						exists = yes
+					}
+					atla_fn_init = yes
+					atla_fn_refresh = yes
+				}
+			}
+			EAR = {
+				if = {
+					limit = {
+						exists = yes
+					}
+					atla_ek_init = yes
+					atla_ek_refresh = yes
+				}
+			}
+		}
+	}
+	on_monthly_FIR = {
+		effect = {
+			atla_fn_init = yes
+			if = {
+				limit = {
+					NOT = { has_country_flag = atla_fir_fallen }
+				}
+				atla_fn_monthly = yes
+			}
+		}
+	}
+	on_monthly_EAR = {
+		effect = {
+			atla_ek_init = yes
+			atla_ek_monthly = yes
+		}
+	}
+	on_weekly_FIR = {
+		effect = {
+			atla_fn_init = yes
+			atla_fn_refresh = yes
+			if = {
+				limit = {
+					NOT = { has_country_flag = atla_fir_fallen }
+				}
+				atla_fn_timeline = yes
+			}
+		}
+	}
+	on_weekly_EAR = {
+		effect = {
+			atla_ek_init = yes
+			atla_ek_refresh = yes
+			if = {
+				limit = {
+					NOT = { has_global_flag = atla_distorted }
+				}
+				atla_ek_timeline = yes
+			}
+		}
+	}
+}

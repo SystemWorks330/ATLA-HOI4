@@ -1,0 +1,131 @@
+# Ba Sing Se: the throne, the Dai Li, the pact and the closed city
+atla_b7_category = {
+
+	atla_b7_write = {
+		icon = rewriting
+		priority = 95
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_war_with = EAR
+			NOT = { has_country_flag = atla_b7_done }
+		}
+		cost = 25
+		days_re_enable = 90
+		complete_effect = {
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					add_to_variable = { var = atla_lakepact value = 12 tooltip = atla_lakepact_tt }
+					clamp_variable = { var = atla_lakepact min = 0 max = 100 }
+					hidden_effect = {
+						if = {
+							limit = {
+								is_ai = no
+							}
+							set_country_flag = atla_b_talks
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = atla_write_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_b7_gold = {
+		icon = trade_icon
+		priority = 94
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_war_with = EAR
+			NOT = { has_country_flag = atla_b7_done }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		days_re_enable = 75
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					add_to_variable = { var = atla_lakepact value = 14 tooltip = atla_lakepact_tt }
+					clamp_variable = { var = atla_lakepact min = 0 max = 100 }
+					add_to_variable = { var = atla_glove value = 5 tooltip = atla_glove_tt }
+					clamp_variable = { var = atla_glove min = 0 max = 100 }
+					hidden_effect = {
+						add_power_balance_value = { id = atla_throne_bop value = 0.08 }
+					}
+				}
+			}
+			custom_effect_tooltip = atla_write_tt
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 300 }
+			}
+		}
+	}
+
+	atla_b7_offer = {
+		icon = fire_succession_crisis
+		priority = 99
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_war_with = EAR
+			NOT = { has_country_flag = atla_b7_done }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_lake50
+				EAR = {
+					check_variable = { atla_lakepact > 49 }
+				}
+			}
+			EAR = {
+				is_subject = no
+				NOT = { has_country_flag = atla_bss_fallen }
+				NOT = { has_country_flag = atla_b_crowned }
+			}
+			NOT = { has_country_flag = atla_b7_wait }
+		}
+		cost = 80
+		days_re_enable = 120
+		complete_effect = {
+			set_country_flag = { flag = atla_b7_wait days = 40 value = 1 }
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					country_event = { id = atla_bfire.10 days = 3 }
+				}
+			}
+			custom_effect_tooltip = atla_offer_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

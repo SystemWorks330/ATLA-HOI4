@@ -1,0 +1,136 @@
+SWT_tribe_union = {
+	atla_swt_unity_visit = {
+		icon = generic_political_discourse
+		cost = 25
+		days_remove = 30
+		days_re_enable = 30
+		fire_only_once = no
+		visible = { NOT = { has_idea = one_tribe } }
+		remove_effect = {
+			SWT_unity_medium_support = yes
+		}
+		ai_will_do = { base = 15 }
+	}
+	atla_swt_unity_elders = {
+		icon = generic_political_discourse
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		visible = { NOT = { has_country_flag = atla_swt_elders_done } }
+		remove_effect = {
+			set_country_flag = atla_swt_elders_done
+			SWT_unity_large_support = yes
+			country_event = { id = atla_swt.1 days = 1 }
+		}
+		ai_will_do = { base = 30 }
+	}
+	atla_swt_unity_hunt = {
+		icon = generic_army_support
+		cost = 25
+		days_remove = 30
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_swt_elders_done
+			NOT = { has_country_flag = atla_swt_hunt_done }
+		}
+		remove_effect = {
+			set_country_flag = atla_swt_hunt_done
+			SWT_unity_medium_support = yes
+			add_timed_idea = { idea = atla_swt_full_stores days = 365 }
+			country_event = { id = atla_swt.2 days = 1 }
+		}
+		ai_will_do = { base = 30 }
+	}
+	atla_swt_unity_rebuild = {
+		icon = generic_construction
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_swt_elders_done
+			NOT = { has_country_flag = atla_swt_rebuild_done }
+		}
+		available = {
+			owns_state = 85
+			custom_trigger_tooltip = {
+				tooltip = atla_swt_unity_40_tt
+				check_variable = { SWT_unity_support > 40 }
+			}
+		}
+		complete_effect = {
+			country_event = { id = atla_swt.5 days = 20 }
+		}
+		remove_effect = {
+			set_country_flag = atla_swt_rebuild_done
+			85 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			SWT_unity_large_support = yes
+		}
+		ai_will_do = { base = 30 }
+	}
+	atla_swt_unity_teacher = {
+		icon = generic_army_support
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		visible = { has_idea = water_raids_100 }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_swt_unity_40_tt
+				check_variable = { SWT_unity_support > 40 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_swt_teacher_tt
+				OR = {
+					has_global_flag = atla_saga_pakku_south
+					SWT_katara = { has_character_flag = atla_water_training }
+				}
+			}
+		}
+		remove_effect = {
+			remove_ideas = water_raids_100
+			add_timed_idea = { idea = atla_swt_new_benders days = 730 }
+			add_to_variable = { bender_percentage = 0.03 }
+			country_event = { id = atla_swt.3 days = 1 }
+		}
+		ai_will_do = { base = 60 }
+	}
+	atla_swt_unity_council = {
+		icon = generic_political_discourse
+		cost = 50
+		days_remove = 45
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_swt_hunt_done
+			NOT = { has_country_flag = atla_swt_council_done }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_swt_unity_60_tt
+				check_variable = { SWT_unity_support > 60 }
+			}
+		}
+		remove_effect = {
+			set_country_flag = atla_swt_council_done
+			SWT_unity_large_support = yes
+			add_political_power = 50
+		}
+		ai_will_do = { base = 30 }
+	}
+	atla_swt_unity_proclaim = {
+		icon = generic_prepare_civil_war
+		cost = 75
+		fire_only_once = yes
+		visible = { has_country_flag = atla_swt_council_done }
+		available = { has_idea = one_tribe }
+		complete_effect = {
+			add_ideas = atla_swt_one_people
+			add_war_support = 0.05
+			country_event = { id = atla_swt.4 days = 1 }
+		}
+		ai_will_do = { base = 80 }
+	}
+}

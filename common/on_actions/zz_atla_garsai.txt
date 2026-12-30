@@ -1,0 +1,17 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			FIR = {
+				if = {
+					limit = { exists = yes }
+					atla_garsai_rights = yes
+				}
+			}
+		}
+	}
+	on_weekly_FIR = {
+		effect = {
+			atla_garsai_rights = yes
+		}
+	}
+}

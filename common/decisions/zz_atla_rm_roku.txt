@@ -1,0 +1,802 @@
+# Fire Nation roadmap: Legacy of Avatar Roku
+atla_roku_category = {
+
+	atla_roku_open_path = {
+		icon = fire_sphere
+		priority = 50
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_roku_path }
+		}
+		available = {
+			atla_roku_can_open = yes
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_roku_path
+			add_ideas = atla_rokus_legacy
+			add_to_variable = {
+				var = atla_spirituality
+				value = 10
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = 4
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_avatar_fir
+				value = 10
+				tooltip = atla_avatar_fir_tt
+			}
+			clamp_variable = { var = atla_avatar_fir min = 0 max = 100 }
+			country_event = { id = atla_roku.1 days = 3 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_roku_gifts = {
+		icon = trade_icon
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_roku_path
+			NOT = { has_country_flag = atla_avatar_with_us }
+			NOT = { has_country_flag = atla_avatar_in_north }
+		}
+		available = {
+			atla_avatar_is_free = yes
+		}
+		cost = 25
+		days_re_enable = 45
+		complete_effect = {
+			add_to_variable = {
+				var = atla_avatar_fir
+				value = 8
+				tooltip = atla_avatar_fir_tt
+			}
+			clamp_variable = { var = atla_avatar_fir min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_roku_temple = {
+		icon = fire_expansion
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_roku_path
+			NOT = { has_country_flag = atla_avatar_with_us }
+			NOT = { has_country_flag = atla_avatar_in_north }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			add_to_variable = {
+				var = atla_avatar_fir
+				value = 12
+				tooltip = atla_avatar_fir_tt
+			}
+			clamp_variable = { var = atla_avatar_fir min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_sage_influence
+				value = 10
+				tooltip = atla_sage_influence_tt
+			}
+			clamp_variable = { var = atla_sage_influence min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_roku_master = {
+		icon = fire_violence
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_roku_path
+			NOT = { has_country_flag = atla_avatar_with_us }
+			NOT = { has_country_flag = atla_avatar_in_north }
+		}
+		available = {
+			atla_avatar_is_free = yes
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_to_variable = {
+				var = atla_avatar_fir
+				value = 12
+				tooltip = atla_avatar_fir_tt
+			}
+			clamp_variable = { var = atla_avatar_fir min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_fire_influence
+				value = -3
+				tooltip = atla_fire_influence_tt
+			}
+			clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_roku_search_ice = {
+		icon = western_air_temple
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_roku_path
+			NOT = { has_country_flag = atla_avatar_with_us }
+			NOT = { has_country_flag = atla_avatar_in_north }
+			has_global_flag = avatar_frozen
+			date < 100.1.1
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 90
+		complete_effect = { }
+		remove_effect = {
+			custom_effect_tooltip = atla_roku_found_tt
+			hidden_effect = {
+				clr_global_flag = avatar_frozen
+				set_global_flag = gyatso_and_aang_flee
+				set_global_flag = atla_avatar_found_early
+				atla_clear_travel_flags = yes
+				set_variable = { global.avatar_location = 293.id }
+				news_event = { id = atla_roku.2 days = 1 }
+			}
+			add_to_variable = {
+				var = atla_avatar_fir
+				value = 15
+				tooltip = atla_avatar_fir_tt
+			}
+			clamp_variable = { var = atla_avatar_fir min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_roku_ask = {
+		icon = spare_the_nomads
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_roku_path
+			NOT = { has_country_flag = atla_avatar_with_us }
+			NOT = { has_country_flag = atla_avatar_in_north }
+		}
+		available = {
+			atla_avatar_is_free = yes
+			check_variable = { atla_avatar_fir > 69 }
+			check_variable = { atla_avatar_fir > atla_avatar_nwt }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_roku.3 days = 3 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	atla_roku_train_1 = {
+		icon = health
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_avatar_with_us
+		}
+		cost = 25
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			set_country_flag = atla_avatar_lesson_1
+			custom_effect_tooltip = atla_avatar_fire_10_tt
+			hidden_effect = {
+				add_to_variable = { global.avatar_firebender_skill = 10 }
+			}
+			add_to_variable = {
+				var = atla_spirituality
+				value = 5
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	atla_roku_train_2 = {
+		icon = fire_violence
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_avatar_with_us
+			has_country_flag = atla_avatar_lesson_1
+		}
+		cost = 25
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			set_country_flag = atla_avatar_lesson_2
+			custom_effect_tooltip = atla_avatar_fire_15_tt
+			hidden_effect = {
+				add_to_variable = { global.avatar_firebender_skill = 15 }
+			}
+			add_to_variable = {
+				var = atla_spirituality
+				value = 5
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	atla_roku_train_3 = {
+		icon = fire_royal_guard
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_avatar_with_us
+			has_country_flag = atla_avatar_lesson_2
+		}
+		cost = 25
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			set_country_flag = atla_avatar_lesson_3
+			custom_effect_tooltip = atla_avatar_fire_20_tt
+			hidden_effect = {
+				add_to_variable = { global.avatar_firebender_skill = 20 }
+			}
+			add_to_variable = {
+				var = atla_spirituality
+				value = 5
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+			country_event = { id = atla_roku.10 days = 5 }
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	atla_roku_walk = {
+		icon = befriend_dragons
+		allowed = {
+			tag = FIR
+		}
+		state_target = yes
+		targets = {
+			302
+			95
+			323
+			326
+			264
+			167
+			181
+			267
+		}
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = { modifier = dragon_herd }
+			}
+		}
+		visible = {
+			has_country_flag = atla_roku_path
+			FROM = {
+				has_dynamic_modifier = { modifier = dragon_herd }
+			}
+			NOT = { has_country_flag = hunting_dragons }
+		}
+		cost = 25
+		days_remove = 30
+		days_re_enable = 60
+		complete_effect = { }
+		remove_effect = {
+			country_event = { id = atla_roku.7 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_roku_return = {
+		icon = fire_expansion
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_roku_path
+			date > 30.1.1
+			NOT = {
+				any_state = {
+					has_dynamic_modifier = { modifier = dragon_herd }
+				}
+			}
+		}
+		available = {
+			check_variable = { atla_spirituality > 49 }
+			country_exists = SNW
+			NOT = { has_war_with = SNW }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		fire_only_once = yes
+		days_remove = 120
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+		}
+		remove_effect = {
+			323 = {
+				add_dynamic_modifier = {
+					modifier = dragon_herd
+				}
+			}
+			326 = {
+				add_dynamic_modifier = {
+					modifier = dragon_herd
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = befriend_dragons }
+					}
+					set_country_flag = befriend_dragons
+					set_country_flag = { flag = dragon_active value = 1 }
+				}
+			}
+			add_to_variable = {
+				var = dragons_befriended_var
+				value = 2
+				tooltip = befriend_dragons_var_ttp
+			}
+			hidden_effect = {
+				clr_country_flag = hunting_dragons
+				news_event = { id = atla_roku.8 days = 1 }
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_roku_bond = {
+		icon = befriend_dragons
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_roku_path
+			has_country_flag = befriend_dragons
+		}
+		available = {
+			check_variable = { dragons_befriended_var > 4 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_country_leader_trait = atla_dragon_friend
+			add_to_variable = {
+				var = atla_spirituality
+				value = 10
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+			add_to_variable = { var = atla_paranoia value = -10 tooltip = atla_paranoia_tt }
+			clamp_variable = { var = atla_paranoia min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_roku_riders = {
+		icon = dragon_hunt
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_roku_path
+			has_country_flag = befriend_dragons
+		}
+		available = {
+			check_variable = { dragons_befriended_var > 7 }
+		}
+		custom_cost_trigger = {
+			command_power > 39
+		}
+		custom_cost_text = atla_cp_40
+		fire_only_once = yes
+		days_remove = 90
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -40
+			}
+		}
+		remove_effect = {
+			add_ideas = atla_dragon_riders
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = { modifier = dragon_army }
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = dragon_army
+				}
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_roku_sun_pact = {
+		icon = kill_last_dragon
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_roku_path
+			country_exists = SNW
+			NOT = {
+				SNW = {
+					is_subject = yes
+				}
+			}
+			NOT = { has_war_with = SNW }
+		}
+		cost = 75
+		days_re_enable = 240
+		complete_effect = {
+			set_country_flag = atla_sun_offer_kind
+			SNW = {
+				country_event = { id = atla_roku.20 days = 5 }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_roku_sun_demand = {
+		icon = fir_occupy
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_roku_path }
+			has_global_flag = sun_warriors_revealed
+			country_exists = SNW
+			NOT = {
+				SNW = {
+					is_subject = yes
+				}
+			}
+			NOT = { has_war_with = SNW }
+		}
+		cost = 75
+		days_re_enable = 365
+		complete_effect = {
+			clr_country_flag = atla_sun_offer_kind
+			SNW = {
+				country_event = { id = atla_roku.20 days = 5 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_roku_fund_temples = {
+		icon = fire_defense
+		allowed = {
+			tag = FIR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_re_enable = 100
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			add_to_variable = {
+				var = atla_sage_influence
+				value = 10
+				tooltip = atla_sage_influence_tt
+			}
+			clamp_variable = { var = atla_sage_influence min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_spirituality
+				value = 5
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = 2
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_roku_great_sage = {
+		icon = fire_divine_firelord
+		allowed = {
+			tag = FIR
+		}
+		available = {
+			check_variable = { atla_sage_influence > 24 }
+		}
+		cost = 30
+		days_re_enable = 150
+		complete_effect = {
+			add_stability = 0.04
+			add_to_variable = {
+				var = atla_sage_influence
+				value = 5
+				tooltip = atla_sage_influence_tt
+			}
+			clamp_variable = { var = atla_sage_influence min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_roku_silence_sages = {
+		icon = generic_no
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			check_variable = { atla_sage_influence > 20 }
+		}
+		cost = 25
+		days_re_enable = 150
+		complete_effect = {
+			add_to_variable = {
+				var = atla_sage_influence
+				value = -20
+				tooltip = atla_sage_influence_tt
+			}
+			clamp_variable = { var = atla_sage_influence min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_noble_resistance
+				value = -4
+				tooltip = atla_noble_resistance_tt
+			}
+			clamp_variable = { var = atla_noble_resistance min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_spirituality
+				value = -8
+				tooltip = atla_spirituality_tt
+			}
+			clamp_variable = { var = atla_spirituality min = 0 max = 100 }
+			add_to_variable = {
+				var = atla_fire_influence
+				value = 5
+				tooltip = atla_fire_influence_tt
+			}
+			clamp_variable = { var = atla_fire_influence min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_roku_balance_cb = {
+		icon = border_war
+		allowed = {
+			tag = FIR
+		}
+		target_root_trigger = {
+			has_country_flag = atla_roku_path
+		}
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				NOT = { is_subject_of = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				has_offensive_war = yes
+				has_war = yes
+			}
+		}
+		visible = {
+			has_country_flag = atla_roku_path
+			FROM = {
+				has_offensive_war = yes
+			}
+		}
+		available = {
+			check_variable = { atla_avatar_fir > 39 }
+			NOT = { has_war_with = FROM }
+			NOT = { has_wargoal_against = FROM }
+			has_war = no
+		}
+		cost = 60
+		days_re_enable = 365
+		complete_effect = {
+			create_wargoal = {
+				type = atla_balance_wargoal
+				target = FROM
+			}
+			if = {
+				limit = {
+					NOT = { has_idea = atla_balance_keeper }
+				}
+				add_ideas = atla_balance_keeper
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_roku_proxy = {
+		icon = weapon_stand
+		allowed = {
+			tag = FIR
+		}
+		target_root_trigger = {
+			has_country_flag = atla_roku_path
+		}
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				NOT = { is_subject_of = ROOT }
+				has_defensive_war = yes
+			}
+		}
+		visible = {
+			has_country_flag = atla_roku_path
+			FROM = {
+				has_defensive_war = yes
+			}
+		}
+		available = {
+			has_equipment = { spear_equipment > 399 }
+			NOT = { has_war_with = FROM }
+		}
+		cost = 25
+		days_re_enable = 90
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = spear_equipment
+				amount = -400
+				producer = FIR
+			}
+			FROM = {
+				add_equipment_to_stockpile = {
+					type = spear_equipment_1
+					amount = 400
+					producer = FIR
+				}
+				add_opinion_modifier = {
+					target = FIR
+					modifier = atla_rm_mercy
+				}
+			}
+			army_experience = 5
+			add_to_variable = {
+				var = atla_avatar_fir
+				value = 6
+				tooltip = atla_avatar_fir_tt
+			}
+			clamp_variable = { var = atla_avatar_fir min = 0 max = 100 }
+			random = {
+				chance = 25
+				country_event = { id = atla_roku.40 days = 30 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+
+atla_saga_nwt_category = {
+
+	atla_nwt_invite_avatar = {
+		icon = water_speech
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			country_exists = FIR
+			FIR = {
+				has_country_flag = atla_roku_path
+				NOT = { has_country_flag = atla_avatar_with_us }
+				NOT = { has_country_flag = atla_avatar_in_north }
+			}
+		}
+		available = {
+			atla_avatar_is_free = yes
+		}
+		cost = 25
+		days_re_enable = 45
+		complete_effect = {
+			FIR = {
+				add_to_variable = {
+					var = atla_avatar_nwt
+					value = 8
+					tooltip = atla_avatar_nwt_for_us_tt
+				}
+				clamp_variable = { var = atla_avatar_nwt min = 0 max = 100 }
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_nwt_send_master = {
+		icon = water_focus
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			country_exists = FIR
+			FIR = {
+				has_country_flag = atla_roku_path
+				NOT = { has_country_flag = atla_avatar_with_us }
+				NOT = { has_country_flag = atla_avatar_in_north }
+			}
+		}
+		available = {
+			atla_avatar_is_free = yes
+		}
+		cost = 50
+		days_re_enable = 120
+		complete_effect = {
+			FIR = {
+				add_to_variable = {
+					var = atla_avatar_nwt
+					value = 12
+					tooltip = atla_avatar_nwt_for_us_tt
+				}
+				clamp_variable = { var = atla_avatar_nwt min = 0 max = 100 }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+}

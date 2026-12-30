@@ -1,0 +1,365 @@
+# Fire Nation and Earth Kingdom: the story of the show
+atla_f1_category = {
+
+	atla_f1_hawks = {
+		icon = green_scroll
+		priority = 90
+		allowed = {
+			tag = FIR
+		}
+		cost = 15
+		days_re_enable = 45
+		complete_effect = {
+			add_to_variable = { var = atla_trail value = 8 tooltip = atla_trail_tt }
+			clamp_variable = { var = atla_trail min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_f1_poster = {
+		icon = rewriting
+		priority = 88
+		allowed = {
+			tag = FIR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+			add_to_variable = { var = atla_trail value = 6 tooltip = atla_trail_tt }
+			clamp_variable = { var = atla_trail min = 0 max = 100 }
+			add_war_support = 0.01
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 60 }
+			}
+		}
+	}
+
+	atla_f1_june = {
+		icon = reveal_avatar
+		priority = 80
+		allowed = {
+			tag = FIR
+		}
+		available = {
+			NOT = { has_country_flag = atla_june_cd }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		days_re_enable = 180
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+			add_to_variable = { var = atla_trail value = 20 tooltip = atla_trail_tt }
+			clamp_variable = { var = atla_trail min = 0 max = 100 }
+			set_country_flag = { flag = atla_june_cd days = 150 value = 1 }
+			if = {
+				limit = {
+					NOT = { has_country_flag = atla_june_met }
+				}
+				set_country_flag = atla_june_met
+				country_event = { id = atla_fhunt.4 days = 6 }
+			}
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 300 }
+			}
+		}
+	}
+
+	atla_f1_yuyan = {
+		icon = general
+		priority = 78
+		allowed = {
+			tag = FIR
+		}
+		available = {
+			155 = {
+				OR = {
+					is_controlled_by = FIR
+					CONTROLLER = {
+						is_subject_of = FIR
+					}
+				}
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_to_variable = { var = atla_trail value = 10 tooltip = atla_trail_tt }
+			clamp_variable = { var = atla_trail min = 0 max = 100 }
+			set_country_flag = atla_yuyan
+			if = {
+				limit = {
+					has_character = FIR_shinu
+				}
+				FIR_shinu = {
+					set_character_flag = atla_here
+				}
+			}
+			country_event = { id = atla_fhunt.5 days = 3 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_f1_rhinos = {
+		icon = hunt_bandits
+		priority = 76
+		allowed = {
+			tag = FIR
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_trail value = 8 tooltip = atla_trail_tt }
+			clamp_variable = { var = atla_trail min = 0 max = 100 }
+			if = {
+				limit = {
+					has_character = FIR_mongke
+				}
+				FIR_mongke = {
+					set_character_flag = atla_here
+				}
+			}
+			add_ideas = atla_rhinos_i
+			country_event = { id = atla_fhunt.6 days = 4 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_f1_ambush = {
+		icon = attack_plan
+		priority = 95
+		allowed = {
+			tag = FIR
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_trail50
+				check_variable = { atla_trail > 49 }
+			}
+			atla_avatar_is_free = yes
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 40
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			random_list = {
+				50 = {
+					modifier = {
+						factor = 1.6
+						check_variable = { atla_trail > 79 }
+					}
+					modifier = {
+						factor = 1.4
+						has_country_flag = atla_yuyan
+					}
+					if = {
+						limit = {
+							NOT = { has_country_flag = atla_avatar_had }
+						}
+						country_event = { id = atla_fhunt.10 hours = 12 }
+					}
+					if = {
+						limit = {
+							has_country_flag = atla_avatar_had
+						}
+						country_event = { id = atla_fhunt.20 hours = 12 }
+					}
+				}
+				50 = {
+					modifier = {
+						factor = 0.6
+						check_variable = { atla_trail > 79 }
+					}
+					country_event = { id = atla_fhunt.12 hours = 12 }
+				}
+			}
+			custom_effect_tooltip = atla_trap_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_f1_temple = {
+		icon = western_air_temple
+		priority = 70
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			date > 111.11.20
+			date < 112.1.10
+			NOT = { has_country_flag = atla_solstice }
+		}
+		available = {
+			321 = {
+				is_controlled_by = FIR
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_trail value = 12 tooltip = atla_trail_tt }
+			clamp_variable = { var = atla_trail min = 0 max = 100 }
+			set_country_flag = atla_solstice
+			country_event = { id = atla_fhunt.3 days = 5 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_f1_sages = {
+		icon = fire_ozai_coronation
+		priority = 60
+		allowed = {
+			tag = FIR
+		}
+		cost = 20
+		days_re_enable = 200
+		complete_effect = {
+			add_to_variable = {
+				var = knowledge_variable
+				value = 6
+				tooltip = atla_knowledge_tt
+			}
+			add_to_variable = { var = atla_trail value = 5 tooltip = atla_trail_tt }
+			clamp_variable = { var = atla_trail min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	atla_f1_princess = {
+		icon = fire_royal_guard
+		priority = 85
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			date > 112.1.20
+			has_character = FIR_azula
+			FIR_azula = {
+				has_character_flag = character_born
+				NOT = { has_character_flag = in_exile }
+			}
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_trail value = 18 tooltip = atla_trail_tt }
+			clamp_variable = { var = atla_trail min = 0 max = 100 }
+			add_timed_idea = {
+				idea = atla_azula_hunt
+				days = 240
+			}
+			set_country_flag = atla_azula_hunts
+			country_event = { id = atla_fhunt.8 days = 4 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_f1_combustion = {
+		icon = fire_violence
+		priority = 84
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			date > 112.5.1
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 200
+			}
+		}
+		custom_cost_text = expenses_200
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 200
+			}
+			add_to_variable = { var = atla_trail value = 20 tooltip = atla_trail_tt }
+			clamp_variable = { var = atla_trail min = 0 max = 100 }
+			set_country_flag = atla_combustion
+			country_event = { id = atla_fhunt.14 days = 5 }
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 600 }
+			}
+		}
+	}
+
+	atla_f1_rest = {
+		icon = spare_the_nomads
+		priority = 20
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			OR = {
+				has_country_leader = { character = FIR_zuko ruling_only = yes }
+				has_country_leader = { character = FIR_iroh ruling_only = yes }
+			}
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_hunt_over
+			add_stability = 0.06
+			add_to_variable = { var = atla_trail value = -100 tooltip = atla_trail_tt }
+			clamp_variable = { var = atla_trail min = 0 max = 100 }
+			add_to_variable = { global.base_avatar_opinion = 10 }
+			custom_effect_tooltip = atla_rest_tt
+		}
+		ai_will_do = { factor = 40 }
+	}
+}

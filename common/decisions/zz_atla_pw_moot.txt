@@ -1,0 +1,288 @@
+# After the war: the six houses, the New Ozai Society, the moot and the Harmony Restoration
+atla_c2_category = {
+
+	atla_moot = {
+		icon = appoint_minister
+		allowed = {
+			tag = FIR
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			always = no
+		}
+		selectable_mission = no
+		days_mission_timeout = 365
+		is_good = no
+		complete_effect = { }
+		timeout_effect = {
+			atla_moot_vote = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_c2_tour = {
+		icon = generic_political_discourse
+		priority = 80
+		allowed = {
+			tag = FIR
+		}
+		cost = 35
+		days_re_enable = 45
+		complete_effect = {
+			random_list = {
+				34 = {
+					add_to_variable = { var = atla_hs_keo value = 9 tooltip = atla_hs_keo_tt }
+					clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+					add_to_variable = { var = atla_hs_sao value = 9 tooltip = atla_hs_sao_tt }
+					clamp_variable = { var = atla_hs_sao min = 0 max = 100 }
+				}
+				33 = {
+					add_to_variable = { var = atla_hs_sei value = 9 tooltip = atla_hs_sei_tt }
+					clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+					add_to_variable = { var = atla_hs_bha value = 9 tooltip = atla_hs_bha_tt }
+					clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+				}
+				33 = {
+					add_to_variable = { var = atla_hs_cal value = 9 tooltip = atla_hs_cal_tt }
+					clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+					add_to_variable = { var = atla_hs_col value = 9 tooltip = atla_hs_col_tt }
+					clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+				}
+			}
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_c2_raid = {
+		icon = prison_rig
+		priority = 79
+		allowed = {
+			tag = FIR
+		}
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = atla_cp_25
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+			random_list = {
+				65 = {
+					add_to_variable = { var = atla_society value = -11 tooltip = atla_society_tt }
+					clamp_variable = { var = atla_society min = 0 max = 100 }
+					country_event = { id = atla_moot.6 days = 2 }
+				}
+				35 = {
+					add_to_variable = { var = atla_society value = -3 tooltip = atla_society_tt }
+					clamp_variable = { var = atla_society min = 0 max = 100 }
+					add_to_variable = { var = atla_hs_cal value = -6 tooltip = atla_hs_cal_tt }
+					clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+					country_event = { id = atla_moot.7 days = 2 }
+				}
+			}
+		}
+		ai_will_do = { factor = 14 }
+	}
+
+	atla_c2_amnesty = {
+		icon = rewriting
+		priority = 78
+		allowed = {
+			tag = FIR
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_society value = -15 tooltip = atla_society_tt }
+			clamp_variable = { var = atla_society min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_cal value = 6 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_stability = -0.03
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_c2_books = {
+		icon = book
+		priority = 77
+		allowed = {
+			tag = FIR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 25
+			}
+		}
+		custom_cost_text = knowledge_cost_25
+		days_re_enable = 180
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 25
+			}
+			add_to_variable = { var = atla_society value = -7 tooltip = atla_society_tt }
+			clamp_variable = { var = atla_society min = 0 max = 100 }
+			add_to_variable = { var = atla_concord value = 5 tooltip = atla_concord_tt }
+			clamp_variable = { var = atla_concord min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_cal value = -4 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_bha value = 4 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_c2_iroh = {
+		icon = health
+		priority = 76
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_character = FIR_iroh
+		}
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { var = atla_hs_keo value = 6 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = 6 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_bha value = 6 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+			add_to_variable = { var = atla_society value = -3 tooltip = atla_society_tt }
+			clamp_variable = { var = atla_society min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_c2_avatar = {
+		icon = reveal_avatar
+		priority = 75
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_global_flag = atla_avatar_victorious
+		}
+		cost = 45
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_hs_bha value = 12 tooltip = atla_hs_bha_tt }
+			clamp_variable = { var = atla_hs_bha min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_col value = 9 tooltip = atla_hs_col_tt }
+			clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = 5 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_cal value = -5 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_to_variable = { var = atla_concord value = 6 tooltip = atla_concord_tt }
+			clamp_variable = { var = atla_concord min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_c2_pension = {
+		icon = consumption_tax
+		priority = 74
+		allowed = {
+			tag = FIR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 125
+			}
+		}
+		custom_cost_text = expenses_125
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 125
+			}
+			add_to_variable = { var = atla_society value = -9 tooltip = atla_society_tt }
+			clamp_variable = { var = atla_society min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = 7 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_keo value = 3 tooltip = atla_hs_keo_tt }
+			clamp_variable = { var = atla_hs_keo min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 375 }
+			}
+		}
+	}
+
+	atla_c2_cell = {
+		icon = prison_rig
+		priority = 73
+		allowed = {
+			tag = FIR
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_moot.4 days = 3 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_c2_door = {
+		icon = generic_no
+		priority = 50
+		allowed = {
+			tag = FIR
+		}
+		cost = 10
+		days_re_enable = 40
+		complete_effect = {
+			add_to_variable = { var = atla_society value = 13 tooltip = atla_society_tt }
+			clamp_variable = { var = atla_society min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_cal value = 6 tooltip = atla_hs_cal_tt }
+			clamp_variable = { var = atla_hs_cal min = 0 max = 100 }
+			add_to_variable = { var = atla_hs_sei value = 3 tooltip = atla_hs_sei_tt }
+			clamp_variable = { var = atla_hs_sei min = 0 max = 100 }
+			add_to_variable = { var = atla_concord value = -3 tooltip = atla_concord_tt }
+			clamp_variable = { var = atla_concord min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_c2_early = {
+		icon = fire_iroh_coronation
+		priority = 49
+		allowed = {
+			tag = FIR
+		}
+		available = {
+			has_active_mission = atla_moot
+		}
+		cost = 75
+		complete_effect = {
+			if = {
+				limit = {
+					has_active_mission = atla_moot
+				}
+				remove_mission = atla_moot
+			}
+			hidden_effect = {
+				atla_moot_vote = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

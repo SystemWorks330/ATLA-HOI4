@@ -1,0 +1,60 @@
+# The Agreement of the Lake: Ba Sing Se leaves the war, the north surrenders, the south fights on
+atla_treaty_south_tag = {
+	OR = {
+		original_tag = OMS
+		original_tag = MPO
+		original_tag = NCB
+		original_tag = GAO
+		original_tag = ZIN
+		original_tag = YII
+		original_tag = GAR
+		original_tag = NAN
+		original_tag = ZAO
+		original_tag = SWA
+		original_tag = ISL
+		original_tag = CHN
+		original_tag = GOU
+		original_tag = YON
+	}
+}
+atla_treaty_north_tag = {
+	is_ai = yes
+	OR = {
+		original_tag = DAW
+		original_tag = DIN
+		original_tag = WBA
+		original_tag = EBA
+		original_tag = HEB
+		original_tag = FMB
+		original_tag = LAM
+		original_tag = ECB
+		original_tag = GDD
+		original_tag = MER
+		original_tag = FUJ
+		original_tag = SHE
+		original_tag = XIL
+		original_tag = BAI
+		original_tag = HAN
+		original_tag = TAK
+		original_tag = POH
+		original_tag = YUE
+		original_tag = MAK
+		original_tag = WUL
+		original_tag = NIX
+		original_tag = XIN
+		original_tag = NOW
+	}
+}
+atla_treaty_loser_now = {
+	atla_treaty_north_tag = yes
+	has_war_with = FIR
+	is_government_in_exile = no
+	NOT = { has_civil_war = yes }
+}
+atla_pact_holds = {
+	has_country_flag = atla_b_pact
+	is_subject = no
+	controls_state = 179
+	NOT = { has_country_flag = atla_b_vassal }
+	NOT = { has_country_flag = atla_bss_fallen }
+}

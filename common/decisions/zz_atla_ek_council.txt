@@ -1,0 +1,438 @@
+# Fire Nation and Earth Kingdom: the story of the show
+atla_r3_category = {
+
+	atla_r3_five = {
+		icon = ear_production_resources
+		priority = 95
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			date > 105.1.1
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			if = {
+				limit = {
+					has_character = EAR_how
+				}
+				EAR_how = {
+					set_character_flag = atla_here
+				}
+			}
+			if = {
+				limit = {
+					has_character = EAR_sud
+				}
+				EAR_sud = {
+					set_character_flag = atla_here
+				}
+			}
+			if = {
+				limit = {
+					has_character = EAR_yiming
+				}
+				EAR_yiming = {
+					set_character_flag = atla_here
+				}
+			}
+			if = {
+				limit = {
+					has_character = EAR_lie
+				}
+				EAR_lie = {
+					set_character_flag = atla_here
+				}
+			}
+			if = {
+				limit = {
+					has_character = EAR_yung
+				}
+				EAR_yung = {
+					set_character_flag = atla_here
+				}
+			}
+			country_event = { id = atla_ecouncil.1 days = 3 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_r3_watch = {
+		icon = focus_on_defense
+		priority = 90
+		allowed = {
+			tag = EAR
+		}
+		available = {
+			check_variable = { atla_wallguard < 100 }
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			add_to_variable = { var = atla_wallguard value = 8 tooltip = atla_wallguard_tt }
+			clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 14 }
+	}
+
+	atla_r3_rocks = {
+		icon = quarry
+		priority = 88
+		allowed = {
+			tag = EAR
+		}
+		available = {
+			check_variable = { atla_wallguard < 100 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 40
+			}
+		}
+		custom_cost_text = expenses_40
+		days_re_enable = 45
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 40
+			}
+			add_to_variable = { var = atla_wallguard value = 9 tooltip = atla_wallguard_tt }
+			clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 120 }
+			}
+		}
+	}
+
+	atla_r3_repair = {
+		icon = ear_castle_wall
+		priority = 86
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 120
+			}
+		}
+		custom_cost_text = expenses_120
+		days_remove = 60
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 120
+			}
+		}
+		remove_effect = {
+			add_to_variable = { var = atla_wallguard value = 18 tooltip = atla_wallguard_tt }
+			clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 360 }
+			}
+		}
+	}
+
+	atla_r3_terra = {
+		visible = {
+			OR = {
+				has_start_date > 13.1.1
+				date > 105.1.1
+			}
+		}
+		icon = generic_army_support
+		priority = 84
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_to_variable = { var = atla_wallguard value = 12 tooltip = atla_wallguard_tt }
+			clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+			add_ideas = atla_terra
+			country_event = { id = atla_ecouncil.4 days = 5 }
+		}
+		ai_will_do = { factor = 14 }
+	}
+
+	atla_r3_sortie = {
+		icon = attack_plan
+		priority = 92
+		allowed = {
+			tag = EAR
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_fir_war
+				has_war_with = FIR
+			}
+			check_variable = { atla_wallguard > 24 }
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 70
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			random_list = {
+				60 = {
+					modifier = {
+						factor = 1.5
+						check_variable = { atla_wallguard > 69 }
+					}
+					army_experience = 20
+					add_war_support = 0.03
+					if = {
+						limit = {
+							country_exists = FIR
+						}
+						FIR = {
+							add_war_support = -0.02
+							add_timed_idea = {
+								idea = atla_sortie_i
+								days = 60
+							}
+						}
+					}
+					custom_effect_tooltip = atla_sortie_ok
+				}
+				40 = {
+					add_manpower = -800
+					add_to_variable = { var = atla_wallguard value = -8 tooltip = atla_wallguard_tt }
+					clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+					army_experience = 8
+					custom_effect_tooltip = atla_sortie_bad
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_r3_drill = {
+		icon = generic_industry
+		priority = 80
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_global_flag = atla_saga_drill
+			OR = {
+				has_country_flag = atla_saga_ear_5_done
+				date > 112.4.15
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 80
+			}
+		}
+		custom_cost_text = expenses_80
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 80
+			}
+			add_ideas = atla_drill_steel
+			add_resource = {
+				type = steel
+				amount = 8
+				state = 145
+			}
+			add_to_variable = { var = atla_wallguard value = 8 tooltip = atla_wallguard_tt }
+			clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+			country_event = { id = atla_ecouncil.6 days = 8 }
+		}
+		ai_will_do = {
+			factor = 25
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 240 }
+			}
+		}
+	}
+
+	atla_r3_fong = {
+		icon = general
+		priority = 78
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_global_flag = avatar_thawed
+			date > 112.1.20
+			date < 112.4.1
+		}
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = atla_cp_25
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+			country_event = { id = atla_ecouncil.7 days = 5 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_r3_bay = {
+		icon = convoy
+		priority = 76
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			date > 112.1.20
+			country_exists = SWT
+			NOT = { has_country_flag = atla_bss_fallen }
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			if = {
+				limit = {
+					country_exists = SWT
+				}
+				SWT = {
+					add_opinion_modifier = {
+						target = EAR
+						modifier = atla_fe_bay
+					}
+					navy_experience = 15
+					country_event = { id = atla_ecouncil.20 days = 3 }
+				}
+			}
+			navy_experience = 10
+			add_to_variable = { var = atla_wallguard value = 6 tooltip = atla_wallguard_tt }
+			clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+			set_country_flag = atla_bay_friends
+			country_event = { id = atla_ecouncil.8 days = 8 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_r3_sun = {
+		icon = befriend_dragons
+		priority = 97
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_country_flag = atla_king_knows
+			date > 112.2.20
+			date < 112.6.10
+			NOT = { has_country_flag = atla_bss_fallen }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_sun_plan
+			add_ideas = atla_sun_i
+			if = {
+				limit = {
+					country_exists = SWT
+				}
+				SWT = {
+					hidden_effect = {
+						add_to_variable = { atla_inv_plan = 25 }
+						clamp_variable = { var = atla_inv_plan min = 0 max = 100 }
+					}
+					country_event = { id = atla_ecouncil.21 days = 3 }
+				}
+			}
+			custom_effect_tooltip = atla_sunplan_tt
+			country_event = { id = atla_ecouncil.9 days = 4 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_r3_horn = {
+		icon = generic_nationalism
+		priority = 74
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_war_support = 0.05
+			add_to_variable = { var = atla_wallguard value = 4 tooltip = atla_wallguard_tt }
+			clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+			add_to_variable = { var = atla_hope value = 4 tooltip = atla_hope_tt }
+			clamp_variable = { var = atla_hope min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_r3_school = {
+		icon = battle
+		priority = 72
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_re_enable = 150
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_manpower = 2500
+			army_experience = 5
+			add_to_variable = { var = atla_misery value = 2 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+}

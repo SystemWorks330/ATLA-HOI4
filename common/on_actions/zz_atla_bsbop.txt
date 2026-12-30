@@ -1,0 +1,43 @@
+# Ba Sing Se: the balance of power decides on the coup, the king and the spirits
+on_actions = {
+	on_startup = {
+		effect = {
+			EAR = {
+				if = {
+					limit = {
+						exists = yes
+					}
+					atla_ek_balance = yes
+					atla_bsbop_refresh = yes
+				}
+			}
+		}
+	}
+	on_weekly_EAR = {
+		effect = {
+			atla_bs_avatar = yes
+			atla_bsbop_refresh = yes
+		}
+	}
+	on_monthly_EAR = {
+		effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						has_power_balance = { id = atla_throne_bop }
+						power_balance_value = { id = atla_throne_bop value < 0.9 }
+						date > 105.1.1
+						is_ai = no
+						check_variable = { dai_li_disloyalty > 60 }
+						NOT = { has_country_flag = atla_b_crowned }
+						NOT = { has_country_flag = atla_b_daili_king }
+						NOT = { has_country_flag = atla_king_freed }
+						NOT = { has_country_flag = atla_b_state }
+						NOT = { has_country_flag = atla_lf_rules }
+					}
+					add_power_balance_value = { id = atla_throne_bop value = 0.01 }
+				}
+			}
+		}
+	}
+}

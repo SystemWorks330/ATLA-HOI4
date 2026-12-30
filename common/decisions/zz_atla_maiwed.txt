@@ -1,0 +1,175 @@
+# The wedding of Zuko and Mai, once both are adults
+atla_wed_category = {
+
+	atla_mw_robe = {
+		icon = consumption_tax
+		priority = 80
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_mai_wed_open
+			NOT = { has_country_flag = atla_mai_married }
+			NOT = { has_country_flag = atla_yue_married }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 40
+			}
+		}
+		custom_cost_text = expenses_40
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 40
+			}
+			add_to_variable = { var = atla_maiwed value = 20 tooltip = atla_maiwed_tt }
+			clamp_variable = { var = atla_maiwed min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 50
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 120 }
+			}
+		}
+	}
+
+	atla_mw_ukano = {
+		icon = rewriting
+		priority = 79
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_mai_wed_open
+			NOT = { has_country_flag = atla_mai_married }
+			NOT = { has_country_flag = atla_yue_married }
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_maiwed value = 20 tooltip = atla_maiwed_tt }
+			clamp_variable = { var = atla_maiwed min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	atla_mw_uncle = {
+		icon = culture
+		priority = 78
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_mai_wed_open
+			NOT = { has_country_flag = atla_mai_married }
+			NOT = { has_country_flag = atla_yue_married }
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_maiwed value = 20 tooltip = atla_maiwed_tt }
+			clamp_variable = { var = atla_maiwed min = 0 max = 100 }
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	atla_mw_knives = {
+		icon = battle
+		priority = 77
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_mai_wed_open
+			NOT = { has_country_flag = atla_mai_married }
+			NOT = { has_country_flag = atla_yue_married }
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_maiwed value = 20 tooltip = atla_maiwed_tt }
+			clamp_variable = { var = atla_maiwed min = 0 max = 100 }
+			army_experience = 5
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	atla_mw_guests = {
+		icon = generic_civil_support
+		priority = 76
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_mai_wed_open
+			NOT = { has_country_flag = atla_mai_married }
+			NOT = { has_country_flag = atla_yue_married }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 30
+			}
+		}
+		custom_cost_text = expenses_30
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 30
+			}
+			add_to_variable = { var = atla_maiwed value = 20 tooltip = atla_maiwed_tt }
+			clamp_variable = { var = atla_maiwed min = 0 max = 100 }
+			add_to_variable = { var = atla_concord value = 5 tooltip = atla_concord_tt }
+			clamp_variable = { var = atla_concord min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 50
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 90 }
+			}
+		}
+	}
+
+	atla_mw_day = {
+		icon = fire_iroh_coronation
+		priority = 99
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			has_country_flag = atla_mai_wed_open
+			NOT = { has_country_flag = atla_mai_married }
+			NOT = { has_country_flag = atla_yue_married }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_maiwed100
+				check_variable = { atla_maiwed > 99.9 }
+			}
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				atla_zuko_marries_mai = yes
+			}
+			country_event = { id = atla_kin.56 days = 1 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+}

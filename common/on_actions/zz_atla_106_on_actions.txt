@@ -1,0 +1,59 @@
+# Story events for the years before 111
+on_actions = {
+	on_monthly_FIR = {
+		effect = {
+			if = {
+				limit = {
+					date < 111.1.1
+					has_country_flag = iroh_besieges_ba_sing_se
+					NOT = { has_country_flag = iroh_returns_home }
+					NOT = { has_country_flag = atla_106_wall }
+				}
+				set_country_flag = atla_106_wall
+				country_event = { id = atla_106.10 days = 5 }
+			}
+			if = {
+				limit = {
+					date < 111.1.1
+					has_country_flag = iroh_returns_home
+					NOT = { has_country_flag = atla_106_mourning }
+				}
+				set_country_flag = atla_106_mourning
+				country_event = { id = atla_106.11 days = 20 }
+			}
+			if = {
+				limit = {
+					date < 111.1.1
+					has_country_leader = { character = FIR_ozai ruling_only = yes }
+					NOT = { has_country_flag = atla_106_coronation }
+				}
+				set_country_flag = atla_106_coronation
+				country_event = { id = atla_106.12 days = 3 }
+			}
+		}
+	}
+	on_monthly_SWT = {
+		effect = {
+			if = {
+				limit = {
+					date > 106.1.1
+					date < 110.1.1
+					has_character = SWT_katara
+					SWT_katara = { has_character_flag = character_born }
+					NOT = { has_country_flag = atla_106_katara } NOT = { has_country_flag = atla_empire }
+				}
+				set_country_flag = atla_106_katara
+				country_event = { id = atla_106.20 days = 10 }
+			}
+			if = {
+				limit = {
+					date > 107.6.1
+					date < 110.1.1
+					NOT = { has_country_flag = atla_106_snow } NOT = { has_country_flag = atla_empire }
+				}
+				set_country_flag = atla_106_snow
+				country_event = { id = atla_106.21 days = 5 }
+			}
+		}
+	}
+}

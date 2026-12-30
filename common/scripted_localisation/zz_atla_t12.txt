@@ -1,0 +1,46 @@
+# The year 12: every nation before and after the first coming of the comet
+defined_text = {
+	name = GetAtlaRoadDesc
+	text = {
+		trigger = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+		}
+		localization_key = ATLA_R4_T12
+	}
+	text = {
+		localization_key = ATLA_R4_LATER
+	}
+}
+
+defined_text = {
+	name = GetAtlaEastDesc
+	text = {
+		trigger = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+		}
+		localization_key = ATLA_AN_A8_T12
+	}
+	text = {
+		localization_key = ATLA_AN_A8_LATER
+	}
+}
+
+defined_text = {
+	name = GetAtlaNorthDesc
+	text = {
+		trigger = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+		}
+		localization_key = ATLA_AN_A10_T12
+	}
+	text = {
+		localization_key = ATLA_AN_A10_LATER
+	}
+}

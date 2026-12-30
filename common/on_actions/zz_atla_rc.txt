@@ -1,0 +1,261 @@
+# The New Ozai Society and the quarrel over the coast
+on_actions = {
+	on_daily_FIR = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = atla_rc_war
+				}
+				atla_rc_daily = yes
+			}
+		}
+	}
+	on_weekly_FIR = {
+		effect = {
+			atla_rc_weekly = yes
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_flag = atla_total_war
+						NOT = { has_country_flag = atla_tw_zuko }
+						country_exists = TEJ
+						TEJ = {
+							NOT = { has_country_flag = atla_soc_v2 }
+						}
+					}
+					atla_soc_raise = yes
+				}
+				if = {
+					limit = {
+						has_country_flag = atla_total_war
+						NOT = { has_country_flag = atla_tw_zuko }
+					}
+					atla_tw_return = yes
+				}
+				if = {
+					limit = {
+						has_country_flag = atla_moot_queen
+						NOT = { has_country_flag = atla_soc_queen }
+						NOT = { has_country_flag = atla_total_war }
+					}
+					atla_soc_queen = yes
+				}
+			}
+		}
+	}
+	on_monthly_FIR = {
+		effect = {
+			hidden_effect = {
+				random_list = {
+					12 = {
+						modifier = {
+							factor = 0
+							has_country_flag = atla_cd_atla_soc_1
+						}
+						modifier = {
+							factor = 0
+							NOT = {
+								AND = {
+									atla_moot_open = yes
+								}
+							}
+						}
+						set_country_flag = { flag = atla_cd_atla_soc_1 days = 400 value = 1 }
+						country_event = { id = atla_soc.1 days = 1 random_days = 24 }
+					}
+					9 = {
+						modifier = {
+							factor = 0
+							has_country_flag = atla_cd_atla_soc_3
+						}
+						modifier = {
+							factor = 0
+							NOT = {
+								AND = {
+									atla_moot_open = yes
+									has_character = FIR_mai
+								}
+							}
+						}
+						set_country_flag = { flag = atla_cd_atla_soc_3 days = 900 value = 1 }
+						country_event = { id = atla_soc.3 days = 1 random_days = 24 }
+					}
+					9 = {
+						modifier = {
+							factor = 0
+							has_country_flag = atla_cd_atla_soc_4
+						}
+						modifier = {
+							factor = 0
+							NOT = {
+								AND = {
+									atla_moot_open = yes
+								}
+							}
+						}
+						set_country_flag = { flag = atla_cd_atla_soc_4 days = 900 value = 1 }
+						country_event = { id = atla_soc.4 days = 1 random_days = 24 }
+					}
+					12 = {
+						modifier = {
+							factor = 0
+							has_country_flag = atla_cd_atla_rc_14
+						}
+						modifier = {
+							factor = 0
+							NOT = {
+								AND = {
+									has_global_flag = atla_rc_open
+								}
+							}
+						}
+						set_country_flag = { flag = atla_cd_atla_rc_14 days = 200 value = 1 }
+						country_event = { id = atla_rc.14 days = 1 random_days = 24 }
+					}
+					12 = {
+						modifier = {
+							factor = 0
+							has_country_flag = atla_cd_atla_rc_15
+						}
+						modifier = {
+							factor = 0
+							NOT = {
+								AND = {
+									has_global_flag = atla_rc_open
+								}
+							}
+						}
+						set_country_flag = { flag = atla_cd_atla_rc_15 days = 200 value = 1 }
+						country_event = { id = atla_rc.15 days = 1 random_days = 24 }
+					}
+					11 = {
+						modifier = {
+							factor = 0
+							has_country_flag = atla_cd_atla_rc_16
+						}
+						modifier = {
+							factor = 0
+							NOT = {
+								AND = {
+									has_global_flag = atla_rc_open
+								}
+							}
+						}
+						set_country_flag = { flag = atla_cd_atla_rc_16 days = 260 value = 1 }
+						country_event = { id = atla_rc.16 days = 1 random_days = 24 }
+					}
+					22 = { }
+				}
+			}
+		}
+	}
+	on_monthly_EAR = {
+		effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						has_global_flag = atla_rc_open
+					}
+					random_list = {
+						12 = {
+							modifier = {
+								factor = 0
+								has_country_flag = atla_cd_atla_rc_17
+							}
+							modifier = {
+								factor = 0
+								NOT = {
+									AND = {
+										has_global_flag = atla_rc_open
+									}
+								}
+							}
+							set_country_flag = { flag = atla_cd_atla_rc_17 days = 260 value = 1 }
+							country_event = { id = atla_rc.17 days = 1 random_days = 24 }
+						}
+						11 = {
+							modifier = {
+								factor = 0
+								has_country_flag = atla_cd_atla_rc_18
+							}
+							modifier = {
+								factor = 0
+								NOT = {
+									AND = {
+										has_global_flag = atla_rc_open
+									}
+								}
+							}
+							set_country_flag = { flag = atla_cd_atla_rc_18 days = 260 value = 1 }
+							country_event = { id = atla_rc.18 days = 1 random_days = 24 }
+						}
+						12 = { }
+					}
+				}
+			}
+		}
+	}
+	on_monthly_TEJ = {
+		effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_flag = atla_soc_ready
+						has_war_with = FIR
+					}
+					random_list = {
+						14 = {
+							modifier = {
+								factor = 0
+								has_country_flag = atla_cd_atla_soct_2
+							}
+							modifier = {
+								factor = 0
+								NOT = {
+									AND = {
+										always = yes
+									}
+								}
+							}
+							set_country_flag = { flag = atla_cd_atla_soct_2 days = 300 value = 1 }
+							country_event = { id = atla_soct.2 days = 1 random_days = 24 }
+						}
+						12 = {
+							modifier = {
+								factor = 0
+								has_country_flag = atla_cd_atla_soct_4
+							}
+							modifier = {
+								factor = 0
+								NOT = {
+									AND = {
+										always = yes
+									}
+								}
+							}
+							set_country_flag = { flag = atla_cd_atla_soct_4 days = 900 value = 1 }
+							country_event = { id = atla_soct.4 days = 1 random_days = 24 }
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								has_country_flag = atla_cd_atla_soct_5
+							}
+							modifier = {
+								factor = 0
+								NOT = {
+									AND = {
+										always = yes
+									}
+								}
+							}
+							set_country_flag = { flag = atla_cd_atla_soct_5 days = 900 value = 1 }
+							country_event = { id = atla_soct.5 days = 1 random_days = 24 }
+						}
+						8 = { }
+					}
+				}
+			}
+		}
+	}
+}

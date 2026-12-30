@@ -1,0 +1,470 @@
+# The Air Nomads: the story of the show
+atla_an_a7_category = {
+
+	atla_a7_return = {
+		icon = reveal_avatar
+		priority = 99
+		allowed = {
+			tag = SAT
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_war_over
+				has_global_flag = atla_finale_done
+			}
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			atla_a_return = yes
+			add_to_variable = { var = atla_acol value = 10 tooltip = atla_acol_tt }
+			clamp_variable = { var = atla_acol min = 0 max = 100 }
+			country_event = { id = atla_aacol.1 days = 3 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	atla_a7_first = {
+		icon = population_census
+		priority = 95
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_returned_a
+		}
+		cost = 20
+		days_re_enable = 90
+		complete_effect = {
+			add_manpower = 500
+			add_to_variable = { var = atla_acol value = 8 tooltip = atla_acol_tt }
+			clamp_variable = { var = atla_acol min = 0 max = 100 }
+			add_to_variable = { var = atla_life value = 4 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 22 }
+	}
+
+	atla_a7_roof = {
+		icon = castle_construction
+		priority = 93
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_returned_a
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+		}
+		remove_effect = {
+			add_to_variable = { var = atla_acol value = 10 tooltip = atla_acol_tt }
+			clamp_variable = { var = atla_acol min = 0 max = 100 }
+			add_to_variable = { var = atla_life value = 8 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			329 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_ideas = atla_roof
+		}
+		ai_will_do = {
+			factor = 25
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 180 }
+			}
+		}
+	}
+
+	atla_a7_herd = {
+		icon = farmland
+		priority = 91
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_returned_a
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+			country_event = { id = atla_aacol.4 days = 12 }
+		}
+		ai_will_do = {
+			factor = 30
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 60 }
+			}
+		}
+	}
+
+	atla_a7_teach = {
+		icon = green_scroll
+		priority = 89
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_returned_a
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 10
+			}
+		}
+		custom_cost_text = knowledge_cost_10
+		days_re_enable = 80
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 10
+			}
+			add_to_variable = { var = atla_acol value = 9 tooltip = atla_acol_tt }
+			clamp_variable = { var = atla_acol min = 0 max = 100 }
+			add_to_variable = { var = atla_spirit value = 6 tooltip = atla_spirit_tt }
+			clamp_variable = { var = atla_spirit min = 0 max = 100 }
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_a7_pies = {
+		icon = food
+		priority = 87
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_returned_a
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 10
+			}
+		}
+		custom_cost_text = expenses_10
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 10
+			}
+			add_to_variable = { var = atla_acol value = 4 tooltip = atla_acol_tt }
+			clamp_variable = { var = atla_acol min = 0 max = 100 }
+			add_to_variable = { var = atla_joy value = 8 tooltip = atla_joy_tt }
+			clamp_variable = { var = atla_joy min = 0 max = 100 }
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 30 }
+			}
+		}
+	}
+
+	atla_a7_settle = {
+		icon = generic_construction
+		priority = 85
+		allowed = {
+			tag = SAT
+		}
+		state_target = any_owned_state
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = { modifier = genocide_state }
+			}
+		}
+		on_map_mode = map_and_decisions_view
+		visible = {
+			has_country_flag = atla_returned_a
+			FROM = {
+				has_dynamic_modifier = { modifier = genocide_state }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 15
+			}
+		}
+		custom_cost_text = expenses_15
+		days_remove = 30
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 15
+			}
+		}
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = {
+					modifier = genocide_state
+				}
+				add_manpower = 400
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { var = atla_acol value = 3 tooltip = atla_acol_tt }
+			clamp_variable = { var = atla_acol min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 25
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 45 }
+			}
+		}
+	}
+
+	atla_a7_yangchen = {
+		icon = generic_nationalism
+		priority = 90
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_returned_a
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 30
+			}
+		}
+		custom_cost_text = expenses_30
+		days_re_enable = 330
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 30
+			}
+			add_to_variable = { var = atla_acol value = 8 tooltip = atla_acol_tt }
+			clamp_variable = { var = atla_acol min = 0 max = 100 }
+			add_to_variable = { var = atla_spirit value = 10 tooltip = atla_spirit_tt }
+			clamp_variable = { var = atla_spirit min = 0 max = 100 }
+			add_stability = 0.04
+			country_event = { id = atla_aacol.6 days = 3 }
+		}
+		ai_will_do = {
+			factor = 25
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 90 }
+			}
+		}
+	}
+
+	atla_a7_guests = {
+		icon = generic_political_discourse
+		priority = 80
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_returned_a
+		}
+		cost = 20
+		days_re_enable = 200
+		complete_effect = {
+			add_to_variable = { var = atla_acol value = 5 tooltip = atla_acol_tt }
+			clamp_variable = { var = atla_acol min = 0 max = 100 }
+			if = {
+				limit = {
+					country_exists = FIR
+				}
+				FIR = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_guests
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_exists = EAR
+				}
+				EAR = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_guests
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_exists = SWT
+				}
+				SWT = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_guests
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_exists = NWT
+				}
+				NWT = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_guests
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_exists = KYI
+				}
+				KYI = {
+					add_opinion_modifier = {
+						target = SAT
+						modifier = atla_an_guests
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_a7_guard = {
+		icon = general
+		priority = 78
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_returned_a
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			atla_a_staff = yes
+		}
+		ai_will_do = { factor = 16 }
+	}
+
+	atla_a7_order = {
+		icon = peasant_speech
+		priority = 98
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_returned_a
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_acol50
+				check_variable = { atla_acol > 49 }
+			}
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = atla_order
+			add_to_variable = { var = atla_life value = 20 tooltip = atla_life_tt }
+			clamp_variable = { var = atla_life min = 0 max = 100 }
+			add_stability = 0.1
+			country_event = { id = atla_aacol.7 days = 4 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	atla_a7_museum = {
+		icon = rewriting
+		priority = 76
+		allowed = {
+			tag = SAT
+		}
+		visible = {
+			has_country_flag = atla_returned_a
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 15
+			}
+		}
+		custom_cost_text = knowledge_cost_15
+		fire_only_once = yes
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 15
+			}
+			add_to_variable = {
+				var = knowledge_variable
+				value = 15
+				tooltip = atla_knowledge_tt
+			}
+			add_to_variable = { var = atla_acol value = 5 tooltip = atla_acol_tt }
+			clamp_variable = { var = atla_acol min = 0 max = 100 }
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 20 }
+	}
+}

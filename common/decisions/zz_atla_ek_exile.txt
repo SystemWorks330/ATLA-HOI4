@@ -1,0 +1,354 @@
+# Fire Nation and Earth Kingdom: the story of the show
+atla_r5_category = {
+
+	atla_r5_bear = {
+		icon = generic_political_discourse
+		priority = 90
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_country_flag = atla_bss_fallen
+			has_country_leader = { character = EAR_kuei ruling_only = yes }
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_hope value = 12 tooltip = atla_hope_tt }
+			clamp_variable = { var = atla_hope min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = -0.1 }
+			}
+			country_event = { id = atla_eexile.2 days = 10 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_r5_whisper = {
+		icon = dai_li_headquater
+		priority = 88
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_country_flag = atla_bss_fallen
+		}
+		available = {
+			check_variable = { atla_rising < 100 }
+		}
+		cost = 15
+		days_re_enable = 40
+		complete_effect = {
+			add_to_variable = { var = atla_rising value = 9 tooltip = atla_rising_tt }
+			clamp_variable = { var = atla_rising min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_r5_noodles = {
+		icon = food
+		priority = 86
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_country_flag = atla_bss_fallen
+		}
+		available = {
+			check_variable = { atla_rising < 100 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_re_enable = 50
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			add_to_variable = { var = atla_rising value = 12 tooltip = atla_rising_tt }
+			clamp_variable = { var = atla_rising min = 0 max = 100 }
+			add_manpower = 300
+		}
+		ai_will_do = {
+			factor = 25
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 150 }
+			}
+		}
+	}
+
+	atla_r5_cells = {
+		icon = prison_rig
+		priority = 84
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_country_flag = atla_bss_fallen
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_to_variable = { var = atla_rising value = 15 tooltip = atla_rising_tt }
+			clamp_variable = { var = atla_rising min = 0 max = 100 }
+			army_experience = 15
+			country_event = { id = atla_eexile.3 days = 8 }
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_r5_gloves = {
+		icon = dai_li_coup
+		priority = 82
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_country_flag = atla_bss_fallen
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			random_list = {
+				60 = {
+					add_to_variable = { var = atla_rising value = 18 tooltip = atla_rising_tt }
+					clamp_variable = { var = atla_rising min = 0 max = 100 }
+					country_event = { id = atla_eexile.4 days = 4 }
+				}
+				40 = {
+					add_to_variable = { var = atla_rising value = -12 tooltip = atla_rising_tt }
+					clamp_variable = { var = atla_rising min = 0 max = 100 }
+					country_event = { id = atla_eexile.5 days = 4 }
+				}
+			}
+			custom_effect_tooltip = atla_apple_tt
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_r5_lotus = {
+		icon = attack_plan
+		priority = 92
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_country_flag = atla_bss_fallen
+		}
+		available = {
+			check_variable = { atla_rising > 34 }
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = atla_rising value = 15 tooltip = atla_rising_tt }
+			clamp_variable = { var = atla_rising min = 0 max = 100 }
+			set_country_flag = atla_old_masters
+			country_event = { id = atla_eexile.6 days = 8 }
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_r5_return = {
+		icon = fire_iroh_coronation
+		priority = 99
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_country_flag = atla_bss_fallen
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_masters_here
+				has_country_flag = atla_old_masters
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_rising70
+				check_variable = { atla_rising > 69 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_late_enough
+				date > 112.7.28
+			}
+			has_war_with = FIR
+			179 = {
+				atla_fire_holds = yes
+			}
+		}
+		cost = 50
+		days_re_enable = 60
+		complete_effect = {
+			country_event = { id = atla_eexile.7 days = 2 }
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	atla_r5_rebuild = {
+		icon = bricks_and_stones
+		priority = 80
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_country_flag = atla_returned
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 200
+			}
+		}
+		custom_cost_text = expenses_200
+		fire_only_once = yes
+		days_remove = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 200
+			}
+		}
+		remove_effect = {
+			add_ideas = atla_new_wall
+			add_to_variable = { var = atla_wallguard value = 30 tooltip = atla_wallguard_tt }
+			clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+			add_to_variable = { var = atla_misery value = -8 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 600 }
+			}
+		}
+	}
+
+	atla_r5_council = {
+		icon = peasant_speech
+		priority = 79
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			OR = {
+				has_country_flag = atla_returned
+				has_global_flag = atla_finale_done
+			}
+			NOT = { has_country_flag = atla_bss_fallen }
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = atla_ringcouncil
+			add_to_variable = { var = atla_misery value = -25 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = -0.2 }
+			}
+			add_stability = 0.05
+			country_event = { id = atla_eexile.10 days = 8 }
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_r5_yudao = {
+		icon = generic_political_discourse
+		priority = 78
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_global_flag = atla_finale_done
+			has_country_leader = { character = EAR_kuei ruling_only = yes }
+			country_exists = FIR
+			NOT = { has_country_flag = atla_bss_fallen }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_eexile.11 days = 8 }
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_r5_museum = {
+		icon = generic_research
+		priority = 77
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			OR = {
+				has_country_flag = atla_returned
+				has_global_flag = atla_finale_done
+			}
+			NOT = { has_country_flag = atla_bss_fallen }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+			add_to_variable = {
+				var = knowledge_variable
+				value = 20
+				tooltip = atla_knowledge_tt
+			}
+			add_stability = 0.05
+			add_to_variable = { var = atla_misery value = -6 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 180 }
+			}
+		}
+	}
+}

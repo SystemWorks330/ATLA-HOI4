@@ -1,0 +1,115 @@
+# The year 12: every nation before and after the first coming of the comet
+add_namespace = atla_tnwt
+
+country_event = {
+	id = atla_tnwt.1
+	title = atla_tnwt.1.t
+	desc = atla_tnwt.1.desc
+	picture = GFX_report_event_atla_wt_harbour
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tnwt.1.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_t_smoke value = 15 tooltip = atla_t_smoke_tt }
+		clamp_variable = { var = atla_t_smoke min = 0 max = 100 }
+		add_political_power = -10
+	}
+	option = {
+		name = atla_tnwt.1.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = money_variable value = 80 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+}
+
+country_event = {
+	id = atla_tnwt.2
+	title = atla_tnwt.2.t
+	desc = atla_tnwt.2.desc
+	picture = GFX_report_event_atla_wt_aurora_red
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tnwt.2.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_t_smoke value = 15 tooltip = atla_t_smoke_tt }
+		clamp_variable = { var = atla_t_smoke min = 0 max = 100 }
+		add_war_support = 0.05
+	}
+	option = {
+		name = atla_tnwt.2.b
+		ai_chance = { base = 40 }
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = atla_tnwt.3
+	title = atla_tnwt.3.t
+	desc = atla_tnwt.3.desc
+	picture = GFX_report_event_atla_an_bison
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tnwt.3.a
+		ai_chance = { base = 50 }
+		add_stability = 0.04
+		add_to_variable = { var = atla_t_smoke value = 8 tooltip = atla_t_smoke_tt }
+		clamp_variable = { var = atla_t_smoke min = 0 max = 100 }
+	}
+	option = {
+		name = atla_tnwt.3.b
+		ai_chance = { base = 50 }
+		add_war_support = 0.08
+		add_to_variable = { var = atla_t_smoke value = 15 tooltip = atla_t_smoke_tt }
+		clamp_variable = { var = atla_t_smoke min = 0 max = 100 }
+		add_political_power = -20
+	}
+}
+
+country_event = {
+	id = atla_tnwt.4
+	title = atla_tnwt.4.t
+	desc = atla_tnwt.4.desc
+	picture = GFX_report_event_atla_wt_crowd
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tnwt.4.a
+		ai_chance = { base = 45 }
+		add_political_power = -40
+		SWT = {
+			add_war_support = 0.05
+			add_manpower = 800
+			add_political_power = 60
+		}
+		add_war_support = 0.03
+	}
+	option = {
+		name = atla_tnwt.4.b
+		ai_chance = { base = 55 }
+		add_stability = 0.04
+		add_war_support = -0.03
+	}
+}
+
+country_event = {
+	id = atla_tnwt.10
+	title = atla_tnwt.10.t
+	desc = atla_tnwt.10.desc
+	picture = GFX_report_event_atla_wt_city
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_tnwt.10.a
+		ai_chance = { base = 50 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_tnwt.10.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = money_variable value = 40 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+}

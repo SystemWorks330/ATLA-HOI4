@@ -66,5 +66,5 @@ tags={
 	"Utilities"
 }
 picture="thumbnail.png"
-supported_version="1.15.*"
+supported_version="1.20.*"
 remote_file_id="1508151299"

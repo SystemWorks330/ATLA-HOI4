@@ -1,0 +1,189 @@
+# The total civil war of the Fire Nation: the crown, its rival (tag TEJ) and the four clans, all against all
+add_namespace = atla_twar
+
+country_event = {
+	id = atla_twar.1
+	title = atla_twar.1.t
+	desc = {
+		text = atla_twar.1.desc1
+		trigger = {
+			NOT = { has_country_flag = atla_tw_zuko }
+		}
+	}
+	desc = {
+		text = atla_twar.1.desc2
+		trigger = {
+			has_country_flag = atla_tw_zuko
+		}
+	}
+	picture = GFX_report_event_rebells
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_twar.1.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.1
+	}
+	option = {
+		name = atla_twar.1.b
+		trigger = {
+			is_ai = no
+			country_exists = TEJ
+		}
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = atla_tw_switch_tt
+		TEJ = {
+			change_tag_from = FIR
+		}
+	}
+}
+
+news_event = {
+	id = atla_twar.2
+	title = atla_twar.2.t
+	desc = atla_twar.2.desc
+	picture = GFX_far_news_event_008
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = {
+		name = atla_twar.2.a
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = atla_twar.3
+	title = atla_twar.3.t
+	desc = atla_twar.3.desc
+	picture = GFX_report_event_fire_death
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_twar.3.a
+		ai_chance = { base = 70 }
+		atla_tw_rival_loses = yes
+		add_stability = 0.06
+	}
+	option = {
+		name = atla_twar.3.b
+		ai_chance = { base = 30 }
+		atla_tw_rival_loses = yes
+		add_war_support = 0.05
+		add_to_variable = { var = money_variable value = 80 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+}
+
+country_event = {
+	id = atla_twar.4
+	title = atla_twar.4.t
+	desc = {
+		text = atla_twar.4.desc1
+		trigger = {
+			NOT = { has_country_flag = atla_tw_zuko }
+		}
+	}
+	desc = {
+		text = atla_twar.4.desc2
+		trigger = {
+			has_country_flag = atla_tw_zuko
+		}
+	}
+	picture = GFX_report_event_fir_uprising
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_twar.4.a
+		ai_chance = { base = 100 }
+		atla_tw_rival_wins = yes
+	}
+}
+
+country_event = {
+	id = atla_twar.5
+	title = atla_twar.5.t
+	desc = atla_twar.5.desc
+	picture = GFX_report_event_core_state
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_twar.5.a
+		ai_chance = { base = 60 }
+		add_ideas = atla_tw_after
+		add_stability = 0.08
+	}
+	option = {
+		name = atla_twar.5.b
+		ai_chance = { base = 40 }
+		add_ideas = atla_tw_after
+		army_experience = 30
+		add_manpower = 5000
+	}
+}
+
+country_event = {
+	id = atla_twar.10
+	title = atla_twar.10.t
+	desc = atla_twar.10.desc
+	picture = GFX_report_event_fir_soldiers
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_twar.10.a
+		ai_chance = { base = 60 }
+		add_political_power = -10
+		add_to_variable = { var = atla_will_soc value = -3 tooltip = atla_will_soc_tt }
+		clamp_variable = { var = atla_will_soc min = 0 max = 100 }
+	}
+	option = {
+		name = atla_twar.10.b
+		ai_chance = { base = 40 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_twar.11
+	title = atla_twar.11.t
+	desc = atla_twar.11.desc
+	picture = GFX_report_event_fire_garden_walk
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_twar.11.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_will_soc value = -4 tooltip = atla_will_soc_tt }
+		clamp_variable = { var = atla_will_soc min = 0 max = 100 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_twar.11.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = atla_twar.12
+	title = atla_twar.12.t
+	desc = atla_twar.12.desc
+	picture = GFX_report_event_people_concerned
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_twar.12.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_concord value = 6 tooltip = atla_concord_tt }
+		clamp_variable = { var = atla_concord min = 0 max = 100 }
+		add_political_power = -15
+	}
+	option = {
+		name = atla_twar.12.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_concord value = -8 tooltip = atla_concord_tt }
+		clamp_variable = { var = atla_concord min = 0 max = 100 }
+		add_stability = 0.02
+	}
+}

@@ -1,0 +1,55 @@
+ideas = {
+	country = {
+		atla_tw_fir = {
+			picture = fire_supremacy_idea
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.15
+				political_power_factor = -0.15
+				industrial_capacity_factory = -0.15
+				army_org_factor = -0.05
+			}
+		}
+
+		atla_tw_soc = {
+			picture = fire_supremacy_idea
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.1
+				army_org_factor = 0.08
+				war_support_factor = 0.2
+				conscription_factor = 0.25
+				modifier_army_sub_unit_firebender_attack_factor = 0.1
+			}
+		}
+
+		atla_tw_after = {
+			picture = pacifist_detachment
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.08
+				political_power_factor = 0.1
+				army_org_factor = 0.06
+				production_speed_buildings_factor = 0.08
+			}
+		}
+	}
+}

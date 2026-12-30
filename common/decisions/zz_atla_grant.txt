@@ -1,0 +1,514 @@
+# The Fire Lord gives conquered land to his colonies
+atla_grant_category = {
+
+	atla_gr_pick_FBC = {
+		icon = fir_colony
+		priority = 60
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = FBC
+			FBC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_FBC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_FBC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_FBC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_pick_OMC = {
+		icon = fir_colony
+		priority = 59
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = OMC
+			OMC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_OMC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_OMC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_OMC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_pick_FGC = {
+		icon = fir_colony
+		priority = 58
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = FGC
+			FGC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_FGC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_FGC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_FGC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_pick_FTC = {
+		icon = fir_colony
+		priority = 57
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = FTC
+			FTC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_FTC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_FTC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_FTC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_pick_FMC = {
+		icon = fir_colony
+		priority = 56
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = FMC
+			FMC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_FMC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_FMC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_FMC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_pick_FCC = {
+		icon = fir_colony
+		priority = 55
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = FCC
+			FCC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_FCC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_FCC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_FCC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_pick_FNC = {
+		icon = fir_colony
+		priority = 54
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = FNC
+			FNC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_FNC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_FNC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_FNC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_pick_FSC = {
+		icon = fir_colony
+		priority = 53
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = FSC
+			FSC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_FSC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_FSC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_FSC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_pick_YFC = {
+		icon = fir_colony
+		priority = 52
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = YFC
+			YFC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_YFC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_YFC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_YFC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_pick_KFC = {
+		icon = fir_colony
+		priority = 51
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = KFC
+			KFC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_KFC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_KFC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_KFC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_pick_PFC = {
+		icon = fir_colony
+		priority = 50
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = PFC
+			PFC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_PFC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_PFC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_PFC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_pick_HFC = {
+		icon = fir_colony
+		priority = 49
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = HFC
+			HFC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_HFC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_HFC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_HFC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_pick_MFC = {
+		icon = fir_colony
+		priority = 48
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = MFC
+			MFC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_MFC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_MFC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_MFC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_pick_GFC = {
+		icon = fir_colony
+		priority = 47
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			country_exists = GFC
+			GFC = {
+				is_subject_of = FIR
+			}
+			NOT = { has_country_flag = atla_gr_GFC }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_gr_land_tt
+				any_controlled_state = {
+					atla_gr_fit_GFC = yes
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				atla_gr_clear = yes
+				set_country_flag = atla_gr_GFC
+			}
+			custom_effect_tooltip = atla_gr_pick_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_all = {
+		icon = bricks_and_stones
+		priority = 100
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			any_controlled_state = {
+				atla_gr_fit = yes
+			}
+		}
+		cost = 40
+		complete_effect = {
+			custom_effect_tooltip = atla_gr_all_tt
+			atla_gr_give_all = yes
+			if = {
+				limit = {
+					has_country_flag = atla_hs_ready
+				}
+				add_to_variable = { var = atla_hs_col value = 3 tooltip = atla_hs_col_tt }
+				clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_gr_one = {
+		icon = land_tax
+		priority = 90
+		allowed = {
+			tag = FIR
+		}
+		state_target = any_controlled_state
+		target_trigger = {
+			FROM = {
+				atla_gr_fit = yes
+			}
+		}
+		on_map_mode = map_and_decisions_view
+		visible = {
+			FROM = {
+				atla_gr_fit = yes
+			}
+		}
+		cost = 10
+		complete_effect = {
+			custom_effect_tooltip = atla_gr_one_tt
+			hidden_effect = {
+				FROM = {
+					atla_gr_give = yes
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = atla_hs_ready
+				}
+				add_to_variable = { var = atla_hs_col value = 1 tooltip = atla_hs_col_tt }
+				clamp_variable = { var = atla_hs_col min = 0 max = 100 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

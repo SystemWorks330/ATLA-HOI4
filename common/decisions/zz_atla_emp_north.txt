@@ -1,0 +1,484 @@
+# The Water Empire: optional path of the Southern Water Tribe
+atla_e4_category = {
+
+	atla_e4_crown = {
+		icon = appoint_minister
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { has_country_flag = atla_yue_rules }
+			country_exists = NWT
+			NWT = {
+				NOT = { has_country_flag = atla_moon_yue_gone }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_n_sub_tt
+				country_exists = NWT
+				NWT = {
+					is_subject_of = SWT
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_yue14_tt
+				check_variable = { mtth:yue_age > 13 }
+			}
+			NOT = { has_country_flag = atla_yue_asked }
+		}
+		cost = 60
+		complete_effect = {
+			set_country_flag = { flag = atla_yue_asked days = 30 value = 1 }
+			country_event = { id = atla_north.1 days = 2 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_e4_restore = {
+		icon = unity_3
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { country_exists = NWT }
+			17 = {
+				is_owned_by = SWT
+			}
+		}
+		available = {
+			has_war = no
+		}
+		cost = 50
+		complete_effect = {
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						is_core_of = NWT
+						is_capital = no
+					}
+					NWT = {
+						transfer_state = PREV
+					}
+				}
+				if = {
+					limit = {
+						country_exists = NWT
+					}
+					set_autonomy = {
+						target = NWT
+						autonomy_state = autonomy_tribal_protectorate
+						freedom_level = 0.4
+					}
+					atla_emp_pact_joins = yes
+				}
+			}
+			custom_effect_tooltip = atla_n_back_tt
+			add_to_variable = { var = atla_resist value = -6 tooltip = atla_resist_tt }
+			clamp_variable = { var = atla_resist min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	atla_e4_school = {
+		icon = health
+		priority = 40
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_yue_rules
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+			if = {
+				limit = {
+					country_exists = NWT
+				}
+				NWT = {
+					add_ideas = atla_yue_school
+				}
+			}
+			add_to_variable = {
+				var = knowledge_variable
+				value = 10
+				tooltip = atla_knowledge_tt
+			}
+			add_to_variable = { var = atla_resist value = -4 tooltip = atla_resist_tt }
+			clamp_variable = { var = atla_resist min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_e4_moon = {
+		icon = visible
+		priority = 35
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_yue_rules
+		}
+		available = {
+			atla_is_full_moon = yes
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_timed_idea = {
+				idea = atla_both_moons
+				days = 30
+			}
+			if = {
+				limit = {
+					country_exists = NWT
+				}
+				NWT = {
+					add_timed_idea = {
+						idea = atla_both_moons
+						days = 30
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_e4_counsel = {
+		icon = green_scroll
+		priority = 30
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_yue_rules
+		}
+		cost = 25
+		days_re_enable = 150
+		complete_effect = {
+			add_to_variable = { var = atla_resist value = -6 tooltip = atla_resist_tt }
+			clamp_variable = { var = atla_resist min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = -0.06 }
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_e4_invite = {
+		icon = befriend_dragons
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			date > 100.1.1
+			has_country_flag = atla_yue_rules
+			NOT = { has_country_flag = atla_sm_pact }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_firok_tt
+				country_exists = FIR
+				NOT = { has_war_with = FIR }
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_zuko_ok_tt
+				FIR = {
+					has_character = FIR_zuko
+					FIR_zuko = {
+						has_character_flag = character_born
+						NOT = { has_character_flag = character_death }
+						NOT = { has_character_flag = FIR_character_death }
+					}
+				}
+				check_variable = { mtth:zuko_age > 13 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			if = {
+				limit = {
+					country_exists = FIR
+				}
+				FIR = {
+					country_event = { id = atla_north.11 days = 3 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				has_war_with = FIR
+			}
+		}
+	}
+
+	atla_e4_yard = {
+		icon = convoy
+		priority = 30
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_sm_pact
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_firok_tt
+				country_exists = FIR
+				NOT = { has_war_with = FIR }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 150
+			}
+		}
+		custom_cost_text = expenses_150
+		days_re_enable = 300
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 150
+			}
+			create_ship = {
+				type = watertribe_cutter_hull_1
+				equipment_variant = "Expedition Cutter"
+				amount = 3
+			}
+			navy_experience = 15
+			if = {
+				limit = {
+					country_exists = FIR
+				}
+				FIR = {
+					navy_experience = 15
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_e4_wed = {
+		icon = fire_ozai_coronation
+		priority = 58
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_sm_pact
+			NOT = { has_country_flag = atla_sm_wed }
+		}
+		available = {
+			has_country_flag = atla_yue_rules
+			custom_trigger_tooltip = {
+				tooltip = atla_firok_tt
+				country_exists = FIR
+				NOT = { has_war_with = FIR }
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_yz18_tt
+				check_variable = { mtth:yue_age > 17 }
+				check_variable = { mtth:zuko_age > 17 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_zfree_tt
+				FIR = {
+					has_character = FIR_zuko
+					FIR_zuko = {
+						has_character_flag = character_born
+						NOT = { has_character_flag = character_death }
+						NOT = { has_character_flag = FIR_character_death }
+					}
+				}
+				FIR = {
+					NOT = { has_country_flag = atla_mai_married }
+				}
+			}
+		}
+		cost = 50
+		days_re_enable = 60
+		complete_effect = {
+			country_event = { id = atla_north.20 days = 10 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_e4_festival = {
+		icon = culture
+		priority = 28
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_sm_wed
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 75
+			}
+		}
+		custom_cost_text = expenses_75
+		days_re_enable = 365
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 75
+			}
+			add_to_variable = { var = atla_resist value = -8 tooltip = atla_resist_tt }
+			clamp_variable = { var = atla_resist min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = -0.06 }
+			}
+			add_stability = 0.03
+			if = {
+				limit = {
+					country_exists = FIR
+				}
+				FIR = {
+					add_stability = 0.05
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_e4_claim = {
+		icon = fire_succession_crisis
+		priority = 26
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			has_country_flag = atla_sm_wed
+			country_exists = FIR
+			FIR = {
+				NOT = {
+					has_country_leader = { character = FIR_zuko ruling_only = yes }
+				}
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_firok_tt
+				country_exists = FIR
+				NOT = { has_war_with = FIR }
+			}
+			FIR = {
+				has_character = FIR_zuko
+				FIR_zuko = {
+					has_character_flag = character_born
+					NOT = { has_character_flag = character_death }
+					NOT = { has_character_flag = FIR_character_death }
+				}
+			}
+			FIR = {
+				is_ai = yes
+			}
+		}
+		cost = 120
+		days_re_enable = 365
+		complete_effect = {
+			random_list = {
+				50 = {
+					FIR = {
+						FIR_zuko = {
+							clr_character_flag = in_exile
+						}
+						atla_crown_zuko_effect = yes
+					}
+					custom_effect_tooltip = atla_zclaim1_tt
+				}
+				50 = {
+					FIR = {
+						add_stability = -0.05
+					}
+					custom_effect_tooltip = atla_zclaim2_tt
+				}
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+}
+
+atla_n3_category = {
+
+	atla_n3_yue_crown = {
+		icon = appoint_minister
+		priority = 98
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			has_global_flag = atla_distorted
+			country_exists = SWT
+			SWT = {
+				has_country_flag = atla_empire
+				NOT = { has_country_flag = atla_yue_rules }
+			}
+			NOT = { has_country_flag = atla_moon_yue_gone }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_yue14_tt
+				check_variable = { mtth:yue_age > 13 }
+			}
+			NOT = { has_country_flag = atla_yue_asked }
+		}
+		cost = 60
+		complete_effect = {
+			set_country_flag = { flag = atla_yue_asked days = 30 value = 1 }
+			country_event = { id = atla_north.5 days = 2 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

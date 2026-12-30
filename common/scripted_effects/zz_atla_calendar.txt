@@ -1,0 +1,606 @@
+# Calendar: local and cosmic events that happen on their date and then move on.
+# Dates are kept as day numbers (year*365 + day of year); HOI4 has no leap years.
+
+# Run once on startup
+atla_calendar_setup = {
+	if = {
+		limit = {
+			has_start_date < 13.1.1
+		}
+		set_variable = { global.cal_offset = 4380 }
+	}
+	if = {
+		limit = {
+			has_start_date > 13.1.1
+			has_start_date < 60.1.1
+		}
+		set_variable = { global.cal_offset = 19115 }
+	}
+	if = {
+		limit = {
+			has_start_date > 60.1.1
+			has_start_date < 107.1.1
+		}
+		set_variable = { global.cal_offset = 38724 }
+		set_variable = { global.flood_year = 106 }
+		set_variable = { global.flood_month = 7 }
+		set_variable = { global.flood_day = 14 }
+		set_variable = { global.tornado_year = 107 }
+		set_variable = { global.tornado_month = 4 }
+		set_variable = { global.tornado_day = 2 }
+		set_variable = { global.drought_year = 108 }
+		set_variable = { global.drought_month = 6 }
+		set_variable = { global.drought_day = 10 }
+		set_variable = { global.earthquake_year = 107 }
+		set_variable = { global.earthquake_month = 11 }
+		set_variable = { global.earthquake_day = 5 }
+		set_variable = { global.volcano_year = 109 }
+		set_variable = { global.volcano_month = 3 }
+		set_variable = { global.volcano_day = 21 }
+		set_variable = { global.black_sun_year = 112 }
+		set_variable = { global.black_sun_month = 6 }
+		set_variable = { global.black_sun_day = 24 }
+		set_variable = { global.lunar_eclipse_year = 108 }
+		set_variable = { global.lunar_eclipse_month = 9 }
+		set_variable = { global.lunar_eclipse_day = 3 }
+		set_variable = { global.meteor_rain_year = 110 }
+		set_variable = { global.meteor_rain_month = 5 }
+		set_variable = { global.meteor_rain_day = 12 }
+		set_variable = { global.great_comet_year = 112 }
+		set_variable = { global.great_comet_month = 8 }
+		set_variable = { global.great_comet_day = 20 }
+	}
+	if = {
+		limit = {
+			has_start_date > 107.1.1
+		}
+		set_variable = { global.cal_offset = 40817 }
+		set_variable = { global.flood_year = 112 }
+		set_variable = { global.flood_month = 2 }
+		set_variable = { global.flood_day = 9 }
+		set_variable = { global.tornado_year = 112 }
+		set_variable = { global.tornado_month = 4 }
+		set_variable = { global.tornado_day = 18 }
+		set_variable = { global.drought_year = 113 }
+		set_variable = { global.drought_month = 5 }
+		set_variable = { global.drought_day = 1 }
+		set_variable = { global.earthquake_year = 112 }
+		set_variable = { global.earthquake_month = 3 }
+		set_variable = { global.earthquake_day = 7 }
+		set_variable = { global.volcano_year = 113 }
+		set_variable = { global.volcano_month = 8 }
+		set_variable = { global.volcano_day = 2 }
+		set_variable = { global.black_sun_year = 112 }
+		set_variable = { global.black_sun_month = 6 }
+		set_variable = { global.black_sun_day = 24 }
+		set_variable = { global.lunar_eclipse_year = 113 }
+		set_variable = { global.lunar_eclipse_month = 1 }
+		set_variable = { global.lunar_eclipse_day = 20 }
+		set_variable = { global.meteor_rain_year = 112 }
+		set_variable = { global.meteor_rain_month = 5 }
+		set_variable = { global.meteor_rain_day = 30 }
+		set_variable = { global.great_comet_year = 112 }
+		set_variable = { global.great_comet_month = 8 }
+		set_variable = { global.great_comet_day = 20 }
+	}
+	subtract_from_variable = { global.cal_offset = global.num_days }
+}
+
+# First daily tick: every startup value is known, pick missing states and count due days
+atla_calendar_init = {
+	set_global_flag = atla_cal_ready
+	if = {
+		limit = { NOT = { has_variable = global.flood_state } }
+		atla_pick_flood_state = yes
+	}
+	if = {
+		limit = { NOT = { has_variable = global.tornado_state } }
+		atla_pick_tornado_state = yes
+	}
+	if = {
+		limit = { NOT = { has_variable = global.drought_state } }
+		atla_pick_drought_state = yes
+	}
+	if = {
+		limit = { NOT = { has_variable = global.earthquake_state } }
+		atla_pick_earthquake_state = yes
+	}
+	if = {
+		limit = { NOT = { has_variable = global.volcano_state } }
+		atla_pick_volcano_state = yes
+	}
+	set_temp_variable = { cal_y = global.flood_year }
+	set_temp_variable = { cal_m = global.flood_month }
+	set_temp_variable = { cal_dd = global.flood_day }
+	atla_date_to_day = yes
+	set_variable = { global.flood_due = cal_d }
+	set_temp_variable = { cal_y = global.tornado_year }
+	set_temp_variable = { cal_m = global.tornado_month }
+	set_temp_variable = { cal_dd = global.tornado_day }
+	atla_date_to_day = yes
+	set_variable = { global.tornado_due = cal_d }
+	set_temp_variable = { cal_y = global.drought_year }
+	set_temp_variable = { cal_m = global.drought_month }
+	set_temp_variable = { cal_dd = global.drought_day }
+	atla_date_to_day = yes
+	set_variable = { global.drought_due = cal_d }
+	set_temp_variable = { cal_y = global.earthquake_year }
+	set_temp_variable = { cal_m = global.earthquake_month }
+	set_temp_variable = { cal_dd = global.earthquake_day }
+	atla_date_to_day = yes
+	set_variable = { global.earthquake_due = cal_d }
+	set_temp_variable = { cal_y = global.volcano_year }
+	set_temp_variable = { cal_m = global.volcano_month }
+	set_temp_variable = { cal_dd = global.volcano_day }
+	atla_date_to_day = yes
+	set_variable = { global.volcano_due = cal_d }
+	set_temp_variable = { cal_y = global.black_sun_year }
+	set_temp_variable = { cal_m = global.black_sun_month }
+	set_temp_variable = { cal_dd = global.black_sun_day }
+	atla_date_to_day = yes
+	set_variable = { global.black_sun_due = cal_d }
+	set_temp_variable = { cal_y = global.lunar_eclipse_year }
+	set_temp_variable = { cal_m = global.lunar_eclipse_month }
+	set_temp_variable = { cal_dd = global.lunar_eclipse_day }
+	atla_date_to_day = yes
+	set_variable = { global.lunar_eclipse_due = cal_d }
+	set_temp_variable = { cal_y = global.meteor_rain_year }
+	set_temp_variable = { cal_m = global.meteor_rain_month }
+	set_temp_variable = { cal_dd = global.meteor_rain_day }
+	atla_date_to_day = yes
+	set_variable = { global.meteor_rain_due = cal_d }
+	set_temp_variable = { cal_y = global.great_comet_year }
+	set_temp_variable = { cal_m = global.great_comet_month }
+	set_temp_variable = { cal_dd = global.great_comet_day }
+	atla_date_to_day = yes
+	set_variable = { global.great_comet_due = cal_d }
+}
+
+# temp cal_y / cal_m / cal_dd -> temp cal_d
+atla_date_to_day = {
+	set_temp_variable = { cal_d = cal_y }
+	multiply_temp_variable = { cal_d = 365 }
+	add_to_temp_variable = { cal_d = cal_dd }
+	subtract_from_temp_variable = { cal_d = 1 }
+	if = {
+		limit = { check_variable = { cal_m = 2 } }
+		add_to_temp_variable = { cal_d = 31 }
+	}
+	if = {
+		limit = { check_variable = { cal_m = 3 } }
+		add_to_temp_variable = { cal_d = 59 }
+	}
+	if = {
+		limit = { check_variable = { cal_m = 4 } }
+		add_to_temp_variable = { cal_d = 90 }
+	}
+	if = {
+		limit = { check_variable = { cal_m = 5 } }
+		add_to_temp_variable = { cal_d = 120 }
+	}
+	if = {
+		limit = { check_variable = { cal_m = 6 } }
+		add_to_temp_variable = { cal_d = 151 }
+	}
+	if = {
+		limit = { check_variable = { cal_m = 7 } }
+		add_to_temp_variable = { cal_d = 181 }
+	}
+	if = {
+		limit = { check_variable = { cal_m = 8 } }
+		add_to_temp_variable = { cal_d = 212 }
+	}
+	if = {
+		limit = { check_variable = { cal_m = 9 } }
+		add_to_temp_variable = { cal_d = 243 }
+	}
+	if = {
+		limit = { check_variable = { cal_m = 10 } }
+		add_to_temp_variable = { cal_d = 273 }
+	}
+	if = {
+		limit = { check_variable = { cal_m = 11 } }
+		add_to_temp_variable = { cal_d = 304 }
+	}
+	if = {
+		limit = { check_variable = { cal_m = 12 } }
+		add_to_temp_variable = { cal_d = 334 }
+	}
+}
+
+# temp cal_d -> temp cal_y / cal_m / cal_dd
+atla_day_to_date = {
+	set_temp_variable = { cal_r = cal_d }
+	modulo_temp_variable = { var = cal_r value = 365 }
+	set_temp_variable = { cal_y = cal_d }
+	subtract_from_temp_variable = { cal_y = cal_r }
+	divide_temp_variable = { cal_y = 365 }
+	round_temp_variable = cal_y
+	set_temp_variable = { cal_m = 1 }
+	set_temp_variable = { cal_dd = cal_r }
+	add_to_temp_variable = { cal_dd = 1 }
+	if = {
+		limit = { check_variable = { cal_r > 30.5 } }
+		set_temp_variable = { cal_m = 2 }
+		set_temp_variable = { cal_dd = cal_r }
+		subtract_from_temp_variable = { cal_dd = 30 }
+	}
+	if = {
+		limit = { check_variable = { cal_r > 58.5 } }
+		set_temp_variable = { cal_m = 3 }
+		set_temp_variable = { cal_dd = cal_r }
+		subtract_from_temp_variable = { cal_dd = 58 }
+	}
+	if = {
+		limit = { check_variable = { cal_r > 89.5 } }
+		set_temp_variable = { cal_m = 4 }
+		set_temp_variable = { cal_dd = cal_r }
+		subtract_from_temp_variable = { cal_dd = 89 }
+	}
+	if = {
+		limit = { check_variable = { cal_r > 119.5 } }
+		set_temp_variable = { cal_m = 5 }
+		set_temp_variable = { cal_dd = cal_r }
+		subtract_from_temp_variable = { cal_dd = 119 }
+	}
+	if = {
+		limit = { check_variable = { cal_r > 150.5 } }
+		set_temp_variable = { cal_m = 6 }
+		set_temp_variable = { cal_dd = cal_r }
+		subtract_from_temp_variable = { cal_dd = 150 }
+	}
+	if = {
+		limit = { check_variable = { cal_r > 180.5 } }
+		set_temp_variable = { cal_m = 7 }
+		set_temp_variable = { cal_dd = cal_r }
+		subtract_from_temp_variable = { cal_dd = 180 }
+	}
+	if = {
+		limit = { check_variable = { cal_r > 211.5 } }
+		set_temp_variable = { cal_m = 8 }
+		set_temp_variable = { cal_dd = cal_r }
+		subtract_from_temp_variable = { cal_dd = 211 }
+	}
+	if = {
+		limit = { check_variable = { cal_r > 242.5 } }
+		set_temp_variable = { cal_m = 9 }
+		set_temp_variable = { cal_dd = cal_r }
+		subtract_from_temp_variable = { cal_dd = 242 }
+	}
+	if = {
+		limit = { check_variable = { cal_r > 272.5 } }
+		set_temp_variable = { cal_m = 10 }
+		set_temp_variable = { cal_dd = cal_r }
+		subtract_from_temp_variable = { cal_dd = 272 }
+	}
+	if = {
+		limit = { check_variable = { cal_r > 303.5 } }
+		set_temp_variable = { cal_m = 11 }
+		set_temp_variable = { cal_dd = cal_r }
+		subtract_from_temp_variable = { cal_dd = 303 }
+	}
+	if = {
+		limit = { check_variable = { cal_r > 333.5 } }
+		set_temp_variable = { cal_m = 12 }
+		set_temp_variable = { cal_dd = cal_r }
+		subtract_from_temp_variable = { cal_dd = 333 }
+	}
+}
+
+atla_pick_flood_state = {
+	random_state = {
+		limit = {
+			is_coastal = yes
+			impassable = no
+			check_variable = { state_population > 1000 }
+		}
+		set_variable = { global.flood_state = THIS.id }
+	}
+}
+
+atla_pick_tornado_state = {
+	random_state = {
+		limit = {
+			impassable = no
+			check_variable = { state_population > 1000 }
+		}
+		set_variable = { global.tornado_state = THIS.id }
+	}
+}
+
+atla_pick_drought_state = {
+	random_state = {
+		limit = {
+			impassable = no
+			check_variable = { state_population > 1000 }
+			NOT = { has_dynamic_modifier = { modifier = permafrost_modifier } }
+		}
+		set_variable = { global.drought_state = THIS.id }
+	}
+}
+
+atla_pick_earthquake_state = {
+	random_state = {
+		limit = {
+			impassable = no
+			check_variable = { state_population > 1000 }
+		}
+		set_variable = { global.earthquake_state = THIS.id }
+	}
+}
+
+atla_pick_volcano_state = {
+	random_state = {
+		limit = {
+			has_dynamic_modifier = { modifier = volcano }
+		}
+		set_variable = { global.volcano_state = THIS.id }
+	}
+}
+
+atla_pick_meteor_state = {
+	random_state = {
+		limit = {
+			impassable = no
+			check_variable = { state_population > 1000 }
+		}
+		set_variable = { global.meteor_state = THIS.id }
+	}
+}
+
+# Called once a day
+atla_calendar_daily = {
+	if = {
+		limit = { NOT = { has_global_flag = atla_cal_ready } }
+		atla_calendar_init = yes
+	}
+	set_temp_variable = { cal_today = global.num_days }
+	add_to_temp_variable = { cal_today = global.cal_offset }
+	if = {
+		limit = {
+			check_variable = {
+				var = cal_today
+				value = global.flood_due
+				compare = greater_than_or_equals
+			}
+		}
+		atla_flood_strikes = yes
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = cal_today
+				value = global.tornado_due
+				compare = greater_than_or_equals
+			}
+		}
+		atla_tornado_strikes = yes
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = cal_today
+				value = global.drought_due
+				compare = greater_than_or_equals
+			}
+		}
+		atla_drought_strikes = yes
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = cal_today
+				value = global.earthquake_due
+				compare = greater_than_or_equals
+			}
+		}
+		atla_earthquake_strikes = yes
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = cal_today
+				value = global.volcano_due
+				compare = greater_than_or_equals
+			}
+		}
+		atla_volcano_strikes = yes
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = cal_today
+				value = global.black_sun_due
+				compare = greater_than_or_equals
+			}
+		}
+		atla_black_sun_strikes = yes
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = cal_today
+				value = global.lunar_eclipse_due
+				compare = greater_than_or_equals
+			}
+		}
+		atla_lunar_eclipse_strikes = yes
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = cal_today
+				value = global.meteor_rain_due
+				compare = greater_than_or_equals
+			}
+		}
+		atla_meteor_rain_strikes = yes
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = cal_today
+				value = global.great_comet_due
+				compare = greater_than_or_equals
+			}
+		}
+		atla_great_comet_strikes = yes
+	}
+}
+
+atla_flood_strikes = {
+	var:global.flood_state = {
+		owner = {
+			set_variable = { cal_flood_hit = global.flood_state }
+			country_event = { id = atla_cal.1 }
+		}
+	}
+	set_variable_to_random = { var = cal_wait min = 730 max = 1825 integer = yes }
+	set_temp_variable = { cal_d = cal_today }
+	add_to_temp_variable = { cal_d = cal_wait }
+	set_variable = { global.flood_due = cal_d }
+	atla_day_to_date = yes
+	set_variable = { global.flood_year = cal_y }
+	set_variable = { global.flood_month = cal_m }
+	set_variable = { global.flood_day = cal_dd }
+	every_country = { set_variable = { flood_intel = 0 } }
+	atla_pick_flood_state = yes
+}
+
+atla_tornado_strikes = {
+	var:global.tornado_state = {
+		owner = {
+			set_variable = { cal_tornado_hit = global.tornado_state }
+			country_event = { id = atla_cal.2 }
+		}
+	}
+	set_variable_to_random = { var = cal_wait min = 1095 max = 2190 integer = yes }
+	set_temp_variable = { cal_d = cal_today }
+	add_to_temp_variable = { cal_d = cal_wait }
+	set_variable = { global.tornado_due = cal_d }
+	atla_day_to_date = yes
+	set_variable = { global.tornado_year = cal_y }
+	set_variable = { global.tornado_month = cal_m }
+	set_variable = { global.tornado_day = cal_dd }
+	every_country = { set_variable = { tornado_intel = 0 } }
+	atla_pick_tornado_state = yes
+}
+
+atla_drought_strikes = {
+	var:global.drought_state = {
+		owner = {
+			set_variable = { cal_drought_hit = global.drought_state }
+			country_event = { id = atla_cal.3 }
+		}
+	}
+	set_variable_to_random = { var = cal_wait min = 1460 max = 2920 integer = yes }
+	set_temp_variable = { cal_d = cal_today }
+	add_to_temp_variable = { cal_d = cal_wait }
+	set_variable = { global.drought_due = cal_d }
+	atla_day_to_date = yes
+	set_variable = { global.drought_year = cal_y }
+	set_variable = { global.drought_month = cal_m }
+	set_variable = { global.drought_day = cal_dd }
+	every_country = { set_variable = { drought_intel = 0 } }
+	atla_pick_drought_state = yes
+}
+
+atla_earthquake_strikes = {
+	var:global.earthquake_state = {
+		owner = {
+			set_variable = { cal_earthquake_hit = global.earthquake_state }
+			country_event = { id = atla_cal.4 }
+		}
+	}
+	set_variable_to_random = { var = cal_wait min = 1095 max = 2555 integer = yes }
+	set_temp_variable = { cal_d = cal_today }
+	add_to_temp_variable = { cal_d = cal_wait }
+	set_variable = { global.earthquake_due = cal_d }
+	atla_day_to_date = yes
+	set_variable = { global.earthquake_year = cal_y }
+	set_variable = { global.earthquake_month = cal_m }
+	set_variable = { global.earthquake_day = cal_dd }
+	every_country = { set_variable = { earthquake_intel = 0 } }
+	atla_pick_earthquake_state = yes
+}
+
+atla_volcano_strikes = {
+	var:global.volcano_state = {
+		owner = {
+			set_variable = { cal_volcano_hit = global.volcano_state }
+			country_event = { id = nature.1 }
+		}
+	}
+	set_variable_to_random = { var = cal_wait min = 2190 max = 4380 integer = yes }
+	set_temp_variable = { cal_d = cal_today }
+	add_to_temp_variable = { cal_d = cal_wait }
+	set_variable = { global.volcano_due = cal_d }
+	atla_day_to_date = yes
+	set_variable = { global.volcano_year = cal_y }
+	set_variable = { global.volcano_month = cal_m }
+	set_variable = { global.volcano_day = cal_dd }
+	every_country = { set_variable = { volcano_intel = 0 } }
+	atla_pick_volcano_state = yes
+}
+
+atla_black_sun_strikes = {
+	every_country = { add_dynamic_modifier = { modifier = black_sun days = 15 } }
+	news_event = { id = atla_cal.10 }
+	set_variable_to_random = { var = cal_wait min = 2920 max = 5475 integer = yes }
+	set_temp_variable = { cal_d = cal_today }
+	add_to_temp_variable = { cal_d = cal_wait }
+	# the Day of Black Sun of the story always comes in the summer of 112
+	if = {
+		limit = {
+			check_variable = { cal_today < 41054 }
+			check_variable = { cal_d > 41054 }
+		}
+		set_temp_variable = { cal_d = 41054 }
+	}
+	set_variable = { global.black_sun_due = cal_d }
+	atla_day_to_date = yes
+	set_variable = { global.black_sun_year = cal_y }
+	set_variable = { global.black_sun_month = cal_m }
+	set_variable = { global.black_sun_day = cal_dd }
+	every_country = { set_variable = { black_sun_intel = 0 } }
+}
+
+atla_lunar_eclipse_strikes = {
+	every_country = { add_dynamic_modifier = { modifier = lunar_eclipse days = 15 } }
+	news_event = { id = atla_cal.11 }
+	set_variable_to_random = { var = cal_wait min = 1825 max = 3650 integer = yes }
+	set_temp_variable = { cal_d = cal_today }
+	add_to_temp_variable = { cal_d = cal_wait }
+	set_variable = { global.lunar_eclipse_due = cal_d }
+	atla_day_to_date = yes
+	set_variable = { global.lunar_eclipse_year = cal_y }
+	set_variable = { global.lunar_eclipse_month = cal_m }
+	set_variable = { global.lunar_eclipse_day = cal_dd }
+	every_country = { set_variable = { lunar_eclipse_intel = 0 } }
+}
+
+atla_meteor_rain_strikes = {
+	atla_pick_meteor_state = yes
+	var:global.meteor_state = {
+		add_resource = { type = iron amount = 8 days = 1825 }
+		damage_building = { type = infrastructure damage = 1 }
+	}
+	news_event = { id = atla_cal.12 }
+	set_variable_to_random = { var = cal_wait min = 3650 max = 9125 integer = yes }
+	set_temp_variable = { cal_d = cal_today }
+	add_to_temp_variable = { cal_d = cal_wait }
+	set_variable = { global.meteor_rain_due = cal_d }
+	atla_day_to_date = yes
+	set_variable = { global.meteor_rain_year = cal_y }
+	set_variable = { global.meteor_rain_month = cal_m }
+	set_variable = { global.meteor_rain_day = cal_dd }
+	every_country = { set_variable = { meteor_rain_intel = 0 } }
+}
+
+# Sozin's Comet returns every hundred years
+atla_great_comet_strikes = {
+	news_event = { id = calendar_event.1 }
+	add_to_variable = { global.great_comet_due = 36500 }
+	add_to_variable = { global.great_comet_year = 100 }
+	every_country = { set_variable = { great_comet_intel = 0 } }
+}

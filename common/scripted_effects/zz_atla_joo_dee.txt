@@ -1,0 +1,93 @@
+# The Dai Li go over to the Ba Sing Se Colony. The game cannot hand over divisions by template,
+# so they are counted, taken away and one hour later put up again under the flag of the colony.
+
+# FIR scope, on the day the colony is founded
+atla_daili_leave = {
+	if = {
+		limit = { country_exists = FIR }
+		FIR = {
+			set_variable = { atla_dl_before = THIS.num_divisions }
+			if = {
+				limit = { has_template = "Dai Li Company" }
+				delete_units = { division_template = "Dai Li Company" disband = no }
+			}
+		}
+	}
+	if = {
+		limit = { country_exists = EAR }
+		EAR = {
+			set_variable = { atla_dl_before = THIS.num_divisions }
+			if = {
+				limit = { has_template = "Dai Li Unit" }
+				delete_units = { division_template = "Dai Li Unit" disband = no }
+			}
+			if = {
+				limit = { has_template = "Dai Li Agents" }
+				delete_units = { division_template = "Dai Li Agents" disband = no }
+			}
+		}
+	}
+	country_event = { id = atla_joo.2 hours = 1 }
+}
+
+# FIR scope, one hour later
+atla_daili_arrive = {
+	if = {
+		limit = { country_exists = FBC }
+		FBC = { set_variable = { atla_dl_total = 0 } }
+		if = {
+			limit = { country_exists = FIR }
+			FIR = {
+				set_temp_variable = { atla_dl_gone = atla_dl_before }
+				subtract_from_temp_variable = { atla_dl_gone = THIS.num_divisions }
+				clamp_temp_variable = { var = atla_dl_gone min = 0 max = 30 }
+				FBC = { add_to_variable = { atla_dl_total = atla_dl_gone } }
+				clear_variable = atla_dl_before
+			}
+		}
+		if = {
+			limit = { country_exists = EAR }
+			EAR = {
+				set_temp_variable = { atla_dl_gone = atla_dl_before }
+				subtract_from_temp_variable = { atla_dl_gone = THIS.num_divisions }
+				clamp_temp_variable = { var = atla_dl_gone min = 0 max = 30 }
+				FBC = { add_to_variable = { atla_dl_total = atla_dl_gone } }
+				clear_variable = atla_dl_before
+			}
+		}
+		FBC = {
+			clamp_variable = { var = atla_dl_total min = 0 max = 40 }
+			# after the coup never fewer than its five companies
+			if = {
+				limit = { has_global_flag = atla_bss_coup }
+				clamp_variable = { var = atla_dl_total min = 5 max = 40 }
+			}
+			if = {
+				limit = { NOT = { has_template = "Dai Li Company" } }
+				division_template = {
+					name = "Dai Li Company"
+					is_locked = yes
+					regiments = {
+						earthbender = { x = 0 y = 0 }
+						earthbender = { x = 0 y = 1 }
+						earthbender = { x = 0 y = 2 }
+						earthbender = { x = 1 y = 0 }
+					}
+				}
+			}
+			while_loop_effect = {
+				limit = { check_variable = { atla_dl_total > 0 } }
+				subtract_from_variable = { atla_dl_total = 1 }
+				179 = {
+					create_unit = {
+						division = "name = \"Dai Li Company\" division_template = \"Dai Li Company\" start_experience_factor = 0.7 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FBC
+						count = 1
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+			}
+			clear_variable = atla_dl_total
+		}
+	}
+}

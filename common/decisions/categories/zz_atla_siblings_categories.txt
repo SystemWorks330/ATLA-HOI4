@@ -1,0 +1,12 @@
+atla_sibling_category = {
+	icon = GFX_decision_category_royal_family
+	allowed = { original_tag = FIR }
+	visible = {
+		has_start_date < 111.1.1
+		atla_siblings_at_home = yes
+		NOT = { has_country_flag = atla_siblings_reconciled }
+		check_variable = { mtth:azula_age > 6 }
+	}
+	visible_when_empty = yes
+	priority = { base = 490 }
+}

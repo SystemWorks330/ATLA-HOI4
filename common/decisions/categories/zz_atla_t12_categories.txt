@@ -1,0 +1,88 @@
+# The year 12: every nation before and after the first coming of the comet
+atla_t1_category = {
+	icon = GFX_decision_category_atla_r2
+	picture = GFX_decision_cat_atla_r2
+	allowed = {
+		original_tag = EAR
+	}
+	visible = {
+		has_start_date < 13.1.1
+		date < 40.1.1
+		NOT = { has_country_flag = atla_bss_fallen }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 98
+	}
+}
+
+atla_t2_category = {
+	icon = GFX_decision_category_royal_family
+	picture = GFX_decision_cat_fir_capital
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		has_start_date < 13.1.1
+		date < 40.1.1
+		has_country_leader = { character = FIR_sozin ruling_only = yes }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 98
+	}
+}
+
+atla_t3_category = {
+	icon = GFX_decision_category_atla_n4
+	picture = GFX_decision_cat_atla_n4
+	allowed = {
+		original_tag = NWT
+	}
+	visible = {
+		has_start_date < 13.1.1
+		date < 40.1.1
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 98
+	}
+}
+
+atla_t4_category = {
+	icon = GFX_decision_category_atla_s2
+	picture = GFX_decision_cat_atla_s2
+	allowed = {
+		original_tag = SWT
+	}
+	visible = {
+		has_start_date < 13.1.1
+		date < 40.1.1
+		NOT = { has_country_flag = atla_empire }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 98
+	}
+}
+
+atla_t5_category = {
+	icon = GFX_decision_category_earth_kingdom
+	picture = GFX_decision_cat_ear_military
+	allowed = {
+		original_tag = OMS
+	}
+	visible = {
+		has_start_date < 13.1.1
+		date < 40.1.1
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 98
+	}
+}

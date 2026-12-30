@@ -1,0 +1,823 @@
+# Water Tribe roadmap: Rebuilding the South
+atla_s5_category = {
+
+	atla_s5_city_1 = {
+		icon = generic_construction
+		priority = 70
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_city = 0 }
+		}
+		available = {
+			85 = {
+				is_owned_by = ROOT
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 40
+			}
+		}
+		custom_cost_text = expenses_40
+		fire_only_once = yes
+		days_remove = 40
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 40
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_city = 1 }
+			85 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { var = atla_tradition value = -4 tooltip = atla_tradition_tt }
+			clamp_variable = { var = atla_tradition min = 0 max = 100 }
+			SWT_unity_small_support = yes
+			country_event = { id = atla_sbuild.10 days = 1 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_s5_city_2 = {
+		icon = generic_construction
+		priority = 70
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_city = 1 }
+		}
+		available = {
+			85 = {
+				is_owned_by = ROOT
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		fire_only_once = yes
+		days_remove = 50
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_city = 2 }
+			85 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { var = atla_tradition value = -4 tooltip = atla_tradition_tt }
+			clamp_variable = { var = atla_tradition min = 0 max = 100 }
+			SWT_unity_small_support = yes
+			country_event = { id = atla_sbuild.11 days = 1 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_s5_city_3 = {
+		icon = generic_construction
+		priority = 70
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_city = 2 }
+		}
+		available = {
+			85 = {
+				is_owned_by = ROOT
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 80
+			}
+		}
+		custom_cost_text = expenses_80
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 80
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_city = 3 }
+			85 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = naval_base
+					province = 10122
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { var = atla_tradition value = -4 tooltip = atla_tradition_tt }
+			clamp_variable = { var = atla_tradition min = 0 max = 100 }
+			SWT_unity_small_support = yes
+			country_event = { id = atla_sbuild.12 days = 1 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_s5_city_4 = {
+		icon = generic_construction
+		priority = 70
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_city = 3 }
+		}
+		available = {
+			85 = {
+				is_owned_by = ROOT
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		fire_only_once = yes
+		days_remove = 75
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_city = 4 }
+			85 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				set_state_category = large_city
+			}
+			add_to_variable = { var = atla_tradition value = -4 tooltip = atla_tradition_tt }
+			clamp_variable = { var = atla_tradition min = 0 max = 100 }
+			SWT_unity_small_support = yes
+			country_event = { id = atla_sbuild.13 days = 1 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_s5_city_5 = {
+		icon = generic_construction
+		priority = 70
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_city = 4 }
+		}
+		available = {
+			85 = {
+				is_owned_by = ROOT
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 150
+			}
+		}
+		custom_cost_text = expenses_150
+		fire_only_once = yes
+		days_remove = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 150
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_city = 5 }
+			85 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				set_state_category = metropolis
+			}
+			add_to_variable = { var = atla_tradition value = -4 tooltip = atla_tradition_tt }
+			clamp_variable = { var = atla_tradition min = 0 max = 100 }
+			SWT_unity_small_support = yes
+			add_ideas = atla_city_i
+			country_event = { id = atla_sbuild.14 days = 1 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	atla_s5_trad = {
+		icon = culture
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		available = {
+			check_variable = { atla_tradition < 100 }
+		}
+		cost = 15
+		days_re_enable = 75
+		complete_effect = {
+			add_to_variable = { var = atla_tradition value = 10 tooltip = atla_tradition_tt }
+			clamp_variable = { var = atla_tradition min = 0 max = 100 }
+			add_stability = 0.01
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 5
+				check_variable = { atla_tradition < 35 }
+			}
+		}
+	}
+
+	atla_s5_ind = {
+		icon = water_factory
+		priority = 59
+		allowed = {
+			tag = SWT
+		}
+		available = {
+			check_variable = { atla_tradition > 0 }
+		}
+		cost = 15
+		days_re_enable = 75
+		complete_effect = {
+			add_to_variable = {
+				var = atla_tradition
+				value = -10
+				tooltip = atla_tradition_tt
+			}
+			clamp_variable = { var = atla_tradition min = 0 max = 100 }
+			add_to_variable = {
+				var = knowledge_variable
+				value = 3
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 5
+				check_variable = { atla_tradition > 65 }
+			}
+		}
+	}
+
+	atla_s5_aid_build = {
+		icon = generic_construction
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			country_exists = NWT
+			NOT = { has_war_with = NWT }
+			NOT = { has_country_flag = atla_free_south }
+		}
+		available = {
+			85 = {
+				is_owned_by = ROOT
+			}
+		}
+		cost = 5
+		days_remove = 40
+		days_re_enable = 100
+		complete_effect = { }
+		remove_effect = {
+			85 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { var = money_variable value = 30 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			add_to_variable = { var = atla_north_inf value = 12 tooltip = atla_north_inf_tt }
+			clamp_variable = { var = atla_north_inf min = 0 max = 100 }
+			hidden_effect = {
+				NWT = {
+					add_political_power = 10
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				check_variable = { atla_north_inf > 50 }
+			}
+		}
+	}
+
+	atla_s5_aid_teach = {
+		icon = book
+		priority = 54
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			country_exists = NWT
+			NOT = { has_war_with = NWT }
+			NOT = { has_country_flag = atla_free_south }
+		}
+		cost = 5
+		days_re_enable = 100
+		complete_effect = {
+			add_to_variable = {
+				var = knowledge_variable
+				value = 12
+				tooltip = atla_knowledge_tt
+			}
+			add_to_variable = { var = atla_north_inf value = 9 tooltip = atla_north_inf_tt }
+			clamp_variable = { var = atla_north_inf min = 0 max = 100 }
+			add_to_variable = { var = atla_hidden value = 1 tooltip = atla_hidden_tt }
+			clamp_variable = { var = atla_hidden min = 0 max = 60 }
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				check_variable = { atla_north_inf > 50 }
+			}
+		}
+	}
+
+	atla_s5_aid_pay = {
+		icon = trade_icon
+		priority = 53
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_north_inf > 5 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			add_to_variable = {
+				var = atla_north_inf
+				value = -10
+				tooltip = atla_north_inf_tt
+			}
+			clamp_variable = { var = atla_north_inf min = 0 max = 100 }
+			add_political_power = 10
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				check_variable = { atla_north_inf > 50 }
+			}
+		}
+	}
+
+	atla_s5_aid_no = {
+		icon = generic_no
+		priority = 52
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_north_inf > 19 }
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = {
+				var = atla_north_inf
+				value = -16
+				tooltip = atla_north_inf_tt
+			}
+			clamp_variable = { var = atla_north_inf min = 0 max = 100 }
+			hidden_effect = {
+				if = {
+					limit = {
+						country_exists = NWT
+					}
+					NWT = {
+						add_opinion_modifier = {
+							target = SWT
+							modifier = atla_wt_rude
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 5
+				check_variable = { atla_north_inf > 60 }
+			}
+		}
+	}
+
+	atla_s5_school_north = {
+		icon = water_protective
+		priority = 50
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { has_country_flag = atla_school_built }
+			NOT = { has_country_flag = atla_school_work }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_school_tt
+				NOT = { has_idea = water_raids_100 }
+			}
+			country_exists = NWT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+			set_country_flag = atla_school_work
+		}
+		remove_effect = {
+			set_country_flag = atla_school_built
+			add_ideas = atla_school_north
+			add_to_variable = { var = atla_north_inf value = 10 tooltip = atla_north_inf_tt }
+			clamp_variable = { var = atla_north_inf min = 0 max = 100 }
+			country_event = { id = atla_sbuild.40 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s5_school_south = {
+		icon = water_focus
+		priority = 50
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { has_country_flag = atla_school_built }
+			NOT = { has_country_flag = atla_school_work }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_school_tt
+				NOT = { has_idea = water_raids_100 }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+			set_country_flag = atla_school_work
+		}
+		remove_effect = {
+			set_country_flag = atla_school_built
+			add_ideas = atla_school_south
+			add_to_variable = { var = atla_tradition value = 6 tooltip = atla_tradition_tt }
+			clamp_variable = { var = atla_tradition min = 0 max = 100 }
+			country_event = { id = atla_sbuild.41 days = 1 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_s5_school_swamp = {
+		icon = water_speech
+		priority = 50
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { has_country_flag = atla_school_built }
+			NOT = { has_country_flag = atla_school_work }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_school_tt
+				NOT = { has_idea = water_raids_100 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_swamp_tt
+				check_variable = { atla_swamp > 2 }
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+			set_country_flag = atla_school_work
+		}
+		remove_effect = {
+			set_country_flag = atla_school_built
+			add_ideas = atla_school_swamp
+			country_event = { id = atla_sbuild.42 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s5_oil_drill = {
+		icon = water_factory
+		priority = 65
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_oil = 1 }
+		}
+		available = {
+			85 = {
+				is_owned_by = ROOT
+			}
+		}
+		cost = 30
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = { }
+		remove_effect = {
+			set_variable = { atla_oil = 2 }
+			add_ideas = atla_oil_drill
+			85 = {
+				add_resource = {
+					type = rubber
+					amount = 12
+				}
+			}
+			add_to_variable = {
+				var = atla_tradition
+				value = -15
+				tooltip = atla_tradition_tt
+			}
+			clamp_variable = { var = atla_tradition min = 0 max = 100 }
+			country_event = { id = atla_sbuild.51 days = 90 random_days = 60 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_s5_oil_sell = {
+		icon = trade_icon
+		priority = 64
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_oil = 1 }
+		}
+		available = {
+			country_exists = NWT
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			set_variable = { atla_oil = 3 }
+			add_to_variable = { var = money_variable value = 200 tooltip = atla_money_tt }
+			clamp_variable = { var = money_variable min = 0 }
+			add_to_variable = { var = atla_north_inf value = 20 tooltip = atla_north_inf_tt }
+			clamp_variable = { var = atla_north_inf min = 0 max = 100 }
+			add_to_variable = { var = atla_tradition value = -6 tooltip = atla_tradition_tt }
+			clamp_variable = { var = atla_tradition min = 0 max = 100 }
+			hidden_effect = {
+				NWT = {
+					add_opinion_modifier = {
+						target = SWT
+						modifier = atla_wt_trade
+					}
+				}
+			}
+			country_event = { id = atla_sbuild.52 days = 60 random_days = 60 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_s5_oil_leave = {
+		icon = spare_the_nomads
+		priority = 63
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_oil = 1 }
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			set_variable = { atla_oil = 4 }
+			add_ideas = atla_oil_leave
+			add_to_variable = { var = atla_tradition value = 15 tooltip = atla_tradition_tt }
+			clamp_variable = { var = atla_tradition min = 0 max = 100 }
+			country_event = { id = atla_sbuild.53 days = 5 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_s5_festival = {
+		icon = spare_the_nomads
+		priority = 80
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			OR = {
+				check_variable = { global.calendar_month > 11.5 }
+				check_variable = { global.calendar_month < 1.5 }
+			}
+		}
+		cost = 20
+		days_re_enable = 250
+		complete_effect = {
+			country_event = { id = atla_sbuild.60 days = 3 }
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	atla_s5_free_1 = {
+		icon = green_scroll
+		priority = 45
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_free = 0 }
+			OR = {
+				check_variable = { atla_north_inf > 29 }
+				AND = {
+					country_exists = NWT
+					is_in_faction_with = NWT
+				}
+			}
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_sbuild.70 days = 4 }
+		}
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				factor = 4
+				check_variable = { atla_north_inf > 60 }
+			}
+		}
+	}
+
+	atla_s5_free_2 = {
+		icon = water_speech
+		priority = 45
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_free = 1 }
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			country_event = { id = atla_sbuild.71 days = 4 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	atla_s5_free_3 = {
+		icon = unity_4
+		priority = 45
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_free = 2 }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_sbuild.72 days = 3 }
+		}
+		ai_will_do = { factor = 30 }
+	}
+}

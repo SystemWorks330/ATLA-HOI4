@@ -1,0 +1,973 @@
+# Extra Fire Nation colonies
+FIR_colonies_category = {
+
+	atla_gaoling_colony = {
+		icon = fir_colony
+		priority = 9
+		highlight_states = {
+			highlight_state_targets = {
+				state = 29
+				state = 218
+				state = 328
+			}
+		}
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { country_exists = FGC }
+			has_government = fire_culture
+			OR = {
+				has_war_with = EAR
+				has_war_with = GAO
+				AND = {
+					controls_state = 29
+					controls_state = 218
+					controls_state = 328
+				}
+			}
+		}
+		available = {
+			controls_state = 29
+			controls_state = 218
+			controls_state = 328
+		}
+		cost = 100
+		complete_effect = {
+			FGC = {
+				transfer_state = 29
+				add_state_core = 29
+				transfer_state = 218
+				add_state_core = 218
+				transfer_state = 328
+				add_state_core = 328
+			}
+			FIR = {
+				set_autonomy = {
+					target = FGC
+					autonomy_state = autonomy_imperial_colony
+				}
+			}
+			29 = {
+				atla_settle_colony_state = yes
+			}
+			218 = {
+				atla_settle_colony_state = yes
+			}
+			328 = {
+				atla_settle_colony_state = yes
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_FGC
+				FGC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				29 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FGC
+						count = 3
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						FGC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = FGC
+				}
+				if = {
+					limit = {
+						country_exists = EAR
+						has_war_with = EAR
+						NOT = {
+							FGC = {
+								has_war_with = EAR
+							}
+						}
+					}
+					FGC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = EAR
+						}
+					}
+				}
+			}
+			country_event = { id = atla_colony.1 hours = 4 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_full_moon_colony = {
+		icon = fir_colony
+		priority = 9
+		highlight_states = {
+			highlight_state_targets = {
+				state = 268
+				state = 262
+			}
+		}
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { country_exists = FMC }
+			has_government = fire_culture
+			OR = {
+				has_war_with = EAR
+				has_war_with = FMB
+				AND = {
+					controls_state = 268
+					controls_state = 262
+				}
+			}
+		}
+		available = {
+			controls_state = 268
+			controls_state = 262
+		}
+		cost = 100
+		complete_effect = {
+			FMC = {
+				transfer_state = 268
+				add_state_core = 268
+				transfer_state = 262
+				add_state_core = 262
+			}
+			FIR = {
+				set_autonomy = {
+					target = FMC
+					autonomy_state = autonomy_imperial_colony
+				}
+			}
+			268 = {
+				atla_settle_colony_state = yes
+			}
+			262 = {
+				atla_settle_colony_state = yes
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_FMC
+				FMC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				268 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FMC
+						count = 3
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						FMC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = FMC
+				}
+				if = {
+					limit = {
+						country_exists = EAR
+						has_war_with = EAR
+						NOT = {
+							FMC = {
+								has_war_with = EAR
+							}
+						}
+					}
+					FMC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = EAR
+						}
+					}
+				}
+			}
+			country_event = { id = atla_colony.1 hours = 4 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_taku_colony = {
+		icon = fir_colony
+		priority = 9
+		highlight_states = {
+			highlight_state_targets = {
+				state = 147
+				state = 101
+				state = 185
+			}
+		}
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { country_exists = FTC }
+			has_government = fire_culture
+			OR = {
+				has_war_with = EAR
+				has_war_with = TAK
+				AND = {
+					controls_state = 147
+					controls_state = 101
+					controls_state = 185
+				}
+			}
+		}
+		available = {
+			controls_state = 147
+			controls_state = 101
+			controls_state = 185
+		}
+		cost = 100
+		complete_effect = {
+			FTC = {
+				transfer_state = 147
+				add_state_core = 147
+				transfer_state = 101
+				add_state_core = 101
+				transfer_state = 185
+				add_state_core = 185
+			}
+			FIR = {
+				set_autonomy = {
+					target = FTC
+					autonomy_state = autonomy_imperial_colony
+				}
+			}
+			147 = {
+				atla_settle_colony_state = yes
+			}
+			101 = {
+				atla_settle_colony_state = yes
+			}
+			185 = {
+				atla_settle_colony_state = yes
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_FTC
+				FTC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				147 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FTC
+						count = 3
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						FTC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = FTC
+				}
+				if = {
+					limit = {
+						country_exists = EAR
+						has_war_with = EAR
+						NOT = {
+							FTC = {
+								has_war_with = EAR
+							}
+						}
+					}
+					FTC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = EAR
+						}
+					}
+				}
+			}
+			country_event = { id = atla_colony.1 hours = 4 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_chameleon_colony = {
+		icon = fir_colony
+		priority = 9
+		highlight_states = {
+			highlight_state_targets = {
+				state = 209
+				state = 190
+			}
+		}
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { country_exists = FCC }
+			has_government = fire_culture
+			OR = {
+				has_war_with = EAR
+				has_war_with = NCB
+				AND = {
+					controls_state = 209
+					controls_state = 190
+				}
+			}
+		}
+		available = {
+			controls_state = 209
+			controls_state = 190
+		}
+		cost = 100
+		complete_effect = {
+			FCC = {
+				transfer_state = 209
+				add_state_core = 209
+				transfer_state = 190
+				add_state_core = 190
+			}
+			FIR = {
+				set_autonomy = {
+					target = FCC
+					autonomy_state = autonomy_imperial_colony
+				}
+			}
+			209 = {
+				atla_settle_colony_state = yes
+			}
+			190 = {
+				atla_settle_colony_state = yes
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_FCC
+				FCC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				209 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FCC
+						count = 3
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						FCC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = FCC
+				}
+				if = {
+					limit = {
+						country_exists = EAR
+						has_war_with = EAR
+						NOT = {
+							FCC = {
+								has_war_with = EAR
+							}
+						}
+					}
+					FCC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = EAR
+						}
+					}
+				}
+			}
+			country_event = { id = atla_colony.1 hours = 4 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_bss_colony = {
+		icon = fir_colony
+		priority = 9
+		highlight_states = {
+			highlight_state_targets = {
+				state = 179
+				state = 173
+				state = 174
+				state = 178
+				state = 161
+				state = 162
+				state = 187
+				state = 189
+			}
+		}
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { country_exists = FBC }
+			has_government = fire_culture
+			OR = {
+				has_global_flag = atla_bss_coup
+				has_war_with = EAR
+				controls_state = 179
+			}
+		}
+		available = {
+			controls_state = 179
+			controls_state = 173
+			controls_state = 174
+			controls_state = 178
+		}
+		cost = 200
+		complete_effect = {
+			FBC = {
+				transfer_state = 179
+				add_state_core = 179
+				transfer_state = 173
+				add_state_core = 173
+				transfer_state = 174
+				add_state_core = 174
+				transfer_state = 178
+				add_state_core = 178
+			}
+			if = {
+				limit = { controls_state = 161 }
+				FBC = {
+					transfer_state = 161
+					add_state_core = 161
+				}
+			}
+			if = {
+				limit = { controls_state = 162 }
+				FBC = {
+					transfer_state = 162
+					add_state_core = 162
+				}
+			}
+			if = {
+				limit = { controls_state = 187 }
+				FBC = {
+					transfer_state = 187
+					add_state_core = 187
+				}
+			}
+			if = {
+				limit = { controls_state = 189 }
+				FBC = {
+					transfer_state = 189
+					add_state_core = 189
+				}
+			}
+			FIR = {
+				set_autonomy = {
+					target = FBC
+					autonomy_state = autonomy_imperial_colony
+				}
+			}
+			179 = {
+				atla_settle_colony_state = yes
+			}
+			173 = {
+				atla_settle_colony_state = yes
+			}
+			174 = {
+				atla_settle_colony_state = yes
+			}
+			178 = {
+				atla_settle_colony_state = yes
+			}
+			161 = {
+				if = {
+					limit = { is_owned_by = FBC }
+					atla_settle_colony_state = yes
+				}
+			}
+			162 = {
+				if = {
+					limit = { is_owned_by = FBC }
+					atla_settle_colony_state = yes
+				}
+			}
+			187 = {
+				if = {
+					limit = { is_owned_by = FBC }
+					atla_settle_colony_state = yes
+				}
+			}
+			189 = {
+				if = {
+					limit = { is_owned_by = FBC }
+					atla_settle_colony_state = yes
+				}
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_FBC
+				FBC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				179 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FBC
+						count = 8
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						FBC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = FBC
+				}
+				if = {
+					limit = {
+						country_exists = EAR
+						has_war_with = EAR
+						NOT = {
+							FBC = {
+								has_war_with = EAR
+							}
+						}
+					}
+					FBC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = EAR
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = atla_joo_daili_tt
+			hidden_effect = { atla_daili_leave = yes }
+			country_event = { id = atla_joo.1 hours = 6 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_north_colony = {
+		icon = fir_colony
+		priority = 9
+		highlight_states = {
+			highlight_state_targets = {
+				state = 17
+				state = 20
+				state = 26
+				state = 10
+				state = 395
+			}
+		}
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { country_exists = FNC }
+			has_government = fire_culture
+			OR = {
+				has_war_with = NWT
+				AND = {
+					controls_state = 17
+					controls_state = 20
+					controls_state = 26
+					controls_state = 10
+					controls_state = 395
+				}
+			}
+		}
+		available = {
+			controls_state = 17
+			controls_state = 20
+			controls_state = 26
+			controls_state = 10
+			controls_state = 395
+		}
+		cost = 150
+		complete_effect = {
+			FNC = {
+				transfer_state = 17
+				add_state_core = 17
+				transfer_state = 20
+				add_state_core = 20
+				transfer_state = 26
+				add_state_core = 26
+				transfer_state = 10
+				add_state_core = 10
+				transfer_state = 395
+				add_state_core = 395
+			}
+			FIR = {
+				set_autonomy = {
+					target = FNC
+					autonomy_state = autonomy_imperial_colony
+				}
+			}
+			17 = {
+				atla_settle_ice_state = yes
+			}
+			20 = {
+				atla_settle_ice_state = yes
+			}
+			26 = {
+				atla_settle_ice_state = yes
+			}
+			10 = {
+				atla_settle_ice_state = yes
+			}
+			395 = {
+				atla_settle_ice_state = yes
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_FNC
+				FNC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				17 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FNC
+						count = 4
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						FNC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = FNC
+				}
+				if = {
+					limit = {
+						country_exists = NWT
+						has_war_with = NWT
+						NOT = {
+							FNC = {
+								has_war_with = NWT
+							}
+						}
+					}
+					FNC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = NWT
+						}
+					}
+				}
+			}
+			country_event = { id = atla_colony.1 hours = 4 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_south_colony = {
+		icon = fir_colony
+		priority = 9
+		highlight_states = {
+			highlight_state_targets = {
+				state = 85
+				state = 58
+				state = 67
+				state = 69
+			}
+		}
+		allowed = {
+			tag = FIR
+		}
+		visible = {
+			NOT = { country_exists = FSC }
+			has_government = fire_culture
+			OR = {
+				has_war_with = SWT
+				AND = {
+					controls_state = 85
+					controls_state = 58
+					controls_state = 67
+					controls_state = 69
+				}
+			}
+		}
+		available = {
+			controls_state = 85
+			controls_state = 58
+			controls_state = 67
+			controls_state = 69
+		}
+		cost = 100
+		complete_effect = {
+			FSC = {
+				transfer_state = 85
+				add_state_core = 85
+				transfer_state = 58
+				add_state_core = 58
+				transfer_state = 67
+				add_state_core = 67
+				transfer_state = 69
+				add_state_core = 69
+			}
+			FIR = {
+				set_autonomy = {
+					target = FSC
+					autonomy_state = autonomy_imperial_colony
+				}
+			}
+			85 = {
+				atla_settle_ice_state = yes
+			}
+			58 = {
+				atla_settle_ice_state = yes
+			}
+			67 = {
+				atla_settle_ice_state = yes
+			}
+			69 = {
+				atla_settle_ice_state = yes
+			}
+			hidden_effect = {
+				set_country_flag = atla_founded_FSC
+				FSC = {
+					inherit_technology = FIR
+					if = {
+						limit = {
+							NOT = { has_template = "Colonial Militia" }
+						}
+						division_template = {
+							name = "Colonial Militia"
+							regiments = {
+								spearmen = {
+									x = 0
+									y = 0
+								}
+								spearmen = {
+									x = 0
+									y = 1
+								}
+								spearmen = {
+									x = 0
+									y = 2
+								}
+								archers = {
+									x = 1
+									y = 0
+								}
+							}
+						}
+					}
+					add_manpower = 1500
+					save_global_event_target_as = atla_new_colony
+				}
+				85 = {
+					create_unit = {
+						division = "name = \"Colonial Militia\" division_template = \"Colonial Militia\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = FSC
+						count = 4
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+						FSC = {
+							is_in_faction = no
+						}
+					}
+					add_to_faction = FSC
+				}
+				if = {
+					limit = {
+						country_exists = SWT
+						has_war_with = SWT
+						NOT = {
+							FSC = {
+								has_war_with = SWT
+							}
+						}
+					}
+					FSC = {
+						add_to_war = {
+							targeted_alliance = FIR
+							enemy = SWT
+						}
+					}
+				}
+			}
+			country_event = { id = atla_colony.1 hours = 4 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

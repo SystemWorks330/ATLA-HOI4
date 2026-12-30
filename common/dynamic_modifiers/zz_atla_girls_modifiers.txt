@@ -1,0 +1,52 @@
+atla_girls_loyalty = {
+	enable = {
+		has_country_flag = atla_girls_stayed
+		has_country_leader = { character = FIR_azula ruling_only = yes }
+	}
+	icon = GFX_idea_promote_war_support
+
+	stability_factor = 0.1
+	war_support_factor = 0.05
+	army_attack_factor = 0.05
+	political_power_factor = 0.15
+}
+
+atla_girls_betrayal = {
+	enable = {
+		has_country_flag = atla_girls_left
+		has_country_leader = { character = FIR_azula ruling_only = yes }
+	}
+	icon = GFX_idea_war_weariness
+
+	stability_factor = -0.1
+	war_support_factor = -0.05
+	army_attack_factor = -0.05
+	political_power_factor = -0.15
+}
+
+atla_zuko_mai_marriage = {
+	enable = {
+		has_country_flag = atla_mai_married
+		atla_zuko_rules = yes
+	}
+	icon = GFX_idea_national_prosperity
+
+	stability_factor = 0.1
+	political_power_factor = 0.15
+	war_support_factor = 0.05
+	army_morale_factor = 0.05
+}
+
+atla_azula_ty_lee_marriage = {
+	enable = {
+		has_country_flag = atla_ty_lee_married
+		has_country_leader = { character = FIR_azula ruling_only = yes }
+		has_character = FIR_ty_lee
+	}
+	icon = GFX_idea_national_prosperity
+
+	stability_factor = 0.1
+	political_power_factor = 0.15
+	war_support_factor = 0.05
+	army_morale_factor = 0.05
+}

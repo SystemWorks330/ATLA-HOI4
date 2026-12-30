@@ -35,6 +35,17 @@ THE_EARTHKINGDOM = {
 				is_subject_of = ROOT
 			}
 			is_faction_leader = yes
+			# not under Long Feng or the Dai Li
+			NOT = { has_country_flag = atla_lf_rules }
+			NOT = { has_country_flag = atla_b_state }
+		}
+
+		# also ends it if it is already running
+		cancel_trigger = {
+			OR = {
+				has_country_flag = atla_lf_rules
+				has_country_flag = atla_b_state
+			}
 		}
 
 		cost = 200

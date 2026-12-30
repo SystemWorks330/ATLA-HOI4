@@ -1,0 +1,134 @@
+# Ba Sing Se: the balance of power decides on the coup, the king and the spirits
+atla_b1_category = {
+
+	atla_coup_run = {
+		icon = dai_li_coup
+		allowed = {
+			tag = EAR
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_coup_stop
+				has_power_balance = { id = atla_throne_bop }
+				power_balance_value = { id = atla_throne_bop value < 0.5 }
+			}
+		}
+		selectable_mission = no
+		days_mission_timeout = 45
+		is_good = no
+		complete_effect = {
+			atla_coup_averted = yes
+		}
+		timeout_effect = {
+			atla_coup_auto = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_king_run = {
+		icon = castle_construction
+		allowed = {
+			tag = EAR
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			always = no
+		}
+		selectable_mission = no
+		days_mission_timeout = 30
+		is_good = yes
+		complete_effect = { }
+		timeout_effect = {
+			atla_king_auto = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_b1_father = {
+		icon = green_scroll
+		priority = 83
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_bss_fallen }
+			has_idea = atla_k_raised
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = -0.1 }
+			}
+			add_to_variable = { var = atla_crown value = 8 tooltip = atla_crown_tt }
+			clamp_variable = { var = atla_crown min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_b1_walk = {
+		icon = generic_civil_support
+		priority = 82
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_bss_fallen }
+			has_idea = atla_k_raised
+		}
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = atla_cp_10
+		days_re_enable = 100
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = -0.06 }
+			}
+			add_to_variable = { var = atla_crown value = 3 tooltip = atla_crown_tt }
+			clamp_variable = { var = atla_crown min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_b1_avatar = {
+		icon = fire_iroh_coronation
+		priority = 98
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_bss_fallen }
+			has_idea = atla_k_avatar
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = -0.2 }
+			}
+			add_to_variable = { var = atla_crown value = 12 tooltip = atla_crown_tt }
+			clamp_variable = { var = atla_crown min = 0 max = 100 }
+			add_war_support = 0.05
+			country_event = { id = atla_bcourt.26 days = 3 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

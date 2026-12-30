@@ -1,0 +1,91 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			NWT = {
+				if = {
+					limit = {
+						exists = yes
+						NOT = { has_country_flag = atla_wt_started }
+					}
+					atla_wt_init_n = yes
+				}
+			}
+			SWT = {
+				if = {
+					limit = {
+						exists = yes
+						NOT = { has_country_flag = atla_wt_started }
+					}
+					atla_wt_init_s = yes
+				}
+			}
+		}
+	}
+	on_monthly_NWT = {
+		effect = {
+			atla_wt_monthly_n = yes
+		}
+	}
+	on_monthly_SWT = {
+		effect = {
+			atla_wt_monthly_s = yes
+		}
+	}
+	on_weekly_NWT = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = atla_wt_started
+				}
+				if = {
+					limit = {
+						has_country_flag = atla_siege_on
+					}
+					atla_siege_week = yes
+				}
+				if = {
+					limit = {
+						has_country_flag = atla_confederated
+						has_idea = one_tribe
+						NOT = { has_cosmetic_tag = NWT_united }
+					}
+					set_cosmetic_tag = NWT_united
+				}
+				atla_wt_refresh_n = yes
+			}
+		}
+	}
+	on_weekly_SWT = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = atla_wt_started
+					NOT = { has_country_flag = atla_empire }
+				}
+				atla_wt_refresh_s = yes
+			}
+		}
+	}
+	on_daily_NWT = {
+		effect = {
+			atla_moon_tick = yes
+		}
+	}
+	on_daily_SWT = {
+		effect = {
+			atla_moon_tick = yes
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = black_sun }
+					has_country_flag = atla_wt_started
+					NOT = { has_country_flag = atla_bs_done }
+					NOT = { has_country_flag = atla_empire }
+					has_war_with = FIR
+					date > 111.11.1
+				}
+				set_country_flag = atla_bs_done
+				country_event = { id = atla_sfleet.50 hours = 2 }
+			}
+		}
+	}
+}

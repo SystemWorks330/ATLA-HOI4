@@ -1,0 +1,562 @@
+# Water Tribe roadmap: Open the Gates
+atla_n4_category = {
+
+	atla_n4_open = {
+		icon = water_intervention
+		priority = 60
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_gate < 5 }
+		}
+		available = {
+			atla_gate_may_open = yes
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			atla_gate_up = yes
+			atla_seat_old = yes
+			country_event = { id = atla_ngate.1 days = 3 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_n4_close = {
+		icon = water_protective
+		priority = 58
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_gate > 0 }
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			atla_gate_down = yes
+			atla_seat_yng = yes
+			add_stability = 0.03
+			country_event = { id = atla_ngate.2 days = 3 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_n4_houses = {
+		icon = generic_construction
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_refugees > 9 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = expenses_20
+		days_remove = 30
+		days_re_enable = 10
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 20
+			}
+		}
+		remove_effect = {
+			add_to_variable = { var = atla_refugees value = -15 tooltip = atla_refugees_tt }
+			clamp_variable = { var = atla_refugees min = 0 max = 100 }
+			add_manpower = 1000
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_n4_work = {
+		icon = water_factory
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_refugees > 14 }
+		}
+		cost = 25
+		days_re_enable = 100
+		complete_effect = {
+			add_to_variable = { var = atla_refugees value = -10 tooltip = atla_refugees_tt }
+			clamp_variable = { var = atla_refugees min = 0 max = 100 }
+			add_timed_idea = {
+				idea = atla_newcomers
+				days = 120
+			}
+			atla_seat_ref = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n4_passage = {
+		icon = convoy
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_refugees > 29 }
+		}
+		available = {
+			country_exists = EAR
+		}
+		cost = 15
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = { var = atla_refugees value = -20 tooltip = atla_refugees_tt }
+			clamp_variable = { var = atla_refugees min = 0 max = 100 }
+			add_manpower = -300
+			hidden_effect = {
+				EAR = {
+					add_manpower = 1500
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	atla_n4_crisis = {
+		icon = riot
+		allowed = {
+			tag = NWT
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			check_variable = { atla_refugees < 40 }
+		}
+		selectable_mission = no
+		days_mission_timeout = 120
+		is_good = no
+		complete_effect = {
+			add_stability = 0.05
+			NWT_unity_medium_support = yes
+			add_political_power = 30
+		}
+		timeout_effect = {
+			country_event = { id = atla_ngate.13 hours = 6 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	atla_n4_embassy = {
+		icon = water_and_earth_flag
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = {
+				OR = {
+					has_idea = atla_embassy_trade
+					has_idea = atla_embassy_heal
+					has_idea = atla_embassy_war
+				}
+			}
+			check_variable = { atla_gate > 0 }
+		}
+		available = {
+			country_exists = EAR
+			NOT = { has_war_with = EAR }
+		}
+		cost = 40
+		days_remove = 30
+		complete_effect = { }
+		remove_effect = {
+			country_event = { id = atla_ngate.20 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n4_report = {
+		icon = green_scroll
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			OR = {
+				has_idea = atla_embassy_trade
+				has_idea = atla_embassy_heal
+				has_idea = atla_embassy_war
+			}
+		}
+		available = {
+			country_exists = EAR
+		}
+		cost = 5
+		days_re_enable = 150
+		complete_effect = {
+			random_list = {
+				30 = {
+					country_event = { id = atla_ngate.21 days = 3 }
+				}
+				30 = {
+					country_event = { id = atla_ngate.22 days = 3 }
+				}
+				25 = {
+					country_event = { id = atla_ngate.23 days = 3 }
+				}
+				15 = {
+					country_event = { id = atla_ngate.24 days = 3 }
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n4_recall = {
+		icon = generic_no
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			OR = {
+				has_idea = atla_embassy_trade
+				has_idea = atla_embassy_heal
+				has_idea = atla_embassy_war
+			}
+		}
+		cost = 10
+		complete_effect = {
+			remove_ideas = atla_embassy_trade
+			remove_ideas = atla_embassy_heal
+			remove_ideas = atla_embassy_war
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_n4_lotus_1 = {
+		icon = culture
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_lotus = 0 }
+			check_variable = { atla_gate > 0 }
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_ngate.30 days = 2 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n4_lotus_2 = {
+		icon = green_scroll
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_lotus = 1 }
+		}
+		available = {
+			NOT = { has_country_flag = atla_lotus_wait }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_ngate.31 days = 5 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n4_lotus_3 = {
+		icon = visible
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_lotus = 2 }
+		}
+		available = {
+			NOT = { has_country_flag = atla_lotus_wait }
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_ngate.32 days = 5 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_n4_av_ship = {
+		icon = convoy
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_global_flag = avatar_frozen }
+			NOT = { has_global_flag = avatar_cycle_broken }
+			NOT = { has_country_flag = atla_avatar_taught }
+			NOT = { has_global_flag = avatar_frozen }
+		}
+		available = {
+			atla_avatar_is_free = yes
+		}
+		custom_cost_trigger = {
+			has_navy_experience > 9
+		}
+		custom_cost_text = atla_nxp_10
+		days_re_enable = 45
+		complete_effect = {
+			navy_experience = -10
+			add_to_variable = {
+				var = atla_avatar_north
+				value = 8
+				tooltip = atla_avatar_north_tt
+			}
+			clamp_variable = { var = atla_avatar_north min = 0 max = 100 }
+			hidden_effect = {
+				if = {
+					limit = {
+						country_exists = FIR
+					}
+					FIR = {
+						if = {
+							limit = {
+								has_country_flag = atla_roku_path
+							}
+							add_to_variable = { atla_avatar_fir = -2 }
+							add_to_variable = { atla_avatar_nwt = 2 }
+							clamp_variable = { var = atla_avatar_fir min = 0 max = 100 }
+							clamp_variable = { var = atla_avatar_nwt min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_n4_av_master = {
+		icon = water_focus
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_global_flag = avatar_frozen }
+			NOT = { has_global_flag = avatar_cycle_broken }
+			NOT = { has_country_flag = atla_avatar_taught }
+		}
+		available = {
+			atla_avatar_is_free = yes
+		}
+		cost = 35
+		days_re_enable = 75
+		complete_effect = {
+			add_to_variable = {
+				var = atla_avatar_north
+				value = 14
+				tooltip = atla_avatar_north_tt
+			}
+			clamp_variable = { var = atla_avatar_north min = 0 max = 100 }
+			hidden_effect = {
+				if = {
+					limit = {
+						country_exists = FIR
+					}
+					FIR = {
+						if = {
+							limit = {
+								has_country_flag = atla_roku_path
+							}
+							add_to_variable = { atla_avatar_fir = -4 }
+							add_to_variable = { atla_avatar_nwt = 4 }
+							clamp_variable = { var = atla_avatar_fir min = 0 max = 100 }
+							clamp_variable = { var = atla_avatar_nwt min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_n4_av_room = {
+		icon = spare_the_nomads
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			NOT = { has_global_flag = avatar_frozen }
+			NOT = { has_global_flag = avatar_cycle_broken }
+			NOT = { has_country_flag = atla_avatar_taught }
+		}
+		available = {
+			atla_avatar_is_free = yes
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 30
+			}
+		}
+		custom_cost_text = expenses_30
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 30
+			}
+			add_to_variable = {
+				var = atla_avatar_north
+				value = 10
+				tooltip = atla_avatar_north_tt
+			}
+			clamp_variable = { var = atla_avatar_north min = 0 max = 100 }
+			hidden_effect = {
+				if = {
+					limit = {
+						country_exists = FIR
+					}
+					FIR = {
+						if = {
+							limit = {
+								has_country_flag = atla_roku_path
+							}
+							add_to_variable = { atla_avatar_fir = -3 }
+							add_to_variable = { atla_avatar_nwt = 3 }
+							clamp_variable = { var = atla_avatar_fir min = 0 max = 100 }
+							clamp_variable = { var = atla_avatar_nwt min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	atla_n4_relief = {
+		icon = water_intervention
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_gate > 1 }
+		}
+		available = {
+			country_exists = SWT
+			NOT = { has_war_with = SWT }
+			NOT = {
+				SWT = {
+					has_country_flag = atla_empire
+				}
+			}
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 75
+			}
+		}
+		custom_cost_text = expenses_75
+		days_remove = 40
+		days_re_enable = 540
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 75
+			}
+			country_event = { id = atla_ngate.50 days = 18 }
+		}
+		remove_effect = {
+			country_event = { id = atla_ngate.51 days = 1 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_n4_conf_1 = {
+		icon = green_scroll
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_conf = 0 }
+			has_country_flag = atla_relief_done
+		}
+		available = {
+			country_exists = SWT
+			NOT = {
+				SWT = {
+					has_country_flag = atla_empire
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_conf1_tt
+				check_variable = { atla_gate > 2 }
+			}
+		}
+		cost = 30
+		complete_effect = {
+			set_variable = { atla_conf = 1 }
+			country_event = { id = atla_ngate.60 days = 10 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_n4_conf_2 = {
+		icon = appoint_minister
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_conf = 2 }
+		}
+		available = {
+			country_exists = SWT
+		}
+		cost = 50
+		days_remove = 30
+		complete_effect = { }
+		remove_effect = {
+			country_event = { id = atla_ngate.61 days = 1 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_n4_conf_3 = {
+		icon = unity_4
+		allowed = {
+			tag = NWT
+		}
+		visible = {
+			check_variable = { atla_conf = 3 }
+		}
+		available = {
+			country_exists = SWT
+			has_idea = one_tribe
+			NOT = {
+				SWT = {
+					has_country_flag = atla_empire
+				}
+			}
+			NOT = { has_war_with = SWT }
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_ngate.62 days = 2 }
+		}
+		ai_will_do = { factor = 40 }
+	}
+}

@@ -1,0 +1,29 @@
+# The wedding of Zuko and Mai, once both are adults
+defined_text = {
+	name = GetAtlaWedAzula
+	text = {
+		trigger = {
+			has_country_flag = atla_wed_open
+			NOT = { has_country_flag = atla_ty_lee_married }
+		}
+		localization_key = ATLA_WED_A
+	}
+	text = {
+		localization_key = ATLA_WED_NONE
+	}
+}
+
+defined_text = {
+	name = GetAtlaWedMai
+	text = {
+		trigger = {
+			has_country_flag = atla_mai_wed_open
+			NOT = { has_country_flag = atla_mai_married }
+			NOT = { has_country_flag = atla_yue_married }
+		}
+		localization_key = ATLA_WED_M
+	}
+	text = {
+		localization_key = ATLA_WED_NONE
+	}
+}

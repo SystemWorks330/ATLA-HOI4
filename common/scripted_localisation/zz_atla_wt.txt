@@ -1,0 +1,400 @@
+defined_text = {
+	name = GetAtlaWallDesc
+	text = {
+		trigger = {
+			has_country_flag = atla_siege_on
+		}
+		localization_key = ATLA_WALL_DESC_SIEGE
+	}
+	text = {
+		trigger = {
+			has_active_mission = atla_n1_black_snow
+		}
+		localization_key = ATLA_WALL_DESC_WARN
+	}
+	text = {
+		localization_key = ATLA_WALL_DESC
+	}
+}
+
+defined_text = {
+	name = GetAtlaWallName
+	text = {
+		trigger = {
+			check_variable = { atla_wall < 20 }
+		}
+		localization_key = ATLA_WALL_NAME_0
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_wall < 45 }
+		}
+		localization_key = ATLA_WALL_NAME_1
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_wall < 75 }
+		}
+		localization_key = ATLA_WALL_NAME_2
+	}
+	text = {
+		localization_key = ATLA_WALL_NAME_3
+	}
+}
+
+defined_text = {
+	name = GetAtlaCanalName
+	text = {
+		trigger = {
+			has_idea = atla_canals_flood
+		}
+		localization_key = ATLA_CANAL_flood
+	}
+	text = {
+		trigger = {
+			has_idea = atla_canals_freeze
+		}
+		localization_key = ATLA_CANAL_freeze
+	}
+	text = {
+		localization_key = ATLA_CANAL_hold
+	}
+}
+
+defined_text = {
+	name = GetAtlaMoonPhase
+	text = {
+		trigger = {
+			has_country_flag = atla_moon_dark
+		}
+		localization_key = ATLA_PHASE_dark
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_moon_dist < 3.1 }
+		}
+		localization_key = ATLA_PHASE_full
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_moon_dist > 11.4 }
+		}
+		localization_key = ATLA_PHASE_new
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_moon_growing = 1 }
+		}
+		localization_key = ATLA_PHASE_waxing
+	}
+	text = {
+		localization_key = ATLA_PHASE_waning
+	}
+}
+
+defined_text = {
+	name = GetAtlaCouncilDesc
+	text = {
+		trigger = {
+			OR = {
+				has_active_mission = atla_n3_heir
+				has_idea = atla_heirless
+			}
+		}
+		localization_key = ATLA_COUNCIL_DESC_HEIR
+	}
+	text = {
+		localization_key = ATLA_COUNCIL_DESC
+	}
+}
+
+defined_text = {
+	name = GetAtlaMaster
+	text = {
+		trigger = {
+			has_character = NWT_pakku
+			NWT_pakku = {
+				is_unit_leader = yes
+			}
+		}
+		localization_key = ATLA_MASTER_pakku
+	}
+	text = {
+		localization_key = ATLA_MASTER_old
+	}
+}
+
+defined_text = {
+	name = GetAtlaMotion
+	text = {
+		trigger = {
+			check_variable = { atla_motion = 1 }
+		}
+		localization_key = ATLA_MOTION_1
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_motion = 2 }
+		}
+		localization_key = ATLA_MOTION_2
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_motion = 3 }
+		}
+		localization_key = ATLA_MOTION_3
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_motion = 4 }
+		}
+		localization_key = ATLA_MOTION_4
+	}
+	text = {
+		localization_key = ATLA_MOTION_5
+	}
+}
+
+defined_text = {
+	name = GetAtlaGateDesc
+	text = {
+		trigger = {
+			NOT = { has_global_flag = avatar_frozen }
+			NOT = { has_global_flag = avatar_cycle_broken }
+			NOT = { has_country_flag = atla_avatar_taught }
+		}
+		localization_key = ATLA_GATE_DESC_AV
+	}
+	text = {
+		localization_key = ATLA_GATE_DESC
+	}
+}
+
+defined_text = {
+	name = GetAtlaRival
+	text = {
+		trigger = {
+			country_exists = FIR
+			FIR = {
+				has_country_flag = atla_roku_path
+			}
+		}
+		localization_key = ATLA_RIVAL
+	}
+	text = {
+		localization_key = ATLA_RIVAL_NO
+	}
+}
+
+defined_text = {
+	name = GetAtlaGateName
+	text = {
+		trigger = {
+			check_variable = { atla_gate = 0 }
+		}
+		localization_key = ATLA_GATE_0
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_gate = 1 }
+		}
+		localization_key = ATLA_GATE_1
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_gate = 2 }
+		}
+		localization_key = ATLA_GATE_2
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_gate = 4 }
+		}
+		localization_key = ATLA_GATE_4
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_gate = 5 }
+		}
+		localization_key = ATLA_GATE_5
+	}
+	text = {
+		localization_key = ATLA_GATE_3
+	}
+}
+
+defined_text = {
+	name = GetAtlaFleetDesc
+	text = {
+		localization_key = ATLA_FLEET_DESC
+	}
+}
+
+defined_text = {
+	name = GetAtlaSeason
+	text = {
+		trigger = {
+			has_idea = atla_frozen_sea
+		}
+		localization_key = ATLA_SEASON_ICE
+	}
+	text = {
+		trigger = {
+			has_active_mission = atla_n5_season
+		}
+		localization_key = ATLA_SEASON_HUNT
+	}
+	text = {
+		localization_key = ATLA_SEASON_NONE
+	}
+}
+
+defined_text = {
+	name = GetAtlaRaidDesc
+	text = {
+		trigger = {
+			has_country_flag = atla_raids_over
+		}
+		localization_key = ATLA_RAID_DESC_OVER
+	}
+	text = {
+		trigger = {
+			has_active_mission = atla_s1_raid
+		}
+		localization_key = ATLA_RAID_DESC_ON
+	}
+	text = {
+		trigger = {
+			has_war_with = FIR
+		}
+		localization_key = ATLA_RAID_DESC_QUIET
+	}
+	text = {
+		localization_key = ATLA_RAID_DESC_NONE
+	}
+}
+
+defined_text = {
+	name = GetAtlaTribeDesc
+	text = {
+		localization_key = ATLA_TRIBE_DESC
+	}
+}
+
+defined_text = {
+	name = GetAtlaWolfDesc
+	text = {
+		trigger = {
+			date > 100.1.1
+		}
+		localization_key = ATLA_WOLF_DESC_NOW
+	}
+	text = {
+		localization_key = ATLA_WOLF_DESC_OLD
+	}
+}
+
+defined_text = {
+	name = GetAtlaStance
+	text = {
+		trigger = {
+			has_idea = atla_fleet_away
+		}
+		localization_key = ATLA_STANCE_away
+	}
+	text = {
+		trigger = {
+			has_idea = atla_fleet_home
+		}
+		localization_key = ATLA_STANCE_home
+	}
+	text = {
+		localization_key = ATLA_STANCE_none
+	}
+}
+
+defined_text = {
+	name = GetAtlaRedShip
+	text = {
+		trigger = {
+			has_country_flag = atla_red_ship
+		}
+		localization_key = ATLA_REDSHIP_YES
+	}
+	text = {
+		localization_key = ATLA_REDSHIP_NO
+	}
+}
+
+defined_text = {
+	name = GetAtlaBlackSunLine
+	text = {
+		trigger = {
+			date > 111.11.1
+			date < 112.6.25
+			has_war_with = FIR
+			NOT = { has_country_flag = atla_bs_done }
+		}
+		localization_key = ATLA_BS_YES
+	}
+	text = {
+		localization_key = ATLA_BS_NO
+	}
+}
+
+defined_text = {
+	name = GetAtlaChildDesc
+	text = {
+		trigger = {
+			has_global_flag = avatar_thawed
+		}
+		localization_key = ATLA_CHILD_DESC_1
+	}
+	text = {
+		localization_key = ATLA_CHILD_DESC_0
+	}
+}
+
+defined_text = {
+	name = GetAtlaBuildDesc
+	text = {
+		localization_key = ATLA_BUILD_DESC
+	}
+}
+
+defined_text = {
+	name = GetAtlaCityName
+	text = {
+		trigger = {
+			check_variable = { atla_city = 1 }
+		}
+		localization_key = ATLA_CITY_1
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_city = 2 }
+		}
+		localization_key = ATLA_CITY_2
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_city = 3 }
+		}
+		localization_key = ATLA_CITY_3
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_city = 4 }
+		}
+		localization_key = ATLA_CITY_4
+	}
+	text = {
+		trigger = {
+			check_variable = { atla_city = 5 }
+		}
+		localization_key = ATLA_CITY_5
+	}
+	text = {
+		localization_key = ATLA_CITY_0
+	}
+}

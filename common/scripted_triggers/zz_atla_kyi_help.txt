@@ -1,0 +1,30 @@
+# Kyoshi Island is a subject of the Water Empire
+atla_kyi_under_empire = {
+	is_subject = yes
+	is_subject_of = SWT
+	SWT = {
+		has_country_flag = atla_empire
+		NOT = { has_country_flag = atla_empire_over }
+	}
+}
+
+# The computer wants to send volunteers to Ba Sing Se once the Avatar has been on the island
+atla_kyi_must_send = {
+	is_ai = yes
+	OR = {
+		has_global_flag = atla_avatar_kyoshi
+		check_variable = { global.avatar_location = 347.id }
+	}
+	NOT = { has_idea = atla_kyi_folded_fans }
+	NOT = { has_war_with = EAR }
+	OR = {
+		is_subject = no
+		is_subject_of = EAR
+	}
+	country_exists = EAR
+	EAR = {
+		has_war_with = FIR
+		is_subject = no
+		controls_state = 179
+	}
+}

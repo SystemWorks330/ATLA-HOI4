@@ -1,0 +1,929 @@
+atla_saga_nwt_category = {
+
+	atla_saga_nwt_1 = {
+		icon = generic_construction
+		cost = 35
+		days_remove = 60
+		fire_only_once = yes
+		visible = {
+			OR = {
+				has_start_date > 13.1.1
+				date > 100.1.1
+			}
+			NOT = { has_country_flag = atla_saga_nwt_1_done }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_nwt_1_done
+			17 = { add_building_construction = { type = coastal_fortress level = 3 province = 5937 instant_build = yes } }
+			add_stability = 0.03
+			country_event = { id = atla_saga.101 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_nwt_2 = {
+		icon = generic_army_support
+		cost = 35
+		days_remove = 90
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_nwt_1_done
+			NOT = { has_country_flag = atla_saga_nwt_2_done }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_nwt_2_done
+			army_experience = 25
+			add_timed_idea = { idea = atla_saga_nwt_students days = 365 }
+			country_event = { id = atla_saga.102 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_nwt_3a = {
+		icon = generic_political_discourse
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_nwt_2_done
+			NOT = { has_country_flag = atla_saga_nwt_3_done }
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_nwt_3_done
+			NWT_unity_small_opposition = yes
+			add_manpower = 1500
+			add_ideas = atla_saga_nwt_sisters
+			country_event = { id = atla_saga.103 days = 1 }
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	atla_saga_nwt_3b = {
+		icon = generic_political_discourse
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_nwt_2_done
+			NOT = { has_country_flag = atla_saga_nwt_3_done }
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_nwt_3_done
+			NWT_unity_small_support = yes
+			add_stability = 0.08
+			add_political_power = 50
+			country_event = { id = atla_saga.104 days = 1 }
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	atla_saga_nwt_4 = {
+		icon = generic_fortification
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_nwt_3_done
+			NOT = { has_country_flag = atla_saga_nwt_4_done }
+		}
+		available = {
+			OR = { has_global_flag = avatar_thawed date > 111.10.1 }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_nwt_4_done
+			add_ideas = atla_saga_nwt_oasis
+			country_event = { id = atla_saga.105 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_nwt_5 = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_nwt_4_done
+			NOT = { has_country_flag = atla_saga_nwt_5_done }
+		}
+		available = {
+			has_war_with = FIR
+			date > 112.1.1
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_nwt_5_done
+			add_timed_idea = { idea = atla_saga_nwt_siege days = 180 }
+			add_manpower = 3000
+			add_war_support = 0.1
+			country_event = { id = atla_saga.106 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_nwt_6a = {
+		icon = generic_political_discourse
+		cost = 40
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_nwt_5_done
+			NOT = { has_country_flag = atla_saga_nwt_6_done }
+		}
+		available = {
+			country_exists = SWT
+			date > 112.2.1
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_nwt_6_done
+			set_global_flag = atla_saga_pakku_south
+			SWT = { country_event = { id = atla_saga.290 days = 10 } }
+			NWT_unity_small_support = yes
+			add_political_power = 75
+			country_event = { id = atla_saga.107 days = 1 }
+		}
+		ai_will_do = { base = 60 }
+	}
+
+	atla_saga_nwt_6b = {
+		icon = generic_fortification
+		cost = 40
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_nwt_5_done
+			NOT = { has_country_flag = atla_saga_nwt_6_done }
+		}
+		available = {
+			date > 112.2.1
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_nwt_6_done
+			add_stability = 0.05
+			add_ideas = atla_saga_nwt_fortress
+			country_event = { id = atla_saga.108 days = 1 }
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	atla_saga_nwt_7 = {
+		icon = generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_nwt_6_done
+			NOT = { has_country_flag = atla_saga_nwt_7_done }
+		}
+		available = {
+			date > 112.9.1
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_nwt_7_done
+			add_stability = 0.1
+			add_political_power = 100
+			country_event = { id = atla_saga.109 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_nwt_dragon = {
+		icon = generic_army_support
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			date > 106.3.1
+			date < 111.10.1
+			FIR = { has_country_leader = { character = FIR_azulon ruling_only = yes } }
+		}
+		complete_effect = {
+			army_experience = 20
+			navy_experience = 20
+			country_event = { id = atla_saga.110 days = 1 }
+		}
+		ai_will_do = { base = 10 }
+	}
+}
+
+atla_saga_swt_category = {
+
+	atla_saga_swt_1 = {
+		icon = generic_construction
+		cost = 25
+		days_remove = 45
+		fire_only_once = yes
+		visible = {
+			OR = {
+				has_start_date > 13.1.1
+				date > 100.1.1
+			}
+			NOT = { has_country_flag = atla_saga_swt_1_done }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_swt_1_done
+			add_stability = 0.05
+			add_manpower = 500
+			country_event = { id = atla_saga.201 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_swt_2 = {
+		icon = generic_army_support
+		cost = 35
+		days_remove = 60
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_swt_1_done
+			NOT = { has_country_flag = atla_saga_swt_2_done }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_swt_2_done
+			army_experience = 20
+			add_manpower = 1500
+			add_war_support = 0.05
+			country_event = { id = atla_saga.202 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_swt_3a = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_swt_2_done
+			NOT = { has_country_flag = atla_saga_swt_3_done }
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_swt_3_done
+			navy_experience = 30
+			army_experience = 20
+			add_manpower = -500
+			add_war_support = 0.08
+			add_ideas = atla_saga_swt_raiders
+			country_event = { id = atla_saga.203 days = 1 }
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	atla_saga_swt_3b = {
+		icon = generic_fortification
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_swt_2_done
+			NOT = { has_country_flag = atla_saga_swt_3_done }
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_swt_3_done
+			add_ideas = atla_saga_swt_guard
+			85 = { add_building_construction = { type = coastal_fortress level = 3 province = 10122 instant_build = yes } }
+			add_stability = 0.05
+			country_event = { id = atla_saga.204 days = 1 }
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	atla_saga_swt_4 = {
+		icon = generic_army_support
+		cost = 25
+		days_remove = 90
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_swt_3_done
+			NOT = { has_country_flag = atla_saga_swt_4_done }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_swt_4_done
+			add_manpower = 1000
+			add_stability = 0.03
+			add_political_power = 25
+			country_event = { id = atla_saga.205 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_swt_5 = {
+		icon = generic_construction
+		cost = 40
+		days_remove = 90
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_swt_4_done
+			NOT = { has_country_flag = atla_saga_swt_5_done }
+		}
+		available = {
+			OR = { has_global_flag = atla_saga_pakku_south date > 111.10.1 }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_swt_5_done
+			85 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			country_event = { id = atla_saga.206 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_swt_6 = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_swt_5_done
+			NOT = { has_country_flag = atla_saga_swt_6_done }
+		}
+		available = {
+			has_war_with = FIR
+			date > 112.6.1
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_swt_6_done
+			army_experience = 40
+			add_war_support = 0.1
+			add_timed_idea = { idea = atla_saga_swt_blacksun days = 90 }
+			country_event = { id = atla_saga.207 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_swt_7 = {
+		icon = generic_political_discourse
+		cost = 75
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_swt_6_done
+			NOT = { has_country_flag = atla_saga_swt_7_done }
+		}
+		available = {
+			date > 112.9.1
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_swt_7_done
+			add_stability = 0.1
+			SWT_unity_large_support = yes
+			add_political_power = 100
+			country_event = { id = atla_saga.208 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_swt_raids = {
+		icon = generic_political_discourse
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			date > 106.3.1
+			date < 111.10.1
+			FIR = { has_country_leader = { character = FIR_azulon ruling_only = yes } }
+		}
+		complete_effect = {
+			add_war_support = 0.08
+			army_experience = 10
+			country_event = { id = atla_saga.210 days = 1 }
+		}
+		ai_will_do = { base = 10 }
+	}
+}
+
+atla_saga_ear_category = {
+
+	atla_saga_ear_1 = {
+		icon = generic_construction
+		cost = 40
+		days_remove = 90
+		fire_only_once = yes
+		visible = {
+			OR = {
+				has_start_date > 13.1.1
+				date > 100.1.1
+			}
+			NOT = { has_country_flag = atla_saga_ear_1_done }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_ear_1_done
+			179 = { add_building_construction = { type = wall level = 3 province = 6801 instant_build = yes } }
+			add_stability = 0.03
+			country_event = { id = atla_saga.301 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_ear_2 = {
+		icon = generic_army_support
+		cost = 35
+		days_remove = 60
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_ear_1_done
+			NOT = { has_country_flag = atla_saga_ear_2_done }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_ear_2_done
+			add_manpower = 8000
+			add_stability = -0.03
+			add_political_power = 30
+			country_event = { id = atla_saga.302 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_ear_3a = {
+		icon = generic_political_discourse
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_ear_2_done
+			NOT = { has_country_flag = atla_saga_ear_3_done }
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_ear_3_done
+			add_political_power = 100
+			add_stability = 0.05
+			add_war_support = -0.05
+			add_ideas = atla_saga_ear_shadow
+			country_event = { id = atla_saga.303 days = 1 }
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	atla_saga_ear_3b = {
+		icon = generic_political_discourse
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_ear_2_done
+			NOT = { has_country_flag = atla_saga_ear_3_done }
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_ear_3_done
+			add_war_support = 0.1
+			army_experience = 20
+			add_ideas = atla_saga_ear_council
+			country_event = { id = atla_saga.304 days = 1 }
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	atla_saga_ear_4a = {
+		icon = generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_ear_3_done
+			NOT = { has_country_flag = atla_saga_ear_4_done }
+		}
+		available = {
+			OR = { has_global_flag = avatar_thawed date > 112.3.1 }
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_ear_4_done
+			set_country_flag = atla_king_knows
+			add_war_support = 0.15
+			add_stability = -0.05
+			army_experience = 30
+			country_event = { id = atla_saga.305 days = 1 }
+		}
+		ai_will_do = { base = 60 }
+	}
+
+	atla_saga_ear_4b = {
+		icon = generic_political_discourse
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_ear_3_done
+			NOT = { has_country_flag = atla_saga_ear_4_done }
+		}
+		available = {
+			OR = { has_global_flag = avatar_thawed date > 112.3.1 }
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_ear_4_done
+			add_stability = 0.1
+			add_war_support = -0.1
+			add_political_power = 100
+			country_event = { id = atla_saga.306 days = 1 }
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	atla_saga_ear_5 = {
+		icon = generic_fortification
+		cost = 60
+		days_remove = 30
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_ear_4_done
+			NOT = { has_country_flag = atla_saga_ear_5_done }
+		}
+		available = {
+			has_war_with = FIR
+			OR = { has_global_flag = atla_saga_drill date > 112.2.1 }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_ear_5_done
+			army_experience = 40
+			add_war_support = 0.1
+			add_timed_idea = { idea = atla_saga_ear_drillbroken days = 180 }
+			country_event = { id = atla_saga.307 days = 1 }
+		}
+		ai_will_do = { base = 60 }
+	}
+
+	atla_saga_ear_6 = {
+		icon = generic_army_support
+		cost = 75
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_ear_5_done
+			NOT = { has_country_flag = atla_saga_ear_6_done }
+		}
+		available = {
+			date > 112.6.1
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_ear_6_done
+			add_timed_idea = { idea = atla_saga_ear_lotus days = 365 }
+			army_experience = 30
+			country_event = { id = atla_saga.308 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_ear_7 = {
+		icon = generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_ear_6_done
+			NOT = { has_country_flag = atla_saga_ear_7_done }
+		}
+		available = {
+			date > 112.9.1
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_ear_7_done
+			add_stability = 0.15
+			add_political_power = 100
+			country_event = { id = atla_saga.309 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_ear_azulon = {
+		icon = generic_army_support
+		cost = 40
+		fire_only_once = yes
+		visible = {
+			date > 106.3.1
+			date < 111.10.1
+			FIR = { has_country_leader = { character = FIR_azulon ruling_only = yes } }
+		}
+		complete_effect = {
+			army_experience = 15
+			add_political_power = 60
+			country_event = { id = atla_saga.310 days = 1 }
+		}
+		ai_will_do = { base = 10 }
+	}
+}
+
+atla_saga_oms_category = {
+
+	atla_saga_oms_1 = {
+		icon = generic_construction
+		cost = 25
+		days_remove = 45
+		fire_only_once = yes
+		visible = {
+			OR = {
+				has_start_date > 13.1.1
+				date > 100.1.1
+			}
+			NOT = { has_country_flag = atla_saga_oms_1_done }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_oms_1_done
+			add_timed_idea = { idea = atla_saga_oms_chutes days = 365 }
+			country_event = { id = atla_saga.401 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_oms_2 = {
+		icon = generic_army_support
+		cost = 35
+		days_remove = 60
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_oms_1_done
+			NOT = { has_country_flag = atla_saga_oms_2_done }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_oms_2_done
+			army_experience = 25
+			add_stability = 0.03
+			country_event = { id = atla_saga.402 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_oms_3 = {
+		icon = generic_fortification
+		cost = 40
+		days_remove = 90
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_oms_2_done
+			NOT = { has_country_flag = atla_saga_oms_3_done }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_oms_3_done
+			205 = { add_building_construction = { type = wall level = 3 province = 8545 instant_build = yes } }
+			country_event = { id = atla_saga.403 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_oms_4a = {
+		icon = generic_political_discourse
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_oms_3_done
+			NOT = { has_country_flag = atla_saga_oms_4_done }
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_oms_4_done
+			add_ideas = atla_saga_oms_wait
+			add_stability = 0.05
+			country_event = { id = atla_saga.404 days = 1 }
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	atla_saga_oms_4b = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_oms_3_done
+			NOT = { has_country_flag = atla_saga_oms_4_done }
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_oms_4_done
+			add_ideas = atla_saga_oms_strike
+			add_war_support = 0.1
+			country_event = { id = atla_saga.405 days = 1 }
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	atla_saga_oms_5 = {
+		icon = generic_construction
+		cost = 50
+		days_remove = 90
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_oms_4_done
+			NOT = { has_country_flag = atla_saga_oms_5_done }
+		}
+		available = {
+			OR = { has_war_with = FIR date > 111.10.1 }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_oms_5_done
+			add_manpower = 3000
+			add_ideas = atla_saga_oms_resist
+			country_event = { id = atla_saga.406 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_oms_6 = {
+		icon = generic_army_support
+		cost = 75
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_oms_5_done
+			NOT = { has_country_flag = atla_saga_oms_6_done }
+		}
+		available = {
+			date > 112.8.1
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_oms_6_done
+			add_timed_idea = { idea = atla_saga_oms_bumi days = 60 }
+			army_experience = 30
+			country_event = { id = atla_saga.407 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_oms_colonies = {
+		icon = generic_army_support
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			date > 106.3.1
+			date < 111.10.1
+			FIR = { has_country_leader = { character = FIR_azulon ruling_only = yes } }
+		}
+		complete_effect = {
+			army_experience = 20
+			add_war_support = 0.05
+			country_event = { id = atla_saga.410 days = 1 }
+		}
+		ai_will_do = { base = 10 }
+	}
+}
+
+atla_saga_fir_category = {
+
+	atla_saga_fir_1 = {
+		icon = generic_political_discourse
+		cost = 40
+		days_remove = 60
+		fire_only_once = yes
+		visible = {
+			OR = {
+				has_start_date > 13.1.1
+				date > 100.1.1
+			}
+			NOT = { has_country_flag = atla_saga_fir_1_done }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_fir_1_done
+			army_experience = 30
+			add_political_power = 40
+			country_event = { id = atla_saga.501 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_fir_2 = {
+		icon = generic_army_support
+		cost = 40
+		days_remove = 90
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_fir_1_done
+			NOT = { has_country_flag = atla_saga_fir_2_done }
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_fir_2_done
+			add_manpower = 20000
+			add_stability = -0.02
+			country_event = { id = atla_saga.502 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_fir_3a = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_fir_2_done
+			NOT = { has_country_flag = atla_saga_fir_3_done }
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_fir_3_done
+			add_ideas = atla_saga_fir_iron
+			country_event = { id = atla_saga.503 days = 1 }
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	atla_saga_fir_3b = {
+		icon = generic_political_discourse
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_fir_2_done
+			NOT = { has_country_flag = atla_saga_fir_3_done }
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_fir_3_done
+			add_ideas = atla_saga_fir_hearts
+			country_event = { id = atla_saga.504 days = 1 }
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	atla_saga_fir_4 = {
+		icon = generic_construction
+		cost = 75
+		days_remove = 120
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_fir_3_done
+			NOT = { has_country_flag = atla_saga_fir_4_done }
+		}
+		available = {
+			date > 111.10.1
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_fir_4_done
+			set_global_flag = atla_saga_drill
+			if = { limit = { country_exists = EAR } EAR = { country_event = { id = atla_saga.390 days = 2 } } }
+			add_timed_idea = { idea = atla_saga_fir_drill days = 180 }
+			country_event = { id = atla_saga.505 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_fir_5 = {
+		icon = generic_construction
+		cost = 75
+		days_remove = 120
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_fir_4_done
+			NOT = { has_country_flag = atla_saga_fir_5_done }
+		}
+		available = {
+			date > 112.3.1
+		}
+		remove_effect = {
+			set_country_flag = atla_saga_fir_5_done
+			add_equipment_to_stockpile = { type = light_airship_equipment_1 amount = 200 producer = FIR }
+			add_equipment_to_stockpile = { type = heavy_airship_equipment_1 amount = 100 producer = FIR }
+			add_war_support = 0.05
+			country_event = { id = atla_saga.506 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_fir_6a = {
+		icon = generic_prepare_civil_war
+		cost = 100
+		fire_only_once = yes
+		visible = {
+			OR = { has_country_leader = { character = FIR_ozai ruling_only = yes } has_country_leader = { character = FIR_azula ruling_only = yes } }
+			has_country_flag = atla_saga_fir_5_done
+			NOT = { has_country_flag = atla_saga_fir_6_done }
+		}
+		available = {
+			date > 112.7.1
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_fir_6_done
+			news_event = { id = atla_saga.590 days = 1 }
+			add_timed_idea = { idea = atla_saga_fir_comet days = 90 }
+			add_war_support = 0.1
+			country_event = { id = atla_saga.507 days = 1 }
+		}
+		ai_will_do = { base = 60 }
+	}
+
+	atla_saga_fir_6b = {
+		icon = generic_political_discourse
+		cost = 75
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_fir_5_done
+			NOT = { has_country_flag = atla_saga_fir_6_done }
+		}
+		available = {
+			date > 112.7.1
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_fir_6_done
+			add_ideas = atla_saga_fir_order
+			country_event = { id = atla_saga.508 days = 1 }
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	atla_saga_fir_7 = {
+		icon = generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = {
+			has_country_flag = atla_saga_fir_6_done
+			NOT = { has_country_flag = atla_saga_fir_7_done }
+		}
+		available = {
+			date > 112.9.1
+		}
+		complete_effect = {
+			set_country_flag = atla_saga_fir_7_done
+			add_stability = 0.1
+			add_political_power = 100
+			country_event = { id = atla_saga.509 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	atla_saga_fir_azulon = {
+		icon = generic_political_discourse
+		cost = 40
+		fire_only_once = yes
+		visible = {
+			date > 106.3.1
+			date < 111.10.1
+			has_country_leader = { character = FIR_azulon ruling_only = yes }
+		}
+		complete_effect = {
+			add_stability = 0.05
+			add_political_power = 75
+			country_event = { id = atla_saga.510 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+}
+

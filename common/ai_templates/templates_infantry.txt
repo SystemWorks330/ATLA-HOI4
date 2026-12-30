@@ -7,7 +7,8 @@
 
 
 template_infantry_high_tier = {
-	role = {high_tier}
+	blocked_for = { KYI }
+	role = high_tier
 	upgrade_prio = {
 		base = 1
 		modifier = {
@@ -46,13 +47,8 @@ template_infantry_high_tier = {
 			}
 		}
 		
-		target_width = 20.0
-		width_weight = 0.4
-		column_swap_factor = 0.7
 		
 		target_template = {
-			weight = 0.6
-			match_value = 3000.0
 			
 			regiments = {
 				spearmen = 4
@@ -68,15 +64,6 @@ template_infantry_high_tier = {
 			}
 		}
 		
-		allowed_types = {
-			spearmen
-			pikemen
-			archers
-			avatar_engineer
-			scout
-			supply_wagon
-			field_commander
-		}
 	}
 	
 }
@@ -89,7 +76,8 @@ template_infantry_high_tier = {
 
 
 template_infantry_average_tier = {
-	role = {average_tier}	
+	blocked_for = { KYI }
+	role = average_tier	
 	upgrade_prio = {base = 2}
 
 	infantry_average_tier_1 = {
@@ -123,9 +111,8 @@ template_infantry_average_tier = {
 	
 }
 template_infantry_supportless = {
-	role = {
-		supportless
-	}
+	blocked_for = { KYI }
+	role = supportless
 	upgrade_prio = {
 		base = 3
 		modifier = {

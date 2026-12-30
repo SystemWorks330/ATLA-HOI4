@@ -1,0 +1,58 @@
+atla_boy_bop = {
+	initial_value = 0
+	left_side = atla_bop_gyatso
+	right_side = atla_bop_tashi
+	decision_category = atla_an_a1_category
+	range = {
+		id = atla_bop_boy_even
+		min = -0.2
+		max = 0.2
+		modifier = {
+			stability_factor = 0.02
+		}
+	}
+	side = {
+		id = atla_bop_gyatso
+		icon = GFX_idea_atla_an_gyatso
+		range = {
+			id = atla_bop_gyatso_1
+			min = -0.6
+			max = -0.2
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+		range = {
+			id = atla_bop_gyatso_2
+			min = -1
+			max = -0.6
+			modifier = {
+				stability_factor = 0.1
+				political_power_factor = -0.05
+			}
+		}
+	}
+	side = {
+		id = atla_bop_tashi
+		icon = GFX_idea_atla_an_tashi
+		range = {
+			id = atla_bop_tashi_1
+			min = 0.2
+			max = 0.6
+			modifier = {
+				political_power_factor = 0.05
+				research_speed_factor = 0.03
+			}
+		}
+		range = {
+			id = atla_bop_tashi_2
+			min = 0.6
+			max = 1
+			modifier = {
+				political_power_factor = 0.1
+				research_speed_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+	}
+}

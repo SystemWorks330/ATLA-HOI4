@@ -1,0 +1,541 @@
+# Ba Sing Se: the throne, the Dai Li, the pact and the closed city
+atla_b3_category = {
+
+	atla_b3_recruit = {
+		icon = dai_li_units
+		priority = 95
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		days_remove = 30
+		days_re_enable = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+			add_to_variable = { var = atla_misery value = 2 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.03 }
+			}
+		}
+		remove_effect = {
+			add_to_variable = { var = atla_glove value = 9 tooltip = atla_glove_tt }
+			clamp_variable = { var = atla_glove min = 0 max = 100 }
+			add_manpower = 400
+			add_command_power = 10
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 180 }
+			}
+		}
+	}
+
+	atla_b3_train = {
+		icon = dai_li_headquater
+		priority = 94
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_re_enable = 75
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_to_variable = { var = atla_glove value = 6 tooltip = atla_glove_tt }
+			clamp_variable = { var = atla_glove min = 0 max = 100 }
+			army_experience = 10
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.04 }
+			}
+		}
+		ai_will_do = { factor = 16 }
+	}
+
+	atla_b3_eyes = {
+		icon = hunt_bandits
+		priority = 93
+		allowed = {
+			tag = EAR
+		}
+		cost = 20
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = { var = atla_glove value = 7 tooltip = atla_glove_tt }
+			clamp_variable = { var = atla_glove min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.04 }
+			}
+			add_to_variable = { var = atla_misery value = 3 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 14 }
+	}
+
+	atla_b3_rooms = {
+		icon = prison_rig
+		priority = 92
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_lake_closed }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 150
+			}
+		}
+		custom_cost_text = expenses_150
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 150
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.05 }
+			}
+		}
+		remove_effect = {
+			add_ideas = atla_b_rooms
+			add_to_variable = { var = atla_glove value = 10 tooltip = atla_glove_tt }
+			clamp_variable = { var = atla_glove min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 450 }
+			}
+		}
+	}
+
+	atla_b3_index = {
+		icon = green_scroll
+		priority = 91
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = knowledge_variable
+				compare = greater_than_or_equals
+				value = 20
+			}
+		}
+		custom_cost_text = knowledge_cost_20
+		fire_only_once = yes
+		complete_effect = {
+			subtract_from_variable = {
+				var = knowledge_variable
+				value = 20
+			}
+			add_ideas = atla_b_index
+			add_to_variable = { var = atla_glove value = 8 tooltip = atla_glove_tt }
+			clamp_variable = { var = atla_glove min = 0 max = 100 }
+			country_event = { id = atla_border.2 days = 6 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.05 }
+			}
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	atla_b3_captains = {
+		icon = dai_li_coup
+		priority = 96
+		allowed = {
+			tag = EAR
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = atla_b_capt
+			country_event = { id = atla_border.1 days = 3 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_b3_theatre = {
+		icon = no_war_in_ba_sing
+		priority = 89
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.05 }
+			}
+			add_stability = 0.04
+			add_to_variable = {
+				var = knowledge_variable
+				value = -3
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 150 }
+			}
+		}
+	}
+
+	atla_b3_curfew = {
+		icon = dai_li_headquater
+		priority = 88
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_remove = 60
+		days_re_enable = 60
+		modifier = {
+			stability_factor = 0.08
+			foreign_subversive_activites = -0.2
+			industrial_capacity_factory = -0.03
+		}
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_to_variable = { var = atla_glove value = 4 tooltip = atla_glove_tt }
+			clamp_variable = { var = atla_glove min = 0 max = 100 }
+			add_to_variable = { var = atla_misery value = 5 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.05 }
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.03 }
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_b3_spies = {
+		icon = reveal_ourselves
+		priority = 87
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			country_exists = FIR
+			NOT = { has_country_flag = atla_b_pact }
+		}
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = atla_cp_15
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_to_variable = { var = atla_glove value = 4 tooltip = atla_glove_tt }
+			clamp_variable = { var = atla_glove min = 0 max = 100 }
+			if = {
+				limit = {
+					country_exists = FIR
+				}
+				FIR = {
+					hidden_effect = {
+						add_to_variable = { atla_inside = -15 }
+						clamp_variable = { var = atla_inside min = 0 max = 100 }
+					}
+				}
+			}
+			country_event = { id = atla_border.3 days = 5 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.03 }
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_b3_night = {
+		icon = attack_plan
+		priority = 86
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_war_with = FIR
+			NOT = { has_country_flag = atla_bss_fallen }
+			NOT = { has_country_flag = atla_b_pact }
+		}
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = atla_cp_25
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+			add_to_variable = { var = atla_wallguard value = 8 tooltip = atla_wallguard_tt }
+			clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+			army_experience = 15
+			if = {
+				limit = {
+					country_exists = FIR
+				}
+				FIR = {
+					add_war_support = -0.03
+					hidden_effect = {
+						army_experience = -10
+					}
+				}
+			}
+			add_to_variable = { var = atla_glove value = 3 tooltip = atla_glove_tt }
+			clamp_variable = { var = atla_glove min = 0 max = 100 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.03 }
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_b3_hat = {
+		icon = general
+		priority = 85
+		allowed = {
+			tag = EAR
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = atla_b_sixth
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.12 }
+			}
+			add_to_variable = { var = atla_wallguard value = -5 tooltip = atla_wallguard_tt }
+			clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+			country_event = { id = atla_border.4 days = 4 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_b3_state = {
+		icon = fire_succession_crisis
+		priority = 99
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			NOT = { has_country_flag = atla_b_state }
+			NOT = { has_country_flag = atla_b_crowned }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = atla_glove70
+				check_variable = { atla_glove > 69 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_dai_clear
+				has_power_balance = { id = atla_throne_bop }
+				power_balance_value = { id = atla_throne_bop value > 0.35 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = atla_captains_known
+				has_country_flag = atla_b_capt
+			}
+			NOT = { has_country_flag = atla_bss_fallen }
+			NOT = { has_country_flag = atla_b_daili_king }
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_border.5 days = 2 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_b3_grip = {
+		icon = dai_li_coup
+		priority = 84
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_country_flag = atla_b_state
+		}
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = atla_cp_20
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			add_political_power = 60
+			add_to_variable = { var = atla_glove value = 5 tooltip = atla_glove_tt }
+			clamp_variable = { var = atla_glove min = 0 max = 100 }
+			add_stability = 0.03
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.06 }
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_b3_works = {
+		icon = bricks_and_stones
+		priority = 83
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_country_flag = atla_b_state
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		days_re_enable = 150
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+			add_to_variable = { var = atla_wallguard value = 15 tooltip = atla_wallguard_tt }
+			clamp_variable = { var = atla_wallguard min = 0 max = 100 }
+			add_to_variable = { var = atla_misery value = 6 tooltip = atla_misery_tt }
+			clamp_variable = { var = atla_misery min = 0 max = 100 }
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = EAR
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_throne_bop }
+				}
+				add_power_balance_value = { id = atla_throne_bop value = 0.04 }
+			}
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 300 }
+			}
+		}
+	}
+
+	atla_b3_giveback = {
+		icon = reveal_ourselves
+		priority = 70
+		allowed = {
+			tag = EAR
+		}
+		visible = {
+			has_country_flag = atla_b_state
+			NOT = { has_country_flag = atla_b_vassal }
+		}
+		cost = 80
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_border.9 days = 3 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

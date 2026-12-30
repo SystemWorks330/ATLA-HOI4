@@ -1,0 +1,464 @@
+# Fire Nation and Earth Kingdom: the story of the show
+add_namespace = atla_fazula
+
+country_event = {
+	id = atla_fazula.1
+	title = atla_fazula.1.t
+	desc = atla_fazula.1.desc
+	picture = GFX_report_event_atla_fe_azula
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.1.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_inside value = 4 tooltip = atla_inside_tt }
+		clamp_variable = { var = atla_inside min = 0 max = 100 }
+		add_to_variable = { var = atla_youth value = 2 tooltip = atla_youth_tt }
+		clamp_variable = { var = atla_youth min = 0 max = 100 }
+		add_political_power = 20
+		custom_effect_tooltip = atla_topknot_tt
+	}
+	option = {
+		name = atla_fazula.1.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_trail value = 4 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = atla_fazula.2
+	title = atla_fazula.2.t
+	desc = atla_fazula.2.desc
+	picture = GFX_report_event_atla_fe_newozai
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.2.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = money_variable value = -50 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_war_support = 0.03
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_fazula.2.b
+		ai_chance = { base = 50 }
+		if = {
+			limit = {
+				country_exists = OMC
+			}
+			OMC = {
+				add_stability = 0.05
+			}
+		}
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = atla_fazula.3
+	title = atla_fazula.3.t
+	desc = atla_fazula.3.desc
+	picture = GFX_report_event_atla_fe_mai
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.3.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_inside value = 5 tooltip = atla_inside_tt }
+		clamp_variable = { var = atla_inside min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fazula.3.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = money_variable value = -20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_fazula.4
+	title = atla_fazula.4.t
+	desc = atla_fazula.4.desc
+	picture = GFX_report_event_atla_fe_newozai
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.4.a
+		ai_chance = { base = 60 }
+		add_stability = 0.02
+		add_to_variable = { var = atla_inside value = 3 tooltip = atla_inside_tt }
+		clamp_variable = { var = atla_inside min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fazula.4.b
+		ai_chance = { base = 40 }
+		set_country_flag = atla_mai_watched
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = atla_fazula.5
+	title = atla_fazula.5.t
+	desc = atla_fazula.5.desc
+	picture = GFX_report_event_atla_fe_azula
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.5.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_trail value = 8 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		add_war_support = 0.02
+	}
+	option = {
+		name = atla_fazula.5.b
+		ai_chance = { base = 40 }
+		add_stability = -0.01
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_fazula.6
+	title = atla_fazula.6.t
+	desc = atla_fazula.6.desc
+	picture = GFX_report_event_fir_approach_ba_sing_se
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.6.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_inside value = 6 tooltip = atla_inside_tt }
+		clamp_variable = { var = atla_inside min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fazula.6.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = money_variable value = -60 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = atla_fazula.7
+	title = atla_fazula.7.t
+	desc = atla_fazula.7.desc
+	picture = GFX_report_event_fire_training
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.7.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_inside value = 5 tooltip = atla_inside_tt }
+		clamp_variable = { var = atla_inside min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fazula.7.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_inside value = 3 tooltip = atla_inside_tt }
+		clamp_variable = { var = atla_inside min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_fazula.8
+	title = atla_fazula.8.t
+	desc = atla_fazula.8.desc
+	picture = GFX_report_event_ear_demand_kingdom
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.8.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_inside value = 5 tooltip = atla_inside_tt }
+		clamp_variable = { var = atla_inside min = 0 max = 100 }
+		custom_effect_tooltip = atla_sun_tt
+	}
+}
+
+country_event = {
+	id = atla_fazula.9
+	title = atla_fazula.9.t
+	desc = atla_fazula.9.desc
+	picture = GFX_report_event_dai_li
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.9.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_inside value = 8 tooltip = atla_inside_tt }
+		clamp_variable = { var = atla_inside min = 0 max = 100 }
+		if = {
+			limit = {
+				country_exists = EAR
+			}
+			EAR = {
+				hidden_effect = {
+					add_to_variable = { atla_longfeng = -40 }
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_fazula.9.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_inside value = 5 tooltip = atla_inside_tt }
+		clamp_variable = { var = atla_inside min = 0 max = 100 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = atla_fazula.10
+	title = atla_fazula.10.t
+	desc = atla_fazula.10.desc
+	picture = GFX_report_event_ear_demand_kingdom
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.10.a
+		ai_chance = { base = 100 }
+		atla_f_coup = yes
+	}
+}
+
+country_event = {
+	id = atla_fazula.11
+	title = atla_fazula.11.t
+	desc = atla_fazula.11.desc
+	picture = GFX_report_event_atla_fe_azula
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.11.a
+		ai_chance = { base = 70 }
+		atla_f_prince = yes
+		add_war_support = 0.05
+	}
+	option = {
+		name = atla_fazula.11.b
+		ai_chance = { base = 30 }
+		atla_f_prince = yes
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = atla_fazula.12
+	title = atla_fazula.12.t
+	desc = atla_fazula.12.desc
+	picture = GFX_report_event_ear_denied_kingdom
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.12.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_inside value = -45 tooltip = atla_inside_tt }
+		clamp_variable = { var = atla_inside min = 0 max = 100 }
+		clr_country_flag = atla_daili_ours
+		add_political_power = -20
+	}
+}
+
+country_event = {
+	id = atla_fazula.13
+	title = atla_fazula.13.t
+	desc = atla_fazula.13.desc
+	picture = GFX_report_event_fir_colony_request
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.13.a
+		ai_chance = { base = 70 }
+		add_stability = 0.04
+		add_to_variable = { var = atla_youth value = 4 tooltip = atla_youth_tt }
+		clamp_variable = { var = atla_youth min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fazula.13.b
+		ai_chance = { base = 30 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 4
+			tooltip = atla_knowledge_tt
+		}
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = atla_fazula.14
+	title = atla_fazula.14.t
+	desc = atla_fazula.14.desc
+	picture = GFX_report_event_fire_garden_walk
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.14.a
+		ai_chance = { base = 60 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_fazula.14.b
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 2
+			tooltip = atla_knowledge_tt
+		}
+		set_country_flag = atla_prince_watched
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = atla_fazula.15
+	title = atla_fazula.15.t
+	desc = atla_fazula.15.desc
+	picture = GFX_report_event_atla_fe_azula
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.15.a
+		ai_chance = { base = 50 }
+		add_stability = -0.04
+		add_to_variable = { var = money_variable value = -20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_fazula.15.b
+		ai_chance = { base = 50 }
+		add_stability = -0.08
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = atla_fazula.20
+	title = atla_fazula.20.t
+	desc = atla_fazula.20.desc
+	picture = GFX_report_event_fire_training
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.20.a
+		ai_chance = { base = 70 }
+		add_war_support = 0.05
+		add_political_power = -15
+		if = {
+			limit = {
+				country_exists = EAR
+			}
+			EAR = {
+				hidden_effect = {
+					if = {
+						limit = {
+							has_power_balance = { id = atla_throne_bop }
+						}
+						add_power_balance_value = { id = atla_throne_bop value = -0.03 }
+					}
+				}
+				set_country_flag = atla_girls_letter
+			}
+		}
+	}
+	option = {
+		name = atla_fazula.20.b
+		ai_chance = { base = 30 }
+		add_stability = 0.04
+	}
+}
+
+news_event = {
+	id = atla_fazula.90
+	title = atla_fazula.90.t
+	desc = atla_fazula.90.desc
+	picture = GFX_far_news_event_008
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_fazula.90.a
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = atla_fazula.21
+	title = atla_fazula.21.t
+	desc = atla_fazula.21.desc
+	picture = GFX_report_event_atla_fe_newozai
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.21.a
+		ai_chance = { base = 45 }
+		add_to_variable = { var = money_variable value = -20 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.01
+	}
+	option = {
+		name = atla_fazula.21.b
+		ai_chance = { base = 55 }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = atla_fazula.22
+	title = atla_fazula.22.t
+	desc = atla_fazula.22.desc
+	picture = GFX_report_event_fire_operation
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_fazula.22.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_trail value = 3 tooltip = atla_trail_tt }
+		clamp_variable = { var = atla_trail min = 0 max = 100 }
+		add_to_variable = { var = atla_inside value = 2 tooltip = atla_inside_tt }
+		clamp_variable = { var = atla_inside min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fazula.22.b
+		ai_chance = { base = 50 }
+		add_stability = 0.02
+		add_to_variable = { var = money_variable value = -5 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+}

@@ -155,12 +155,98 @@ on_actions = {
 
 	on_army_leader_daily = {
 
+		# Battle results are only noted in the combat on_actions and applied here, one tick
+		# later. This runs only for commanders that still belong to a country, so a removed
+		# or retired commander can no longer get a timed trait (that crashed the game).
+		effect = {
+			if = {
+				limit = { has_unit_leader_flag = atla_killed_pending }
+				clr_unit_leader_flag = atla_killed_pending
+				set_unit_leader_flag = atla_leader_gone
+				unit_leader_event = { id = unit_leader.20 }
+				remove_unit_leader = yes
+			}
+			else_if = {
+				limit = { has_unit_leader_flag = atla_mortal_pending }
+				clr_unit_leader_flag = atla_mortal_pending
+				add_unit_leader_trait = mortally_wounded
+				FROM = { country_event = { id = fir_character.lu_ten.4 days = 14 } }
+			}
+			else_if = {
+				limit = { has_unit_leader_flag = atla_wound_pending }
+				clr_unit_leader_flag = atla_wound_pending
+				if = {
+					limit = { NOT = { has_trait = wounded } }
+					add_timed_unit_leader_trait = {
+						trait = wounded
+						days = 90
+					}
+					unit_leader_event = { id = unit_leader.18 }
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					has_unit_leader_flag = atla_won_lesson_pending
+					NOT = { has_unit_leader_flag = atla_leader_gone }
+				}
+				clr_unit_leader_flag = atla_won_lesson_pending
+				if = {
+					limit = {
+						NOT = {
+							has_trait = arrogant
+							has_trait = stoic
+						}
+					}
+					random_list = {
+						50 = { unit_leader_event = { id = character_development.5 } }
+						50 = { unit_leader_event = { id = character_development.6 } }
+						100 = {  }
+					}
+				}
+				else = {
+					random = {
+						chance = 10
+						character = { unit_leader_event = { id = character_development.5 } }
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_unit_leader_flag = atla_lost_lesson_pending
+					NOT = { has_unit_leader_flag = atla_leader_gone }
+				}
+				clr_unit_leader_flag = atla_lost_lesson_pending
+				if = {
+					limit = {
+						NOT = {
+							has_trait = rational
+						}
+					}
+					random_list = {
+						50 = { unit_leader_event = { id = character_development.7 } }
+						50 = { unit_leader_event = { id = character_development.8 } }
+						100 = {  }
+					}
+				}
+				else = {
+					random = {
+						chance = 100
+						character = { unit_leader_event = { id = character_development.7 } }
+					}
+				}
+			}
+		}
+
 		### sick
 
 		effect = {
 			if = {
 				limit = {
 					check_variable = { random < 0.02 }
+					NOT = { has_unit_leader_flag = atla_leader_gone }
 					NOT = { has_trait = sick }
 					set_temp_variable = { temp = sum_unit_terrain_modifier@sickness_chance }
 					divide_temp_variable = { temp = num_units }
@@ -182,6 +268,7 @@ on_actions = {
 			if = {
 				limit = {
 					has_trait = generic
+					NOT = { has_unit_leader_flag = atla_leader_gone }
 
 					###	some nice math
 					#
@@ -199,6 +286,7 @@ on_actions = {
 					check_variable = { random < 0.01 }
 				}
 				unit_leader_event = { id = unit_leader.21 }
+				set_unit_leader_flag = atla_leader_gone
 				remove_unit_leader = yes
 			}
 		}
@@ -209,6 +297,7 @@ on_actions = {
 			if = {
 				limit = {
 					has_trait = generic
+					NOT = { has_unit_leader_flag = atla_leader_gone }
 
 					###	some nice math
 					#
@@ -228,15 +317,14 @@ on_actions = {
 					check_variable = { random < 0.05 }
 				}
 				unit_leader_event = { id = unit_leader.19 }
+				set_unit_leader_flag = atla_leader_gone
 				remove_unit_leader = yes
 			}
 		}
 	}
 
 	on_army_leader_won_combat = {
-
-		# Killed in battle
-
+		# Only notes the result; on_army_leader_daily applies it
 		effect = {
 			if = {
 				limit = {
@@ -246,26 +334,22 @@ on_actions = {
 					set_temp_variable = { factor = 1.0 }
 					add_to_temp_variable = { factor = leader_modifier@killed_chance_factor } 
 					multiply_temp_variable = { chance = factor }
-					
+
 					set_temp_variable_to_random = trigger_var
 					multiply_temp_variable = { trigger_var = 2 }
 					multiply_temp_variable = { trigger_var = skill_level }
 
 					check_variable = { trigger_var < chance }
 				}
-				unit_leader_event = { id = unit_leader.20 }
-				remove_unit_leader = yes
+				set_unit_leader_flag = atla_killed_pending
 			}
-
-			# wounded in battle
-
 			else_if = {
 				limit = {
 					set_temp_variable = { chance = 0.001 }
 					set_temp_variable = { factor = 1.0 }
 					add_to_temp_variable = { factor = leader_modifier@wounded_chance_factor } 
 					multiply_temp_variable = { chance = factor }
-					
+
 					set_temp_variable_to_random = trigger_var
 					multiply_temp_variable = { trigger_var = skill_level }
 
@@ -273,22 +357,14 @@ on_actions = {
 
 					NOT = { has_trait = wounded }
 				}
-				add_timed_unit_leader_trait = {
-					trait = wounded
-					days = 90
-				}
-				unit_leader_event = { id = unit_leader.18 }
+				set_unit_leader_flag = atla_wound_pending
 			}
 		}
 	}
 
 	on_army_leader_lost_combat = {
-
-
+		# Only notes the result; on_army_leader_daily applies it
 		effect = {
-
-			# Killed in battle
-
 			if = {
 				limit = {
 					has_trait = generic
@@ -297,18 +373,16 @@ on_actions = {
 					set_temp_variable = { factor = 1.0 }
 					add_to_temp_variable = { factor = leader_modifier@killed_chance_factor } 
 					multiply_temp_variable = { chance = factor }
-					
+
 					set_temp_variable_to_random = trigger_var
 					multiply_temp_variable = { trigger_var = 2 }
 					multiply_temp_variable = { trigger_var = skill_level }
 
 					check_variable = { trigger_var < chance }
 				}
-				unit_leader_event = { id = unit_leader.20 }
-				remove_unit_leader = yes
+				set_unit_leader_flag = atla_killed_pending
 			}
-
-			if = {
+			else_if = {
 				limit = {
 					has_unit_leader_flag = lu_ten
 					FROM = {
@@ -320,15 +394,8 @@ on_actions = {
 					set_temp_variable_to_random = trigger_var
 					check_variable = { trigger_var < chance }
 				}
-
-				add_unit_leader_trait = mortally_wounded
-				
-				FROM = { country_event = { id = fir_character.lu_ten.4 days = 15 } }
-				
+				set_unit_leader_flag = atla_mortal_pending
 			}
-
-			# wounded in battle
-
 			else_if = {
 				limit = {
 					set_temp_variable = { chance = 0.005 }
@@ -343,11 +410,7 @@ on_actions = {
 
 					NOT = { has_trait = wounded }
 				}
-				add_timed_unit_leader_trait = {
-					trait = wounded
-					days = 90
-				}
-				unit_leader_event = { id = unit_leader.18 }
+				set_unit_leader_flag = atla_wound_pending
 			}
 		}
 	}
@@ -553,6 +616,7 @@ on_actions = {
 	}
 
 	on_army_leader_won_combat = {
+		# Character development is also applied on the next daily tick
 		effect = {
 			if = {
 				limit = {
@@ -565,30 +629,13 @@ on_actions = {
 					set_temp_variable_to_random = trigger_var
 					check_variable = { trigger_var < chance }
 				}
-				if = {
-					limit = {
-						NOT = {
-							has_trait = arrogant
-							has_trait = stoic
-						}
-					}
-					random_list = {
-						50 = { unit_leader_event = { id = character_development.5 } }
-						50 = { unit_leader_event = { id = character_development.6 } }
-						100 = {  }
-					}
-				}
-				else = {
-					random = {
-						chance = 10
-						character = { unit_leader_event = { id = character_development.5 } }
-					}
-				}
+				set_unit_leader_flag = atla_won_lesson_pending
 			}
 		}
 	}
 
 	on_army_leader_lost_combat = {
+		# Character development is also applied on the next daily tick
 		effect = {
 			if = {
 				limit = {
@@ -603,24 +650,7 @@ on_actions = {
 					set_temp_variable_to_random = trigger_var
 					check_variable = { trigger_var < chance }
 				}
-				if = {
-					limit = {
-						NOT = {
-							has_trait = rational
-						}
-					}
-					random_list = {
-						50 = { unit_leader_event = { id = character_development.7 } }
-						50 = { unit_leader_event = { id = character_development.8 } }
-						100 = {  }
-					}
-				}
-				else = {
-					random = {
-						chance = 100
-						character = { unit_leader_event = { id = character_development.7 } }
-					}
-				}
+				set_unit_leader_flag = atla_lost_lesson_pending
 			}
 		}
 	}

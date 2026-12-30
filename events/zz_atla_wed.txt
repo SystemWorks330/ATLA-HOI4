@@ -1,0 +1,77 @@
+# The capitals of the civil war, Ozai's cell, the First Council and a wedding
+add_namespace = atla_kin
+add_namespace = atla_twar
+
+country_event = {
+	id = atla_kin.70
+	title = atla_kin.70.t
+	desc = atla_kin.70.desc
+	picture = GFX_report_event_atla_fe_cell
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.70.a
+		ai_chance = { base = 60 }
+		custom_effect_tooltip = atla_kin_ozai_tt
+		add_political_power = 25
+	}
+	option = {
+		name = atla_kin.70.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_kin.51
+	title = atla_kin.51.t
+	desc = atla_kin.51.desc
+	picture = GFX_report_event_atla_fe_flowers
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.51.a
+		ai_chance = { base = 100 }
+		set_country_flag = atla_wed_open
+		custom_effect_tooltip = atla_wed_tab_tt
+	}
+}
+
+country_event = {
+	id = atla_kin.52
+	title = atla_kin.52.t
+	desc = atla_kin.52.desc
+	picture = GFX_report_event_fire_wedding
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_kin.52.a
+		ai_chance = { base = 60 }
+		add_ideas = atla_kin_wedding
+		add_stability = 0.06
+	}
+	option = {
+		name = atla_kin.52.b
+		ai_chance = { base = 40 }
+		add_ideas = atla_kin_wedding
+		add_war_support = 0.04
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = atla_twar.20
+	title = atla_twar.20.t
+	desc = atla_twar.20.desc
+	picture = GFX_report_event_atla_emp_palace
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_twar.20.a
+		ai_chance = { base = 100 }
+		add_political_power = 20
+	}
+}

@@ -1,0 +1,163 @@
+# Local and cosmic calendar events
+add_namespace = atla_cal
+
+##### Local events: sent to whoever owns the state
+
+# Flood
+country_event = {
+	id = atla_cal.1
+	title = atla_cal.1.t
+	desc = atla_cal.1.d
+	picture = GFX_report_event_water_birth
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			var:cal_flood_hit = {
+				damage_coastal_buildings = yes
+				damage_building = { type = infrastructure damage = 1 }
+				damage_building = { type = farm damage = 1 }
+				damage_units = { state = THIS org_damage = 0.2 str_damage = 0.05 ratio = yes army = yes navy = no }
+			}
+		}
+	}
+
+	option = {
+		name = atla_cal.relief
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 25 } }
+		add_political_power = -25
+		hidden_effect = { var:cal_flood_hit = { add_dynamic_modifier = { modifier = atla_flooded days = 45 } } }
+		custom_effect_tooltip = atla_flood_short_tt
+	}
+	option = {
+		name = atla_cal.endure
+		ai_chance = { base = 40 }
+		add_stability = -0.02
+		hidden_effect = { var:cal_flood_hit = { add_dynamic_modifier = { modifier = atla_flooded days = 180 } } }
+		custom_effect_tooltip = atla_flood_long_tt
+	}
+}
+
+# Tornado
+country_event = {
+	id = atla_cal.2
+	title = atla_cal.2.t
+	desc = atla_cal.2.d
+	picture = GFX_report_event_quest_004
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			var:cal_tornado_hit = {
+				damage_building = { type = infrastructure damage = 1 }
+				damage_building = { type = farm damage = 1 }
+				damage_building = { type = ranch damage = 1 }
+				damage_units = { state = THIS org_damage = 0.3 str_damage = 0.1 ratio = yes army = yes navy = yes }
+			}
+		}
+	}
+
+	option = {
+		name = atla_cal.relief
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 20 } }
+		add_political_power = -20
+		hidden_effect = { var:cal_tornado_hit = { add_dynamic_modifier = { modifier = atla_storm_damage days = 45 } } }
+		custom_effect_tooltip = atla_storm_short_tt
+	}
+	option = {
+		name = atla_cal.endure
+		ai_chance = { base = 40 }
+		add_stability = -0.02
+		hidden_effect = { var:cal_tornado_hit = { add_dynamic_modifier = { modifier = atla_storm_damage days = 150 } } }
+		custom_effect_tooltip = atla_storm_long_tt
+	}
+}
+
+# Drought
+country_event = {
+	id = atla_cal.3
+	title = atla_cal.3.t
+	desc = atla_cal.3.d
+	picture = GFX_report_event_quest_005
+	is_triggered_only = yes
+
+	option = {
+		name = atla_cal.relief
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 30 } }
+		add_political_power = -30
+		hidden_effect = { var:cal_drought_hit = { add_dynamic_modifier = { modifier = drought_modifier days = 90 } } }
+		custom_effect_tooltip = atla_drought_short_tt
+	}
+	option = {
+		name = atla_cal.endure
+		ai_chance = { base = 40 }
+		add_stability = -0.03
+		hidden_effect = { var:cal_drought_hit = { add_dynamic_modifier = { modifier = drought_modifier days = 270 } } }
+		custom_effect_tooltip = atla_drought_long_tt
+	}
+}
+
+# Earthquake
+country_event = {
+	id = atla_cal.4
+	title = atla_cal.4.t
+	desc = atla_cal.4.d
+	picture = GFX_report_event_quest_009
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			var:cal_earthquake_hit = {
+				damage_all_building = yes
+				damage_units = { state = THIS org_damage = 0.3 str_damage = 0.1 ratio = yes army = yes navy = no }
+			}
+		}
+	}
+
+	option = {
+		name = atla_cal.relief
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 35 } }
+		add_political_power = -35
+		hidden_effect = { var:cal_earthquake_hit = { add_dynamic_modifier = { modifier = atla_quake_damage days = 60 } } }
+		custom_effect_tooltip = atla_quake_short_tt
+	}
+	option = {
+		name = atla_cal.endure
+		ai_chance = { base = 40 }
+		add_stability = -0.03
+		hidden_effect = { var:cal_earthquake_hit = { add_dynamic_modifier = { modifier = atla_quake_damage days = 210 } } }
+		custom_effect_tooltip = atla_quake_long_tt
+	}
+}
+
+##### Cosmic events: seen by everyone
+
+news_event = {
+	id = atla_cal.10
+	title = atla_cal.10.t
+	desc = atla_cal.10.d
+	picture = GFX_avatar_news_event_003
+	major = yes
+	is_triggered_only = yes
+	option = { name = atla_cal.10.a }
+}
+
+news_event = {
+	id = atla_cal.11
+	title = atla_cal.11.t
+	desc = atla_cal.11.d
+	picture = GFX_avatar_news_event_004
+	major = yes
+	is_triggered_only = yes
+	option = { name = atla_cal.11.a }
+}
+
+news_event = {
+	id = atla_cal.12
+	title = atla_cal.12.t
+	desc = atla_cal.12.d
+	picture = GFX_avatar_news_event_005
+	major = yes
+	is_triggered_only = yes
+	option = { name = atla_cal.12.a }
+}

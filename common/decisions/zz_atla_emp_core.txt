@@ -1,0 +1,795 @@
+# The Water Empire: optional path of the Southern Water Tribe
+atla_e0_category = {
+
+	atla_e0_proclaim = {
+		icon = unity_4
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { has_country_flag = atla_empire }
+			is_ai = no
+		}
+		available = {
+			is_subject = no
+			has_capitulated = no
+			NOT = { has_country_flag = atla_emp_asked }
+		}
+		cost = 25
+		complete_effect = {
+			set_country_flag = { flag = atla_emp_asked days = 20 value = 1 }
+			country_event = { id = atla_emp.1 hours = 6 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+
+atla_e1_category = {
+
+	atla_e1_dec_salt = {
+		icon = trade_icon
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { has_idea = atla_dec_salt }
+		}
+		available = {
+			NOT = { has_country_flag = atla_dec_cd }
+		}
+		cost = 25
+		complete_effect = {
+			hidden_effect = {
+				remove_ideas = atla_dec_oars
+				remove_ideas = atla_dec_silence
+				remove_ideas = atla_dec_hands
+			}
+			add_ideas = atla_dec_salt
+			set_country_flag = { flag = atla_dec_cd days = 90 value = 1 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = 0.05 }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	atla_e1_dec_oars = {
+		icon = convoy
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { has_idea = atla_dec_oars }
+		}
+		available = {
+			NOT = { has_country_flag = atla_dec_cd }
+		}
+		cost = 25
+		complete_effect = {
+			hidden_effect = {
+				remove_ideas = atla_dec_salt
+				remove_ideas = atla_dec_silence
+				remove_ideas = atla_dec_hands
+			}
+			add_ideas = atla_dec_oars
+			set_country_flag = { flag = atla_dec_cd days = 90 value = 1 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = 0.03 }
+			}
+			add_to_variable = { var = atla_horde value = 5 tooltip = atla_horde_tt }
+			clamp_variable = { var = atla_horde min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	atla_e1_dec_silence = {
+		icon = invisible
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { has_idea = atla_dec_silence }
+		}
+		available = {
+			NOT = { has_country_flag = atla_dec_cd }
+		}
+		cost = 25
+		complete_effect = {
+			hidden_effect = {
+				remove_ideas = atla_dec_salt
+				remove_ideas = atla_dec_oars
+				remove_ideas = atla_dec_hands
+			}
+			add_ideas = atla_dec_silence
+			set_country_flag = { flag = atla_dec_cd days = 90 value = 1 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = 0.12 }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	atla_e1_dec_hands = {
+		icon = food
+		priority = 60
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { has_idea = atla_dec_hands }
+		}
+		available = {
+			NOT = { has_country_flag = atla_dec_cd }
+		}
+		cost = 25
+		complete_effect = {
+			hidden_effect = {
+				remove_ideas = atla_dec_salt
+				remove_ideas = atla_dec_oars
+				remove_ideas = atla_dec_silence
+			}
+			add_ideas = atla_dec_hands
+			set_country_flag = { flag = atla_dec_cd days = 90 value = 1 }
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = -0.12 }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	atla_e1_fleet_1 = {
+		icon = convoy
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_e_fleet = 0 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 100
+			}
+		}
+		custom_cost_text = expenses_100
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 100
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_e_fleet = 1 }
+			add_ideas = atla_e_fleet_1
+			create_ship = {
+				type = watertribe_cutter_hull_1
+				equipment_variant = "Expedition Cutter"
+				amount = 5
+			}
+			create_ship = {
+				type = watertribe_raft_hull_1
+				equipment_variant = "Transport Raft"
+				amount = 1
+			}
+			add_to_variable = { var = atla_horde value = 4 tooltip = atla_horde_tt }
+			clamp_variable = { var = atla_horde min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e1_fleet_2 = {
+		icon = convoy
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_e_fleet = 1 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 125
+			}
+		}
+		custom_cost_text = expenses_125
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 125
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_e_fleet = 2 }
+			hidden_effect = {
+				remove_ideas = atla_e_fleet_1
+			}
+			add_ideas = atla_e_fleet_2
+			create_ship = {
+				type = watertribe_cutter_hull_1
+				equipment_variant = "Expedition Cutter"
+				amount = 7
+			}
+			create_ship = {
+				type = watertribe_raft_hull_1
+				equipment_variant = "Transport Raft"
+				amount = 2
+			}
+			add_to_variable = { var = atla_horde value = 4 tooltip = atla_horde_tt }
+			clamp_variable = { var = atla_horde min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e1_fleet_3 = {
+		icon = convoy
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_e_fleet = 2 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 150
+			}
+		}
+		custom_cost_text = expenses_150
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 150
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_e_fleet = 3 }
+			hidden_effect = {
+				remove_ideas = atla_e_fleet_2
+			}
+			add_ideas = atla_e_fleet_3
+			create_ship = {
+				type = watertribe_cutter_hull_1
+				equipment_variant = "Expedition Cutter"
+				amount = 9
+			}
+			create_ship = {
+				type = watertribe_raft_hull_1
+				equipment_variant = "Transport Raft"
+				amount = 3
+			}
+			add_to_variable = { var = atla_horde value = 4 tooltip = atla_horde_tt }
+			clamp_variable = { var = atla_horde min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e1_guard_1 = {
+		icon = water_focus
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_e_guard = 0 }
+		}
+		custom_cost_trigger = {
+			has_army_experience > 24
+		}
+		custom_cost_text = atla_axp_25
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			army_experience = -25
+		}
+		remove_effect = {
+			set_variable = { atla_e_guard = 1 }
+			add_ideas = atla_e_guard_1
+			atla_emp_templates = yes
+			if = {
+				limit = {
+					85 = {
+						is_controlled_by = SWT
+					}
+				}
+				85 = {
+					create_unit = {
+						division = "name = \"Moon Guard\" division_template = \"Moon Guard\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = SWT
+						count = 2
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+			}
+			add_to_variable = { var = atla_horde value = 4 tooltip = atla_horde_tt }
+			clamp_variable = { var = atla_horde min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e1_guard_2 = {
+		icon = water_focus
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_e_guard = 1 }
+		}
+		custom_cost_trigger = {
+			has_army_experience > 34
+		}
+		custom_cost_text = atla_axp_35
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			army_experience = -35
+		}
+		remove_effect = {
+			set_variable = { atla_e_guard = 2 }
+			hidden_effect = {
+				remove_ideas = atla_e_guard_1
+			}
+			add_ideas = atla_e_guard_2
+			atla_emp_templates = yes
+			if = {
+				limit = {
+					85 = {
+						is_controlled_by = SWT
+					}
+				}
+				85 = {
+					create_unit = {
+						division = "name = \"Moon Guard\" division_template = \"Moon Guard\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = SWT
+						count = 3
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+			}
+			add_to_variable = { var = atla_horde value = 4 tooltip = atla_horde_tt }
+			clamp_variable = { var = atla_horde min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e1_guard_3 = {
+		icon = water_focus
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_e_guard = 2 }
+		}
+		custom_cost_trigger = {
+			has_army_experience > 44
+		}
+		custom_cost_text = atla_axp_45
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			army_experience = -45
+		}
+		remove_effect = {
+			set_variable = { atla_e_guard = 3 }
+			hidden_effect = {
+				remove_ideas = atla_e_guard_2
+			}
+			add_ideas = atla_e_guard_3
+			atla_emp_templates = yes
+			if = {
+				limit = {
+					85 = {
+						is_controlled_by = SWT
+					}
+				}
+				85 = {
+					create_unit = {
+						division = "name = \"Moon Guard\" division_template = \"Moon Guard\" start_experience_factor = 0.6 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = SWT
+						count = 4
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+			}
+			add_to_variable = { var = atla_horde value = 4 tooltip = atla_horde_tt }
+			clamp_variable = { var = atla_horde min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e1_road_1 = {
+		icon = generic_construction
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_e_road = 0 }
+		}
+		cost = 35
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = { }
+		remove_effect = {
+			set_variable = { atla_e_road = 1 }
+			add_ideas = atla_e_road_1
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { var = atla_horde value = 4 tooltip = atla_horde_tt }
+			clamp_variable = { var = atla_horde min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e1_road_2 = {
+		icon = generic_construction
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_e_road = 1 }
+		}
+		cost = 45
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = { }
+		remove_effect = {
+			set_variable = { atla_e_road = 2 }
+			hidden_effect = {
+				remove_ideas = atla_e_road_1
+			}
+			add_ideas = atla_e_road_2
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { var = atla_horde value = 4 tooltip = atla_horde_tt }
+			clamp_variable = { var = atla_horde min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e1_road_3 = {
+		icon = generic_construction
+		priority = 55
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_e_road = 2 }
+		}
+		cost = 55
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = { }
+		remove_effect = {
+			set_variable = { atla_e_road = 3 }
+			hidden_effect = {
+				remove_ideas = atla_e_road_2
+			}
+			add_ideas = atla_e_road_3
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { var = atla_horde value = 4 tooltip = atla_horde_tt }
+			clamp_variable = { var = atla_horde min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	atla_e1_pal_1 = {
+		icon = generic_construction
+		priority = 40
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_palace = 0 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		fire_only_once = yes
+		days_remove = 75
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_palace = 1 }
+			add_political_power = 30
+			country_event = { id = atla_emp.30 days = 1 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_e1_pal_2 = {
+		icon = generic_construction
+		priority = 40
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_palace = 1 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 90
+			}
+		}
+		custom_cost_text = expenses_90
+		fire_only_once = yes
+		days_remove = 75
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 90
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_palace = 2 }
+			add_political_power = 30
+			country_event = { id = atla_emp.31 days = 1 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_e1_pal_3 = {
+		icon = generic_construction
+		priority = 40
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			check_variable = { atla_palace = 2 }
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 130
+			}
+		}
+		custom_cost_text = expenses_130
+		fire_only_once = yes
+		days_remove = 75
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 130
+			}
+		}
+		remove_effect = {
+			set_variable = { atla_palace = 3 }
+			add_ideas = atla_palace_i
+			country_event = { id = atla_emp.32 days = 1 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_e1_moon = {
+		icon = spare_the_nomads
+		priority = 35
+		allowed = {
+			tag = SWT
+		}
+		available = {
+			atla_is_full_moon = yes
+		}
+		cost = 15
+		days_re_enable = 60
+		complete_effect = {
+			add_timed_idea = {
+				idea = atla_e_moonbath
+				days = 45
+			}
+			add_command_power = 10
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	atla_e1_feast = {
+		icon = food
+		priority = 34
+		allowed = {
+			tag = SWT
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 50
+			}
+		}
+		custom_cost_text = expenses_50
+		days_re_enable = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 50
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = -0.15 }
+			}
+			add_stability = 0.04
+			add_to_variable = { var = atla_resist value = -3 tooltip = atla_resist_tt }
+			clamp_variable = { var = atla_resist min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 8
+				power_balance_value = { id = atla_tide_bop value > 0.35 }
+			}
+		}
+	}
+
+	atla_e1_parade = {
+		icon = war
+		priority = 33
+		allowed = {
+			tag = SWT
+		}
+		cost = 20
+		days_re_enable = 90
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_tide_bop }
+				}
+				add_power_balance_value = { id = atla_tide_bop value = 0.15 }
+			}
+			add_war_support = 0.05
+			add_to_variable = { var = atla_horde value = 5 tooltip = atla_horde_tt }
+			clamp_variable = { var = atla_horde min = 0 max = 100 }
+			add_to_variable = { var = atla_resist value = 3 tooltip = atla_resist_tt }
+			clamp_variable = { var = atla_resist min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 5
+				power_balance_value = { id = atla_tide_bop value < -0.35 }
+			}
+		}
+	}
+
+	atla_e1_granny = {
+		icon = health
+		priority = 36
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			NOT = { has_country_flag = atla_granny_gone }
+		}
+		custom_cost_trigger = {
+			command_power > 4
+		}
+		custom_cost_text = atla_cp_5
+		days_re_enable = 120
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -5
+			}
+			random_list = {
+				34 = {
+					country_event = { id = atla_emp.20 days = 1 }
+				}
+				33 = {
+					country_event = { id = atla_emp.21 days = 1 }
+				}
+				33 = {
+					country_event = { id = atla_emp.22 days = 1 }
+				}
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	atla_e1_end = {
+		icon = generic_no
+		priority = 1
+		allowed = {
+			tag = SWT
+		}
+		visible = {
+			OR = {
+				has_country_flag = atla_crowned_2
+				AND = {
+					has_power_balance = { id = atla_tide_bop }
+					power_balance_value = { id = atla_tide_bop value < -0.4 }
+				}
+			}
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = atla_emp.40 days = 5 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

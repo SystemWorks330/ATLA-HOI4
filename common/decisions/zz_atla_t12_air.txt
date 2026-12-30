@@ -1,0 +1,153 @@
+# The year 12: every nation before and after the first coming of the comet
+atla_an_a8_category = {
+
+	atla_t_e_twins = {
+		icon = generic_civil_support
+		priority = 96
+		allowed = {
+			tag = EAT
+		}
+		visible = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+		}
+		cost = 10
+		days_re_enable = 120
+		complete_effect = {
+			add_stability = 0.03
+			add_to_variable = { var = atla_calm value = 6 tooltip = atla_calm_tt }
+			clamp_variable = { var = atla_calm min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_e_scouts = {
+		icon = draft
+		priority = 95
+		allowed = {
+			tag = EAT
+		}
+		visible = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+		}
+		cost = 15
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = {
+				var = knowledge_variable
+				value = 8
+				tooltip = atla_knowledge_tt
+			}
+			add_war_support = 0.04
+		}
+		ai_will_do = { factor = 5 }
+	}
+}
+
+atla_an_a9_category = {
+
+	atla_t_w_ladders = {
+		icon = castle_construction
+		priority = 96
+		allowed = {
+			tag = WAT
+		}
+		visible = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+		}
+		cost = 15
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { var = atla_echo value = 6 tooltip = atla_echo_tt }
+			clamp_variable = { var = atla_echo min = 0 max = 100 }
+			add_war_support = 0.03
+			army_experience = 5
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_w_games = {
+		icon = reveal_ourselves
+		priority = 95
+		allowed = {
+			tag = WAT
+		}
+		visible = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+		}
+		cost = 10
+		days_re_enable = 120
+		complete_effect = {
+			add_stability = 0.03
+			add_to_variable = { var = atla_echo value = 4 tooltip = atla_echo_tt }
+			clamp_variable = { var = atla_echo min = 0 max = 100 }
+			add_to_variable = {
+				var = knowledge_variable
+				value = 4
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+}
+
+atla_an_a10_category = {
+
+	atla_t_n_snow = {
+		icon = bricks_and_stones
+		priority = 96
+		allowed = {
+			tag = NAT
+		}
+		visible = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+		}
+		cost = 15
+		days_re_enable = 120
+		complete_effect = {
+			add_war_support = 0.03
+			army_experience = 6
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_n_kite = {
+		icon = reveal_ourselves
+		priority = 95
+		allowed = {
+			tag = NAT
+		}
+		visible = {
+			has_start_date < 13.1.1
+			date < 60.1.1
+			NOT = { has_country_leader_with_trait = extinguished_population }
+			NOT = { has_country_flag = air_council_dissolved }
+		}
+		cost = 10
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = {
+				var = knowledge_variable
+				value = 5
+				tooltip = atla_knowledge_tt
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

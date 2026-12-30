@@ -1,0 +1,180 @@
+# Azula takes Omashu first, Ba Sing Se afterwards
+atla_o_fall = {
+	set_country_flag = atla_omashu_done
+	set_country_flag = atla_az_sent
+	custom_effect_tooltip = atla_o_fall_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { has_template = "Occupation Guard" }
+			}
+			division_template = {
+				name = "Occupation Guard"
+				regiments = {
+					firebender = {
+						x = 0
+						y = 0
+					}
+					spearmen = {
+						x = 0
+						y = 1
+					}
+					spearmen = {
+						x = 0
+						y = 2
+					}
+					spearmen = {
+						x = 1
+						y = 0
+					}
+					spearmen = {
+						x = 1
+						y = 1
+					}
+					archers = {
+						x = 2
+						y = 0
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				205 = {
+					CONTROLLER = {
+						has_war_with = FIR
+					}
+				}
+			}
+			205 = {
+				set_state_controller_to = FIR
+			}
+		}
+		if = {
+			limit = {
+				335 = {
+					CONTROLLER = {
+						has_war_with = FIR
+					}
+				}
+			}
+			335 = {
+				set_state_controller_to = FIR
+			}
+		}
+		if = {
+			limit = {
+				198 = {
+					CONTROLLER = {
+						has_war_with = FIR
+					}
+				}
+			}
+			198 = {
+				set_state_controller_to = FIR
+			}
+		}
+		if = {
+			limit = {
+				205 = {
+					is_controlled_by = FIR
+				}
+			}
+			205 = {
+				create_unit = {
+					division = "name = \"Occupation Guard\" division_template = \"Occupation Guard\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FIR
+					count = 5
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				335 = {
+					is_controlled_by = FIR
+				}
+			}
+			335 = {
+				create_unit = {
+					division = "name = \"Occupation Guard\" division_template = \"Occupation Guard\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FIR
+					count = 2
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				198 = {
+					is_controlled_by = FIR
+				}
+			}
+			198 = {
+				create_unit = {
+					division = "name = \"Occupation Guard\" division_template = \"Occupation Guard\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FIR
+					count = 2
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				country_exists = OMS
+				OMS = {
+					has_war_with = FIR
+				}
+			}
+			OMS = {
+				add_war_support = -0.1
+				add_stability = -0.1
+				country_event = { id = atla_omcity.12 days = 2 }
+			}
+		}
+		news_event = { id = atla_omcity.5 days = 1 }
+		country_event = { id = atla_omcity.4 days = 4 }
+	}
+}
+
+atla_az_weekly = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_country_flag = atla_az_ship
+				NOT = { has_country_flag = atla_az_east }
+			}
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = atla_dresses
+						has_country_flag = atla_bss_done
+					}
+				}
+				set_country_flag = atla_az_east
+			}
+			else_if = {
+				limit = {
+					NOT = { has_country_flag = atla_az_sent }
+					NOT = {
+						205 = {
+							NOT = { atla_fire_holds = yes }
+							CONTROLLER = {
+								has_war_with = FIR
+							}
+						}
+					}
+				}
+				set_country_flag = atla_az_sent
+				country_event = { id = atla_omcity.4 days = 2 }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					date > 112.5.1
+				}
+				set_country_flag = atla_az_east
+			}
+		}
+	}
+}

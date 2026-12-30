@@ -1,0 +1,157 @@
+# FIR scope: the conquered cities are given back after Zuko's peace.
+# The old colonies on the coast stay with the Fire Nation.
+atla_colonies_go_home = {
+	set_country_flag = atla_colonies_returned
+	hidden_effect = {
+		# land on the coast that was granted to one of these colonies
+		every_state = {
+			limit = {
+				atla_republic_land = yes
+				OR = {
+					is_owned_by = FBC
+					is_owned_by = FNC
+					is_owned_by = FSC
+					is_owned_by = OMC
+					is_owned_by = FGC
+					is_owned_by = FMC
+					is_owned_by = FCC
+				}
+			}
+			FIR = {
+				transfer_state = PREV
+			}
+		}
+	
+		# FBC -> EAR
+		if = {
+			limit = {
+				country_exists = FBC
+				country_exists = EAR
+			}
+			FBC = {
+				transfer_units_fraction = {
+					target = EAR
+					size = 0
+					stockpile_ratio = 1
+					army_ratio = 1
+					navy_ratio = 0
+					air_ratio = 0
+				}
+			}
+		}
+		every_state = {
+			limit = {
+				OR = {
+					is_owned_by = FBC
+					AND = {
+						is_owned_by = FIR
+						OR = {
+							state = 179
+							state = 173
+							state = 174
+							state = 178
+							state = 161
+							state = 162
+							state = 187
+							state = 189
+						}
+					}
+				}
+			}
+			if = {
+				limit = { is_owned_by = FBC }
+				atla_home_earth_pop = yes
+			}
+			remove_core_of = FBC
+			EAR = { transfer_state = PREV }
+		}
+	
+		# FTC (Taku) stays with the Fire Nation
+	
+		# FNC -> NWT
+		every_state = {
+			limit = {
+				OR = {
+					is_owned_by = FNC
+					AND = {
+						is_owned_by = FIR
+						OR = {
+							state = 17
+							state = 20
+							state = 26
+							state = 10
+							state = 395
+						}
+					}
+				}
+			}
+			if = {
+				limit = { is_owned_by = FNC }
+				atla_home_water_pop = yes
+			}
+			remove_core_of = FNC
+			NWT = { transfer_state = PREV }
+		}
+	
+		# FSC -> SWT
+		every_state = {
+			limit = {
+				OR = {
+					is_owned_by = FSC
+					AND = {
+						is_owned_by = FIR
+						OR = {
+							state = 85
+							state = 58
+							state = 67
+							state = 69
+						}
+					}
+				}
+			}
+			if = {
+				limit = { is_owned_by = FSC }
+				atla_home_water_pop = yes
+			}
+			remove_core_of = FSC
+			SWT = { transfer_state = PREV }
+		}
+		if = {
+			limit = {
+				country_exists = EAR
+				EAR = { controls_state = 179 }
+			}
+			EAR = { set_capital = { state = 179 } }
+		}
+	}
+}
+
+# State scope: most of the settlers sail home
+atla_home_earth_pop = {
+	set_variable = { fire_pop = 5 }
+	set_variable = { earth_pop = 88 }
+	set_variable = { water_pop = 0 }
+	set_variable = { nonbender_pop = 7 }
+	set_variable = { air_pop = 0 }
+	set_variable = { fire_pop_new = 0 }
+	set_variable = { earth_pop_new = 0 }
+	set_variable = { water_pop_new = 0 }
+	set_variable = { nonbender_pop_new = 0 }
+	set_variable = { air_pop_new = 0 }
+	state_culture_pie_chart_recalc = yes
+}
+
+# State scope: most of the settlers sail home
+atla_home_water_pop = {
+	set_variable = { fire_pop = 5 }
+	set_variable = { earth_pop = 0 }
+	set_variable = { water_pop = 88 }
+	set_variable = { nonbender_pop = 7 }
+	set_variable = { air_pop = 0 }
+	set_variable = { fire_pop_new = 0 }
+	set_variable = { earth_pop_new = 0 }
+	set_variable = { water_pop_new = 0 }
+	set_variable = { nonbender_pop_new = 0 }
+	set_variable = { air_pop_new = 0 }
+	state_culture_pie_chart_recalc = yes
+}

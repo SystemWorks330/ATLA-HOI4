@@ -1,0 +1,485 @@
+# Fire Nation and Earth Kingdom: the story of the show
+add_namespace = atla_fzhao
+
+country_event = {
+	id = atla_fzhao.1
+	title = atla_fzhao.1.t
+	desc = atla_fzhao.1.desc
+	picture = GFX_report_event_atla_fe_zhao
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fzhao.1.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_armada value = 8 tooltip = atla_armada_tt }
+		clamp_variable = { var = atla_armada min = 0 max = 100 }
+	}
+	option = {
+		name = atla_fzhao.1.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_armada value = 4 tooltip = atla_armada_tt }
+		clamp_variable = { var = atla_armada min = 0 max = 100 }
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = atla_fzhao.2
+	title = atla_fzhao.2.t
+	desc = atla_fzhao.2.desc
+	picture = GFX_invention_event_012
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fzhao.2.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_armada value = 8 tooltip = atla_armada_tt }
+		clamp_variable = { var = atla_armada min = 0 max = 100 }
+		set_country_flag = atla_moon_plan
+	}
+	option = {
+		name = atla_fzhao.2.b
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 10
+			tooltip = atla_knowledge_tt
+		}
+		add_to_variable = { var = atla_armada value = 3 tooltip = atla_armada_tt }
+		clamp_variable = { var = atla_armada min = 0 max = 100 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = atla_fzhao.3
+	title = atla_fzhao.3.t
+	desc = atla_fzhao.3.desc
+	picture = GFX_report_event_atla_fe_harbour_f
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fzhao.3.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = money_variable value = -30 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_fzhao.3.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_armada value = 6 tooltip = atla_armada_tt }
+		clamp_variable = { var = atla_armada min = 0 max = 100 }
+		add_stability = -0.02
+		add_manpower = 300
+	}
+}
+
+country_event = {
+	id = atla_fzhao.4
+	title = atla_fzhao.4.t
+	desc = atla_fzhao.4.desc
+	picture = GFX_report_event_quest_002
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fzhao.4.a
+		ai_chance = { base = 50 }
+		add_stability = -0.02
+		add_to_variable = {
+			var = knowledge_variable
+			value = 3
+			tooltip = atla_knowledge_tt
+		}
+	}
+	option = {
+		name = atla_fzhao.4.b
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_armada value = 5 tooltip = atla_armada_tt }
+		clamp_variable = { var = atla_armada min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_fzhao.5
+	title = atla_fzhao.5.t
+	desc = atla_fzhao.5.desc
+	picture = GFX_report_event_atla_fe_iroh
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fzhao.5.a
+		ai_chance = { base = 45 }
+		set_country_flag = atla_iroh_warned
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_fzhao.5.b
+		ai_chance = { base = 55 }
+		add_to_variable = { var = atla_armada value = 6 tooltip = atla_armada_tt }
+		clamp_variable = { var = atla_armada min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_fzhao.6
+	title = atla_fzhao.6.t
+	desc = atla_fzhao.6.desc
+	picture = GFX_report_event_atla_wt_nightfleet
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fzhao.6.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_armada value = -10 tooltip = atla_armada_tt }
+		clamp_variable = { var = atla_armada min = 0 max = 100 }
+		army_experience = 15
+		set_country_flag = atla_siege_hard
+		country_event = { id = atla_fzhao.7 days = 8 }
+	}
+	option = {
+		name = atla_fzhao.6.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_armada value = -5 tooltip = atla_armada_tt }
+		clamp_variable = { var = atla_armada min = 0 max = 100 }
+		country_event = { id = atla_fzhao.7 days = 14 }
+	}
+}
+
+country_event = {
+	id = atla_fzhao.7
+	title = atla_fzhao.7.t
+	desc = atla_fzhao.7.desc
+	picture = GFX_report_event_atla_wt_bombard
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	# not when the moon has already been killed for good
+	trigger = {
+		NOT = { has_global_flag = atla_moon_dead }
+		NOT = { has_country_flag = atla_north_done }
+	}
+	option = {
+		name = atla_fzhao.7.a
+		trigger = {
+			OR = {
+				has_country_flag = atla_moon_secret
+				is_ai = yes
+			}
+			# Yue can only help once
+			NOT = {
+				AND = {
+					is_ai = no
+					has_global_flag = atla_sp_yue_helped
+				}
+			}
+		}
+		ai_chance = {
+			base = 95
+			modifier = {
+				factor = 0
+				atla_sp_zhao = yes
+				NOT = { has_country_flag = atla_sp_ai_will }
+			}
+		}
+		set_country_flag = atla_killed_moon
+		custom_effect_tooltip = atla_moon_tt
+		country_event = { id = atla_fzhao.8 hours = 20 }
+		hidden_effect = {
+			clr_global_flag = atla_zhao_armada
+			if = {
+				limit = {
+					is_ai = yes
+					atla_sp_zhao = yes
+					country_exists = NWT
+					NWT = {
+						is_ai = yes
+						NOT = { has_country_flag = atla_moon_oasis_warded }
+						NOT = { has_country_flag = atla_saga_nwt_4_done }
+					}
+				}
+				atla_sp_kill_moon = yes
+			}
+			else_if = {
+				limit = {
+					country_exists = NWT
+				}
+				NWT = {
+					country_event = { id = atla_moon.10 hours = 30 }
+				}
+				if = {
+					limit = {
+						atla_sp_ai_sea = yes
+						atla_sp_zhao = yes
+					}
+					set_country_flag = atla_sp_ai_done
+					set_country_flag = { flag = atla_sp_sea_wait days = 34 value = 1 }
+					country_event = { id = atla_spw.6 days = 17 }
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_fzhao.7.b
+		trigger = {
+			NOT = { has_country_flag = atla_moon_secret }
+			is_ai = no
+		}
+		ai_chance = { base = 60 }
+		atla_f_landing = yes
+		add_to_variable = { var = atla_armada value = -25 tooltip = atla_armada_tt }
+		clamp_variable = { var = atla_armada min = 0 max = 100 }
+		set_country_flag = atla_north_done
+		army_experience = 10
+		custom_effect_tooltip = atla_broom_tt
+		hidden_effect = {
+			clr_global_flag = atla_zhao_armada
+		}
+	}
+	option = {
+		name = atla_fzhao.7.c
+		trigger = {
+			OR = {
+				has_country_flag = atla_iroh_warned
+				has_country_leader = { character = FIR_zuko ruling_only = yes }
+				has_country_leader = { character = FIR_iroh ruling_only = yes }
+				is_ai = no
+				NOT = { has_country_flag = atla_sp_ai_will }
+			}
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 0
+				has_country_flag = atla_sp_ai_will
+			}
+		}
+		set_country_flag = atla_spared_moon
+		country_event = { id = atla_fzhao.9 days = 3 }
+	}
+	option = {
+		name = atla_fzhao.7.d
+		trigger = {
+			is_ai = no
+			atla_sp_zhao = yes
+		}
+		ai_chance = { base = 0 }
+		set_country_flag = atla_moon_secret
+		atla_sp_kill_moon = yes
+	}
+}
+
+country_event = {
+	id = atla_fzhao.8
+	title = atla_fzhao.8.t
+	desc = atla_fzhao.8.desc
+	picture = GFX_report_event_atla_wt_aurora_red
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fzhao.8.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.05
+		atla_f_landing = yes
+		if = {
+			limit = {
+				country_exists = NWT
+			}
+			NWT = {
+				add_timed_idea = {
+					idea = atla_no_moon_f
+					days = 20
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_fzhao.9
+	title = atla_fzhao.9.t
+	desc = atla_fzhao.9.desc
+	picture = GFX_report_event_atla_wt_canal
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fzhao.9.a
+		ai_chance = { base = 100 }
+		atla_f_landing = yes
+		add_ideas = atla_north_foot
+		if = {
+			limit = {
+				country_exists = NWT
+			}
+			NWT = {
+				set_country_flag = atla_moon_crisis_done
+				add_to_variable = { atla_wall = -30 }
+				add_stability = -0.05
+			}
+		}
+		clr_global_flag = atla_zhao_armada
+		set_country_flag = atla_north_done
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = atla_fzhao.10
+	title = atla_fzhao.10.t
+	desc = atla_fzhao.10.desc
+	picture = GFX_report_event_atla_wt_icewave
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fzhao.10.a
+		ai_chance = { base = 50 }
+		atla_f_fleetlost = yes
+		add_political_power = 20
+	}
+	option = {
+		name = atla_fzhao.10.b
+		ai_chance = { base = 50 }
+		atla_f_fleetlost = yes
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = atla_fzhao.11
+	title = atla_fzhao.11.t
+	desc = atla_fzhao.11.desc
+	picture = GFX_report_event_atla_fe_zhao
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fzhao.11.a
+		ai_chance = { base = 60 }
+		atla_f_fleetlost2 = yes
+	}
+	option = {
+		name = atla_fzhao.11.b
+		ai_chance = { base = 40 }
+		atla_f_fleetlost2 = yes
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character = FIR_zhao
+				}
+				FIR_zhao = {
+					clr_character_flag = atla_here
+				}
+			}
+			if = {
+				limit = {
+					has_character = FIR_zhao
+				}
+				retire_character = FIR_zhao
+			}
+		}
+		if = {
+			limit = {
+				has_idea = atla_zhao_i
+			}
+			remove_ideas = atla_zhao_i
+		}
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = atla_fzhao.14
+	title = atla_fzhao.14.t
+	desc = atla_fzhao.14.desc
+	picture = GFX_report_event_atla_wt_nomoon
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fzhao.14.a
+		ai_chance = { base = 60 }
+		set_country_flag = atla_north_done
+		hidden_effect = {
+			if = {
+				limit = {
+					has_idea = atla_armada_i
+				}
+				remove_ideas = atla_armada_i
+			}
+		}
+		add_ideas = atla_north_foot
+		add_war_support = 0.05
+		add_stability = -0.03
+	}
+	option = {
+		name = atla_fzhao.14.b
+		ai_chance = { base = 40 }
+		set_country_flag = atla_north_done
+		hidden_effect = {
+			if = {
+				limit = {
+					has_idea = atla_armada_i
+				}
+				remove_ideas = atla_armada_i
+			}
+		}
+		add_ideas = atla_north_foot
+		add_political_power = 30
+	}
+}
+
+country_event = {
+	id = atla_fzhao.12
+	title = atla_fzhao.12.t
+	desc = atla_fzhao.12.desc
+	picture = GFX_report_event_anti_sozin_pact
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fzhao.12.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = money_variable value = -40 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_fzhao.12.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.04
+		add_to_variable = { var = atla_armada value = 3 tooltip = atla_armada_tt }
+		clamp_variable = { var = atla_armada min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_fzhao.13
+	title = atla_fzhao.13.t
+	desc = atla_fzhao.13.desc
+	picture = GFX_report_event_atla_fe_harbour_f
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_fzhao.13.a
+		ai_chance = { base = 70 }
+		add_stability = 0.04
+		add_to_variable = { var = money_variable value = -10 tooltip = atla_money_tt }
+		clamp_variable = { var = money_variable min = 0 }
+	}
+	option = {
+		name = atla_fzhao.13.b
+		ai_chance = { base = 30 }
+		add_stability = -0.03
+		add_political_power = 20
+	}
+}

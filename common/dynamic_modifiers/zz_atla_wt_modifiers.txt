@@ -1,0 +1,29 @@
+atla_moon_cycle = {
+	enable = {
+		always = yes
+	}
+	icon = GFX_idea_full_moon
+	army_attack_factor = atla_moon_army
+	army_morale_factor = atla_moon_army
+	naval_damage_factor = atla_moon_navy
+}
+
+atla_raided_village = {
+	enable = {
+		always = yes
+	}
+	icon = GFX_modifiers_destroyed_city
+	local_manpower = -0.5
+	local_resources_factor = -0.5
+	state_production_speed_buildings_factor = -0.4
+}
+
+atla_far_village = {
+	enable = {
+		always = yes
+	}
+	icon = GFX_modifiers_impoverished_region
+	local_manpower = -0.25
+	local_resources_factor = -0.25
+	state_production_speed_buildings_factor = -0.1
+}

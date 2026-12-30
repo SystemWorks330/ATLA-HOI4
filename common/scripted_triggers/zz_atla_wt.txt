@@ -1,0 +1,22 @@
+# Water Tribe roadmaps: triggers
+atla_gate_may_open = {
+	custom_trigger_tooltip = {
+		tooltip = atla_gate_may_tt
+		OR = {
+			check_variable = { atla_gate < 3 }
+			AND = {
+				check_variable = { atla_gate = 3 }
+				OR = {
+					has_war = yes
+					has_war_with = FIR
+				}
+			}
+			AND = {
+				check_variable = { atla_gate = 4 }
+				has_war = yes
+				check_variable = { atla_wall > 49 }
+				has_idea = one_tribe
+			}
+		}
+	}
+}

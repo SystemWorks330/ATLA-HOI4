@@ -1,0 +1,28 @@
+# The capitals of the civil war, Ozai's cell, the First Council and a wedding
+atla_wed_category = {
+	icon = GFX_decision_category_royal_family
+	picture = GFX_decision_cat_fir_royal_family
+	allowed = {
+		original_tag = FIR
+	}
+	visible = {
+		OR = {
+			AND = {
+				has_country_flag = atla_wed_open
+				NOT = { has_country_flag = atla_ty_lee_married }
+				check_variable = { mtth:azula_age > 17 }
+			}
+			AND = {
+				has_country_flag = atla_mai_wed_open
+				NOT = { has_country_flag = atla_mai_married }
+				NOT = { has_country_flag = atla_yue_married }
+			}
+		}
+		atla_zuko_rules = yes
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 374
+	}
+}

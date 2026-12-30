@@ -1,0 +1,1733 @@
+# The Water Empire: optional path of the Southern Water Tribe
+add_namespace = atla_heir
+
+country_event = {
+	id = atla_heir.10
+	title = atla_heir.10.t
+	desc = atla_heir.10.desc
+	picture = GFX_report_event_atla_emp_map
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.10.a
+		ai_chance = { base = 45 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 16
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = -3
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		army_experience = 10
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.04 }
+		}
+	}
+	option = {
+		name = atla_heir.10.b
+		ai_chance = { base = 25 }
+		add_political_power = 10
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 12
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = -10
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+	}
+	option = {
+		name = atla_heir.10.c
+		ai_chance = { base = 10 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = -14
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.03 }
+		}
+		add_political_power = 20
+	}
+	option = {
+		name = atla_heir.10.d
+		ai_chance = { base = 20 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 12
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 4
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_stability = 0.02
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_heir.11
+	title = atla_heir.11.t
+	desc = atla_heir.11.desc
+	picture = GFX_report_event_atla_wt_hunters
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.11.a
+		ai_chance = { base = 50 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 12
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.06 }
+		}
+		navy_experience = 10
+	}
+	option = {
+		name = atla_heir.11.b
+		ai_chance = { base = 20 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = -12
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.06 }
+		}
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 4
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+	}
+	option = {
+		name = atla_heir.11.c
+		ai_chance = { base = 30 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 8
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		hidden_effect = {
+			if = {
+				limit = {
+					SWT_sokka = {
+						is_unit_leader = yes
+					}
+				}
+				SWT_sokka = {
+					gain_xp = 200
+				}
+			}
+		}
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_heir.12
+	title = atla_heir.12.t
+	desc = atla_heir.12.desc
+	picture = GFX_report_event_atla_emp_street
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.12.a
+		ai_chance = { base = 100 }
+		army_experience = 8
+		add_war_support = 0.03
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 4
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_heir.13
+	title = atla_heir.13.t
+	desc = atla_heir.13.desc
+	picture = GFX_report_event_atla_wt_coast
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.13.a
+		ai_chance = { base = 35 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 10
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = -4
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_heir.13.b
+		ai_chance = { base = 35 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 10
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = -4
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_heir.13.c
+		ai_chance = { base = 30 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 5
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 5
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		add_stability = 0.05
+		set_country_flag = atla_heirs_close
+	}
+}
+
+country_event = {
+	id = atla_heir.14
+	title = atla_heir.14.t
+	desc = atla_heir.14.desc
+	picture = GFX_report_event_atla_emp_palace
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.14.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 5
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 5
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		set_country_flag = atla_heirs_close
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_heir.14.b
+		ai_chance = { base = 25 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = -5
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = -5
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.05 }
+		}
+	}
+	option = {
+		name = atla_heir.14.c
+		ai_chance = { base = 15 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 10
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 8
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_heir.15
+	title = atla_heir.15.t
+	desc = atla_heir.15.desc
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.15.a
+		ai_chance = { base = 45 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 12
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_political_power = -10
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+		}
+	}
+	option = {
+		name = atla_heir.15.b
+		ai_chance = { base = 35 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 14
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = -14
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.05 }
+		}
+		set_country_flag = atla_heirs_rivals
+	}
+	option = {
+		name = atla_heir.15.c
+		ai_chance = { base = 20 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 6
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 6
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		add_stability = 0.04
+		set_country_flag = atla_heirs_close
+	}
+}
+
+country_event = {
+	id = atla_heir.21
+	title = atla_heir.21.t
+	desc = atla_heir.21.desc
+	picture = GFX_report_event_atla_wt_moon
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.21.a
+		ai_chance = { base = 45 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 6
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 6
+			tooltip = atla_knowledge_tt
+		}
+		add_to_variable = { var = atla_blood value = 5 tooltip = atla_blood_tt }
+		clamp_variable = { var = atla_blood min = 0 max = 100 }
+	}
+	option = {
+		name = atla_heir.21.b
+		ai_chance = { base = 35 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.08 }
+		}
+		add_command_power = 10
+		add_to_variable = { var = atla_blood value = 8 tooltip = atla_blood_tt }
+		clamp_variable = { var = atla_blood min = 0 max = 100 }
+	}
+	option = {
+		name = atla_heir.21.c
+		ai_chance = { base = 20 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 5
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 3
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		add_to_variable = { var = atla_blood value = -5 tooltip = atla_blood_tt }
+		clamp_variable = { var = atla_blood min = 0 max = 100 }
+		set_country_flag = atla_heirs_close
+	}
+}
+
+country_event = {
+	id = atla_heir.22
+	title = atla_heir.22.t
+	desc = atla_heir.22.desc
+	picture = GFX_report_event_water_birth
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.22.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 8
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.12 }
+		}
+		add_to_variable = { var = atla_resist value = -5 tooltip = atla_resist_tt }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+	}
+	option = {
+		name = atla_heir.22.b
+		ai_chance = { base = 30 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 4
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.06 }
+		}
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_heir.22.c
+		ai_chance = { base = 10 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.05 }
+		}
+		add_to_variable = {
+			var = atla_katara_favor
+			value = -6
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_heir.23
+	title = atla_heir.23.t
+	desc = atla_heir.23.desc
+	picture = GFX_report_event_atla_wt_harbour
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.23.a
+		ai_chance = { base = 100 }
+		army_experience = 12
+		add_war_support = 0.04
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 5
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.04 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_heir.24
+	title = atla_heir.24.t
+	desc = atla_heir.24.desc
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.24.a
+		ai_chance = { base = 45 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 14
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+		}
+	}
+	option = {
+		name = atla_heir.24.b
+		ai_chance = { base = 35 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = -10
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 6
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.06 }
+		}
+		add_war_support = 0.03
+	}
+	option = {
+		name = atla_heir.24.c
+		ai_chance = { base = 20 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 5
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 8
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		set_country_flag = atla_heirs_close
+	}
+}
+
+country_event = {
+	id = atla_heir.25
+	title = atla_heir.25.t
+	desc = atla_heir.25.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.25.a
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 14
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.06 }
+		}
+		army_experience = 8
+	}
+	option = {
+		name = atla_heir.25.b
+		ai_chance = { base = 40 }
+		add_political_power = 25
+		add_to_variable = {
+			var = atla_katara_favor
+			value = -10
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_heir.30
+	title = atla_heir.30.t
+	desc = atla_heir.30.desc
+	picture = GFX_report_event_atla_emp_map
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.30.a
+		trigger = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+		}
+		ai_chance = { base = 40 }
+		atla_emp_exile = yes
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.15 }
+		}
+		add_war_support = 0.05
+	}
+	option = {
+		name = atla_heir.30.b
+		ai_chance = { base = 35 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 18
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.12 }
+		}
+		add_political_power = -25
+		army_experience = 10
+	}
+	option = {
+		name = atla_heir.30.c
+		ai_chance = { base = 25 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = -20
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.1 }
+		}
+		set_country_flag = atla_heirs_rivals
+		add_political_power = 15
+	}
+	option = {
+		name = atla_heir.30.d
+		trigger = {
+			has_country_flag = atla_heirs_close
+		}
+		ai_chance = { base = 60 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 14
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 10
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.15 }
+		}
+		add_stability = 0.05
+		add_political_power = -10
+	}
+}
+
+country_event = {
+	id = atla_heir.31
+	title = atla_heir.31.t
+	desc = atla_heir.31.desc
+	picture = GFX_report_event_quest_003
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.31.a
+		ai_chance = { base = 60 }
+		set_country_flag = atla_granny_gone
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.05 }
+		}
+		add_to_variable = { atla_exile_heart = 15 }
+		custom_effect_tooltip = atla_granny_tt
+		country_event = { id = atla_heir.32 days = 50 random_days = 30 }
+	}
+	option = {
+		name = atla_heir.31.b
+		ai_chance = { base = 40 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.08 }
+		}
+		add_to_variable = { atla_exile_heart = -20 }
+		add_stability = -0.03
+		country_event = { id = atla_heir.32 days = 50 random_days = 30 }
+	}
+}
+
+country_event = {
+	id = atla_heir.32
+	title = atla_heir.32.t
+	desc = atla_heir.32.desc
+	picture = GFX_report_event_atla_emp_village
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.32.a
+		ai_chance = { base = 50 }
+		add_to_variable = { atla_exile_heart = 18 }
+		country_event = { id = atla_heir.33 days = 60 random_days = 40 }
+		custom_effect_tooltip = atla_heart_up
+	}
+	option = {
+		name = atla_heir.32.b
+		ai_chance = { base = 25 }
+		add_to_variable = { atla_exile_heart = 25 }
+		country_event = { id = atla_heir.33 days = 60 random_days = 40 }
+		custom_effect_tooltip = atla_heart_up
+	}
+	option = {
+		name = atla_heir.32.c
+		ai_chance = { base = 25 }
+		add_to_variable = { atla_exile_heart = -20 }
+		country_event = { id = atla_heir.33 days = 60 random_days = 40 }
+		custom_effect_tooltip = atla_heart_down
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_heir.33
+	title = atla_heir.33.t
+	desc = atla_heir.33.desc
+	picture = GFX_report_event_atla_emp_village
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.33.a
+		ai_chance = { base = 55 }
+		add_to_variable = { atla_exile_heart = 20 }
+		country_event = { id = atla_heir.34 days = 60 random_days = 40 }
+		custom_effect_tooltip = atla_heart_up
+		hidden_effect = {
+			if = {
+				limit = {
+					country_exists = KYI
+				}
+				KYI = {
+					army_experience = 10
+				}
+			}
+		}
+	}
+	option = {
+		name = atla_heir.33.b
+		ai_chance = { base = 45 }
+		add_to_variable = { atla_exile_heart = -12 }
+		country_event = { id = atla_heir.34 days = 60 random_days = 40 }
+		custom_effect_tooltip = atla_heart_down
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = atla_heir.34
+	title = atla_heir.34.t
+	desc = {
+		text = atla_heir.34.desc1
+		trigger = {
+			has_global_flag = avatar_thawed
+		}
+	}
+	desc = {
+		text = atla_heir.34.desc2
+		trigger = { }
+	}
+	picture = GFX_report_event_quest_002
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.34.a
+		ai_chance = { base = 50 }
+		add_to_variable = { atla_exile_heart = 22 }
+		country_event = { id = atla_heir.35 days = 50 random_days = 40 }
+		custom_effect_tooltip = atla_heart_up
+	}
+	option = {
+		name = atla_heir.34.b
+		ai_chance = { base = 50 }
+		add_to_variable = { atla_exile_heart = -25 }
+		country_event = { id = atla_heir.35 days = 50 random_days = 40 }
+		custom_effect_tooltip = atla_heart_down
+	}
+}
+
+country_event = {
+	id = atla_heir.35
+	title = atla_heir.35.t
+	desc = atla_heir.35.desc
+	picture = GFX_report_event_atla_wt_wolfcove_night
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.35.a
+		ai_chance = { base = 100 }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = atla_granny_gone
+				}
+				add_to_variable = { atla_exile_heart = 8 }
+			}
+			if = {
+				limit = {
+					check_variable = { atla_exile_heart > 69 }
+				}
+				country_event = { id = atla_heir.37 days = 20 random_days = 20 }
+			}
+			else = {
+				country_event = { id = atla_heir.36 days = 20 random_days = 20 }
+			}
+		}
+		custom_effect_tooltip = atla_exile_end_tt
+	}
+}
+
+country_event = {
+	id = atla_heir.36
+	title = atla_heir.36.t
+	desc = {
+		text = atla_heir.36.desc1
+		trigger = {
+			check_variable = { atla_exile_heart > 45 }
+		}
+	}
+	desc = {
+		text = atla_heir.36.desc2
+		trigger = { }
+	}
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.36.a
+		ai_chance = { base = 55 }
+		atla_emp_return = yes
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 35
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.12 }
+		}
+		add_stability = 0.06
+	}
+	option = {
+		name = atla_heir.36.b
+		ai_chance = { base = 35 }
+		atla_emp_return = yes
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 18
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_political_power = 30
+		army_experience = 25
+	}
+	option = {
+		name = atla_heir.36.c
+		ai_chance = { base = 10 }
+		atla_emp_return = yes
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = -10
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.15 }
+		}
+		set_country_flag = atla_heirs_rivals
+	}
+}
+
+country_event = {
+	id = atla_heir.37
+	title = atla_heir.37.t
+	desc = atla_heir.37.desc
+	picture = GFX_report_event_atla_wt_raiders
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.37.a
+		ai_chance = { base = 50 }
+		atla_emp_lose_prince = yes
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 15
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.12 }
+		}
+		add_stability = -0.05
+		add_war_support = 0.05
+	}
+	option = {
+		name = atla_heir.37.b
+		ai_chance = { base = 50 }
+		atla_emp_lose_prince = yes
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 8
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.08 }
+		}
+		add_stability = -0.06
+	}
+}
+
+country_event = {
+	id = atla_heir.38
+	title = atla_heir.38.t
+	desc = atla_heir.38.desc
+	picture = GFX_report_event_atla_emp_map
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.38.a
+		ai_chance = { base = 75 }
+		add_ideas = atla_borrowed_prince
+		army_experience = 20
+		add_war_support = 0.05
+	}
+	option = {
+		name = atla_heir.38.b
+		ai_chance = { base = 25 }
+		add_ideas = atla_borrowed_prince
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = atla_heir.39
+	title = atla_heir.39.t
+	desc = atla_heir.39.desc
+	picture = GFX_report_event_read_a_book
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_heir.39.a
+		ai_chance = { base = 60 }
+		add_to_variable = { atla_exile_heart = 5 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+		}
+	}
+	option = {
+		name = atla_heir.39.b
+		ai_chance = { base = 40 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.05 }
+		}
+		add_to_variable = { atla_exile_heart = 10 }
+	}
+}
+
+country_event = {
+	id = atla_heir.40
+	title = atla_heir.40.t
+	desc = atla_heir.40.desc
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_heir.40.a
+		ai_chance = { base = 60 }
+		add_stability = 0.04
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+		}
+	}
+	option = {
+		name = atla_heir.40.b
+		ai_chance = { base = 40 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.05 }
+		}
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = atla_heir.41
+	title = atla_heir.41.t
+	desc = atla_heir.41.desc
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_heir.41.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.05
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.04 }
+		}
+	}
+	option = {
+		name = atla_heir.41.b
+		ai_chance = { base = 40 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 4
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_stability = 0.04
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_heir.50
+	title = atla_heir.50.t
+	desc = atla_heir.50.desc
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	timeout_days = 15
+	option = {
+		name = atla_heir.50.a
+		trigger = {
+			has_country_flag = atla_heir_s
+		}
+		ai_chance = { base = 100 }
+		atla_emp_crown_sokka = yes
+		set_country_flag = atla_crowned_2
+		add_stability = 0.05
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.15 }
+		}
+		country_event = { id = atla_heir.60 days = 3 }
+	}
+	option = {
+		name = atla_heir.50.b
+		trigger = {
+			has_country_flag = atla_heir_k
+		}
+		ai_chance = { base = 100 }
+		atla_emp_crown_katara = yes
+		set_country_flag = atla_crowned_2
+		add_war_support = 0.08
+		country_event = { id = atla_heir.70 days = 3 }
+	}
+	option = {
+		name = atla_heir.50.c
+		trigger = {
+			NOT = { has_country_flag = atla_heir_s }
+			NOT = { has_country_flag = atla_heir_k }
+		}
+		ai_chance = { base = 100 }
+		add_political_power = 40
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = atla_heir.51
+	title = atla_heir.51.t
+	desc = atla_heir.51.desc
+	picture = GFX_report_event_atla_emp_masks
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.51.a
+		ai_chance = { base = 100 }
+		atla_emp_crown_katara = yes
+		set_country_flag = atla_crowned_2
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.3 }
+		}
+		add_stability = -0.08
+		add_war_support = 0.1
+		add_to_variable = { var = atla_blood value = 15 tooltip = atla_blood_tt }
+		clamp_variable = { var = atla_blood min = 0 max = 100 }
+		country_event = { id = atla_heir.70 days = 3 }
+	}
+}
+
+country_event = {
+	id = atla_heir.52
+	title = atla_heir.52.t
+	desc = atla_heir.52.desc
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.52.a
+		ai_chance = { base = 100 }
+		atla_emp_crown_sokka = yes
+		set_country_flag = atla_crowned_2
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.1 }
+		}
+		add_stability = -0.03
+		add_political_power = 50
+		country_event = { id = atla_heir.60 days = 3 }
+	}
+}
+
+country_event = {
+	id = atla_heir.53
+	title = atla_heir.53.t
+	desc = atla_heir.53.desc
+	picture = GFX_report_event_atla_wt_nomoon
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.53.a
+		ai_chance = { base = 50 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = -40
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		add_stability = -0.05
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.1 }
+		}
+		clr_country_flag = atla_heir_k
+		set_country_flag = atla_heirs_rivals
+	}
+	option = {
+		name = atla_heir.53.b
+		ai_chance = { base = 50 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = -20
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.12 }
+		}
+		add_stability = -0.03
+		add_to_variable = { var = atla_blood value = -20 tooltip = atla_blood_tt }
+		clamp_variable = { var = atla_blood min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_heir.54
+	title = atla_heir.54.t
+	desc = atla_heir.54.desc
+	picture = GFX_report_event_atla_emp_masks
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.54.a
+		trigger = {
+			NOT = {
+				has_country_leader = { character = SWT_sokka ruling_only = yes }
+			}
+			NOT = {
+				has_country_leader = { character = SWT_katara ruling_only = yes }
+			}
+		}
+		ai_chance = { base = 50 }
+		atla_emp_exile = yes
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = -25
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.1 }
+		}
+	}
+	option = {
+		name = atla_heir.54.b
+		ai_chance = { base = 30 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = -10
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.1 }
+		}
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_heir.54.c
+		ai_chance = { base = 20 }
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = -15
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_political_power = 25
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_heir.60
+	title = atla_heir.60.t
+	desc = atla_heir.60.desc
+	picture = GFX_report_event_atla_emp_street
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.60.a
+		ai_chance = { base = 100 }
+		add_stability = 0.06
+		add_war_support = 0.05
+		set_country_flag = atla_sokka_reign
+		hidden_effect = {
+			news_event = { id = atla_heir.90 days = 1 }
+		}
+		custom_effect_tooltip = atla_reign_s_tt
+	}
+}
+
+country_event = {
+	id = atla_heir.62
+	title = atla_heir.62.t
+	desc = atla_heir.62.desc
+	picture = GFX_report_event_atla_emp_map
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.62.a
+		ai_chance = { base = 60 }
+		add_ideas = atla_federation
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.4 }
+		}
+		add_stability = 0.1
+		add_to_variable = { var = atla_resist value = -40 tooltip = atla_resist_tt }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+		hidden_effect = {
+			every_subject_country = {
+				limit = {
+					is_ai = yes
+				}
+				SWT = {
+					set_autonomy = {
+						target = PREV
+						autonomy_state = autonomy_tribal_puppet
+						end_wars = no
+					}
+				}
+				add_opinion_modifier = {
+					target = SWT
+					modifier = atla_wt_relief
+				}
+			}
+		}
+		custom_effect_tooltip = atla_fed_tt
+	}
+	option = {
+		name = atla_heir.62.b
+		ai_chance = { base = 40 }
+		add_ideas = atla_machine_empire
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.2 }
+		}
+		add_war_support = 0.08
+		add_to_variable = { var = atla_horde value = 20 tooltip = atla_horde_tt }
+		clamp_variable = { var = atla_horde min = 0 max = 100 }
+		add_to_variable = { var = atla_resist value = 10 tooltip = atla_resist_tt }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_heir.70
+	title = atla_heir.70.t
+	desc = atla_heir.70.desc
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.70.a
+		ai_chance = { base = 100 }
+		add_stability = 0.03
+		add_war_support = 0.1
+		add_command_power = 25
+		set_country_flag = atla_katara_reign
+		hidden_effect = {
+			news_event = { id = atla_heir.91 days = 1 }
+		}
+		custom_effect_tooltip = atla_reign_k_tt
+	}
+}
+
+country_event = {
+	id = atla_heir.71
+	title = atla_heir.71.t
+	desc = atla_heir.71.desc
+	picture = GFX_report_event_atla_wt_moon
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.71.a
+		ai_chance = { base = 50 }
+		add_war_support = 0.05
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.1 }
+		}
+		add_to_variable = { var = atla_horde value = 15 tooltip = atla_horde_tt }
+		clamp_variable = { var = atla_horde min = 0 max = 100 }
+		add_to_variable = { var = atla_resist value = 12 tooltip = atla_resist_tt }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+	}
+	option = {
+		name = atla_heir.71.b
+		ai_chance = { base = 50 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.05 }
+		}
+		add_to_variable = { var = atla_blood value = -10 tooltip = atla_blood_tt }
+		clamp_variable = { var = atla_blood min = 0 max = 100 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = atla_heir.72
+	title = atla_heir.72.t
+	desc = atla_heir.72.desc
+	picture = GFX_report_event_atla_wt_moon
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.72.a
+		ai_chance = { base = 50 }
+		add_ideas = atla_healing_tide
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.4 }
+		}
+		add_to_variable = { var = atla_resist value = -35 tooltip = atla_resist_tt }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+		add_to_variable = { var = atla_blood value = -100 tooltip = atla_blood_tt }
+		clamp_variable = { var = atla_blood min = 0 max = 100 }
+		add_stability = 0.08
+		hidden_effect = {
+			remove_ideas = atla_kr_blood
+		}
+		custom_effect_tooltip = atla_heal_tt
+	}
+	option = {
+		name = atla_heir.72.b
+		ai_chance = { base = 50 }
+		add_ideas = atla_moon_empress
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.3 }
+		}
+		add_war_support = 0.1
+		add_to_variable = { var = atla_horde value = 20 tooltip = atla_horde_tt }
+		clamp_variable = { var = atla_horde min = 0 max = 100 }
+		add_to_variable = { var = atla_resist value = 10 tooltip = atla_resist_tt }
+		clamp_variable = { var = atla_resist min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_heir.80
+	title = atla_heir.80.t
+	desc = atla_heir.80.desc
+	picture = GFX_report_event_atla_emp_throne
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.80.a
+		ai_chance = { base = 100 }
+		add_ideas = atla_eternal_wolf
+		clr_country_flag = atla_heir_s
+		clr_country_flag = atla_heir_k
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = 0.25 }
+		}
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = -30
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = -30
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+		set_country_flag = atla_heirs_rivals
+		add_war_support = 0.1
+	}
+}
+
+country_event = {
+	id = atla_heir.81
+	title = atla_heir.81.t
+	desc = atla_heir.81.desc
+	picture = GFX_report_event_atla_wt_wolfcove
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = atla_empire
+	}
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_heir.81.a
+		ai_chance = { base = 100 }
+		add_stability = 0.06
+		if = {
+			limit = {
+				has_power_balance = { id = atla_tide_bop }
+			}
+			add_power_balance_value = { id = atla_tide_bop value = -0.08 }
+		}
+		add_to_variable = {
+			var = atla_sokka_favor
+			value = 5
+			tooltip = atla_sokka_favor_tt
+		}
+		clamp_variable = { var = atla_sokka_favor min = 0 max = 100 }
+		add_to_variable = {
+			var = atla_katara_favor
+			value = 5
+			tooltip = atla_katara_favor_tt
+		}
+		clamp_variable = { var = atla_katara_favor min = 0 max = 100 }
+	}
+}
+
+news_event = {
+	id = atla_heir.90
+	title = atla_heir.90.t
+	desc = atla_heir.90.desc
+	picture = GFX_far_news_event_atla_emp
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_heir.90.a
+	}
+}
+
+news_event = {
+	id = atla_heir.91
+	title = atla_heir.91.t
+	desc = atla_heir.91.desc
+	picture = GFX_far_news_event_atla_emp
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_heir.91.a
+	}
+}

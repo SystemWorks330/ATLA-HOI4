@@ -1,0 +1,187 @@
+# The Air Nomads: the story of the show
+atla_an_a1_category = {
+	icon = GFX_decision_category_atla_an_a1
+	picture = GFX_decision_cat_atla_an_a1
+	allowed = {
+		original_tag = SAT
+	}
+	visible = {
+		has_start_date < 13.1.1
+		date < 60.1.1
+		NOT = { has_country_leader_with_trait = extinguished_population }
+		NOT = { has_country_flag = air_council_dissolved }
+		date < 13.1.1
+		NOT = { has_global_flag = aang_ran_away }
+		NOT = { has_global_flag = gyatso_and_aang_flee }
+		NOT = { has_global_flag = avatar_iceberg }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 75
+	}
+}
+
+atla_an_a2_category = {
+	icon = GFX_decision_category_atla_an_a2
+	picture = GFX_decision_cat_atla_an_a2
+	allowed = {
+		original_tag = SAT
+	}
+	visible = {
+		has_start_date < 13.1.1
+		date < 60.1.1
+		NOT = { has_country_leader_with_trait = extinguished_population }
+		NOT = { has_country_flag = air_council_dissolved }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 74
+	}
+}
+
+atla_an_a3_category = {
+	icon = GFX_decision_category_atla_an_a3
+	picture = GFX_decision_cat_atla_an_a3
+	allowed = {
+		original_tag = SAT
+	}
+	visible = {
+		has_start_date < 13.1.1
+		date < 60.1.1
+		NOT = { has_country_leader_with_trait = extinguished_population }
+		NOT = { has_country_flag = air_council_dissolved }
+		NOT = { has_global_flag = air_nomad_genocide }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 73
+	}
+}
+
+atla_an_a4_category = {
+	icon = GFX_decision_category_atla_an_a4
+	picture = GFX_decision_cat_atla_an_a4
+	allowed = {
+		original_tag = SAT
+	}
+	visible = {
+		has_start_date < 13.1.1
+		date < 60.1.1
+		NOT = { has_country_leader_with_trait = extinguished_population }
+		NOT = { has_country_flag = air_council_dissolved }
+		date > 12.2.1
+		NOT = { has_global_flag = south_temple_survived }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 76
+	}
+}
+
+atla_an_a5_category = {
+	icon = GFX_decision_category_atla_an_a5
+	picture = GFX_decision_cat_atla_an_a5
+	allowed = {
+		original_tag = SAT
+	}
+	visible = {
+		has_start_date < 13.1.1
+		date < 60.1.1
+		NOT = { has_country_leader_with_trait = extinguished_population }
+		NOT = { has_country_flag = air_council_dissolved }
+		has_global_flag = south_temple_survived
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 77
+	}
+}
+
+atla_an_a6_category = {
+	icon = GFX_decision_category_atla_an_a6
+	picture = GFX_decision_cat_atla_an_a6
+	allowed = {
+		original_tag = SAT
+	}
+	visible = {
+		OR = {
+			has_country_leader_with_trait = extinguished_population
+			has_start_date > 13.1.1
+			has_country_flag = air_council_dissolved
+		}
+		NOT = { has_country_flag = atla_returned_a }
+		NOT = { has_global_flag = atla_finale_done }
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 75
+	}
+}
+
+atla_an_a7_category = {
+	icon = GFX_decision_category_atla_an_a7
+	picture = GFX_decision_cat_atla_an_a7
+	allowed = {
+		original_tag = SAT
+	}
+	visible = {
+		has_global_flag = atla_finale_done
+		has_start_date > 13.1.1
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 76
+	}
+}
+
+atla_an_a8_category = {
+	icon = GFX_decision_category_atla_an_a8
+	picture = GFX_decision_cat_atla_an_a8
+	allowed = {
+		original_tag = EAT
+	}
+	visible = {
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 72
+	}
+}
+
+atla_an_a9_category = {
+	icon = GFX_decision_category_atla_an_a9
+	picture = GFX_decision_cat_atla_an_a9
+	allowed = {
+		original_tag = WAT
+	}
+	visible = {
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 72
+	}
+}
+
+atla_an_a10_category = {
+	icon = GFX_decision_category_atla_an_a10
+	picture = GFX_decision_cat_atla_an_a10
+	allowed = {
+		original_tag = NAT
+	}
+	visible = {
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 72
+	}
+}

@@ -1,0 +1,431 @@
+# Fire Nation and Earth Kingdom: the story of the show
+add_namespace = atla_eexile
+
+country_event = {
+	id = atla_eexile.1
+	title = atla_eexile.1.t
+	desc = atla_eexile.1.desc
+	picture = GFX_report_event_ear_demand_kingdom
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.1.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.05
+		add_to_variable = { var = atla_hope value = 5 tooltip = atla_hope_tt }
+		clamp_variable = { var = atla_hope min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_eexile.2
+	title = atla_eexile.2.t
+	desc = atla_eexile.2.desc
+	picture = GFX_report_event_quest_007
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.2.a
+		ai_chance = { base = 70 }
+		add_to_variable = { var = atla_hope value = 8 tooltip = atla_hope_tt }
+		clamp_variable = { var = atla_hope min = 0 max = 100 }
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_eexile.2.b
+		ai_chance = { base = 30 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.05 }
+		}
+		add_political_power = -10
+	}
+}
+
+country_event = {
+	id = atla_eexile.3
+	title = atla_eexile.3.t
+	desc = atla_eexile.3.desc
+	picture = GFX_council_meeting
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.3.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_rising value = 6 tooltip = atla_rising_tt }
+		clamp_variable = { var = atla_rising min = 0 max = 100 }
+		add_command_power = 15
+	}
+	option = {
+		name = atla_eexile.3.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_rising value = 3 tooltip = atla_rising_tt }
+		clamp_variable = { var = atla_rising min = 0 max = 100 }
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = atla_eexile.4
+	title = atla_eexile.4.t
+	desc = atla_eexile.4.desc
+	picture = GFX_report_event_dai_li
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.4.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_rising value = 8 tooltip = atla_rising_tt }
+		clamp_variable = { var = atla_rising min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_eexile.5
+	title = atla_eexile.5.t
+	desc = atla_eexile.5.desc
+	picture = GFX_report_event_dai_li
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.5.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_rising value = -4 tooltip = atla_rising_tt }
+		clamp_variable = { var = atla_rising min = 0 max = 100 }
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = atla_eexile.6
+	title = atla_eexile.6.t
+	desc = atla_eexile.6.desc
+	picture = GFX_report_event_atla_fe_paisho
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.6.a
+		ai_chance = { base = 50 }
+		add_to_variable = { var = atla_rising value = 6 tooltip = atla_rising_tt }
+		clamp_variable = { var = atla_rising min = 0 max = 100 }
+	}
+	option = {
+		name = atla_eexile.6.b
+		ai_chance = { base = 50 }
+		add_war_support = 0.04
+		add_to_variable = { var = atla_rising value = 4 tooltip = atla_rising_tt }
+		clamp_variable = { var = atla_rising min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_eexile.7
+	title = atla_eexile.7.t
+	desc = atla_eexile.7.desc
+	picture = GFX_report_event_atla_fe_lotusfire
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.7.a
+		ai_chance = { base = 100 }
+		atla_e_returns = yes
+	}
+}
+
+country_event = {
+	id = atla_eexile.21
+	title = atla_eexile.21.t
+	desc = atla_eexile.21.desc
+	picture = GFX_report_event_ear_ek_join_accepted
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.21.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_misery value = -10 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.1 }
+		}
+	}
+}
+
+country_event = {
+	id = atla_eexile.22
+	title = atla_eexile.22.t
+	desc = atla_eexile.22.desc
+	picture = GFX_report_event_fir_approach_city
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.22.a
+		ai_chance = { base = 100 }
+		add_to_variable = { var = atla_hope value = 5 tooltip = atla_hope_tt }
+		clamp_variable = { var = atla_hope min = 0 max = 100 }
+		add_war_support = 0.04
+	}
+}
+
+country_event = {
+	id = atla_eexile.8
+	title = atla_eexile.8.t
+	desc = atla_eexile.8.desc
+	picture = GFX_report_event_atla_fe_lower
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.8.a
+		ai_chance = { base = 65 }
+		add_to_variable = { var = atla_rising value = 7 tooltip = atla_rising_tt }
+		clamp_variable = { var = atla_rising min = 0 max = 100 }
+	}
+	option = {
+		name = atla_eexile.8.b
+		ai_chance = { base = 35 }
+		add_to_variable = { var = atla_rising value = 3 tooltip = atla_rising_tt }
+		clamp_variable = { var = atla_rising min = 0 max = 100 }
+		add_to_variable = { var = atla_misery value = -6 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_eexile.9
+	title = atla_eexile.9.t
+	desc = atla_eexile.9.desc
+	picture = GFX_report_event_atla_fe_teashop_low
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.9.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_rising value = 5 tooltip = atla_rising_tt }
+		clamp_variable = { var = atla_rising min = 0 max = 100 }
+		add_stability = 0.01
+	}
+	option = {
+		name = atla_eexile.9.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_rising value = 3 tooltip = atla_rising_tt }
+		clamp_variable = { var = atla_rising min = 0 max = 100 }
+		add_to_variable = {
+			var = knowledge_variable
+			value = 5
+			tooltip = atla_knowledge_tt
+		}
+	}
+}
+
+country_event = {
+	id = atla_eexile.10
+	title = atla_eexile.10.t
+	desc = atla_eexile.10.desc
+	picture = GFX_report_event_ear_ek_join_accepted
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.10.a
+		ai_chance = { base = 70 }
+		add_stability = 0.05
+		add_to_variable = { var = atla_misery value = -5 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+	}
+	option = {
+		name = atla_eexile.10.b
+		ai_chance = { base = 30 }
+		add_to_variable = { var = atla_misery value = -12 tooltip = atla_misery_tt }
+		clamp_variable = { var = atla_misery min = 0 max = 100 }
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = atla_eexile.11
+	title = atla_eexile.11.t
+	desc = atla_eexile.11.desc
+	picture = GFX_report_event_fir_colony_request
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.11.a
+		ai_chance = { base = 65 }
+		add_ideas = atla_harmony_i
+		add_stability = 0.05
+		if = {
+			limit = {
+				country_exists = FIR
+			}
+			FIR = {
+				add_opinion_modifier = {
+					target = EAR
+					modifier = atla_fe_harmony
+				}
+				add_stability = 0.03
+			}
+		}
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.1 }
+		}
+	}
+	option = {
+		name = atla_eexile.11.b
+		ai_chance = { base = 35 }
+		add_war_support = 0.05
+		if = {
+			limit = {
+				country_exists = FIR
+			}
+			FIR = {
+				add_opinion_modifier = {
+					target = EAR
+					modifier = atla_fe_harmony_bad
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_eexile.12
+	title = atla_eexile.12.t
+	desc = atla_eexile.12.desc
+	picture = GFX_report_event_atla_fe_harbour_e
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.12.a
+		ai_chance = { base = 60 }
+		add_to_variable = { var = atla_hope value = 8 tooltip = atla_hope_tt }
+		clamp_variable = { var = atla_hope min = 0 max = 100 }
+		add_stability = 0.02
+	}
+	option = {
+		name = atla_eexile.12.b
+		ai_chance = { base = 40 }
+		add_to_variable = { var = atla_hope value = 14 tooltip = atla_hope_tt }
+		clamp_variable = { var = atla_hope min = 0 max = 100 }
+		if = {
+			limit = {
+				country_exists = FIR
+			}
+			FIR = {
+				hidden_effect = {
+					add_to_variable = { atla_trail = 10 }
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = atla_eexile.13
+	title = atla_eexile.13.t
+	desc = atla_eexile.13.desc
+	picture = GFX_report_event_dai_li
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.13.a
+		ai_chance = { base = 65 }
+		add_manpower = 400
+		add_stability = 0.03
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.05 }
+		}
+	}
+	option = {
+		name = atla_eexile.13.b
+		ai_chance = { base = 35 }
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = atla_eexile.14
+	title = atla_eexile.14.t
+	desc = atla_eexile.14.desc
+	picture = GFX_report_event_dai_li_proposal
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.14.a
+		ai_chance = { base = 25 }
+		add_political_power = 30
+		add_to_variable = { var = atla_longfeng value = 10 tooltip = atla_longfeng_tt }
+		clamp_variable = { var = atla_longfeng min = 0 max = 100 }
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.05 }
+		}
+	}
+	option = {
+		name = atla_eexile.14.b
+		ai_chance = { base = 75 }
+		add_stability = 0.04
+		if = {
+			limit = {
+				has_power_balance = { id = atla_throne_bop }
+			}
+			add_power_balance_value = { id = atla_throne_bop value = -0.1 }
+		}
+		add_to_variable = { var = atla_longfeng value = -20 tooltip = atla_longfeng_tt }
+		clamp_variable = { var = atla_longfeng min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = atla_eexile.20
+	title = atla_eexile.20.t
+	desc = atla_eexile.20.desc
+	picture = GFX_report_event_fir_uprising
+	is_triggered_only = yes
+	timeout_days = 15
+	option = {
+		name = atla_eexile.20.a
+		ai_chance = { base = 50 }
+		add_stability = 0.03
+	}
+	option = {
+		name = atla_eexile.20.b
+		ai_chance = { base = 50 }
+		add_war_support = -0.03
+		add_political_power = 15
+	}
+}
+
+news_event = {
+	id = atla_eexile.90
+	title = atla_eexile.90.t
+	desc = atla_eexile.90.desc
+	picture = GFX_far_news_event_008
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = atla_eexile.90.a
+		ai_chance = { base = 50 }
+	}
+}

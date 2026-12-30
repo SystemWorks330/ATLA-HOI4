@@ -107,6 +107,33 @@ permanent_spirits_and_modifiers = yes
 
 	OOB = "NCB_106"
 	
+
+	# coastal fleet
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		create_equipment_variant = {
+			name = "Coast Barque"
+			type = barque_hull_2
+			allow_without_tech = yes
+			modules = {
+				fixed_ship_armor_slot = light_hull_reinforcement_1
+				fixed_ship_crew_slot = ship_archers_1
+				fixed_ship_mast_slot = sails_1
+				fixed_ship_storage_slot = supplies_1
+			}
+		}
+		create_equipment_variant = {
+			name = "Coast Galley"
+			type = galley_hull_2
+			allow_without_tech = yes
+			modules = {
+				fixed_ship_armor_slot = light_hull_reinforcement_1
+				fixed_ship_crew_slot = boarding_crew_1
+				fixed_ship_mast_slot = sails_1
+			}
+		}
+		set_naval_oob = "NCB_106_naval_mtg"
+	}
 }
 
  ## #####  ##  ###  #####       #   #   #

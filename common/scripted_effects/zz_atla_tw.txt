@@ -1,0 +1,1509 @@
+# The total civil war of the Fire Nation: the crown, its rival (tag TEJ) and the four clans, all against all
+atla_tw_start = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_total_war }
+			NOT = { has_country_flag = atla_clan_war }
+			NOT = { has_country_flag = atla_clans_gone }
+			NOT = { has_country_flag = atla_kin_peace }
+		}
+		set_country_flag = atla_total_war
+		if = {
+			limit = {
+				has_character = FIR_iroh
+			}
+			FIR_iroh = {
+				set_character_flag = atla_tw_stay
+			}
+		}
+		if = {
+			limit = {
+				has_character = FIR_zuko
+			}
+			FIR_zuko = {
+				set_character_flag = atla_tw_stay
+			}
+		}
+		if = {
+			limit = {
+				has_character = FIR_azula
+			}
+			FIR_azula = {
+				set_character_flag = atla_tw_stay
+			}
+		}
+		if = {
+			limit = {
+				has_character = FIR_mai
+			}
+			FIR_mai = {
+				set_character_flag = atla_tw_stay
+			}
+		}
+		if = {
+			limit = {
+				has_character = FIR_ty_lee
+			}
+			FIR_ty_lee = {
+				set_character_flag = atla_tw_stay
+			}
+		}
+		if = {
+			limit = {
+				has_character = FIR_piandao
+			}
+			FIR_piandao = {
+				set_character_flag = atla_tw_stay
+			}
+		}
+		if = {
+			limit = {
+				has_character = FIR_shinu
+			}
+			FIR_shinu = {
+				set_character_flag = atla_tw_stay
+			}
+		}
+		if = {
+			limit = {
+				has_character = FIR_jee
+			}
+			FIR_jee = {
+				set_character_flag = atla_tw_stay
+			}
+		}
+		clr_country_flag = atla_azula_captive
+		clr_country_flag = atla_kin_journey
+		clr_country_flag = atla_kin_found
+		clr_country_flag = atla_kin_apart
+		if = {
+			limit = {
+				has_idea = atla_kin_travel
+			}
+			remove_ideas = atla_kin_travel
+		}
+		set_country_flag = atla_moot_done
+		clr_country_flag = atla_moot_zuko
+		if = {
+			limit = {
+				has_active_mission = atla_moot
+			}
+			remove_mission = atla_moot
+		}
+		if = {
+			limit = {
+				has_idea = atla_moot_crown
+			}
+			remove_ideas = atla_moot_crown
+		}
+		if = {
+			limit = {
+				has_idea = atla_moot_defied
+			}
+			remove_ideas = atla_moot_defied
+		}
+		if = {
+			limit = {
+				has_idea = atla_soc_high
+			}
+			remove_ideas = atla_soc_high
+		}
+		if = {
+			limit = {
+				has_idea = atla_soc_mid
+			}
+			remove_ideas = atla_soc_mid
+		}
+		if = {
+			limit = {
+				has_country_leader = { character = FIR_azula ruling_only = yes }
+			}
+			set_country_flag = atla_tw_zuko
+		}
+		else_if = {
+			limit = {
+				has_country_flag = atla_moot_queen
+			}
+			set_country_flag = atla_tw_zuko
+		}
+		else = {
+			clr_country_flag = atla_tw_zuko
+		}
+		set_variable = { atla_society = 0 }
+		set_variable = { atla_will_soc = 100 }
+		TEJ = {
+			if = {
+				limit = {
+					255 = {
+						is_owned_by = FIR
+					}
+				}
+				transfer_state = 255
+				add_state_core = 255
+			}
+			if = {
+				limit = {
+					428 = {
+						is_owned_by = FIR
+					}
+				}
+				transfer_state = 428
+				add_state_core = 428
+			}
+			if = {
+				limit = {
+					437 = {
+						is_owned_by = FIR
+					}
+				}
+				transfer_state = 437
+				add_state_core = 437
+			}
+			if = {
+				limit = {
+					202 = {
+						is_owned_by = FIR
+					}
+				}
+				transfer_state = 202
+				add_state_core = 202
+			}
+			if = {
+				limit = {
+					223 = {
+						is_owned_by = FIR
+					}
+				}
+				transfer_state = 223
+				add_state_core = 223
+			}
+			if = {
+				limit = {
+					211 = {
+						is_owned_by = FIR
+					}
+				}
+				transfer_state = 211
+				add_state_core = 211
+			}
+			if = {
+				limit = {
+					267 = {
+						is_owned_by = FIR
+					}
+				}
+				transfer_state = 267
+				add_state_core = 267
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					255 = {
+						is_owned_by = TEJ
+					}
+					428 = {
+						is_owned_by = TEJ
+					}
+					437 = {
+						is_owned_by = TEJ
+					}
+					202 = {
+						is_owned_by = TEJ
+					}
+					223 = {
+						is_owned_by = TEJ
+					}
+					211 = {
+						is_owned_by = TEJ
+					}
+					267 = {
+						is_owned_by = TEJ
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = atla_tw_zuko }
+					atla_azula_can_rule = yes
+				}
+				FIR_azula = {
+					set_character_flag = FIR_character_general
+					set_nationality = TEJ
+				}
+			}
+			TEJ = {
+				set_politics = {
+					ruling_party = fire_culture
+					elections_allowed = no
+				}
+				set_popularities = {
+					water_culture = 0
+					pluralist_culture = 0
+					fire_culture = 100
+					earth_culture = 0
+					air_culture = 0
+				}
+				if = {
+					limit = {
+						FIR = {
+							has_country_flag = atla_tw_zuko
+						}
+					}
+					set_cosmetic_tag = TEJ_crown
+					create_country_leader = {
+						name = "atla_name_lord_zuko"
+						picture = "GFX_atla_zuko_firelord"
+						expire = "300.1.1.1"
+						ideology = colonialism
+						traits = {
+							firelord
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_character = FIR_azula
+					}
+					set_cosmetic_tag = TEJ_society
+					if = {
+						limit = {
+							FIR_azula = {
+								has_character_flag = atla_throne_role
+							}
+						}
+						promote_character = {
+							character = FIR_azula
+							ideology = colonialism
+						}
+					}
+					else = {
+						add_country_leader_role = {
+							character = FIR_azula
+							promote_leader = yes
+							country_leader = {
+								ideology = colonialism
+								expire = "300.1.1.1"
+								traits = {
+									atla_firequeen
+								}
+							}
+						}
+						FIR_azula = {
+							set_character_flag = atla_throne_role
+						}
+					}
+				}
+				else = {
+					set_cosmetic_tag = TEJ_society
+					create_country_leader = {
+						name = "atla_name_queen_azula"
+						picture = "GFX_atla_azula_firequeen"
+						expire = "300.1.1.1"
+						ideology = colonialism
+						traits = {
+							atla_firequeen
+						}
+					}
+				}
+				inherit_technology = FIR
+				add_ideas = atla_tw_soc
+				set_stability = 0.6
+				set_war_support = 0.9
+				add_manpower = 25000
+				add_political_power = 150
+				set_capital = {
+					state = 255
+				}
+				if = {
+					limit = {
+						NOT = { has_template = "Masked Guard" }
+					}
+					division_template = {
+						name = "Masked Guard"
+						regiments = {
+							firebender = {
+								x = 0
+								y = 0
+							}
+							firebender = {
+								x = 0
+								y = 1
+							}
+							firebender = {
+								x = 0
+								y = 2
+							}
+							spearmen = {
+								x = 1
+								y = 0
+							}
+							spearmen = {
+								x = 1
+								y = 1
+							}
+							spearmen = {
+								x = 1
+								y = 2
+							}
+							archers = {
+								x = 2
+								y = 0
+							}
+							archers = {
+								x = 2
+								y = 1
+							}
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = spear_equipment_1
+					amount = 2500
+					producer = FIR
+				}
+				add_equipment_to_stockpile = {
+					type = bow_equipment_1
+					amount = 1200
+					producer = FIR
+				}
+				add_equipment_to_stockpile = {
+					type = arrow_equipment_1
+					amount = 6000
+					producer = FIR
+				}
+				add_equipment_to_stockpile = {
+					type = light_armor_equipment_1
+					amount = 2500
+					producer = FIR
+				}
+				add_equipment_to_stockpile = {
+					type = firebender_equipment_1
+					amount = 800
+					producer = FIR
+				}
+				255 = {
+					create_unit = {
+						division = "name = \"Masked Guard\" division_template = \"Masked Guard\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = TEJ
+						count = 10
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+				202 = {
+					create_unit = {
+						division = "name = \"Masked Guard\" division_template = \"Masked Guard\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = TEJ
+						count = 6
+						allow_spawning_on_enemy_provs = no
+					}
+				}
+			}
+			transfer_units_fraction = {
+				target = TEJ
+				size = 0
+				stockpile_ratio = 0.25
+				army_ratio = 0.33
+				navy_ratio = 0.33
+				air_ratio = 0.33
+				keep_unit_leaders_trigger = {
+					OR = {
+						has_character_flag = atla_tw_stay
+						has_trait = atla_zuko_marshal
+						has_trait = atla_azula_marshal
+						has_trait = atla_azula_society
+						has_trait = atla_society_officer
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = atla_tw_zuko
+				}
+				if = {
+					limit = {
+						has_character = FIR_iroh
+						FIR_iroh = {
+							has_character_flag = character_born
+							NOT = { has_character_flag = FIR_character_death }
+						}
+					}
+					FIR_iroh = {
+						clr_character_flag = in_exile
+						clr_character_flag = away_from_home
+						clr_character_flag = atla_iroh_with_zuko
+						clr_character_flag = atla_iroh_was_general
+						set_character_flag = FIR_character_general
+						if = {
+							limit = {
+								has_trait = consumed_by_grief
+							}
+							remove_unit_leader_trait = consumed_by_grief
+						}
+					}
+					FIR_iroh = {
+						set_nationality = TEJ
+					}
+				}
+				TEJ = {
+					generate_character = {
+						token_base = TEJ_lord_zuko
+						name = atla_name_zuko_marshal
+						portraits = {
+							civilian = {
+								large = "GFX_atla_zuko_firelord"
+							}
+							army = {
+								large = "GFX_atla_zuko_firelord"
+								small = "GFX_Portrait_Zuko_small"
+							}
+						}
+						field_marshal = {
+							traits = {
+								brave
+								firebender_trait
+								atla_zuko_marshal
+							}
+							skill = 6
+							attack_skill = 5
+							defense_skill = 5
+							planning_skill = 4
+							logistics_skill = 4
+						}
+					}
+					if = {
+						limit = {
+							NOT = {
+								any_army_leader = {
+									include_invisible = yes
+									has_trait = atla_zuko_marshal
+								}
+							}
+						}
+						create_field_marshal = {
+							name = atla_name_zuko_marshal
+							portrait_path = "gfx/leaders/FIR/Portrait_Firenation_Zuko_Firelord.dds"
+							traits = {
+								brave
+								firebender_trait
+								atla_zuko_marshal
+							}
+							skill = 6
+							attack_skill = 5
+							defense_skill = 5
+							planning_skill = 4
+							logistics_skill = 4
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					atla_zuko_rules = yes
+				}
+				atla_iroh_commands = yes
+				atla_zuko_commands = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = atla_tw_zuko }
+				OR = {
+					255 = {
+						is_owned_by = TEJ
+					}
+					202 = {
+						is_owned_by = TEJ
+					}
+				}
+			}
+			atla_soc_raise = yes
+		}
+		atla_tw_return = yes
+		atla_clan_start_war = yes
+		if = {
+			limit = {
+				OR = {
+					422 = {
+						is_owned_by = KEO
+					}
+					224 = {
+						is_owned_by = KEO
+					}
+					416 = {
+						is_owned_by = KEO
+					}
+				}
+			}
+			transfer_units_fraction = {
+				target = KEO
+				size = 0
+				stockpile_ratio = 0.0
+				army_ratio = 0.07
+				keep_unit_leaders_trigger = {
+					OR = {
+						has_character_flag = atla_tw_stay
+						has_trait = atla_zuko_marshal
+						has_trait = atla_azula_marshal
+						has_trait = atla_azula_society
+						has_trait = atla_society_officer
+					}
+				}
+				navy_ratio = 0.0
+				air_ratio = 0.07
+			}
+			KEO = {
+				if = {
+					limit = {
+						422 = {
+							is_owned_by = KEO
+						}
+					}
+					422 = {
+						create_unit = {
+							division = "name = \"Keohso Warriors\" division_template = \"Clan Warriors\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = KEO
+							count = 3
+							allow_spawning_on_enemy_provs = no
+						}
+					}
+				}
+				if = {
+					limit = {
+						224 = {
+							is_owned_by = KEO
+						}
+					}
+					224 = {
+						create_unit = {
+							division = "name = \"Keohso Warriors\" division_template = \"Clan Warriors\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = KEO
+							count = 3
+							allow_spawning_on_enemy_provs = no
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					402 = {
+						is_owned_by = SAO
+					}
+					408 = {
+						is_owned_by = SAO
+					}
+					380 = {
+						is_owned_by = SAO
+					}
+					410 = {
+						is_owned_by = SAO
+					}
+				}
+			}
+			transfer_units_fraction = {
+				target = SAO
+				size = 0
+				stockpile_ratio = 0.0
+				army_ratio = 0.07
+				keep_unit_leaders_trigger = {
+					OR = {
+						has_character_flag = atla_tw_stay
+						has_trait = atla_zuko_marshal
+						has_trait = atla_azula_marshal
+						has_trait = atla_azula_society
+						has_trait = atla_society_officer
+					}
+				}
+				navy_ratio = 0.0
+				air_ratio = 0.07
+			}
+			SAO = {
+				if = {
+					limit = {
+						402 = {
+							is_owned_by = SAO
+						}
+					}
+					402 = {
+						create_unit = {
+							division = "name = \"Saowon Warriors\" division_template = \"Clan Warriors\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = SAO
+							count = 3
+							allow_spawning_on_enemy_provs = no
+						}
+					}
+				}
+				if = {
+					limit = {
+						408 = {
+							is_owned_by = SAO
+						}
+					}
+					408 = {
+						create_unit = {
+							division = "name = \"Saowon Warriors\" division_template = \"Clan Warriors\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = SAO
+							count = 3
+							allow_spawning_on_enemy_provs = no
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					435 = {
+						is_owned_by = SEI
+					}
+					215 = {
+						is_owned_by = SEI
+					}
+					436 = {
+						is_owned_by = SEI
+					}
+				}
+			}
+			transfer_units_fraction = {
+				target = SEI
+				size = 0
+				stockpile_ratio = 0.0
+				army_ratio = 0.07
+				keep_unit_leaders_trigger = {
+					OR = {
+						has_character_flag = atla_tw_stay
+						has_trait = atla_zuko_marshal
+						has_trait = atla_azula_marshal
+						has_trait = atla_azula_society
+						has_trait = atla_society_officer
+					}
+				}
+				navy_ratio = 0.0
+				air_ratio = 0.07
+			}
+			SEI = {
+				if = {
+					limit = {
+						435 = {
+							is_owned_by = SEI
+						}
+					}
+					435 = {
+						create_unit = {
+							division = "name = \"Sei'naka Warriors\" division_template = \"Clan Warriors\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = SEI
+							count = 3
+							allow_spawning_on_enemy_provs = no
+						}
+					}
+				}
+				if = {
+					limit = {
+						215 = {
+							is_owned_by = SEI
+						}
+					}
+					215 = {
+						create_unit = {
+							division = "name = \"Sei'naka Warriors\" division_template = \"Clan Warriors\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = SEI
+							count = 3
+							allow_spawning_on_enemy_provs = no
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					151 = {
+						is_owned_by = BHA
+					}
+					156 = {
+						is_owned_by = BHA
+					}
+					446 = {
+						is_owned_by = BHA
+					}
+				}
+			}
+			transfer_units_fraction = {
+				target = BHA
+				size = 0
+				stockpile_ratio = 0.0
+				army_ratio = 0.07
+				keep_unit_leaders_trigger = {
+					OR = {
+						has_character_flag = atla_tw_stay
+						has_trait = atla_zuko_marshal
+						has_trait = atla_azula_marshal
+						has_trait = atla_azula_society
+						has_trait = atla_society_officer
+					}
+				}
+				navy_ratio = 0.0
+				air_ratio = 0.07
+			}
+			BHA = {
+				if = {
+					limit = {
+						151 = {
+							is_owned_by = BHA
+						}
+					}
+					151 = {
+						create_unit = {
+							division = "name = \"Bhanti Warriors\" division_template = \"Clan Warriors\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = BHA
+							count = 3
+							allow_spawning_on_enemy_provs = no
+						}
+					}
+				}
+				if = {
+					limit = {
+						156 = {
+							is_owned_by = BHA
+						}
+					}
+					156 = {
+						create_unit = {
+							division = "name = \"Bhanti Warriors\" division_template = \"Clan Warriors\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+							owner = BHA
+							count = 3
+							allow_spawning_on_enemy_provs = no
+						}
+					}
+				}
+			}
+		}
+		every_state = {
+			teleport_armies = {
+				to_state = 255
+				limit = {
+					original_tag = TEJ
+				}
+			}
+			teleport_armies = {
+				to_state = 422
+				limit = {
+					original_tag = KEO
+				}
+			}
+			teleport_armies = {
+				to_state = 402
+				limit = {
+					original_tag = SAO
+				}
+			}
+			teleport_armies = {
+				to_state = 435
+				limit = {
+					original_tag = SEI
+				}
+			}
+			teleport_armies = {
+				to_state = 151
+				limit = {
+					original_tag = BHA
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					255 = {
+						is_owned_by = TEJ
+					}
+					428 = {
+						is_owned_by = TEJ
+					}
+					437 = {
+						is_owned_by = TEJ
+					}
+					202 = {
+						is_owned_by = TEJ
+					}
+					223 = {
+						is_owned_by = TEJ
+					}
+					211 = {
+						is_owned_by = TEJ
+					}
+					267 = {
+						is_owned_by = TEJ
+					}
+				}
+			}
+			TEJ = {
+				declare_war_on = { target = FIR type = annex_everything }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					255 = {
+						is_owned_by = TEJ
+					}
+					428 = {
+						is_owned_by = TEJ
+					}
+					437 = {
+						is_owned_by = TEJ
+					}
+					202 = {
+						is_owned_by = TEJ
+					}
+					223 = {
+						is_owned_by = TEJ
+					}
+					211 = {
+						is_owned_by = TEJ
+					}
+					267 = {
+						is_owned_by = TEJ
+					}
+				}
+				OR = {
+					422 = {
+						is_owned_by = KEO
+					}
+					224 = {
+						is_owned_by = KEO
+					}
+					416 = {
+						is_owned_by = KEO
+					}
+				}
+				TEJ = {
+					NOT = { has_war_with = KEO }
+				}
+			}
+			TEJ = {
+				declare_war_on = { target = KEO type = annex_everything }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					255 = {
+						is_owned_by = TEJ
+					}
+					428 = {
+						is_owned_by = TEJ
+					}
+					437 = {
+						is_owned_by = TEJ
+					}
+					202 = {
+						is_owned_by = TEJ
+					}
+					223 = {
+						is_owned_by = TEJ
+					}
+					211 = {
+						is_owned_by = TEJ
+					}
+					267 = {
+						is_owned_by = TEJ
+					}
+				}
+				OR = {
+					402 = {
+						is_owned_by = SAO
+					}
+					408 = {
+						is_owned_by = SAO
+					}
+					380 = {
+						is_owned_by = SAO
+					}
+					410 = {
+						is_owned_by = SAO
+					}
+				}
+				TEJ = {
+					NOT = { has_war_with = SAO }
+				}
+			}
+			TEJ = {
+				declare_war_on = { target = SAO type = annex_everything }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					255 = {
+						is_owned_by = TEJ
+					}
+					428 = {
+						is_owned_by = TEJ
+					}
+					437 = {
+						is_owned_by = TEJ
+					}
+					202 = {
+						is_owned_by = TEJ
+					}
+					223 = {
+						is_owned_by = TEJ
+					}
+					211 = {
+						is_owned_by = TEJ
+					}
+					267 = {
+						is_owned_by = TEJ
+					}
+				}
+				OR = {
+					435 = {
+						is_owned_by = SEI
+					}
+					215 = {
+						is_owned_by = SEI
+					}
+					436 = {
+						is_owned_by = SEI
+					}
+				}
+				TEJ = {
+					NOT = { has_war_with = SEI }
+				}
+			}
+			TEJ = {
+				declare_war_on = { target = SEI type = annex_everything }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					255 = {
+						is_owned_by = TEJ
+					}
+					428 = {
+						is_owned_by = TEJ
+					}
+					437 = {
+						is_owned_by = TEJ
+					}
+					202 = {
+						is_owned_by = TEJ
+					}
+					223 = {
+						is_owned_by = TEJ
+					}
+					211 = {
+						is_owned_by = TEJ
+					}
+					267 = {
+						is_owned_by = TEJ
+					}
+				}
+				OR = {
+					151 = {
+						is_owned_by = BHA
+					}
+					156 = {
+						is_owned_by = BHA
+					}
+					446 = {
+						is_owned_by = BHA
+					}
+				}
+				TEJ = {
+					NOT = { has_war_with = BHA }
+				}
+			}
+			TEJ = {
+				declare_war_on = { target = BHA type = annex_everything }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					422 = {
+						is_owned_by = KEO
+					}
+					224 = {
+						is_owned_by = KEO
+					}
+					416 = {
+						is_owned_by = KEO
+					}
+				}
+				OR = {
+					402 = {
+						is_owned_by = SAO
+					}
+					408 = {
+						is_owned_by = SAO
+					}
+					380 = {
+						is_owned_by = SAO
+					}
+					410 = {
+						is_owned_by = SAO
+					}
+				}
+				KEO = {
+					NOT = { has_war_with = SAO }
+				}
+			}
+			KEO = {
+				declare_war_on = { target = SAO type = annex_everything }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					422 = {
+						is_owned_by = KEO
+					}
+					224 = {
+						is_owned_by = KEO
+					}
+					416 = {
+						is_owned_by = KEO
+					}
+				}
+				OR = {
+					435 = {
+						is_owned_by = SEI
+					}
+					215 = {
+						is_owned_by = SEI
+					}
+					436 = {
+						is_owned_by = SEI
+					}
+				}
+				KEO = {
+					NOT = { has_war_with = SEI }
+				}
+			}
+			KEO = {
+				declare_war_on = { target = SEI type = annex_everything }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					422 = {
+						is_owned_by = KEO
+					}
+					224 = {
+						is_owned_by = KEO
+					}
+					416 = {
+						is_owned_by = KEO
+					}
+				}
+				OR = {
+					151 = {
+						is_owned_by = BHA
+					}
+					156 = {
+						is_owned_by = BHA
+					}
+					446 = {
+						is_owned_by = BHA
+					}
+				}
+				KEO = {
+					NOT = { has_war_with = BHA }
+				}
+			}
+			KEO = {
+				declare_war_on = { target = BHA type = annex_everything }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					402 = {
+						is_owned_by = SAO
+					}
+					408 = {
+						is_owned_by = SAO
+					}
+					380 = {
+						is_owned_by = SAO
+					}
+					410 = {
+						is_owned_by = SAO
+					}
+				}
+				OR = {
+					435 = {
+						is_owned_by = SEI
+					}
+					215 = {
+						is_owned_by = SEI
+					}
+					436 = {
+						is_owned_by = SEI
+					}
+				}
+				SAO = {
+					NOT = { has_war_with = SEI }
+				}
+			}
+			SAO = {
+				declare_war_on = { target = SEI type = annex_everything }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					402 = {
+						is_owned_by = SAO
+					}
+					408 = {
+						is_owned_by = SAO
+					}
+					380 = {
+						is_owned_by = SAO
+					}
+					410 = {
+						is_owned_by = SAO
+					}
+				}
+				OR = {
+					151 = {
+						is_owned_by = BHA
+					}
+					156 = {
+						is_owned_by = BHA
+					}
+					446 = {
+						is_owned_by = BHA
+					}
+				}
+				SAO = {
+					NOT = { has_war_with = BHA }
+				}
+			}
+			SAO = {
+				declare_war_on = { target = BHA type = annex_everything }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					435 = {
+						is_owned_by = SEI
+					}
+					215 = {
+						is_owned_by = SEI
+					}
+					436 = {
+						is_owned_by = SEI
+					}
+				}
+				OR = {
+					151 = {
+						is_owned_by = BHA
+					}
+					156 = {
+						is_owned_by = BHA
+					}
+					446 = {
+						is_owned_by = BHA
+					}
+				}
+				SEI = {
+					NOT = { has_war_with = BHA }
+				}
+			}
+			SEI = {
+				declare_war_on = { target = BHA type = annex_everything }
+			}
+		}
+		add_ideas = atla_tw_fir
+		country_event = { id = atla_twar.1 hours = 6 }
+		news_event = { id = atla_twar.2 days = 1 }
+		if = {
+			limit = {
+				country_exists = EAR
+			}
+			EAR = {
+				country_event = { id = atla_twar.12 days = 12 random_days = 20 }
+			}
+		}
+		if = {
+			limit = {
+				country_exists = NWT
+			}
+			NWT = {
+				country_event = { id = atla_twar.12 days = 12 random_days = 20 }
+			}
+		}
+		if = {
+			limit = {
+				country_exists = SWT
+			}
+			SWT = {
+				country_event = { id = atla_twar.12 days = 12 random_days = 20 }
+			}
+		}
+	}
+}
+
+atla_tw_rival_wins = {
+	if = {
+		limit = {
+			country_exists = TEJ
+		}
+		if = {
+			limit = {
+				TEJ = {
+					is_ai = no
+				}
+			}
+			FIR = {
+				change_tag_from = TEJ
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = atla_tw_zuko
+			}
+			atla_end_child_reign = yes
+			clr_country_flag = atla_moot_queen
+			clr_country_flag = atla_moot_azula
+			create_country_leader = {
+				name = "atla_name_lord_zuko"
+				picture = "GFX_atla_zuko_firelord"
+				expire = "300.1.1.1"
+				ideology = colonialism
+				traits = {
+					firelord
+				}
+			}
+			set_country_flag = atla_zuko_lord
+			if = {
+				limit = {
+					has_character = FIR_azula
+				}
+				retire_character = FIR_azula
+			}
+			if = {
+				limit = {
+					has_idea = atla_moot_queen
+				}
+				remove_ideas = atla_moot_queen
+			}
+			if = {
+				limit = {
+					NOT = { has_idea = atla_moot_crown }
+				}
+				add_ideas = atla_moot_crown
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					TEJ = {
+						has_character = FIR_azula
+					}
+				}
+				TEJ = {
+					FIR_azula = {
+						set_nationality = FIR
+					}
+				}
+			}
+			atla_soc_home = yes
+			atla_moot_azula = yes
+		}
+		if = {
+			limit = {
+				has_country_flag = atla_tw_zuko
+			}
+			if = {
+				limit = {
+					TEJ = {
+						has_character = FIR_iroh
+					}
+				}
+				TEJ = {
+					FIR_iroh = {
+						set_nationality = FIR
+					}
+				}
+			}
+			TEJ = {
+				random_army_leader = {
+					limit = {
+						has_trait = atla_zuko_marshal
+					}
+					include_invisible = yes
+					set_nationality = FIR
+				}
+			}
+		}
+		annex_country = {
+			target = TEJ
+			transfer_troops = yes
+		}
+		if = {
+			limit = {
+				has_country_flag = atla_tw_zuko
+			}
+			atla_soc_purge = yes
+			atla_kin_taken = yes
+		}
+	}
+	clr_country_flag = atla_tw_asked
+}
+
+atla_tw_rival_loses = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_tw_zuko }
+			country_exists = TEJ
+		}
+		atla_soc_beaten = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = atla_tw_zuko
+			TEJ = {
+				has_character = FIR_iroh
+			}
+		}
+		TEJ = {
+			FIR_iroh = {
+				set_nationality = FIR
+				set_character_flag = in_exile
+				clr_character_flag = FIR_character_general
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = TEJ
+		}
+		if = {
+			limit = {
+				TEJ = {
+					is_ai = no
+				}
+			}
+			FIR = {
+				change_tag_from = TEJ
+			}
+		}
+		annex_country = {
+			target = TEJ
+			transfer_troops = yes
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_tw_zuko }
+			has_character = FIR_azula
+		}
+		retire_character = FIR_azula
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_tw_zuko }
+			NOT = { has_idea = atla_moot_crown }
+		}
+		add_ideas = atla_moot_crown
+		set_country_flag = atla_moot_zuko
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = atla_tw_zuko }
+			atla_zuko_rules = yes
+		}
+		atla_kin_taken = yes
+	}
+	clr_country_flag = atla_tw_asked
+}
+
+atla_tw_weekly = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_country_flag = atla_total_war
+				country_exists = TEJ
+				TEJ = {
+					has_war_with = FIR
+				}
+				NOT = { has_country_flag = atla_tw_asked }
+			}
+			add_to_variable = { atla_will_soc = -1 }
+			if = {
+				limit = {
+					255 = {
+						is_controlled_by = FIR
+					}
+				}
+				add_to_variable = { atla_will_soc = -8 }
+			}
+			if = {
+				limit = {
+					202 = {
+						is_controlled_by = FIR
+					}
+				}
+				add_to_variable = { atla_will_soc = -4 }
+			}
+			if = {
+				limit = {
+					223 = {
+						is_controlled_by = FIR
+					}
+				}
+				add_to_variable = { atla_will_soc = -3 }
+			}
+			if = {
+				limit = {
+					428 = {
+						is_controlled_by = FIR
+					}
+				}
+				add_to_variable = { atla_will_soc = -3 }
+			}
+			clamp_variable = { var = atla_will_soc min = 0 max = 100 }
+			if = {
+				limit = {
+					417 = {
+						is_controlled_by = TEJ
+					}
+				}
+				set_country_flag = atla_tw_asked
+				country_event = { id = atla_twar.4 hours = 6 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { atla_will_soc < 1 }
+				}
+				set_country_flag = atla_tw_asked
+				country_event = { id = atla_twar.3 hours = 6 }
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = atla_total_war
+				NOT = { has_country_flag = atla_clan_war }
+				NOT = { country_exists = TEJ }
+			}
+			clr_country_flag = atla_total_war
+			if = {
+				limit = {
+					has_idea = atla_tw_fir
+				}
+				remove_ideas = atla_tw_fir
+			}
+			country_event = { id = atla_twar.5 days = 2 }
+			atla_tw_finished = yes
+		}
+	}
+}

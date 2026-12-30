@@ -1,0 +1,39 @@
+# The New Ozai Society and the quarrel over the old colonies
+atla_c4_category = {
+	icon = GFX_decision_category_fire_clans
+	picture = GFX_decision_cat_atla_f3
+	allowed = {
+		original_tag = TEJ
+	}
+	visible = {
+		has_country_flag = atla_soc_ready
+		has_war_with = FIR
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 371
+	}
+}
+
+atla_rc_category = {
+	icon = GFX_decision_category_atla_f4
+	picture = GFX_decision_cat_fir_colonies
+	allowed = {
+		OR = {
+			original_tag = FIR
+			original_tag = EAR
+		}
+	}
+	visible = {
+		OR = {
+			has_global_flag = atla_rc_open
+			has_global_flag = atla_rc_war
+		}
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	priority = {
+		base = 373
+	}
+}
