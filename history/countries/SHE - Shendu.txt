@@ -1,8 +1,5 @@
 capital = 40
 
-OOB = "SHE_12"
-
- 
 set_country_flag = EARTH_special_forces
 
 EAR_generic_starting_tech = yes
@@ -11,9 +8,7 @@ if = {
 	limit = {
 		not = { has_dlc = "Man the Guns" }
 	}
-	set_technology = {
-		
-	}
+	
 }
 if = {
 	limit = {
@@ -30,14 +25,9 @@ if = {
 }
 
 
-#set_research_slots = 2
 set_convoys = 50
 set_stability = 0.6 
 set_war_support = 0.5
- 
-
-
-
 
 set_politics = {
 	ruling_party = earth_culture
@@ -64,8 +54,8 @@ add_ideas = {
 }
 
 recruit_character = SHE_Finuoka
+recruit_character = SHE_generic
 
-#set_cosmetic_tag = SHE_puppet
 
 bender_conscription_effect = yes
 factory_output_calc = yes
@@ -80,20 +70,12 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #       ###   #### 
 
 
-52.5.16 ={
+0052.5.16 ={
 
-	#set_cosmetic_tag = SHE_puppet
 
-	OOB = "SHE_52"
+	oob = "SHE_52"
 
-	#add_to_war = {
-	#	targeted_alliance = EAR
-	#	enemy = FIR
-	#}
 }
-
-
-
 
  ## #####  ##  ###  #####       #  ##    #
 #     #   #  # #  #   #        ## #  #  #
@@ -101,12 +83,9 @@ permanent_spirits_and_modifiers = yes
   #   #   #  # #  #   #         # #  # #  #
 ##    #   #  # #  #   #         #  ##   ##
 
+0106.2.4 ={
 
-
-106.2.4 ={
-
-	#set_cosmetic_tag = SHE_puppet
-	OOB = "SHE_106"
+	oob = "SHE_106"
 	
 }
 
@@ -117,14 +96,8 @@ permanent_spirits_and_modifiers = yes
   #   #   #  # #  #   #         #   #   #
 ##    #   #  # #  #   #         #   #   #
 
+0111.10.30 ={
 
-
-
-111.10.30 ={
-
-	#set_cosmetic_tag = SHE_puppet
-	OOB = "SHE_111"
+	
 }
 
-# Different Ideology Leaders
-recruit_character = SHE_generic

@@ -1,0 +1,57 @@
+atla_first_light = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = atla_first_light_seen }
+			OWNER = { is_ai = no }
+		}
+		set_global_flag = atla_first_light_seen
+		set_temp_variable = { atla_beacon_site = province_deployed }
+		if = {
+			limit = { check_variable = { atla_beacon_site > 0 } }
+			meta_effect = {
+				text = {
+					create_entity = {
+						entity = atla_awakening_entity
+						id = atla_first_light_beacon
+						province = [SITE]
+						z = 1.5
+						rotation = 0.0
+						scale = 1.0
+						min_zoom = 3200.0
+					}
+				}
+				SITE = "[?atla_beacon_site]"
+			}
+		}
+		else = {
+			set_temp_variable = { atla_beacon_site = global.avatar_location }
+			meta_effect = {
+				text = {
+					create_entity = {
+						entity = atla_awakening_entity
+						id = atla_first_light_beacon
+						state = [SITE]
+						z = 1.5
+						rotation = 0.0
+						scale = 1.0
+						min_zoom = 3200.0
+					}
+				}
+				SITE = "[?atla_beacon_site]"
+			}
+		}
+		set_variable = { global.atla_beacon_days = 4 }
+	}
+}
+
+atla_clear_spent_light = {
+	if = {
+		limit = { has_variable = global.atla_beacon_days }
+		subtract_from_variable = { global.atla_beacon_days = 1 }
+		if = {
+			limit = { check_variable = { global.atla_beacon_days < 1 } }
+			clear_variable = global.atla_beacon_days
+			destroy_entity = atla_first_light_beacon
+		}
+	}
+}

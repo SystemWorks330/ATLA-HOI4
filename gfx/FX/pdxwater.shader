@@ -184,8 +184,6 @@ ConstantBuffer( 3, 48 )
 	float3 vTime_HalfPixelOffset;
 };
 
-
-
 VertexShader =
 {
 	MainCode VertexShader
@@ -198,16 +196,15 @@ VertexShader =
 			VertexOut.screen_pos = VertexOut.position;
 			VertexOut.screen_pos.y = FIX_FLIPPED_UV( VertexOut.screen_pos.y );
 			VertexOut.uv = float2( ( VertexIn.position.x + 0.5f ) / MAP_SIZE_X,  ( VertexIn.position.y + 0.5f - MAP_SIZE_Y ) / -MAP_SIZE_Y );
-			VertexOut.uv *= float2( MAP_POW2_X, MAP_POW2_Y ); //POW2
+			VertexOut.uv *= float2( MAP_POW2_X, MAP_POW2_Y );
 			VertexOut.uv_ice = VertexOut.uv * float2( MAP_SIZE_X, MAP_SIZE_Y ) * 0.1f;
-			VertexOut.uv_ice *= float2( FOW_POW2_X, FOW_POW2_Y ); //POW2
+			VertexOut.uv_ice *= float2( FOW_POW2_X, FOW_POW2_Y );
 		
 			float vAnimTime = vTime_HalfPixelOffset.x * 0.01f;
 			VertexOut.cubeRotation = normalize( float3( sin( vAnimTime ) * 0.5f, sin( vAnimTime ), cos( vAnimTime ) * 0.3f ) );
 			
 			VertexOut.vShadowProj = mul( ShadowMapTextureMatrix, float4( VertexOut.pos, 1.0f ) );	
 			
-			// Output the screen-space texture coordinates
 			VertexOut.vScreenCoord.x = ( VertexOut.position.x * 0.5 + VertexOut.position.w * 0.5 );
 			VertexOut.vScreenCoord.y = ( VertexOut.position.w * 0.5 - VertexOut.position.y * 0.5 );
 		#ifdef PDX_OPENGL
@@ -218,9 +215,7 @@ VertexShader =
 			
 			return VertexOut;
 		}
-		
-		
-		
+
 	]]
 }
 
@@ -242,7 +237,6 @@ PixelShader =
 			float vOpacity = 1 - cam_distance( ICE_CAM_MIN, ICE_CAM_MAX );
 			vIceFade *= vOpacity;
 
-			// Code below will remove ice from certain parts of the world
 			float vMapLimitFade = saturate( saturate( (vPos.y/MAP_SIZE_Y) - 0.74f )*800.0f );
 			vIceFade *= vMapLimitFade;
 			
@@ -277,7 +271,6 @@ PixelShader =
 		
 		float4 main( VS_OUTPUT_WATER Input ) : PDX_COLOR
 		{
-			//return float4( 0, 0, 1, 1 );
 			float waterHeight = MultiSampleTexX( HeightTexture, Input.uv ) / ( 95.7f / 255.0f );
 			float waterShore = saturate( ( waterHeight - 0.954f ) * 25.0f );
 		
@@ -320,9 +313,7 @@ PixelShader =
 
 			float vSpecularIntensity = 0.010f;
 			float vGlossiness = (spec/9.0f) * (1-vSpecMap); 
-			//float CubeMipmapIndex = GetEnvmapMipLevel(saturate(1.0f-vSpecMap)); 
 			
-			//float3 reflectiveColor = texCUBElod( ReflectionCubeMap, float4(reflection, CubeMipmapIndex) ).rgb;// * CubemapIntensity;
 			float3 reflectiveColor = texCUBE( ReflectionCubeMap, reflection ).rgb;
 		
 		#ifdef NO_REFRACTIONS
@@ -331,7 +322,7 @@ PixelShader =
 			float3 refractiveColor = tex2D( WaterRefraction, refractiveUV.xy - vRefractionDistortion ).rgb;
 		#endif
 
-			float fresnelBias = 0.5f; // CUBEMAP INTENSITY
+			float fresnelBias = 0.5f;
 			float fresnel = saturate( dot( -vEyeDir, normal ) ) * 0.5f;
 			fresnel = saturate( fresnelBias + ( 1.0f - fresnelBias ) * pow( 1.0f - fresnel, 10.0) );
 			refractiveColor = refractiveColor * ( 1.0f - fresnel ) + reflectiveColor * fresnel;
@@ -370,7 +361,6 @@ PixelShader =
 			lightingProperties._NonLinearGlossiness = GetNonLinearGlossiness(vGlossiness);
 			
 		
-			// Grab the shadow term
 		#ifdef LOW_END_GFX
 			float3 diffuseLight = vec3(1.0f);
 			float3 specularLight = vec3(0.002f);
@@ -395,12 +385,7 @@ PixelShader =
 		#endif
 
 			vOut = DayNightWithBlend( vOut, CalcGlobeNormal( Input.pos.xz ), lerp(BORDER_NIGHT_DESATURATION_MAX, 1.0f, vBloomAlpha) );
-			
-			// dominance_fx_apply(vOut, normal, 
-			// 	Input.uv, 
-			// 	GradientBorderChannel1,GradientBorderChannel2,GradientBorderChannel3,
-			// 	vGBCamDistOverride_GBOutlineCutoff.zw * GB_OUTLINE_CUTOFF_SEA,vGBCamDistOverride_GBOutlineCutoff.xy, 0.0f);
-				
+
 		#ifdef LOW_END_GFX
 			DebugReturn(vOut, lightingProperties, 0.0f);
 		#else

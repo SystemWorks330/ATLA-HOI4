@@ -1,12 +1,5 @@
 #########################################################################
-# OPINION MODIFIERS
 ##########################################################################
-# value
-# min_trust
-# max_trust
-# decay
-# months/years/days = timer
-# trade = yes/no
 
 opinion_modifiers = {
 
@@ -14,7 +7,7 @@ opinion_modifiers = {
 		value = 200
 	}
 
-	hostile_status = { #special used for civil wars that are on hold and blocks faction stuff
+	hostile_status = {
 		value = -100
 	}
 
@@ -587,7 +580,6 @@ opinion_modifiers = {
 		value = 50
 	}
 
-	##### TRADE MODIFIERS
 	embargo = {
 		trade = yes
 		value = -100
@@ -690,7 +682,6 @@ opinion_modifiers = {
 		value = 15
 	}
 
-	### GER focus tree
 
 	GER_anschluss_rejected = { value = -40 }
 	
@@ -732,7 +723,6 @@ opinion_modifiers = {
 
 	GER_aided_in_ceremony_preparations = { value = 25 }
 
-	### BUL seeking an alliance
 
 	ROM_seek_alliance_GER = { value = 25 }
 
@@ -786,7 +776,6 @@ opinion_modifiers = {
 	
 	RAJ_swaraj = { value = -50 }
 
-	#Hungarian focus
 	HUN_reintegrate_the_railroads = { value = 15 }
 
 	backed_our_cause = { value = 15 }
@@ -809,7 +798,6 @@ opinion_modifiers = {
 
 	HUN_renew_the_rome_protocols = { trade = yes value = 25 }
 	
-	#Romanian focus
 	ROM_a_deal_with_the_devil = { value = 40 }
 
 	ROM_trade_treaty_with_germany = { trade = yes value = 25 }
@@ -822,14 +810,12 @@ opinion_modifiers = {
 
 	refused_alliance = { value = -50 months = 48 decay = 1}
 
-	#Yugoslavian focus
 	YUG_sold_planes = { value = 25 months = 36 decay = 1}
 	YUG_royal_ties = { value = 50 }
 	YUG_gave_away_slovenia = {
 		value = 50
 	}
 
-	#German focus
 	GER_align_hungary = { value = 15 }
 
 	GER_align_romania = { value = 15 }
@@ -842,10 +828,8 @@ opinion_modifiers = {
 
 	GER_our_place_in_the_sun = { value = -50 }
 
-	#Decisions
 	FRA_mers_el_kebir = { value = -75 }
 
-	#China Focus
 	CHI_republicanism = { value = 25 }
 
 	CHI_mission_to_germany = { value = 25 }
@@ -857,7 +841,6 @@ opinion_modifiers = {
 	CHI_xian_refused = { value = -50 }
 	CHI_refused_support = { value = -50 months = 24 decay = 1}
 
-	#Warlords focus
 	CHI_cooperation_with_the_communists_positive = { value = 35 }
 	CHI_cooperation_with_the_communists_negative = { value = -100 }
 	CHI_opposition = { value = -50 }
@@ -872,7 +855,6 @@ opinion_modifiers = {
 	
 	POR_rejected_lease = { value = -35 }
 
-	# Added for Mexico by MtG
 
 	falangist_veterans_opinion = {
 		value = 25
@@ -932,7 +914,6 @@ opinion_modifiers = {
 		decay = 1
 	}
 
-	#Netherlands focus
 
 	HOL_protect_against_britain = {
 		value = -50
@@ -1003,7 +984,6 @@ opinion_modifiers = {
 		value = -50
 	}
 
-	### Portugal
 
 	POR_sold_guns = {
 		value = 25

@@ -1,0 +1,25 @@
+atla_initialize_field_hq = {
+	if = {
+		limit = {
+			has_dlc = "Thunder at Our Gates"
+			NOT = { has_country_flag = atla_field_hq_initialized }
+		}
+		if = {
+			limit = { NOT = { has_template_containing_unit = hq_infantry } }
+			division_template = {
+				name = "Field Headquarters"
+				localization_key = ATLA_FIELD_HQ_NAME
+				template_counter = 121
+				is_army_hq = yes
+				regiments = {
+					hq_infantry = { x = 0 y = 0 }
+					hq_infantry = { x = 0 y = 1 }
+				}
+				support = {
+					hq_support_company = { x = 0 y = 0 }
+				}
+			}
+		}
+		set_country_flag = atla_field_hq_initialized
+	}
+}

@@ -90,53 +90,37 @@
 		ranch_tech = 6
 	}
 	ideas = {
-		economy_6 = 100
-		conscription_1 = 100
+		construction_efforts_law = 100
+		volunteer_earth_nation = 100
 		family_support_4 = 100
 		city_markets = 100
 		earth_benders_only = 100
-		EAR_minister_of_personnel_1 = 100
 	}
-	#Farms
 	ai_strategy = {
 		type = building_target
 		id = farm
-		value =  9 # Find this out
+		value =  9
 	}
 	ai_strategy = {
 		type = build_building
 		id = farm
 		value = 1
-		target = 149 #Eastern Agrarian Zone
+		target = 149
 	}
 	ai_strategy = {
 		type = build_building
 		id = farm
 		value = 1
-		target = 150 #Northern Agrarian Zone
+		target = 150
 	}
 	ai_strategy = {
 		type = build_building
 		id = farm
 		value = 1
-		target = 193 #Southern Agrarian Zone
+		target = 193
 	}
 
 
-##### wrong code needs adaption in enable / abort
-	#if = {
-	#	limit = { 
-	#		EAR = {
-	#			has_built = {
-	#				type = farm
-	#				value = 9 #Find this out
-	#			}
-	#		} 
-	#	}
-	#	EAR = {
-	#		set_country_flag = EAR_buildup_stage_2
-	#	}
-	#}
 }
 Ba_Sing_Se_buildup_stage_2 = {
 	name = "EAR_mines"
@@ -222,13 +206,11 @@ Ba_Sing_Se_buildup_stage_2 = {
 		ranch_tech = 6
 	}
 	ideas = {
-		economy_6 = 100
-		conscription_1 = 100
+		construction_efforts_law = 100
+		volunteer_earth_nation = 100
 		family_support_4 = 100
 		city_markets = 100
 		earth_benders_only = 100
-		EAR_minister_of_personnel_1 = 100
-		EAR_minister_of_finance_3 = 100
 	}
 	ai_strategy = {
 		type = building_target
@@ -239,24 +221,10 @@ Ba_Sing_Se_buildup_stage_2 = {
 		type = build_building
 		id = mine
 		value = 1
-		target = 126 # Hills of Ba Sing Se, starts with 3 mines
+		target = 126
 	}
 
 
-##### wrong code needs adaption in enable / abort
-	#if = {
-	#	limit = { 
-	#		EAR = {
-	#			has_built = {
-	#				type = mine
-	#				value = 3
-	#			}
-	#		} 
-	#	}
-	#	EAR = {
-	#		set_country_flag = EAR_buildup_stage_3
-	#	}
-	#}
 }
 Ba_Sing_Se_buildup_stage_3 ={
 	name = "EAR_Manufactories"
@@ -342,14 +310,11 @@ Ba_Sing_Se_buildup_stage_3 ={
 		ranch_tech = 6
 	}
 	ideas = {
-		economy_6 = 100
-		conscription_1 = 100
+		construction_efforts_law = 100
+		volunteer_earth_nation = 100
 		family_support_4 = 100
 		city_markets = 100
 		earth_benders_only = 100
-		EAR_minister_of_personnel_1 = 100
-		EAR_minister_of_finance_3 = 90
-		EAR_minister_of_justice_1 = 80
 
 	}
 	ai_strategy = {

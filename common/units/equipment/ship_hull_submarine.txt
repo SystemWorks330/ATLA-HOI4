@@ -93,16 +93,13 @@ equipments = {
 		
 		build_cost_ic = 320
 		resources = {
-			#oil = 1
 			steel = 1
 		}
 		
 		manpower = 200
 
 		naval_dominance_factor = 9
-		naval_weather_penalty_factor = 1 #this value gets -1 before its used so 1.5 will increase the effects of weather penalties by 0.5. this is base value is required for MIO stat modifiers
-		#MIO stat modifers will factory by the unmodified stat value so here a 0.5 mio stat modifier would make this ships naval_weather_penalty_factor stat 1.5.
-		# change this from 1 at your own risk
+		naval_weather_penalty_factor = 1
 	}
 
 	ship_hull_submarine_1 = {
@@ -147,12 +144,9 @@ equipments = {
 		naval_range = 2500
 		reliability = 0.70
 		max_strength = 20
-		
 
-		
 		build_cost_ic = 350
 		resources = {
-			#oil = 1
 			steel = 2
 		}
 	}
@@ -179,7 +173,7 @@ equipments = {
 				allowed_module_categories = {
 					ship_radar
 					ship_sub_snorkel
-					ship_sub_coating
+					
 				}
 			}
 			rear_1_custom_slot = front_1_custom_slot
@@ -199,8 +193,6 @@ equipments = {
 		naval_dominance_factor = 13
 		max_strength = 30
 
-
-		
 		build_cost_ic = 420
 		resources = {
 			steel = 2
@@ -228,7 +220,7 @@ equipments = {
 				allowed_module_categories = {
 					ship_radar
 					ship_sub_snorkel
-					ship_sub_coating
+					
 				}
 			}
 			rear_1_custom_slot = front_1_custom_slot
@@ -247,9 +239,7 @@ equipments = {
 		naval_range = 3500
 		naval_dominance_factor = 15
 		max_strength = 35
-		
 
-		
 		build_cost_ic = 550
 		resources = {
 			steel = 3
@@ -273,7 +263,7 @@ equipments = {
 					ship_airplane_launcher
 					ship_mine_layer_sub
 					ship_extra_fuel_tank
-					ship_light_battery_sub
+					
 				}
 			}
 			mid_1_custom_slot = {
@@ -281,7 +271,7 @@ equipments = {
 				allowed_module_categories = {
 					ship_radar
 					ship_sub_snorkel
-					ship_sub_coating
+					
 				}
 			}
 			rear_1_custom_slot = {
@@ -309,8 +299,6 @@ equipments = {
 		
 		max_strength = 30
 
-
-		
 		build_cost_ic = 490
 		resources = {
 			steel = 2
@@ -340,7 +328,7 @@ equipments = {
 				allowed_module_categories = {
 					ship_radar
 					ship_sub_snorkel
-					ship_sub_coating
+					
 				}
 			}
 			rear_1_custom_slot = {
@@ -350,7 +338,7 @@ equipments = {
 					ship_mine_layer_sub
 					ship_airplane_launcher
 					ship_extra_fuel_tank
-					ship_rocket
+					
 				}
 			}
 		}
@@ -369,8 +357,6 @@ equipments = {
 		naval_dominance_factor = 12
 		max_strength = 40
 
-
-		
 		build_cost_ic = 650
 		resources = {
 			steel = 3
@@ -421,7 +407,7 @@ equipments = {
 			fixed_ship_torpedo_slot = inherit 
 			fixed_ship_engine_slot = {
 				required = yes
-				allowed_module_categories = { sub_ship_nuclear_engine }
+				allowed_module_categories = {  }
 			}
 			front_1_custom_slot = {
 				required = no
@@ -436,15 +422,15 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_radar
-					ship_sub_coating
+					
 				}
 			}
 			rear_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
 					ship_airplane_launcher
-					ship_nuclear_rocket
-					ship_rocket
+					
+					
 				}
 			}
 			rear_2_custom_slot = {
@@ -473,8 +459,6 @@ equipments = {
 		manpower = 400
 		max_strength = 50
 
-
-		
 		build_cost_ic = 1150
 		resources = {
 			steel = 3
@@ -506,12 +490,12 @@ equipments = {
 				allowed_module_categories = {
 					ship_radar
 					ship_sub_snorkel
-					ship_sub_coating
+					
 				}
 			}
 			rear_1_custom_slot = {
 				required = yes
-				allowed_module_categories = { ship_submarine_deck_space }
+				allowed_module_categories = {  }
 			}						
 		}
 
@@ -546,7 +530,7 @@ equipments = {
 		}
 
 		lg_armor_piercing = 0
-		lg_attack = 0 # Their main weapon is torpedo_attack.
+		lg_attack = 0
 		torpedo_attack = 2
 		
 		anti_air_attack = 0
@@ -570,7 +554,6 @@ equipments = {
 		
 		build_cost_ic = 250
 		resources = {
-			#oil = 1
 			steel = 1
 		}
 		
@@ -610,12 +593,9 @@ equipments = {
 		naval_range = 2500
 		
 		max_strength = 20
-		
 
-		
 		build_cost_ic = 250
 		resources = {
-			#oil = 1
 			steel = 2
 		}
 	}
@@ -653,11 +633,8 @@ equipments = {
 		
 		max_strength = 30
 
-
-		
 		build_cost_ic = 350
 		resources = {
-			#oil = 2
 			steel = 2
 		}
 	}
@@ -694,12 +671,9 @@ equipments = {
 		naval_range = 3500
 		
 		max_strength = 35
-		
 
-		
 		build_cost_ic = 400
 		resources = {
-			#oil = 2
 			steel = 3
 			chromium = 1
 		}
@@ -743,7 +717,7 @@ equipments = {
 				allowed_module_categories = {
 					ship_radar
 					ship_sub_snorkel
-					ship_sub_coating
+					
 				}
 			}
 			rear_1_custom_slot = {
@@ -756,8 +730,6 @@ equipments = {
 				}
 			}
 		}
-		
-	
 
 		default_modules = {
 			fixed_ship_torpedo_slot = ship_torpedo_sub_1
@@ -796,8 +768,6 @@ equipments = {
 		
 		max_strength = 30
 
-
-		
 		build_cost_ic = 490
 		resources = {
 			steel = 2
@@ -842,7 +812,7 @@ equipments = {
 				allowed_module_categories = {
 					ship_radar
 					ship_sub_snorkel
-					ship_sub_coating
+					
 				}
 			}
 			rear_1_custom_slot = {
@@ -893,8 +863,6 @@ equipments = {
 		
 		max_strength = 40
 
-
-		
 		build_cost_ic = 650
 		resources = {
 			steel = 3
@@ -978,7 +946,7 @@ equipments = {
 			}
 			fixed_ship_engine_slot = {
 				required = no
-				allowed_module_categories = { sub_ship_nuclear_engine}
+				allowed_module_categories = { }
 			}	
 			front_1_custom_slot = {
 				required = no
@@ -1000,7 +968,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_airplane_launcher
-					ship_sub_coating
+					
 				}
 			}
 			rear_2_custom_slot = {
@@ -1009,7 +977,7 @@ equipments = {
 					ship_torpedo_sub
 					ship_mine_layer_sub
 					ship_airplane_launcher
-					ship_nuclear_rocket
+					
 				}
 			}
 		}
@@ -1102,7 +1070,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_airplane_launcher
-					ship_sub_coating
+					
 				}
 			}
 			rear_2_custom_slot = {
@@ -1111,7 +1079,7 @@ equipments = {
 					ship_torpedo_sub
 					ship_mine_layer_sub
 					ship_airplane_launcher
-					ship_rocket
+					
 				}
 			}
 		}
@@ -1153,8 +1121,6 @@ equipments = {
 		
 		max_strength = 40
 
-
-		
 		build_cost_ic = 900
 		resources = {
 			steel = 4
@@ -1182,7 +1148,7 @@ equipments = {
 			}
 			fixed_ship_engine_slot = {
 				required = no
-				allowed_module_categories = { sub_ship_nuclear_engine}
+				allowed_module_categories = { }
 			}	
 			front_1_custom_slot = {
 				required = no
@@ -1204,7 +1170,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_airplane_launcher
-					ship_sub_coating
+					
 				}
 			}
 			rear_2_custom_slot = {
@@ -1213,7 +1179,7 @@ equipments = {
 					ship_torpedo_sub
 					ship_mine_layer_sub
 					ship_airplane_launcher
-					ship_nuclear_rocket
+					
 				}
 			}
 		}

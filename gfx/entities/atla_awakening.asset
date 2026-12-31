@@ -1,0 +1,16 @@
+entity = {
+	name = "atla_awakening_entity"
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		looping = no
+		event = {
+			time = 0
+			particle = "atla_awakening_particle"
+			sound = { soundeffect = "atla_awakening_sfx" }
+			trigger_once = yes
+			keep_particle = yes
+		}
+	}
+}

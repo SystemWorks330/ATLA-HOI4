@@ -39,7 +39,7 @@ scripted_gui = {
 
 		}
 
-		ai_test_interval = 1200    #50 days
+		ai_test_interval = 1200
 		ai_test_variance = 0.5
 		
 		ai_enabled = {
@@ -84,7 +84,6 @@ scripted_gui = {
 		context_type = player_context
 		
 		window_name = "inventions_window"
-		#parent_window_token = technology_tab
 		
 		visible = {
 			has_country_flag = invention_tab_open
@@ -160,9 +159,6 @@ scripted_gui = {
 			metaphysics_2_visible = { not = { has_tech = metaphysics } }
 			metaphysics_3_visible = { has_tech = metaphysics }
 
-
-
-
 			geometry_1_visible = { AND = { not = { has_tech = geometry } check_variable = { tech_age < 2 } } }
 			geometry_2_click_enabled = { not = { has_tech = geometry } 
 				check_variable = { 
@@ -218,8 +214,6 @@ scripted_gui = {
 			writing_2_visible = { not = { has_tech = writing } }
 			writing_3_visible = { has_tech = writing }
 
-
-
 			architecture_1_visible = { AND = { not = { has_tech = architecture } check_variable = { tech_age < 3 } } }
 			architecture_2_click_enabled = { not = { has_tech = architecture } 
 				check_variable = { 
@@ -241,8 +235,6 @@ scripted_gui = {
 			}
 			leverage_2_visible = { not = { has_tech = leverage } }
 			leverage_3_visible = { has_tech = leverage }
-
-
 
 			bronze_alloy_1_visible = { AND = { not = { has_tech = bronze_alloy } check_variable = { tech_age < 4 } } }
 			bronze_alloy_2_click_enabled = { not = { has_tech = bronze_alloy } 
@@ -334,8 +326,6 @@ scripted_gui = {
 			printing_press_2_visible = { not = { has_tech = printing_press } }
 			printing_press_3_visible = { has_tech = printing_press }
 
-
-
 			laws_of_nature_1_visible = { AND = { not = { has_tech = laws_of_nature } check_variable = { tech_age < 5 } } }
 			laws_of_nature_2_click_enabled = { not = { has_tech = laws_of_nature } 
 				check_variable = { 
@@ -390,8 +380,6 @@ scripted_gui = {
 			}
 			scientific_method_2_visible = { not = { has_tech = scientific_method } }
 			scientific_method_3_visible = { has_tech = scientific_method }
-
-
 
 			applied_mathematics_1_visible = { AND = { not = { has_tech = applied_mathematics } check_variable = { tech_age < 6 } } }
 			applied_mathematics_2_click_enabled = { not = { has_tech = applied_mathematics } 
@@ -479,7 +467,6 @@ scripted_gui = {
 				set_technology = {
 					wind_manipulation = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			domestication_2_click = {
@@ -487,7 +474,6 @@ scripted_gui = {
 				set_technology = {
 					domestication = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			metaphysics_2_click = {
@@ -495,7 +481,6 @@ scripted_gui = {
 				set_technology = {
 					metaphysics = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 
@@ -505,7 +490,6 @@ scripted_gui = {
 				set_technology = {
 					geometry = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			astronomy_2_click = {
@@ -513,7 +497,6 @@ scripted_gui = {
 				set_technology = {
 					astronomy = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			smelting_2_click = {
@@ -521,7 +504,6 @@ scripted_gui = {
 				set_technology = {
 					smelting = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			agriculture_2_click = {
@@ -529,7 +511,6 @@ scripted_gui = {
 				set_technology = {
 					agriculture = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			writing_2_click = {
@@ -537,7 +518,6 @@ scripted_gui = {
 				set_technology = {
 					writing = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 
@@ -547,7 +527,6 @@ scripted_gui = {
 				set_technology = {
 					architecture = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			leverage_2_click = {
@@ -555,7 +534,6 @@ scripted_gui = {
 				set_technology = {
 					leverage = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			bronze_alloy_2_click = {
@@ -563,7 +541,6 @@ scripted_gui = {
 				set_technology = {
 					bronze_alloy = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			surgery_2_click = {
@@ -571,7 +548,6 @@ scripted_gui = {
 				set_technology = {
 					surgery = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			natural_philosophy_2_click = {
@@ -579,7 +555,6 @@ scripted_gui = {
 				set_technology = {
 					natural_philosophy = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 
@@ -589,7 +564,6 @@ scripted_gui = {
 				set_technology = {
 					statistics = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			magnetism_2_click = {
@@ -597,7 +571,6 @@ scripted_gui = {
 				set_technology = {
 					magnetism = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			alchemy_2_click = {
@@ -605,7 +578,6 @@ scripted_gui = {
 				set_technology = {
 					alchemy = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			botanics_2_click = {
@@ -613,7 +585,6 @@ scripted_gui = {
 				set_technology = {
 					botanics = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			printing_press_2_click = {
@@ -621,7 +592,6 @@ scripted_gui = {
 				set_technology = {
 					printing_press = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 
@@ -631,7 +601,6 @@ scripted_gui = {
 				set_technology = {
 					laws_of_nature = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			steam_engine_2_click = {
@@ -639,7 +608,6 @@ scripted_gui = {
 				set_technology = {
 					steam_engine = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			steel_alloy_2_click = {
@@ -647,7 +615,6 @@ scripted_gui = {
 				set_technology = {
 					steel_alloy = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			genetics_2_click = {
@@ -655,7 +622,6 @@ scripted_gui = {
 				set_technology = {
 					genetics = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			scientific_method_2_click = {
@@ -663,18 +629,14 @@ scripted_gui = {
 				set_technology = {
 					scientific_method = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
-			
-
 
 			applied_mathematics_2_click = {
 				subtract_from_variable = { knowledge_variable = @AGE_6_COST }
 				set_technology = {
 					applied_mathematics = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			gas_turbine_2_click = {
@@ -682,7 +644,6 @@ scripted_gui = {
 				set_technology = {
 					gas_turbine = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			aerodynamics_2_click = {
@@ -690,7 +651,6 @@ scripted_gui = {
 				set_technology = {
 					aerodynamics = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			chemistry_2_click = {
@@ -698,7 +658,6 @@ scripted_gui = {
 				set_technology = {
 					chemistry = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			energy_manipulation_2_click = {
@@ -706,15 +665,14 @@ scripted_gui = {
 				set_technology = {
 					energy_manipulation = 1
 				}
-				#country_event = invention.1
 				recalculate_age = yes
 			}
 			
 		}
-		ai_enabled = { #Teaching the AI how to invent: Attempt 2
+		ai_enabled = {
 			always = yes 
 		}
-		ai_test_interval = 12 #0.5 days, to close the window quickly
+		ai_test_interval = 12
 		ai_test_variance = 0.5
 
 		ai_weights = {
@@ -765,7 +723,7 @@ scripted_gui = {
 					base = 100
 					modifier = {
 						check_variable = {
-							FROM.ration_balance < 0.01	#Leads to farm output boosting technologies, so prioritize if you have food shortages.
+							FROM.ration_balance < 0.01	
 						}
 						factor = 2
 					}
@@ -787,7 +745,7 @@ scripted_gui = {
 				ai_will_do = { 
 					base = 100
 					modifier = {
-						check_variable = {THIS.resource@tungsten < 5} #textile
+						check_variable = {THIS.resource@tungsten < 5}
 						add = 20
 					}
 					modifier = {

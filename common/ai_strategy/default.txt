@@ -1,18 +1,3 @@
-# befriend
-# conquer
-# antagonize
-# build_ship
-# build_army
-# unit_ratio
-# build_building
-# research_tech
-# garrison
-# protect
-# influence
-# contain
-# area_priority
-
-
 
 default_pp_spend_amount = {
 	enable = {
@@ -33,34 +18,6 @@ default_pp_spend_amount = {
 	}
 }
 
-#deploy_some_units = {
-#	enable = {
-#		date > 20.1.1
-#		NOT = { original_tag = FIR }
-#		manpower_per_military_factory > 650
-#	}
-#
-#	ai_strategy = {
-#		type = force_build_armies
-#		value = 100
-#	}
-#	
-#}
-
-
-#default_area_priority = {
-#	enable = {
-#		NOT = { original_tag = FIR } 
-#	}
-#
-#	ai_strategy = {
-#		type = area_priority
-#		id = earth_plate
-#		value = 100
-#	}
-#}
-
-
 save_admiral_pp_for_later = {
 	enable = {
 		has_war = no
@@ -75,7 +32,7 @@ save_admiral_pp_for_later = {
 		}
 	}
 
-	ai_strategy = { # dont burn PP on admirals (can still get free ones)
+	ai_strategy = {
 		type = pp_spend_priority
 		id = admiral
 		value = -100

@@ -1,0 +1,39 @@
+atla_initialize_naval_headquarters = {
+	if = {
+		limit = {
+			has_dlc = "No Compromise, No Surrender"
+			NOT = { has_global_flag = atla_naval_headquarters_initialized }
+		}
+		417 = {
+			if = {
+				limit = {
+					is_owned_by = FIR
+					FIR = { controls_province = 8218 }
+					naval_headquarters < 1
+				}
+				add_building_construction = {
+					type = naval_headquarters
+					level = 1
+					province = 8218
+					instant_build = yes
+				}
+			}
+		}
+		17 = {
+			if = {
+				limit = {
+					is_owned_by = NWT
+					NWT = { controls_province = 5957 }
+					naval_headquarters < 1
+				}
+				add_building_construction = {
+					type = naval_headquarters
+					level = 1
+					province = 5957
+					instant_build = yes
+				}
+			}
+		}
+		set_global_flag = atla_naval_headquarters_initialized
+	}
+}

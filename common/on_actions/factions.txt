@@ -48,7 +48,6 @@ on_actions = {
 					array = global.earth_kingdom
 					value = THIS.id
 				}
-				#add_to_tech_sharing_group = earth_research
 			}
 			set_variable = { global.earth_kingdom_leader = EAR.id }
 	    }
@@ -101,9 +100,7 @@ on_actions = {
 					}
 					add_to_temp_array = { guaranteed_saved_give = THIS.id }
 				}
-				var:global.earth_kingdom_leader = {
-					create_faction = Earth_Kingdom
-				}
+
 				every_country = {
 					limit = {
 						is_in_array = { guaranteed_saved = THIS.id }

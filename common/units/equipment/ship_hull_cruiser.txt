@@ -29,7 +29,7 @@ equipments = {
 		module_slots = {
 			fixed_ship_battery_slot = {
 				required = yes
-				allowed_module_categories = { ship_light_battery dp_light_battery ship_light_medium_battery ship_medium_battery}
+				allowed_module_categories = { ship_light_battery   ship_medium_battery}
 			}
 			fixed_ship_anti_air_slot = {
 				required = no
@@ -49,7 +49,7 @@ equipments = {
 			}
 			fixed_ship_secondaries_slot = {
 				required = no
-				allowed_module_categories = { ship_secondaries ship_dp_secondaries }
+				allowed_module_categories = { ship_secondaries  }
 			}
 			fixed_ship_armor_slot = {
 				required = no
@@ -61,11 +61,11 @@ equipments = {
 					ship_torpedo
 					ship_anti_air
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_airplane_launcher
 					ship_mine_layer
 				}
@@ -76,8 +76,8 @@ equipments = {
 				allowed_module_categories = {
 					ship_anti_air
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 					ship_airplane_launcher
 					ship_mine_layer
@@ -142,9 +142,7 @@ equipments = {
 		manpower = 600
 
 		naval_dominance_factor = 100
-		naval_weather_penalty_factor = 1 #this value gets -1 before its used so 1.5 will increase the effects of weather penalties by 0.5. this is base value is required for MIO stat modifiers
-		#MIO stat modifers will factory by the unmodified stat value so here a 0.5 mio stat modifier would make this ships naval_weather_penalty_factor stat 1.5.
-		# change this from 1 at your own risk
+		naval_weather_penalty_factor = 1
 	}
 
 	ship_hull_cruiser_1 = {
@@ -188,8 +186,8 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 					ship_anti_air
 				}
@@ -201,11 +199,11 @@ equipments = {
 					ship_torpedo
 					ship_anti_air
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_airplane_launcher
 					ship_mine_layer
 				}
@@ -219,8 +217,8 @@ equipments = {
 					ship_airplane_launcher
 					ship_depth_charge
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 				}
 			}
@@ -263,8 +261,8 @@ equipments = {
 				allowed_module_categories = {
 					ship_anti_air
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 				}
 			}
@@ -275,11 +273,11 @@ equipments = {
 					ship_torpedo
 					ship_anti_air
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_airplane_launcher
 				}
 			}
@@ -292,8 +290,8 @@ equipments = {
 					ship_airplane_launcher
 					ship_depth_charge
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 				}
 			}
@@ -305,8 +303,8 @@ equipments = {
 					ship_airplane_launcher
 					ship_depth_charge
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 				}
 			}
@@ -350,8 +348,8 @@ equipments = {
 				allowed_module_categories = {
 					ship_anti_air
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 				}
 			}
@@ -362,11 +360,11 @@ equipments = {
 					ship_torpedo
 					ship_anti_air
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_airplane_launcher
 				}
 			}
@@ -379,8 +377,8 @@ equipments = {
 					ship_airplane_launcher
 					ship_depth_charge
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 				}
 			}
@@ -438,7 +436,6 @@ equipments = {
 		naval_speed = 29
 		reliability = 0.8
 		resources = {
-			#oil = 1
 			steel = 2
 		}
 	}
@@ -478,16 +475,13 @@ equipments = {
 		naval_range = 3000
 		
 		max_strength = 120
-		
 
-		
 		type = { 
 			screen_ship
 			anti_air
 		}
 		build_cost_ic = 1650
 		resources = {
-			#oil = 1
 			steel = 3
 		}
 		manpower = 800
@@ -529,16 +523,13 @@ equipments = {
 		naval_range = 4000
 		
 		max_strength = 140
-		
 
-		
 		type = { 
 			screen_ship
 			anti_air
 		}
 		build_cost_ic = 1700
 		resources = {
-			#oil = 2
 			steel = 3
 		}
 		manpower = 960
@@ -581,16 +572,13 @@ equipments = {
 		naval_range = 4500
 		
 		max_strength = 160
-		
 
-		
 		type = { 
 			screen_ship
 			anti_air
 		}
 		build_cost_ic = 2000
 		resources = {
-			#oil = 2
 			steel = 4
 			chromium = 1
 		}
@@ -632,11 +620,11 @@ equipments = {
 					ship_torpedo
 					ship_anti_air
 					ship_light_battery
-					dp_light_battery
+					
 					ship_medium_battery
-					ship_light_medium_battery
+					
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_airplane_launcher
 				}
 			}
@@ -649,9 +637,9 @@ equipments = {
 					ship_airplane_launcher
 					ship_torpedo
 					ship_light_battery
-					dp_light_battery
+					
 					ship_medium_battery
-					ship_light_medium_battery
+					
 				}
 			}
 			rear_2_custom_slot = {
@@ -662,9 +650,9 @@ equipments = {
 					ship_airplane_launcher
 					ship_depth_charge
 					ship_light_battery
-					dp_light_battery
+					
 					ship_medium_battery
-					ship_light_medium_battery
+					
 				}
 			}
 		}
@@ -707,7 +695,6 @@ equipments = {
 		
 		build_cost_ic = 2200
 		resources = {
-			#oil = 1
 			steel = 3
 		}
 		
@@ -752,12 +739,9 @@ equipments = {
 		naval_range = 4000
 		
 		max_strength = 175
-		
-
 
 		build_cost_ic = 2600
 		resources = {
-			#oil = 1
 			steel = 4
 		}		
 		manpower = 1700
@@ -802,12 +786,9 @@ equipments = {
 		naval_range = 4500
 		
 		max_strength = 200
-		
-
 
 		build_cost_ic = 3000
 		resources = {
-			#oil = 2
 			steel = 4
 		}		
 		manpower = 1900
@@ -853,12 +834,9 @@ equipments = {
 		naval_range = 5000
 		
 		max_strength = 225
-		
-
 
 		build_cost_ic = 3400
 		resources = {
-			#oil = 2
 			steel = 5
 			chromium = 1
 		}		
@@ -891,7 +869,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {	
 					ship_medium_battery
-					ship_light_medium_battery
+					
 				}
 			}
 			fixed_ship_anti_air_slot = {
@@ -973,19 +951,15 @@ equipments = {
 		naval_range = 4000
 		
 		max_strength = 140		
-		
 
-		
 		build_cost_ic = 1700
 		resources = {
-			#oil = 2
 			steel = 2
 		}
 		
 		manpower = 960
 	}
 
-	###special snowflake hulls
 	ship_hull_torpedo_cruiser = {
 		abbreviation = "hbe"
 		year = 1940
@@ -1066,12 +1040,9 @@ equipments = {
 		naval_range = 4000
 		naval_dominance_factor = 120
 		max_strength = 140		
-		
 
-		
 		build_cost_ic = 1700
 		resources = {
-			#oil = 2
 			steel = 3
 		}
 		
@@ -1116,7 +1087,7 @@ equipments = {
 				allowed_module_categories = {
 					ship_anti_air
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_airplane_launcher
 				}
 			}
@@ -1161,7 +1132,7 @@ equipments = {
 		module_slots = {
 			fixed_ship_battery_slot = {
 				required = yes
-				allowed_module_categories = { ship_heavy_battery ship_light_medium_battery ship_medium_battery }
+				allowed_module_categories = { ship_heavy_battery  ship_medium_battery }
 			}
 			fixed_ship_anti_air_slot = inherit
 			fixed_ship_fire_control_system_slot = inherit
@@ -1181,7 +1152,7 @@ equipments = {
 				allowed_module_categories = {
 					ship_anti_air
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_airplane_launcher
 					ship_mine_layer
 				}
@@ -1194,7 +1165,7 @@ equipments = {
 					ship_airplane_launcher
 					ship_torpedo
 					ship_medium_battery
-					ship_light_medium_battery
+					
 					ship_mine_layer
 				}
 			}
@@ -1238,8 +1209,8 @@ equipments = {
 				allowed_module_categories = {
 					ship_anti_air
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 				}
 			}
@@ -1250,11 +1221,11 @@ equipments = {
 					ship_torpedo
 					ship_anti_air
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_airplane_launcher
 				}
 			}
@@ -1267,8 +1238,8 @@ equipments = {
 					ship_airplane_launcher
 					ship_depth_charge
 					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					
+					
 					ship_medium_battery
 				}
 			}

@@ -271,7 +271,6 @@ spriteTypes = {
 	}
 
 	### Faction Icons ###
-	# Rule Groups #
 	spriteType = {
 		name = "GFX_dismissal_rules"
 		texturefile = "gfx/interface/factions/rule_icons/rule_groups/dismissal_rules.dds"
@@ -309,13 +308,11 @@ spriteTypes = {
 		texturefile = "gfx/interface/factions/rule_icons/rule_groups/call_to_war_rules.dds"
 	}
 
-	# Rule Icons #
 	spriteType = {
 		name = "GFX_rule_unknown"
 		texturefile = "gfx/interface/factions/rule_icons/rule_unknown.dds"
 	}
 
-	# Rule Icons #
 	spriteType = {
 		name = "GFX_dismissal_rule_ideology_not_democratic"
 		texturefile = "gfx/interface/ideas/idea_generic_democracy_banned.dds"
@@ -585,7 +582,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/ideas/generic_democratic_drift_bonus.dds"
 	}
 	
-	# Upgrades #
 	spriteType = {
 		name = "GFX_consumer_goods_contribution"
 		texturefile = "gfx/interface/factions/upgrades/consumer_goods_contribution.dds"
@@ -615,7 +611,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/factions/upgrades/special_projects.dds"
 	}
 	
-	# Initiative Icon #
 	spriteType = {
 		name = "GFX_faction_initiative_icon"
 		texturefile = "gfx/interface/factions/faction_initiative_icon.dds"
@@ -682,7 +677,7 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_factions_button_collect_extra_long"
-		texturefile = "gfx/interface/button_221x34.dds"
+		texturefile = "gfx/interface/buttons/atla_button_221x34.dds"
 	}
 	spriteType = {
 		name = "GFX_faction_identity_background_generic"
@@ -744,7 +739,7 @@ spriteTypes = {
 		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
 	}
 
-	spriteType = {	#no DLC button
+	spriteType = {
 		name = "GFX_factions_button_no_dlc"
 		texturefile = "gfx/interface/factions/ui/factions_button_no_dlc.dds"
 		noOfFrames = 2
@@ -808,8 +803,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/factions/ui/topbar_faction_empty.dds"
 	}
 
-
-
 	### Progress Bar ###
 	progressbartype = {
 		name = "GFX_faction_manifest_progress_bar"
@@ -821,50 +814,23 @@ spriteTypes = {
 		effectFile = "gfx/FX/progress.lua"
 	}
 
-	#spriteType = {
-	#	name = "GFX_faction_manifest_progress_bar_frame"
-	#	textureFile = "gfx/interface/factions/ui/faction_manifest_progress_bar_frame.dds"
-	#}
-	#corneredTileSpriteType = {
-	#	name = "GFX_faction_manifest_progress_bar"
-	#	size= { x=264 y=44 }
-	#	textureFile = "gfx/interface/factions/ui/faction_manifest_progress_bar.dds"
-	#	borderSize = { x=12 y=13 }
-	#	tilingCenter = yes
-	#	effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
-	#}
-	#frameAnimatedSpriteType = {
-	#	name = "GFX_faction_manifest_progress_bar_complete_animation"
-	#	texturefile = "gfx/interface/factions/ui/faction_manifest_progress_bar_complete_animation.dds"
-	#	noOfFrames = 3
-	#	animation_rate_fps = 1
-	#	looping = yes
-	#	play_on_show = yes
-	#	pause_on_loop = 0.0
-	#	alwaystransparent = yes
-	#	effectFile = "gfx/FX/buttonstate_blendframes.lua"
-	#}
 
-	spriteType = { # Texture file is set in code
+	spriteType = {
 		name = "GFX_faction_ping_item_flag"
 		legacy_lazy_load = no
 		dx_offset = { x = -0.5 y = -0.5 }
 	}
-	spriteType = { # Texture file is set in code
+	spriteType = {
 		name = "GFX_faction_theater_item_flag"
 		legacy_lazy_load = no
 		dx_offset = { x = -0.5 y = -0.5 }
 	}
-	spriteType = { # Texture file is set in code
+	spriteType = {
 		name = "GFX_faction_theater_owner_flag"
 		legacy_lazy_load = no
 		dx_offset = { x = -0.5 y = -0.5 }
 	}
 
-
-	## Faction Goals UI ##
-	
-		#Goals cards
 	spriteType = {
 		name = "GFX_select_faction_goal_button"
 		texturefile = "gfx/interface/factions/ui/select_faction_goal_button.dds"
@@ -876,7 +842,6 @@ spriteTypes = {
 		noOfFrames = 3
 	}
 	
-		#Goals BG
 	spriteType = {
 		name = "GFX_faction_goals_bg"
 		texturefile = "gfx/interface/factions/ui/faction_goals_bg.dds"
@@ -888,7 +853,6 @@ spriteTypes = {
 		tilingCenter = yes
 	}
 	
-		#Goals Headers
 	spriteType = {
 		name = "GFX_faction_goals_header_SHORT_TERM"
 		texturefile = "gfx/interface/factions/ui/faction_goals_header_SHORT_TERM.dds"
@@ -902,7 +866,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/factions/ui/faction_goals_header_LONG_TERM.dds"
 	}
 
-		#Goals diagram icon
 	spriteType = {
 		name = "GFX_faction_term_diagram_icon_big"
 		texturefile = "gfx/interface/factions/ui/faction_term_diagram_icon_big.dds"
@@ -914,7 +877,6 @@ spriteTypes = {
 		noOfFrames = 3
 	}
 
-		#Goals button glow
 	frameAnimatedSpriteType = {
 		name = "GFX_faction_goal_slot_completed_glow"
 		texturefile = "gfx/interface/factions/ui/faction_goal_slot_completed_glow.dds"
@@ -939,7 +901,6 @@ spriteTypes = {
 	}
 
 
-	# Faction Rules Filters #
 	spriteType = {
 		name = "GFX_dismissal_rules_filter"
 		texturefile = "gfx/interface/factions/ui/dismissal_rules_filter.dds"
@@ -986,7 +947,6 @@ spriteTypes = {
 		noOfFrames = 2
 	}
 
-	# Faction misc icons #
 	spriteType = {
 		name = "GFX_assigned_countries_icon"
 		texturefile = "gfx/interface/factions/ui/faction_members_icon.dds"

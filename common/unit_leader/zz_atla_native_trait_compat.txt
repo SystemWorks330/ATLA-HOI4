@@ -1,0 +1,33 @@
+leader_traits = {
+	cavalry_leader = { 
+		type = corps_commander
+		gain_xp = {
+			check_expr = {
+				value = num_cavalry
+				add = num_motorized
+				add = num_mechanized
+				greater_than = { value = num_units  multiply = 0.4 }
+			}
+		}
+		custom_gain_xp_trigger_tooltip = cavalary_ratio_over_40
+		
+		cost = 1000
+		modifier = {
+			cavalry_attack_factor = 0.12
+			motorized_attack_factor = 0.12
+			mechanized_attack_factor = 0.12
+		}
+		
+		slot = high_command
+		specialist_advisor_trait = army_cavalry_1
+		expert_advisor_trait = army_cavalry_2
+		genius_advisor_trait = army_cavalry_3
+		
+		ai_will_do = {
+			factor = 1
+		}
+		
+		gui_row = 3
+	}
+
+}

@@ -23,7 +23,6 @@ is_valid_migration_target_low_calculation = {
 		state = PREV
 	}
 	OR = {
-		### neighbour state with friendly controller
 		AND = {
 			any_neighbor_state = {
 				state = event_target:migration_origin
@@ -34,7 +33,6 @@ is_valid_migration_target_low_calculation = {
 				}
 			}
 		}
-		### friendly border state of controller
 		AND = {
 			controller = {
 				tag = PREV.owner
@@ -54,7 +52,6 @@ is_valid_migration_target = {
 		state = PREV
 	}
 	OR = {
-		### neighbour state with friendly controller
 		AND = {
 			any_neighbor_state = {
 				state = event_target:migration_origin
@@ -65,7 +62,6 @@ is_valid_migration_target = {
 				}
 			}
 		}
-		### friendly border state of controller
 		AND = {
 			controller = {
 				tag = PREV.owner
@@ -77,7 +73,6 @@ is_valid_migration_target = {
 				}
 			}
 		}
-		### same country or faction, small harbour or path and friendly controller
 		AND = {
 			PREV.owner = {
 				NOT = {
@@ -117,7 +112,6 @@ is_valid_migration_target = {
 				}
 			}
 		}
-		### same continent with good port connection and good attraction and friendly controller
 		AND = {
 			PREV.owner = {
 				NOT = {

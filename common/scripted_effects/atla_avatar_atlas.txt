@@ -1,0 +1,282 @@
+atla_record_host = {
+	var:atla_nation_stop = { set_temp_variable = { atla_arrival_host = controller } }
+	if = {
+		limit = { NOT = { is_in_array = { array = global.atla_journey_nations value = atla_arrival_host } } }
+		add_to_array = { global.atla_journey_nations = atla_arrival_host }
+		add_to_array = { global.atla_journey_homes = atla_nation_stop }
+	}
+}
+
+atla_upgrade_journey_log = {
+	if = {
+		limit = { NOT = { has_global_flag = atla_journey_hosts_v1 } }
+		clear_array = global.atla_journey_nations
+		clear_array = global.atla_journey_homes
+		for_each_loop = {
+			array = global.atla_journey_stops
+			value = atla_nation_stop
+			atla_record_host = yes
+		}
+		set_global_flag = atla_journey_hosts_v1
+	}
+}
+
+atla_record_journey_stop = {
+	atla_upgrade_journey_log = yes
+	if = {
+		limit = { has_variable = global.avatar_location }
+		if = {
+			limit = { NOT = { is_in_array = { array = global.atla_journey_stops value = global.avatar_location } } }
+			set_temp_variable = { atla_chart_place = global.avatar_location }
+			atla_chart_new_stop = yes
+			if = {
+				limit = { check_variable = { global.atla_journey_x^num > global.atla_journey_stops^num } }
+				add_to_array = { global.atla_journey_stops = global.avatar_location }
+			}
+		}
+		if = {
+			limit = { is_in_array = { array = global.atla_journey_stops value = global.avatar_location } }
+			set_variable = { global.atla_last_recorded_stop = global.avatar_location }
+			set_temp_variable = { atla_nation_stop = global.avatar_location }
+			atla_record_host = yes
+		}
+	}
+}
+
+atla_prepare_map = {
+	atla_upgrade_journey_log = yes
+	if = {
+		limit = { NOT = { has_global_flag = atla_journey_lands_v1 } }
+		atla_load_lands = yes
+		clear_array = global.atla_journey_x
+		clear_array = global.atla_journey_y
+		for_each_loop = {
+			array = global.atla_journey_stops
+			value = atla_chart_place
+			atla_chart_new_stop = yes
+		}
+		set_global_flag = atla_journey_lands_v1
+	}
+}
+
+atla_prepare_control = {
+	if = {
+		limit = { NOT = { has_global_flag = atla_atlas_projection_v2 } }
+		atla_load_patches = yes
+		set_global_flag = atla_atlas_projection_v2
+	}
+}
+
+atla_inspect_region = {
+	clear_variable = atla_selected_index
+	atla_list_region = yes
+	if = {
+		limit = { check_variable = { atla_region_x^num > 0 } }
+		set_variable = { atla_selected_index = 0 }
+	}
+}
+
+atla_add_map_nation = {
+	var:atla_candidate = { set_temp_variable = { atla_row_opinion = mtth:avatar_opinion } }
+	add_to_array = { atla_nations = atla_candidate }
+	add_to_array = { atla_nation_scores = atla_row_opinion }
+}
+
+atla_list_friendly_nations = {
+	clear_array = atla_land_trusted
+	clear_array = atla_land_wary
+	clear_array = atla_land_rejected
+	for_each_loop = {
+		array = global.countries
+		value = atla_candidate
+		if = {
+			limit = { var:atla_candidate = { exists = yes NOT = { tag = GIF } } }
+			var:atla_candidate = { set_temp_variable = { atla_row_opinion = mtth:avatar_opinion } }
+			if = {
+				limit = { var:atla_candidate = { atla_aang_rejects_leader = yes } }
+				add_to_array = { atla_land_rejected = atla_candidate }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { atla_row_opinion < 25 } } }
+				add_to_array = { atla_nations = atla_candidate }
+				add_to_array = { atla_nation_scores = atla_row_opinion }
+				if = {
+					limit = { NOT = { check_variable = { atla_row_opinion < 60 } } }
+					add_to_array = { atla_land_trusted = atla_candidate }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { atla_row_opinion < 0 } }
+				add_to_array = { atla_land_wary = atla_candidate }
+			}
+		}
+	}
+}
+
+atla_color_lands = {
+	clear_array = atla_land_tint
+	for_each_loop = {
+		array = global.atla_land_state
+		value = atla_region_id
+		index = atla_land_i
+		var:atla_region_id = { set_temp_variable = { atla_map_owner = controller } }
+		set_temp_variable = { atla_ink = global.atla_land_base^atla_land_i }
+		if = {
+			limit = { has_variable = atla_friendly }
+			if = {
+				limit = { is_in_array = { array = atla_land_trusted value = atla_map_owner } }
+				add_to_temp_variable = { atla_ink = 4 }
+			}
+			else_if = {
+				limit = { is_in_array = { array = atla_nations value = atla_map_owner } }
+				add_to_temp_variable = { atla_ink = 3 }
+			}
+			else_if = {
+				limit = { is_in_array = { array = atla_land_rejected value = atla_map_owner } }
+				add_to_temp_variable = { atla_ink = 7 }
+			}
+			else_if = {
+				limit = { is_in_array = { array = atla_land_wary value = atla_map_owner } }
+				add_to_temp_variable = { atla_ink = 6 }
+			}
+			else = { add_to_temp_variable = { atla_ink = 5 } }
+		}
+		else_if = {
+			limit = { is_in_array = { array = global.atla_journey_nations value = atla_map_owner } }
+			add_to_temp_variable = { atla_ink = 2 }
+		}
+		else = { add_to_temp_variable = { atla_ink = 1 } }
+		add_to_array = { atla_land_tint = atla_ink }
+	}
+}
+
+atla_update_selected_nation = {
+	if = {
+		limit = { has_variable = atla_control_cell }
+		set_variable = { atla_atlas_nation = global.province_controllers^atla_control_cell }
+	}
+	else_if = {
+		limit = { has_variable = atla_atlas_selected NOT = { has_variable = atla_history_selection } }
+		var:atla_atlas_selected = { set_temp_variable = { atla_map_owner = controller } }
+		set_variable = { atla_atlas_nation = atla_map_owner }
+	}
+	if = {
+		limit = { has_variable = atla_atlas_nation }
+		var:atla_atlas_nation = { set_temp_variable = { atla_row_opinion = mtth:avatar_opinion } }
+		set_variable = { atla_atlas_score = atla_row_opinion }
+	}
+}
+
+atla_refresh_map = {
+	if = {
+		limit = { NOT = { has_variable = atla_detail } }
+		clear_variable = atla_control_cell
+	}
+	atla_update_selected_nation = yes
+	clear_array = atla_nations
+	clear_array = atla_nation_scores
+	if = {
+		limit = { has_variable = atla_detail }
+		for_each_loop = {
+			array = global.countries
+			value = atla_candidate
+			if = {
+				limit = { var:atla_candidate = { exists = yes NOT = { tag = GIF } } }
+				atla_add_map_nation = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_variable = atla_friendly }
+		atla_list_friendly_nations = yes
+	}
+	else = {
+		for_each_loop = {
+			array = global.atla_journey_nations
+			value = atla_candidate
+			atla_add_map_nation = yes
+		}
+	}
+	if = {
+		limit = { NOT = { has_variable = atla_original has_variable = atla_detail } }
+		atla_color_lands = yes
+	}
+	else = { clear_array = atla_land_tint }
+}
+
+atla_select_land = {
+	clear_variable = atla_history_selection
+	atla_update_selected_nation = yes
+	atla_inspect_region = yes
+}
+
+atla_select_journey_stop = {
+	if = {
+		limit = { is_in_array = { array = global.atla_journey_stops value = atla_journey_place } }
+		set_variable = { atla_atlas_selected = atla_journey_place }
+		atla_select_land = yes
+	}
+}
+
+atla_select_nation = {
+	if = {
+		limit = { is_in_array = { array = atla_nations value = atla_country } }
+		clear_variable = atla_control_cell
+		set_variable = { atla_atlas_nation = atla_country }
+		if = {
+			limit = { OR = { has_variable = atla_friendly has_variable = atla_detail } }
+			var:atla_atlas_nation = { set_temp_variable = { atla_map_capital = capital } }
+			set_variable = { atla_atlas_selected = atla_map_capital }
+		}
+		else = {
+			set_variable = { atla_history_selection = 1 }
+			set_variable = { atla_atlas_selected = global.atla_journey_homes^atla_nation_index }
+		}
+		atla_update_selected_nation = yes
+		atla_inspect_region = yes
+	}
+}
+
+atla_close_journey_map = {
+	clear_variable = atla_atlas_open
+	clear_variable = atla_atlas_selected
+	clear_variable = atla_atlas_nation
+	clear_variable = atla_history_selection
+	clear_variable = atla_atlas_score
+	clear_variable = atla_control_cell
+	clear_variable = atla_selected_province
+	clear_variable = atla_selected_index
+	clear_variable = atla_detail
+	clear_variable = atla_original
+	clear_variable = atla_friendly
+	clear_array = atla_nations
+	clear_array = atla_nation_scores
+	clear_array = atla_land_tint
+	clear_array = atla_land_wary
+	clear_array = atla_land_trusted
+	clear_array = atla_land_rejected
+	clear_array = atla_region_members
+	clear_array = atla_region_x
+	clear_array = atla_region_y
+}
+
+atla_open_journey_map = {
+	atla_close_journey_map = yes
+	atla_prepare_map = yes
+	set_variable = { atla_atlas_open = 2 }
+	if = {
+		limit = { atla_aang_contactable = yes }
+		if = {
+			limit = { NOT = { is_in_array = { array = global.atla_journey_stops value = global.avatar_location } } }
+			atla_record_journey_stop = yes
+		}
+		set_temp_variable = { atla_journey_place = global.avatar_location }
+		atla_select_journey_stop = yes
+	}
+	else_if = {
+		limit = { has_variable = global.atla_last_recorded_stop }
+		set_variable = { atla_atlas_selected = global.atla_last_recorded_stop }
+		atla_select_land = yes
+	}
+	atla_refresh_map = yes
+}

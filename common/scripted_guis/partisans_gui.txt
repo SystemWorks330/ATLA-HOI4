@@ -57,19 +57,16 @@ scripted_gui = {
 					min = 1
 				}
 
-				### resistance factor
 				set_temp_variable = { resistance_factor = resistance }
 				divide_temp_variable = { resistance_factor = 100 }
 				add_to_temp_variable = { resistance_factor = 1 }
 				multiply_variable = { available_partisans = resistance_factor }
 
-				### compliance factor
 				set_temp_variable = { compliance_factor = compliance }
 				divide_temp_variable = { compliance_factor = 100 }
 				add_to_temp_variable = { compliance_factor = 1 }
 				divide_variable = { available_partisans = compliance_factor }
 
-				### culture factor
 				if = {
 					limit = { FROM.OWNER = { has_government = fire_culture } }
 					set_temp_variable = { culture_factor = fire_pop }
@@ -91,7 +88,6 @@ scripted_gui = {
 					set_temp_variable = { culture_factor = nonbender_pop }
 				}
 				divide_temp_variable = { culture_factor = 100 }
-				#add_to_temp_variable = { culture_factor = 1 }
 				multiply_variable = { available_partisans = culture_factor }
 				round_variable = available_partisans
 
@@ -182,10 +178,6 @@ scripted_gui = {
 		parent_window_token = selected_state_view
 		
 		visible = {
-			#is_controlled_by  = ROOT
-			#NOT = {
-			#	is_owned_by = ROOT
-			#}
 
 			always = no
 		}
@@ -327,7 +319,7 @@ scripted_gui = {
 		
 		ai_test_scopes = test_self_owned_states
 		ai_test_scopes = test_enemy_owned_states
-		ai_test_interval = 1200    #50 days
+		ai_test_interval = 1200
 		ai_test_variance = 0.5
 		
 		ai_enabled = {

@@ -4,39 +4,16 @@ guiTypes = {
 		name = "operative_leader_window"
 		position = { x=0 y=0 }
 		Orientation = center_down
-		# No clipping, size does not matter
 		clipping = no
 		size = { width=1 height=1 }
 
-		# for debug purpose
-		#background = {
-		#	name = "bg_bottom_bar"
-		#	spriteType = "GFX_tiled_window"
-		#}
-
-		#buttonType = {
-		#	name = "portrait_btn"
-		#	position = { x = 0 y = -100 }
-		#	spriteType = "GFX_LG_select_group_btn"
-		#	clicksound = click_default
-		#}
-
 		containerWindowType = {
 			name = "centering_box"
-			# center horizontaly within the parent window
 			position = { x=0 y=0 }
 			origo = center_down
-			# size controlled programaticaly
 			size = { width=4 height=1 }
 			clipping = no
 
-			# for debug purpose
-#			background = {
-#				name = "bg_centering_box"
-#				spriteType = "GFX_tiled_bg"
-##				spriteType = "GFX_tiled_window_transparent"
-##				alwaystransparent = yes
-#			}
 
 			@scroll_button_y = 40
 			buttonType = {
@@ -47,8 +24,6 @@ guiTypes = {
 			}
 
 			gridBoxType = {
-				# Portraits entered here in code
-				# operative_leader_portrait_window
 				name = "operatives_box"
 				position = { x=0 y=0 }
 				Orientation = upper_left
@@ -56,7 +31,6 @@ guiTypes = {
 				slotsize = { width = 80 height = 150 }
 			}
 
-			# moved in code
 			buttonType = {
 				name = "btn_scroll_right"
 				position = { x = 0 y = @scroll_button_y }
@@ -64,22 +38,12 @@ guiTypes = {
 				frame = 2
 			}
 
-			# for debug purpose
-			iconType = {
-				name = "icn_dirty_indicator"
-				position = { x=0 y=100 }
-				spriteType = "GFX_dog"
-				scale = 0.5
-				rotation = 0.3
-			}
 		}
 
 	}
 
-	# should have the same height as operative_leader_portrait_window
 	containerWindowType = {
 		name = "operative_empty_slot_window"
-		# stays at the bottom if the parent window height increase
 		position = { x = 0 y = 0 }
 		size = { width = 84 height = 150 }
 
@@ -89,7 +53,6 @@ guiTypes = {
 			spriteType = "GFX_group_add_operative_bg"
 			oversound = Spy_Map_Mode_Pointer_Over_Agent
 			no_clicksound = yes
-			hide = yes
 		}
 
 		iconType = {
@@ -97,7 +60,6 @@ guiTypes = {
 			position = { x=9 y=47 }
 			spriteType = "GFX_group_add_operative_anim"
 			alwaystransparent = yes
-			hide = yes
 		}
 
 		iconType = {
@@ -105,7 +67,6 @@ guiTypes = {
 			position = { x = 0 y = 40 }
 			spriteType = "GFX_leader_group_frame_unselected"
 			alwaystransparent = no
-			hide = yes
 		}
 
 		instantTextboxType = {
@@ -116,11 +77,8 @@ guiTypes = {
 			maxHeight = 20
 			format = center
 			text = "X/X"
-			hide = yes
 		}
 	}
-
-
 
 	containerWindowType = {
 		name = "operative_leader_portrait_window"
@@ -132,7 +90,6 @@ guiTypes = {
 
 			background = {
 				name = "bg"
-				#spriteType = "GFX_tiled_bg"
 			}
 
 			iconType = {
@@ -283,7 +240,6 @@ guiTypes = {
 		}
 	}
 
-	# For popup windows - assignment or recruitment
 	containerWindowType = {
 		name = "operative_leader_portrait_window_medium"
 		position = {x = 0 y = 0}
@@ -506,7 +462,7 @@ guiTypes = {
 			clicksound = click_default
 			position = { x=350 y=@btn_mission_y }
 			frame = 1
-			shortcut = "d"
+			keybind = "operative_mission_diplomatic_pressure"
 		}
 		iconType = {
 			name = "icn_mission_7"
@@ -538,7 +494,7 @@ guiTypes = {
 
 		iconType = {
 			name = "agency_insignia"
-			quadTextureSprite = "GFX_intelligence_agency_logo_prc"
+			quadTextureSprite = "GFX_intelligence_agency_logo_generic_1"
 			position = { x = 8 y = 0 }
 			frame = 1
 			scale = 0.3
@@ -642,12 +598,6 @@ guiTypes = {
 			position = { x=0 y=2 }
 		}
 
-		#iconType = {
-		#	name = "country_flag_frame"
-		#	position = { x=-1 y =-1 }
-		#	spriteType = "GFX_small_flag_frame_thin2"
-		#	alwaystransparent = yes
-		#}
 
 	}
 
@@ -657,10 +607,6 @@ guiTypes = {
 		Orientation = upper_left
 		size = {width=364 height=25}
 
-		#background = {
-		#	name = "bg11"
-		#	spriteType = "GFX_tiled_window_small_small"
-		#}
 
 		iconType = {
 			name = "activity_progressbar_mission"
@@ -697,7 +643,7 @@ guiTypes = {
 			name = "status_text"
 			position = {x=5 y=2}
 			font = "hoi_16mbs"
-			maxWidth = 310 # leave some space for ETA
+			maxWidth = 310
 			maxHeight = 23
 			format = left
 			fixedsize = yes
@@ -723,11 +669,6 @@ guiTypes = {
 		size = {width=500 height=1000}
 		clipping = no
 
-		# for debug
-		#background = {
-		#	name = "background"
-		#	spriteType = "GFX_tiled_bg"
-		#}
 
 		positionType = {
 			name = "entry_padding"

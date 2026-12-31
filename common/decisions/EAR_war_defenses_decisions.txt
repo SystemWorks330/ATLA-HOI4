@@ -1,0 +1,503 @@
+THE_EARTHKINGDOM = {
+
+	focus_on_defense = {
+
+		icon = focus_on_defense
+
+		allowed = {
+			has_earth_start_tag = yes
+		}
+		visible = {
+			has_dynamic_modifier = { modifier = earth_nation }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = can_add_mission		
+				check_variable = { mtth:get_missions < mtth:get_mission_cap }
+			}
+			has_war = yes
+			has_tech = substance
+		}
+
+		cost = 50
+
+		complete_effect = {
+
+			unlock_decision_category_tooltip = EAR_defense_category
+			set_country_flag = {
+				flag = defense_category_active
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+
+			modifier = {
+				add = 10
+				alliance_strength_ratio < 2
+			}
+			modifier = {
+				add = 50
+				any_neighbor_country = {
+					surrender_progress > 0.1
+				}
+			}
+		}
+	}
+
+	
+	HEB_fongs_base = {
+
+		icon = fongs_base
+
+		visible = {
+			has_dynamic_modifier = { modifier = earth_nation }
+			375 = {
+				is_owned_and_controlled_by = PREV
+			}
+			NOT = {
+				has_active_mission = castle_construction_mission
+				has_global_flag = fongs_base_build
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = can_add_mission		
+				check_variable = { mtth:get_missions < mtth:get_mission_cap }
+			}
+		}
+
+		cost = EARTH_castle_cost?5
+
+		complete_effect = {
+			add_to_variable = { EARTH_castle_cost = 10 }
+			set_variable = { castle_construction = token:HEB_fongs_base }
+			set_variable = { castle_location = 375 }
+			set_variable = { castle_size = 10 }
+			activate_mission = castle_construction_mission
+			set_variable = { castle_reduction_factor = 0.5 }
+
+			country_event = { id = earcas.1 }
+
+			unlock_decision_category_tooltip = EAR_defense_category
+			set_country_flag = {
+				flag = defense_category_active
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	CHN_chins_fortress = {
+
+		icon = chins_fortress
+
+		visible = {
+			has_dynamic_modifier = { modifier = earth_nation }
+			325 = {
+				is_owned_and_controlled_by = PREV
+			}
+			NOT = {
+				has_active_mission = castle_construction_mission
+				has_global_flag = chins_fortress_build
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = can_add_mission		
+				check_variable = { mtth:get_missions < mtth:get_mission_cap }
+			}
+		}
+
+		cost = EARTH_castle_cost?5
+
+		complete_effect = {
+			add_to_variable = { EARTH_castle_cost = 10 }
+			set_variable = { castle_construction = token:CHN_chins_fortress }
+			set_variable = { castle_location = 325 }
+			set_variable = { castle_size = 10 }
+			activate_mission = castle_construction_mission
+			set_variable = { castle_reduction_factor = 0.5 }
+
+			country_event = { id = earcas.1 }
+
+			unlock_decision_category_tooltip = EAR_defense_category
+			set_country_flag = {
+				flag = defense_category_active
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	TAK_takus_fortress = {
+	
+		icon = chins_fortress
+
+		visible = {
+			has_dynamic_modifier = { modifier = earth_nation }
+			154 = {
+				is_owned_and_controlled_by = PREV
+			}
+			NOT = {
+				has_active_mission = castle_construction_mission
+				has_global_flag = takus_fortress_build
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = can_add_mission
+				check_variable = { mtth:get_missions < mtth:get_mission_cap }
+			}
+		}
+
+		cost = EARTH_castle_cost?5
+
+		complete_effect = {
+			add_to_variable = { EARTH_castle_cost = 10 }
+			set_variable = { castle_construction = token:TAK_takus_fortress }
+			set_variable = { castle_location = 6901 }
+			set_variable = { castle_size = 10 } 
+			activate_mission = castle_construction_mission
+			set_variable =  { castle_reduction_factor = 0.5 } 
+
+			country_event = { id = earcas.1 }
+
+			unlock_decision_category_tooltip = EAR_defense_category
+			set_country_flag = {
+				flag = defense_category_active
+				value = 1
+			}
+		}
+
+		ai_will_do = { 
+			base = 0 
+		}
+	}
+
+	GAO_gaolings_castle = {
+		icon = chins_fortress
+
+		visible = {
+			has_dynamic_modifier = { modifier = earth_nation }
+			325 =  {
+				is_owned_and_controlled_by = PREV
+			}
+			NOT = {
+				has_active_mission = castle_construction_mission
+				has_global_flag = gaolings_castle_build
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = can_add_mission
+				check_variable = { mtth:get_missions < mtth:get_mission_cap }
+			}
+		}
+
+		cost = EARTH_castle_cost?5
+
+		complete_effect = {
+			add_to_variable = { EARTH_castle_cost = 10 }
+			set_variable = { castle_construction = token:GAO_gaolings_castle }
+			set_variable = { castle_location = 3127 }
+			set_variable = { castle_size = 10 }
+			activate_mission = castle_construction_mission
+			set_variable = { castle_reduction_factor = 0.5 }
+
+			country_event = { id = earcas.1 }
+
+			unlock_decision_category_tooltip = EAR_defense_category
+			set_country_flag = {
+				flag = defense_category_active
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}
+
+EAR_defense_category = {
+
+################################ castle construction ##########################################
+
+
+	castle_construction_mission = {
+
+		icon = castle_construction
+
+		priority = 100
+
+		allowed = { always = no }
+
+		available = {
+			NOT = {
+				var:castle_location = {
+					is_owned_and_controlled_by = PREV
+				}
+			}
+		}
+
+		selectable_mission = no
+
+		days_mission_timeout = 500
+		is_good = yes
+
+		timeout_effect = {
+			meta_effect = {
+				text = {
+					[CASTLE] = yes
+				}
+			    CASTLE = "[?castle_construction.GetTokenKey]"
+			}
+
+			clr_country_flag = castle_construction_measure_1
+			clear_variable = castle_construction
+			clear_variable = castle_location
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	castle_wall_extension = {
+
+		icon = ear_castle_wall
+
+		visible = {
+			has_active_mission = castle_construction_mission
+		}
+		available = {
+			check_variable = { castle_size < 40 }
+		}
+
+		complete_effect = {
+			add_to_variable = {
+				var = castle_size
+				value = 2
+				tooltip = increase_castle_size
+			}
+			add_days_mission_timeout = {
+				mission = castle_construction_mission
+				days = 100
+			}
+		}
+
+		ai_will_do = {
+			base = 0.1
+		}
+	}
+
+	castle_supply_extension = {
+
+		icon = ear_castle_supply
+
+		visible = {
+			has_active_mission = castle_construction_mission
+			NOT = {
+				has_country_flag = castle_construction_supply_extension
+			}
+		}
+		available = {
+			
+		}
+
+		complete_effect = {
+			set_country_flag = castle_construction_supply_extension
+
+			add_days_mission_timeout = {
+				mission = castle_construction_mission
+				days = 150
+			}
+			custom_effect_tooltip = ear_castle_supply_extension
+		}
+
+		ai_will_do = {
+			base = 0.1
+		}
+	}
+
+	castle_harbour_extension = {
+
+		icon = ear_castle_harbour
+
+		visible = {
+			has_active_mission = castle_construction_mission
+			NOT = {
+				has_country_flag = castle_construction_dockyard_extension
+			}
+		}
+		available = {
+			
+		}
+
+		complete_effect = {
+			set_country_flag = castle_construction_dockyard_extension
+
+			add_days_mission_timeout = {
+				mission = castle_construction_mission
+				days = 150
+			}
+			custom_effect_tooltip = ear_castle_harbor_extension
+		}
+
+		ai_will_do = {
+			base = 0.1
+		}
+	}
+
+	castle_construction_material = {
+
+		icon = bricks_and_stones
+
+		visible = {
+			has_active_mission = castle_construction_mission
+		}
+		available = {
+			NOT = {
+				has_country_flag = castle_construction_measure
+			}
+			check_variable = { days_mission_timeout@castle_construction_mission > 365 }
+		}
+
+		custom_cost_trigger = {
+			check_variable = { resource@stone > 25 }
+			check_variable = { resource@bricks_resource > 100 }
+		}
+		custom_cost_text = stone_and_bricks
+
+		modifier = {
+			country_resource_cost_stone = 25
+			country_resource_cost_bricks_resource = 100
+		}
+
+		days_remove = 90
+
+		complete_effect = {
+			set_country_flag = castle_construction_measure
+			set_country_flag = castle_construction_measure_1
+		}
+		cancel_effect = {
+			clr_country_flag = castle_construction_measure
+		}
+
+		remove_effect = {
+			clr_country_flag = castle_construction_measure
+
+			set_temp_variable = { castle_reduction = days_mission_timeout@castle_construction_mission }
+			multiply_temp_variable = { castle_reduction = castle_reduction_factor }
+			multiply_temp_variable = { castle_reduction = -1 }
+			multiply_variable = { castle_reduction_factor = 0.9 }
+
+			add_days_mission_timeout = {
+				mission = castle_construction_mission
+				days = castle_reduction
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	castle_construction_material_2 = {
+
+		icon = bricks_and_stones
+
+		visible = {
+			has_active_mission = castle_construction_mission
+		}
+		available = {
+			NOT = {
+				has_country_flag = castle_construction_measure
+			}
+			has_country_flag = castle_construction_measure_1
+			check_variable = { days_mission_timeout@castle_construction_mission > 180 }
+		}
+
+		custom_cost_trigger = {
+			check_variable = { resource@aluminium > 25 }
+			check_variable = { resource@planks_resource > 100 }
+		}
+		custom_cost_text = wood_and_planks
+
+		modifier = {
+			country_resource_cost_aluminium = 25
+			country_resource_cost_planks_resource = 100
+		}
+
+		days_remove = 30
+
+		complete_effect = {
+			set_country_flag = castle_construction_measure
+		}
+		cancel_effect = {
+			clr_country_flag = castle_construction_measure
+		}
+
+		remove_effect = {
+			clr_country_flag = castle_construction_measure
+
+			set_temp_variable = { castle_reduction = days_mission_timeout@castle_construction_mission }
+			multiply_temp_variable = { castle_reduction = castle_reduction_factor }
+			multiply_temp_variable = { castle_reduction = -0.5 }
+			multiply_variable = { castle_reduction_factor = 0.9 }
+
+			add_days_mission_timeout = {
+				mission = castle_construction_mission
+				days = castle_reduction
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+################################ scorched earth ##########################################
+
+	
+	scorched_earth = {
+
+		icon = scorched_earth
+
+		allowed = {
+			has_earth_start_tag = yes
+		}
+		visible = {
+			
+		}
+		available = {
+			
+		}
+
+		custom_cost_trigger = {
+			command_power > 50
+		}
+		custom_cost_text = honour_cost_50
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -50
+			}
+
+			add_ideas = earth_defensive_measures_1
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+}

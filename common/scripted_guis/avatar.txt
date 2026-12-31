@@ -7,6 +7,8 @@ scripted_gui = {
 
 		effects = {
 			avatar_button_click = {
+				clear_variable = atla_journal_page
+				atla_close_journey_map = yes
 				if = {
 					limit = {
 						check_variable = { show_avatar = 0 }
@@ -33,16 +35,45 @@ scripted_gui = {
 		window_name = "countryavatarview"
 
 		visible = {
-			check_variable = { show_avatar > 0 }
+			atla_journal_open = yes
+			NOT = { check_variable = { atla_atlas_open = 2 } }
 		}
 
 		effects = {
+			atla_past_toggle_click = {
+				clear_array = atla_past_order
+				add_to_array = { atla_past_order = 1 }
+				add_to_array = { atla_past_order = 2 }
+				add_to_array = { atla_past_order = 3 }
+				add_to_array = { atla_past_order = 4 }
+				add_to_array = { atla_past_order = 5 }
+				set_variable = { show_avatar = 2 }
+			}
+			atla_manage_friends_click = { set_variable = { atla_journal_page = 1 } }
+			atla_open_relations_click = {
+				atla_refresh_courts = yes
+				set_variable = { atla_journal_page = 3 }
+			}
+			atla_atlas_toggle_click = {
+				if = {
+					limit = { check_variable = { atla_atlas_open = 2 } }
+					atla_close_journey_map = yes
+				}
+				else = { atla_open_journey_map = yes }
+			}
 			avatar_close_click = {
+				clear_variable = atla_journal_page
+				atla_close_journey_map = yes
 				set_variable = { show_avatar = 0 }
 			}
 		}
 
 		triggers = {
+			avatar_record_visible = { NOT = { check_variable = { atla_atlas_open = 2 } } }
+			benderstatistics_visible = { NOT = { check_variable = { atla_atlas_open = 2 } } }
+			journal_team_window_visible = { NOT = { check_variable = { atla_atlas_open = 2 } } }
+			atla_open_relations_visible = { NOT = { check_variable = { atla_atlas_open = 2 } } }
+			atla_manage_friends_visible = { NOT = { check_variable = { atla_atlas_open = 2 } } }
 
 			avatar_air_home_visible = {
 				has_global_flag = avatar_born_air
@@ -57,54 +88,65 @@ scripted_gui = {
 				has_global_flag = avatar_born_earth
 			}
 
+			avatar_portrait_visible = {
+				has_global_flag = avatar_born_air
+			}
+			atla_misu_portrait_visible = {
+				has_global_flag = avatar_misu
+			}
+			atla_team_empty_visible = {
+				OR = {
+					NOT = { has_global_flag = avatar_born_air }
+					NOT = { check_variable = { global.avatar_team^num > 1 } }
+				}
+			}
+			avatarteam_visible = {
+				has_global_flag = avatar_born_air
+			}
+
 			avatar_location_unknown_visible = {
+				OR = {
+					atla_aang_hidden_in_ice = yes
+					NOT = { has_global_flag = avatar_born_air }
+					NOT = {
+						has_variable = global.avatar_location
+						has_global_flag = avatar_captured
+						has_global_flag = avatar_on_ship
+						has_global_flag = avatar_en_route
+					}
+				}
+			}
+			avatar_location_captured_visible = {
+				has_global_flag = avatar_born_air
+				has_global_flag = avatar_captured
+				NOT = { has_global_flag = avatar_on_ship }
+			}
+			avatar_location_ship_visible = {
+				has_global_flag = avatar_born_air
+				has_global_flag = avatar_on_ship
+			}
+			avatar_location_appa_visible = {
+				has_global_flag = avatar_born_air
+				has_global_flag = avatar_en_route
+				NOT = { has_global_flag = avatar_on_ship has_global_flag = avatar_captured }
+			}
+			avatar_location_visible = {
+				atla_aang_hidden_in_ice = no
+				has_global_flag = avatar_born_air
+				has_variable = global.avatar_location
 				NOT = {
-					has_variable = global.avatar_location
 					has_global_flag = avatar_captured
 					has_global_flag = avatar_on_ship
 					has_global_flag = avatar_en_route
 				}
 			}
-			avatar_location_captured_visible = {
-				NOT = {
-					has_variable = global.avatar_location
-				}
-				has_global_flag = avatar_captured
-			}
-			avatar_location_ship_visible = {
-				NOT = {
-					has_variable = global.avatar_location
-				}
-				has_global_flag = avatar_on_ship
-			}
-			avatar_location_appa_visible = {
-				NOT = {
-					has_variable = global.avatar_location
-				}
-				has_global_flag = avatar_en_route
-			}
-			avatar_location_visible = {
-				has_variable = global.avatar_location
-			}
 
-			team_1_portrait_visible = {
-				check_variable = { global.avatar_team^num > 1 }
-			}
-			team_2_portrait_visible = {
-				check_variable = { global.avatar_team^num > 2 }
-			}
-			team_3_portrait_visible = {
-				check_variable = { global.avatar_team^num > 3 }
-			}
-			team_4_portrait_visible = {
-				check_variable = { global.avatar_team^num > 4 }
-			}
-			team_5_portrait_visible = {
-				check_variable = { global.avatar_team^num > 5 }
-			}
-			team_6_portrait_visible = {
-				check_variable = { global.avatar_team^num > 6 }
-			}
+			team_1_portrait_visible = { check_variable = { global.avatar_team^num > 1 } }
+			team_2_portrait_visible = { check_variable = { global.avatar_team^num > 2 } }
+			team_3_portrait_visible = { check_variable = { global.avatar_team^num > 3 } }
+			team_4_portrait_visible = { check_variable = { global.avatar_team^num > 4 } }
+			team_5_portrait_visible = { check_variable = { global.avatar_team^num > 5 } }
+			team_6_portrait_visible = { check_variable = { global.avatar_team^num > 6 } }
 
 		}
 
@@ -117,45 +159,175 @@ scripted_gui = {
 			}
 
 			team_1_portrait = {
+				x = mtth:atla_avatar_slot_1
 				image = "GFX_Portrait_[?global.avatar_team^1.GetTokenKey]_small"
 			}
 			team_2_portrait = {
+				x = mtth:atla_avatar_slot_2
 				image = "GFX_Portrait_[?global.avatar_team^2.GetTokenKey]_small"
 			}
 			team_3_portrait = {
+				x = mtth:atla_avatar_slot_3
 				image = "GFX_Portrait_[?global.avatar_team^3.GetTokenKey]_small"
 			}
 			team_4_portrait = {
+				x = mtth:atla_avatar_slot_4
 				image = "GFX_Portrait_[?global.avatar_team^4.GetTokenKey]_small"
 			}
 			team_5_portrait = {
+				x = mtth:atla_avatar_slot_5
 				image = "GFX_Portrait_[?global.avatar_team^5.GetTokenKey]_small"
 			}
 			team_6_portrait = {
+				x = mtth:atla_avatar_slot_6
 				image = "GFX_Portrait_[?global.avatar_team^6.GetTokenKey]_small"
 			}
 
 			spirituality = {
-				x = global.avatar_spirituality
+				frame = global.avatar_spirituality
 			}
 			avatar_state = {
-				x = global.avatar_state
+				frame = global.avatar_state
 			}
 			water_skill = {
-				x = global.avatar_waterbender_skill
+				frame = global.avatar_waterbender_skill
 			}
 			earth_skill = {
-				x = global.avatar_earthbender_skill
+				frame = global.avatar_earthbender_skill
 			}
 			fire_skill = {
-				x = global.avatar_firebender_skill
+				frame = global.avatar_firebender_skill
 			}
 			air_skill = {
-				x = global.avatar_airbender_skill
+				frame = global.avatar_airbender_skill
 			}
 		}
 
 	}
 
+
+	atla_command_page = {
+		context_type = player_context
+		parent_window_name = "countryavatarview"
+		window_name = "atla_overview"
+
+		visible = {
+			atla_journal_open = yes
+			NOT = { check_variable = { atla_atlas_open = 2 } }
+			atla_journal_overview = yes
+		}
+
+		effects = {
+			atla_avatar_appoint_click = { atla_appoint_aang = yes }
+		}
+
+		triggers = {
+			atla_avatar_appoint_click_enabled = { atla_can_appoint_aang = yes }
+			atla_invitation_prompt_visible = { atla_can_appoint_aang = yes }
+			command_status_visible = { NOT = { atla_can_appoint_aang = yes } }
+		}
+	}
+
+	atla_early_roster = {
+		context_type = player_context
+		parent_window_name = "countryavatarview"
+		window_name = "atla_party_early"
+
+		visible = {
+			atla_journal_open = yes
+			NOT = { check_variable = { atla_atlas_open = 2 } }
+			has_variable = atla_journal_page
+			check_variable = { atla_journal_page = 1 }
+			atla_aang_early_journey = yes
+		}
+
+		effects = {
+			atla_party_back_click = { clear_variable = atla_journal_page }
+			atla_recruit_bumi_click = { atla_invite_bumi = yes }
+			atla_recruit_kuzon_click = { atla_invite_kuzon = yes }
+			atla_recruit_pasang_click = { atla_invite_pasang = yes }
+			atla_recruit_tashi_click = { atla_invite_tashi = yes }
+		}
+
+		triggers = {
+			atla_recruit_bumi_click_enabled = { atla_can_invite_bumi = yes }
+			atla_recruit_kuzon_click_enabled = { atla_can_invite_kuzon = yes }
+			atla_recruit_pasang_click_enabled = { atla_can_invite_pasang = yes }
+			atla_recruit_tashi_click_enabled = { atla_can_invite_tashi = yes }
+		}
+	}
+
+	atla_late_roster = {
+		context_type = player_context
+		parent_window_name = "countryavatarview"
+		window_name = "atla_party_late"
+
+		visible = {
+			atla_journal_open = yes
+			NOT = { check_variable = { atla_atlas_open = 2 } }
+			has_variable = atla_journal_page
+			check_variable = { atla_journal_page = 1 }
+			NOT = { atla_aang_early_journey = yes }
+		}
+
+		effects = {
+			atla_party_late_back_click = { clear_variable = atla_journal_page }
+			atla_recruit_katara_click = { atla_invite_katara = yes }
+			atla_recruit_sokka_click = { atla_invite_sokka = yes }
+			atla_recruit_toph_click = { atla_invite_toph = yes }
+			atla_recruit_zuko_click = { atla_invite_zuko = yes }
+		}
+
+		triggers = {
+			atla_recruit_katara_click_enabled = { atla_can_invite_katara = yes }
+			atla_recruit_sokka_click_enabled = { atla_can_invite_sokka = yes }
+			atla_recruit_toph_click_enabled = { atla_can_invite_toph = yes }
+			atla_recruit_zuko_click_enabled = { atla_can_invite_zuko = yes }
+		}
+	}
+
+	atla_influence_page = {
+		context_type = player_context
+		parent_window_name = "countryavatarview"
+		window_name = "atla_influence_view"
+
+		visible = {
+			atla_journal_open = yes
+			NOT = { check_variable = { atla_atlas_open = 2 } }
+			check_variable = { atla_journal_page = 3 }
+		}
+
+		dynamic_lists = {
+			atla_country_grid = {
+				array = atla_courts
+				change_scope = yes
+				entry_container = atla_court_entry
+			}
+		}
+		properties = {
+			atla_court_flag = { image = "[This.GetFlag]" }
+		}
+
+		effects = {
+			atla_influence_back_click = { clear_variable = atla_journal_page }
+			atla_visit_button_click = { atla_invite_visit = yes }
+			atla_guard_button_click = { atla_guard_aang = yes atla_refresh_courts = yes }
+			atla_insult_button_click = { atla_insult_aang = yes atla_refresh_courts = yes }
+			atla_hunt_button_click = {
+				if = {
+					limit = { atla_can_hunt_aang = yes }
+					clear_variable = atla_journal_page
+					set_variable = { show_avatar = 0 }
+					country_event = { id = atla_favor.1 }
+				}
+			}
+		}
+		triggers = {
+			atla_visit_button_click_enabled = { atla_can_invite_visit = yes }
+			atla_guard_button_click_enabled = { atla_can_guard_aang = yes }
+			atla_insult_button_click_enabled = { atla_can_insult_aang = yes }
+			atla_hunt_button_click_enabled = { atla_can_hunt_aang = yes }
+		}
+	}
 
 }

@@ -1,11 +1,21 @@
 spriteTypes = {
+progressbartype = {
+		name = "GFX_province_landmark_damage_bar"
+		color = { 1.0 1.0 1.0 }
+		colortwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/stateview/province_landmark_damage_bar.dds"
+		textureFile2 = "gfx/interface/stateview/province_landmark_damage_bar_bg.dds"
+		size = { x = 5 y = 27 }
+		effectFile = "gfx/FX/progress_startend.lua"
+	}
+
 
 	progressbartype = {
 		name = "GFX_nuke_progress"
 		color = { 0.0 0.5 0.0 }
 		colortwo = { 1.0 0.0 0.0 }
-		textureFile1 = "gfx\\interface\\nuke_progress.dds"
-		textureFile2 = "gfx\\interface\\nuke_progress_bg.dds"
+		textureFile1 = "gfx/interface/nuke_progress.dds"
+		textureFile2 = "gfx/interface/nuke_progress_bg.dds"
 		size = { x = 38 y = 6 }
 		effectFile = "gfx/FX/progress.lua"
 		horizontal = yes
@@ -66,7 +76,7 @@ spriteTypes = {
 	
 	spriteType = {
 		name = "GFX_modifiers_terrain_icons"
-		textureFile = "gfx/interface/state_modifiers/modifiers_terrain_icons.dds"
+		textureFile = "gfx/interface/modifiers_terrain_icons.dds"
 		noOfFrames = 3
 	}
 	
@@ -148,13 +158,13 @@ spriteTypes = {
 
 	spriteType = {
 		name = "GFX_building_entry_province"
-		textureFile = "gfx/interface/building_entry_province.dds"
+		textureFile = "gfx/interface/stateview/building_entry_province.dds"
 		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
 	}
 	
 	spriteType = {
 		name = "GFX_generic_text_bg_40"
-		textureFile = "gfx/interface/generic_text_bg_40.dds"
+		textureFile = "gfx/interface/tiles/generic_text_bg_40.dds"
 	}
 
 	spriteType = {
@@ -183,8 +193,8 @@ spriteTypes = {
 
 	spriteType = {
 		name = "GFX_buildings_strip"
-		textureFile = "gfx/interface/buildings/building_icon_strip.dds"
-		noOfFrames = 36
+		textureFile = "gfx/interface/buildings/atla_building_icon_strip.dds"
+		noOfFrames = 37
 	}
 
 	spriteType = {
@@ -227,7 +237,6 @@ spriteTypes = {
 	}
 
 
-	# TERRAIN		
 	spriteType = {
 		name = "GFX_terrain_default"
 		textureFile = "gfx/interface/terrains/terrain_placeholder.dds"
@@ -256,6 +265,7 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_terrain_serpentspass"
 		textureFile = "gfx/interface/terrains/terrain_serpentspass.dds"
+		effectFile = "gfx/FX/atla_serpents_pass.shader"
 	}
 
 	spriteType = {
@@ -338,7 +348,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/terrains/terrain_farmland.dds"
 	}
 	
-	# TERRAIN WINTER
 
 	spriteType = {
 		name = "GFX_terrain_savanna_winter"
@@ -427,13 +436,9 @@ spriteTypes = {
 
 	spriteType = {
 		name = "GFX_state_conflict"
-		textureFile = "gfx/interface/state_conflict.dds"
+		textureFile = "gfx/interface/stateview/state_conflict.dds"
 	}
-	
-	
-	### Water Terrain
-	
-	# Water
+
 	spriteType = {
 		name = "GFX_terrain_water_day"
 		textureFile = "gfx/interface/terrains/terrain_water_day.dds"
@@ -485,7 +490,6 @@ spriteTypes = {
 	}
 	
 	
-	# Deep Ocean
 	spriteType = {
 		name = "GFX_terrain_water_deep_ocean_night_rain"
 		textureFile = "gfx/interface/terrains/terrain_deep_ocean_night_rain.dds"
@@ -536,7 +540,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/terrains/terrain_deep_ocean_night.dds"
 	}
 	
-	# Shallow Sea
 	spriteType = {
 		name = "GFX_terrain_water_shallow_sea_night_storm"
 		textureFile = "gfx/interface/terrains/terrain_shallow_sea_night_storm.dds"
@@ -594,10 +597,9 @@ spriteTypes = {
 
 	spriteType = {
 		name = "GFX_terrain_water_shallow_sea_rain"
-		textureFile = "gfx/interface/terrains/terrain_shallow_sea_rain.dds"
+		textureFile = "gfx/interface/terrains/terrain_shallow_sea_day_rain.dds"
 	}
 
-	# Archipelago	
 	spriteType = {
 		name = "GFX_terrain_water_fjords_day"
 		textureFile = "gfx/interface/terrains/terrain_archipelago_day.dds"
@@ -648,7 +650,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/terrains/terrain_archipelago_night_snow_storm.dds"
 	}
 
-	# Uncharted Ocean
 	spriteType = {
 		name = "GFX_terrain_water_uncharted_ocean_night_rain"
 		textureFile = "gfx/interface/terrains/terrain_uncharted_ocean.dds"
@@ -699,7 +700,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/terrains/terrain_uncharted_ocean.dds"
 	}
 
-	# River
 	spriteType = {
 		name = "GFX_terrain_water_great_river_day"
 		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"
@@ -712,47 +712,44 @@ spriteTypes = {
 
 	spriteType = {
 		name = "GFX_terrain_water_great_river_day_storm"
-		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"#terrain_great_river_day_storm.dds"
+		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"
 	}
 	
 	spriteType = {
 		name = "GFX_terrain_water_great_river_day_snow"
-		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"#terrain_great_river_day_snow.dds"
+		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"
 	}
 	
 	spriteType = {
 		name = "GFX_terrain_water_great_river_day_snow_storm"
-		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"#terrain_great_river_day_snow_storm.dds"
+		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"
 	}
 	
 	spriteType = {
 		name = "GFX_terrain_water_great_river_night"
-		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"#terrain_great_river_night.dds"
+		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"
 	}
 	
 	spriteType = {
 		name = "GFX_terrain_water_great_river_night_rain"
-		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"#terrain_great_river_night_rain.dds"
+		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"
 	}
 	
 	spriteType = {
 		name = "GFX_terrain_water_great_river_night_storm"
-		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"#terrain_great_river_night_storm.dds"
+		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"
 	}
 	
 	spriteType = {
 		name = "GFX_terrain_water_great_river_night_snow"
-		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"#terrain_great_river_night_snow.dds"
+		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"
 	}
 	
 	spriteType = {
 		name = "GFX_terrain_water_great_river_night_snow_storm"
-		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"#terrain_great_river_night_snow_storm.dds"
+		textureFile = "gfx/interface/terrains/terrain_great_river_day.dds"
 	}
-	
-	
-	###
-	
+
 	progressbartype = {
 		name = "GFX_damage_bar"
 		color = { 1.0 1.0 1.0 }
@@ -768,7 +765,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/stateview_nuke_button.dds"
 	}
 
-		### Energy
 	
 	spriteType = {
 		name = "GFX_modifiers_energy"

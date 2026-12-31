@@ -9,6 +9,7 @@ guiTypes = {
 
 		buttonType ={
 			name ="calendar_button"
+			buttonFont = "hoi_16mbs"
 			spriteType = "GFX_topbar_calendar"
 			position = { x= 10 y=46 }
 			Orientation = "UPPER_RIGHT"
@@ -43,7 +44,7 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "calendar_window_container"
-		position = { x=-520 y=-340 }	
+		position = { x=-520 y=-340 }
 		size = { width =1040 height=660 }
 		orientation= center
 		moveable = yes
@@ -53,7 +54,7 @@ guiTypes = {
 
 		background = {
 			name = "Background"
-			quadTextureSprite ="GFX_tiled_window"
+			quadTextureSprite = "GFX_atla_calendar_valley"
 		}
 
 		iconType = {
@@ -100,9 +101,9 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
-
 		buttonType ={
 			name ="calendar_close"
+			buttonFont = "hoi_16mbs"
 			spriteType = "GFX_closebutton"
 			position = { x = -38 y = 10 }
 			shortcut = "ESCAPE"
@@ -121,7 +122,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "avatar_title"
 			position = { x = -60 y = 38 }
-			textureFile = ""
+
 			font = "hoi_36header"
 			borderSize = {x = 0 y = 0}
 			Orientation = "CENTER_UP"
@@ -131,15 +132,13 @@ guiTypes = {
 			fixedsize = yes
 		}
 
-
-
 		containerWindowType = {
 			name = "earthly_events_entry"
 			position = { x = 120 y = 76 }
 			size = { width = 550 height = 100%% }
 			verticalScrollbar = "right_vertical_slider"
 			clipping = no
-			
+
 			iconType ={
 				name ="category_header"
 				spriteType = "GFX_ink_2"
@@ -169,7 +168,7 @@ guiTypes = {
 				spriteType = "GFX_flood_icon"
 				scale = 1
 				Orientation = center
-	
+
 				pdx_tooltip = "flood_tooltip"
 				pdx_tooltip_delayed = "flood_tooltip_delayed"
 			}
@@ -179,12 +178,13 @@ guiTypes = {
 				spriteType = "GFX_unlock_info"
 				scale = 1
 				Orientation = center
-	
-				pdx_tooltip = "unlock_tooltip"
+
+				pdx_tooltip = "ATLA_CALENDAR_UNLOCK_TOOLTIP"
 				pdx_tooltip_delayed = "flood_unlock_tooltip_delayed"
 			}
 			buttonType = {
 				name = "flood_buy"
+				buttonFont = "hoi_16mbs"
 				position = {x=80 y=50}
 				spriteType = "GFX_calendar_fox"
 				scale = 0.4
@@ -219,7 +219,7 @@ guiTypes = {
 				spriteType = "GFX_drought_icon"
 				scale = 1
 				Orientation = center
-	
+
 				pdx_tooltip = "drought_tooltip"
 				pdx_tooltip_delayed = "drought_tooltip_delayed"
 			}
@@ -229,12 +229,13 @@ guiTypes = {
 				spriteType = "GFX_unlock_info"
 				scale = 1
 				Orientation = center
-			
-				pdx_tooltip = "unlock_tooltip"
+
+				pdx_tooltip = "ATLA_CALENDAR_UNLOCK_TOOLTIP"
 				pdx_tooltip_delayed = "drought_unlock_tooltip_delayed"
 			}
 			buttonType = {
 				name = "drought_buy"
+				buttonFont = "hoi_16mbs"
 				position = {x=80 y=50}
 				spriteType = "GFX_calendar_fox"
 				scale = 0.4
@@ -268,7 +269,7 @@ guiTypes = {
 				spriteType = "GFX_volcano_icon"
 				scale = 1
 				Orientation = center
-	
+
 				pdx_tooltip = "calendar_volcano_tooltip"
 				pdx_tooltip_delayed = "calendar_volcano_tooltip_delayed"
 			}
@@ -278,12 +279,13 @@ guiTypes = {
 				spriteType = "GFX_unlock_info"
 				scale = 1
 				Orientation = center
-			
-				pdx_tooltip = "unlock_tooltip"
+
+				pdx_tooltip = "ATLA_CALENDAR_UNLOCK_TOOLTIP"
 				pdx_tooltip_delayed = "volcano_unlock_tooltip_delayed"
 			}
 			buttonType = {
 				name = "volcano_buy"
+				buttonFont = "hoi_16mbs"
 				position = {x=80 y=50}
 				spriteType = "GFX_calendar_fox"
 				scale = 0.4
@@ -317,7 +319,7 @@ guiTypes = {
 				spriteType = "GFX_tornado_icon"
 				scale = 1
 				Orientation = center
-	
+
 				pdx_tooltip = "tornado_tooltip"
 				pdx_tooltip_delayed = "tornado_tooltip_delayed"
 			}
@@ -327,12 +329,13 @@ guiTypes = {
 				spriteType = "GFX_unlock_info"
 				scale = 1
 				Orientation = center
-			
-				pdx_tooltip = "unlock_tooltip"
+
+				pdx_tooltip = "ATLA_CALENDAR_UNLOCK_TOOLTIP"
 				pdx_tooltip_delayed = "tornado_unlock_tooltip_delayed"
 			}
 			buttonType = {
 				name = "tornado_buy"
+				buttonFont = "hoi_16mbs"
 				position = {x=80 y=50}
 				spriteType = "GFX_calendar_fox"
 				scale = 0.4
@@ -367,7 +370,7 @@ guiTypes = {
 				spriteType = "GFX_earthquake_icon"
 				scale = 1
 				Orientation = center
-	
+
 				pdx_tooltip = "earthquake_tooltip"
 				pdx_tooltip_delayed = "earthquake_tooltip_delayed"
 			}
@@ -377,12 +380,13 @@ guiTypes = {
 				spriteType = "GFX_unlock_info"
 				scale = 1
 				Orientation = center
-			
-				pdx_tooltip = "unlock_tooltip"
+
+				pdx_tooltip = "ATLA_CALENDAR_UNLOCK_TOOLTIP"
 				pdx_tooltip_delayed = "earthquake_unlock_tooltip_delayed"
 			}
 			buttonType = {
 				name = "earthquake_buy"
+				buttonFont = "hoi_16mbs"
 				position = {x=80 y=50}
 				spriteType = "GFX_calendar_fox"
 				scale = 0.4
@@ -406,13 +410,12 @@ guiTypes = {
 			}
 		}
 
-
 		containerWindowType = {
 			name = "cosmic_event_entry"
 			position = { x = 720 y = 76 }
 			size = { width = 550 height = 100%% }
 			clipping = no
-			
+
 			iconType ={
 				name ="category_header"
 				spriteType = "GFX_ink_2"
@@ -431,18 +434,16 @@ guiTypes = {
 
 		}
 
-
 		buttonType = {
 			name = "test_buy"
+			buttonFont = "hoi_16mbs"
 			position = {x=80 y=50}
 			spriteType = "GFX_calendar_fox"
 			scale = 0.4
 			Orientation = upper_left
 
-			pdx_tooltip = "great_comet_buy_tooltip"
-			pdx_tooltip_delayed = "great_comet_tooltip_delayed"
+			pdx_tooltip = "ATLA_CALENDAR_DEBUG_TT"
 		}
-
 
 		containerWindowType = {
 			name = "black_sun_container"
@@ -455,7 +456,7 @@ guiTypes = {
 				spriteType = "GFX_black_sun_icon"
 				scale = 1
 				Orientation = center
-	
+
 				pdx_tooltip = "black_sun_tooltip"
 				pdx_tooltip_delayed = "black_sun_tooltip_delayed"
 			}
@@ -465,12 +466,13 @@ guiTypes = {
 				spriteType = "GFX_unlock_info"
 				scale = 1
 				Orientation = center
-			
-				pdx_tooltip = "unlock_tooltip"
+
+				pdx_tooltip = "ATLA_CALENDAR_UNLOCK_TOOLTIP"
 				pdx_tooltip_delayed = "black_sun_unlock_tooltip_delayed"
 			}
 			buttonType = {
 				name = "black_sun_buy"
+				buttonFont = "hoi_16mbs"
 				position = {x=80 y=50}
 				spriteType = "GFX_calendar_fox"
 				scale = 0.4
@@ -505,7 +507,7 @@ guiTypes = {
 				spriteType = "GFX_lunar_eclipse_icon"
 				scale = 1
 				Orientation = center
-	
+
 				pdx_tooltip = "lunar_eclipse_tooltip"
 				pdx_tooltip_delayed = "lunar_eclipse_tooltip_delayed"
 			}
@@ -515,12 +517,13 @@ guiTypes = {
 				spriteType = "GFX_unlock_info"
 				scale = 1
 				Orientation = center
-			
-				pdx_tooltip = "unlock_tooltip"
+
+				pdx_tooltip = "ATLA_CALENDAR_UNLOCK_TOOLTIP"
 				pdx_tooltip_delayed = "lunar_eclipse_unlock_tooltip_delayed"
 			}
 			buttonType = {
 				name = "lunar_eclipse_buy"
+				buttonFont = "hoi_16mbs"
 				position = {x=80 y=50}
 				spriteType = "GFX_calendar_fox"
 				scale = 0.4
@@ -555,7 +558,7 @@ guiTypes = {
 				spriteType = "GFX_comet_rain_icon"
 				scale = 1
 				Orientation = center
-	
+
 				pdx_tooltip = "comet_rain_tooltip"
 				pdx_tooltip_delayed = "comet_rain_tooltip_delayed"
 			}
@@ -565,12 +568,13 @@ guiTypes = {
 				spriteType = "GFX_unlock_info"
 				scale = 1
 				Orientation = center
-			
-				pdx_tooltip = "unlock_tooltip"
+
+				pdx_tooltip = "ATLA_CALENDAR_UNLOCK_TOOLTIP"
 				pdx_tooltip_delayed = "comet_rain_unlock_tooltip_delayed"
 			}
 			buttonType = {
 				name = "comet_rain_buy"
+				buttonFont = "hoi_16mbs"
 				position = {x=80 y=50}
 				spriteType = "GFX_calendar_fox"
 				scale = 0.4
@@ -605,7 +609,7 @@ guiTypes = {
 				spriteType = "GFX_full_moon_icon"
 				scale = 1
 				Orientation = center
-	
+
 				pdx_tooltip = "full_moon_tooltip"
 				pdx_tooltip_delayed = "full_moon_tooltip_delayed"
 			}
@@ -615,12 +619,13 @@ guiTypes = {
 				spriteType = "GFX_astronomy_medium"
 				scale = 0.5
 				Orientation = center
-			
-				pdx_tooltip = "unlock_tooltip"
+
+				pdx_tooltip = "ATLA_CALENDAR_ASTRONOMY"
 				pdx_tooltip_delayed = "full_moon_unlock_tooltip_delayed"
 			}
 			buttonType = {
 				name = "full_moon_buy"
+				buttonFont = "hoi_16mbs"
 				position = {x=80 y=50}
 				spriteType = "GFX_calendar_fox"
 				scale = 0.4
@@ -655,7 +660,7 @@ guiTypes = {
 				spriteType = "GFX_great_comet_icon"
 				scale = 1
 				Orientation = center
-	
+
 				pdx_tooltip = "great_comet_tooltip"
 				pdx_tooltip_delayed = "great_comet_tooltip_delayed"
 			}
@@ -665,12 +670,13 @@ guiTypes = {
 				spriteType = "GFX_unlock_info"
 				scale = 1
 				Orientation = center
-			
-				pdx_tooltip = "unlock_tooltip"
+
+				pdx_tooltip = "ATLA_CALENDAR_UNLOCK_TOOLTIP"
 				pdx_tooltip_delayed = "great_comet_unlock_tooltip_delayed"
 			}
 			buttonType = {
 				name = "great_comet_buy"
+				buttonFont = "hoi_16mbs"
 				position = {x=80 y=50}
 				spriteType = "GFX_calendar_fox"
 				scale = 0.4
@@ -694,7 +700,6 @@ guiTypes = {
 			}
 		}
 
-	
 	}
 
 }

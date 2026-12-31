@@ -1,67 +1,5 @@
 buildings = {
 
-#	copy paste for stuff
-
-#	infrastructure
-#	farm
-#	ranch
-#	fishing_stand
-#	lumber_mill
-#	quarry
-#	crop_weaving
-#	animal_weaving
-#	mine
-#	mill
-#	steelworks
-#	arms_factory
-#	factory
-#	harbour
-#	dockyard
-#	consumer_good_factory
-#	luxury_good_factory
-#	industrial_complex
-#	carpentry
-#	masonry
-#	steel_beam_factory
-#	fuel_repository
-#	granary
-#	scout_tower
-#	anti_air_building
-#	air_base
-#	rail_way
-#	supply_node
-#	wall
-#	naval_base
-#	coastal_fortress
-
-	# show_on_map:
-	#    if provincial = yes, then show_on_map = X is amount per each province
-	#    if provincial = no, then show_on_map = X is amount per state
-
-
-	#settlement = {
-	#	show_on_map = 3
-	#	base_cost = 10000
-	#	per_level_extra_cost = 5000
-	#	icon_frame = 2
-#
-	#	#experience_gain_army = 0.001
-	#	#local_manpower = 0.05
-	#	local_non_core_manpower = 0.05
-	#	#compliance_growth = 0.01
-#
-	#	show_modifier = yes
-	#	disabled_in_dmz = yes
-	#	max_level = 10 # This is the max unlock level
-	#	value = 10
-	#}
-
-
-
-
-	###### resource buidlings
-
-
 	farm = {
 		show_on_map = 2
 		base_cost = 3700
@@ -69,12 +7,9 @@ buildings = {
 		level_cap = {
 			state_max = 50
 		}
-		#shares_slots = yes
 		value = 9
 		infrastructure_construction_effect = yes
 
-		#local_resources_oil = 2
-		#local_resources_food_resource = 1
 		country_modifiers = {
 			modifiers = { 
 				building_upkeep_cost = 1
@@ -97,7 +32,6 @@ buildings = {
 		level_cap = {
 			state_max = 50
 		} 
-		#shares_slots = yes
 		value = 6
 		infrastructure_construction_effect = yes
 		country_modifiers = {
@@ -115,17 +49,15 @@ buildings = {
 	}
 
 	fishing_stand = {
-		show_on_map = 1
+		show_on_map = 0
 		base_cost = 3500
 		icon_frame = 11
 		level_cap = {
 			state_max = 50
 		}
-		#shares_slots = yes
 		value = 7
 		infrastructure_construction_effect = yes
 		only_costal = yes
-		#local_resources_food_resource = 2
 		show_modifier = yes
 		country_modifiers = {
 			modifiers = { 		
@@ -141,17 +73,12 @@ buildings = {
 	lumber_mill = {
 		show_on_map = 1
 		base_cost = 5200
-		#per_level_extra_cost = 540
 		icon_frame = 4
 		level_cap = {
-			state_max = 50	# This is the max unlock level
+			state_max = 50
 		}
-		#shares_slots = yes
 		value = 12
 		infrastructure_construction_effect = yes
-		
-
-		#local_resources_aluminium = 10
 
 		show_modifier = yes
 		country_modifiers = {
@@ -168,18 +95,12 @@ buildings = {
 	quarry = {
 		show_on_map = 1
 		base_cost = 5800
-		#per_level_extra_cost = 640
 		icon_frame = 5
-		##local_resources_aluminium = -1000
 		level_cap = {
-			state_max = 50	# This is the max unlock level
+			state_max = 50
 		}
-		#shares_slots = yes
 		value = 16
 		infrastructure_construction_effect = yes
-		
-
-		#local_resources_stone = 6
 
 		show_modifier = yes
 		country_modifiers = {
@@ -196,18 +117,12 @@ buildings = {
 	mine = {
 		show_on_map = 1
 		base_cost = 9000
-		#per_level_extra_cost = 380
 		icon_frame = 7
 		level_cap = {
-			state_max = 50	# This is the max unlock level
+			state_max = 50
 		} 
-		#shares_slots = yes
 		value = 8
 		infrastructure_construction_effect = yes
-		
-
-		#local_resources_iron = 9
-		#local_resources_rubber = 1
 
 		show_modifier = yes
 		country_modifiers = {
@@ -221,10 +136,6 @@ buildings = {
 		}
 	}
 
-
-
-	###### state buildings
-
 	industrial_complex = {
 		hide_if_missing_tech = yes
 		show_on_map = 6
@@ -232,7 +143,6 @@ buildings = {
 		base_cost_conversion = 16000
 		general_production = 1
 		icon_frame = 32
-		#shares_slots = yes
 		value = 6
 
 		level_cap = {
@@ -265,10 +175,7 @@ buildings = {
 		show_modifier = yes
 		country_modifiers = {
 			modifiers = { 		
-				max_fuel_building = 1.5 #k
-				#local_manpower = 0.01
-				#local_building_slots = 1
-				army_speed_factor_for_controller = 0.1
+				max_fuel_building = 1.5
 			}
 		}
 		state_modifiers = {
@@ -277,6 +184,7 @@ buildings = {
 			max_bricks_building_k = 0.01
 			max_steel_beams_building_k = 0.01
 			local_trade_network = 0.02
+			army_speed_factor_for_controller = 0.1
 		}
 	}
 	rail_way = {
@@ -295,7 +203,7 @@ buildings = {
 		hide_if_missing_tech = yes
 		show_on_map = 1
 		base_cost = 20000
-		damage_factor = 0 # This building can't be damaged by regular strat bombing
+		damage_factor = 0
 		icon_frame = 24
 		value = 1
 		disabled_in_dmz = yes
@@ -307,12 +215,7 @@ buildings = {
 			shares_slots = yes
 			exclusive_with = rocket_site
 		}
-		#Building utilizes equipment "explosive_ammo_equipment" as ammunition for the air mission barrage
 	}
-
-
-	#### province buildings
-
 
 	supply_node = {
 		show_on_map = 1
@@ -379,14 +282,9 @@ buildings = {
 		value = 1
 	}
 
-
-
-	#### shared buildings
-
 	arms_factory = {
 		show_on_map = 6
 		base_cost = 22000
-		#per_level_extra_cost = -20
 		base_cost_conversion = 4000
 		military_production = 1
 		icon_frame = 21
@@ -399,11 +297,9 @@ buildings = {
 		show_modifier = yes
 		country_modifiers = {
 			modifiers = {
-				#military_capacity_modifier = 4
 			}
 		}
 		state_modifiers = {
-			#fuel_gain_from_states = -1.0 #per hour
 			building_upkeep_cost = 2
 			urbanisation = 0.8
 			smith_k = 0.10
@@ -421,12 +317,9 @@ buildings = {
 			state_max = 50
 			shares_slots = yes
 		}
-		#military_capacity_modifier = 1
-		#naval_capacity_modifier = 1
 		show_modifier = yes
 		country_modifiers = {
 			modifiers = {
-				#fuel_gain_from_states = -5.0 #per hour
 			 }
 		}
 		state_modifiers = {
@@ -452,7 +345,6 @@ buildings = {
 		show_modifier = yes
 		country_modifiers = {
 			modifiers = {
-				#naval_capacity_modifier = 10
 			}
 		}
 		state_modifiers = {
@@ -480,7 +372,6 @@ buildings = {
 		show_modifier = yes
 		country_modifiers = {
 			modifiers = { 
-				#naval_capacity_modifier = 20
 			}
 		}
 		state_modifiers = {
@@ -492,7 +383,7 @@ buildings = {
 	}
 
 	crop_weaving = {
-		show_on_map = 1
+		show_on_map = 0
 		base_cost = 4100
 		icon_frame = 8
 		level_cap = {
@@ -505,11 +396,9 @@ buildings = {
 		country_modifiers = {
 			modifiers = { 
 				max_grain_building_k = 0.25
-				#country_resource_cost_oil = 6
 			}
 		}
 		state_modifiers = {
-			#local_resources_tungsten = 10
 			building_upkeep_cost = 1
 			urbanisation = 0.1
 			weaver_k = 0.10
@@ -517,7 +406,7 @@ buildings = {
 	}
 
 	animal_weaving = {
-		show_on_map = 1
+		show_on_map = 0
 		base_cost = 4100
 		icon_frame = 9
 		level_cap = {
@@ -529,12 +418,10 @@ buildings = {
 		show_modifier = yes
 		country_modifiers = {
 			modifiers = {
-				#country_resource_cost_chromium = 5 
 				max_animal_products_building_k = 0.25
 			}
 		}
 		state_modifiers = {
-			#local_resources_tungsten = 10
 			building_upkeep_cost = 1
 			urbanisation = 0.1
 			weaver_k = 0.10
@@ -555,13 +442,11 @@ buildings = {
 		country_modifiers = {
 			modifiers = { 
 				max_grain_building_k = 0.5
-				#country_resource_cost_oil = 4
 			}
 		}
 		state_modifiers = {
 			building_upkeep_cost = 1
 			urbanisation = 0.1
-			#local_resources_food_resource = 4
 			miller_k = 0.060
 		}
 	}
@@ -579,23 +464,19 @@ buildings = {
 		show_modifier = yes
 		country_modifiers = {
 			modifiers = {
-				#country_resource_cost_iron = 20
-				#country_resource_cost_stone = 1
 				building_upkeep_cost = 3
 				max_iron_building_k = 0.5
 			}
-			#custom_modifier_tooltip = steelworks_tt
+			
 		}
 		state_modifiers = {
-			#local_resources_steel = 10
-			#fuel_gain_from_states = -10.0 #per hour
 			urbanisation = 0.6
 			industrial_worker_k = 0.400
 		}
 	}
 
 	consumer_good_factory = {
-		show_on_map = 6
+		show_on_map = 0
 		base_cost = 8000
 		icon_frame = 28
 		level_cap = {
@@ -606,8 +487,6 @@ buildings = {
 		infrastructure_construction_effect = yes
 		country_modifiers = {
 			modifiers = {
-				#country_resource_cost_aluminium = 2
-				#country_resource_cost_tungsten = 2 
 				max_consumer_goods_building_k = 0.1
 			}
 		}
@@ -615,12 +494,11 @@ buildings = {
 			building_upkeep_cost = 2
 			urbanisation = 0.8
 			shopkeeper_k = 0.120
-			#local_resources_consumer_goods_resource = 4
 		}
 		show_modifier = yes
 	}
 	luxury_good_factory = {
-		show_on_map = 6
+		show_on_map = 0
 		base_cost = 12000
 		icon_frame = 27
 		level_cap = {
@@ -631,8 +509,6 @@ buildings = {
 		infrastructure_construction_effect = yes
 		country_modifiers = {
 			modifiers = {
-				#country_resource_cost_iron = 2
-				#country_resource_cost_stone = 1
 				max_luxury_goods_building_k = 0.1				
 			}
 		}
@@ -640,13 +516,12 @@ buildings = {
 			building_upkeep_cost = 2
 			urbanisation = 1.2
 			shopkeeper_k = 0.080		
-			#local_resources_luxury_goods_resource = 4			
 		}
 		show_modifier = yes
 	}
 
 	carpentry = {
-		show_on_map = 6
+		show_on_map = 0
 		base_cost = 14000
 		icon_frame = 26
 		level_cap = {
@@ -658,7 +533,6 @@ buildings = {
 		show_modifier = yes
 		country_modifiers = {
 			modifiers = {
-				#country_resource_cost_aluminium = 2 
 				max_wood_building_k = 0.5
 			}
 		}
@@ -666,12 +540,11 @@ buildings = {
 			urbanisation = 0.5
 			building_upkeep_cost = 2
 			craftsman_k = 0.12
-			#local_resources_planks_resource = 6
 		}
 	}
 
 	masonry = {
-		show_on_map = 6
+		show_on_map = 0
 		base_cost = 14000
 		icon_frame = 25
 		level_cap = {
@@ -682,7 +555,6 @@ buildings = {
 		infrastructure_construction_effect = yes
 		country_modifiers = {
 			modifiers = {
-				#country_resource_cost_stone = 2	 
 				max_stone_building_k = 0.5
 			}
 		}
@@ -690,7 +562,6 @@ buildings = {
 			building_upkeep_cost = 2
 			urbanisation = 0.7
 			craftsman_k = 0.24
-			#local_resources_bricks_resource = 6			
 		}
 		show_modifier = yes
 	}
@@ -704,11 +575,6 @@ buildings = {
 		}
 		value = 6
 		infrastructure_construction_effect = yes
-
-		#country_resource_cost_steel = 6
-		#local_resources_steel_beams_resource = 6
-
-		#fuel_gain_from_states = -2.0 #per hour
 
 		show_modifier = yes
 		country_modifiers = {
@@ -724,7 +590,7 @@ buildings = {
 	}
 
 	fuel_repository = {
-		show_on_map = 1
+		show_on_map = 0
 		base_cost = 20000
 		icon_frame = 20
 		level_cap = {
@@ -744,7 +610,7 @@ buildings = {
 				max_stone_building_k = 0.5
 				max_iron_building_k = 0.5
 				max_steel_building_k = 0.5
-				max_fuel_building = 100.0 #k
+				max_fuel_building = 100.0
 				prosperity_building = 0.05
 			 }
 		}
@@ -755,7 +621,7 @@ buildings = {
 	}
 
 	granary = {
-		show_on_map = 1
+		show_on_map = 0
 		show_on_map_meshes = 1
 		base_cost = 12000
 		icon_frame = 31
@@ -769,7 +635,7 @@ buildings = {
 		show_modifier = yes
 		country_modifiers = {
 			modifiers = {
-				max_rations_building_k = 10 #1m
+				max_rations_building_k = 10
 				max_grain_building_k = 2
 			}
 		}
@@ -786,7 +652,6 @@ buildings = {
 		per_level_extra_cost = 1200
 		icon_frame = 17
 		radar = yes
-		#max_level = 50 # max: 5
 		damage_factor = 0.5
 		level_cap = {
 			state_max = 5
@@ -800,13 +665,13 @@ buildings = {
 	}
 
 	rocket_site = {
+		hide_if_missing_tech = yes
 		show_on_map = 1
 		base_cost = 6400
 		icon_frame = 12
 		rocket_production = 0
 		rocket_launch_capacity = 1
 		value = 1
-		tags = {}
 		infrastructure_construction_effect = yes
 		disabled_in_dmz = yes
 		spawn_point = rocket_site_spawn
@@ -858,36 +723,6 @@ buildings = {
 		}
 	}
 
-	#trainingscamp = {
-	#	show_on_map = 1
-	#	base_cost = 12000
-	#	icon_frame = 33
-	#	max_level = 5
-	#	value = 1
-	#	shares_slots = yes
-#
-	#	show_modifier = yes
-	#	building_upkeep_cost = 3
-	#	mobilization_speed = 0.1
-	#	#experience_gain_army = 0.01
-	#	local_non_core_manpower = 0.05
-	#}
-#
-	#garrison_building = {
-	#	show_on_map = 1
-	#	base_cost = 8000
-	#	per_level_extra_cost = 4000
-	#	icon_frame = 34
-	#	max_level = 5
-	#	value = 1
-	#	shares_slots = yes
-#
-	#	show_modifier = yes
-	#	building_upkeep_cost = 3
-	#	resistance_target = -0.05
-	#	resistance_damage_to_garrison = -0.1
-	#	resistance_decay = 0.1
-	#}
 
 }
 
@@ -906,7 +741,6 @@ spawn_points = {
 	rocket_site_spawn = {
 		type = state
 		max = 1
-		hide_if_missing_tech = yes
 	}
 
 	naval_base_spawn = {

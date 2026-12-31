@@ -1,0 +1,84 @@
+scripted_gui = {
+	atla_past_avatars = {
+		context_type = player_context
+		window_name = "atla_past_view"
+		visible = {
+			check_variable = { show_avatar = 2 }
+			NOT = { has_global_flag = avatar_cycle_broken }
+		}
+		dynamic_lists = {
+			atla_past_grid = {
+				array = atla_past_order
+				value = atla_past_id
+				change_scope = no
+				entry_container = atla_past_profile
+			}
+		}
+		triggers = {
+			atla_past_szeto_name_visible = { check_variable = { atla_past_id = 1 } }
+			atla_past_szeto_portrait_visible = { check_variable = { atla_past_id = 1 } }
+			atla_past_szeto_heading_visible = { check_variable = { atla_past_id = 1 } }
+			atla_past_szeto_yosor_visible = { check_variable = { atla_past_id = 1 } }
+			atla_past_szeto_attack_visible = { check_variable = { atla_past_id = 1 } }
+			atla_past_szeto_defense_visible = { check_variable = { atla_past_id = 1 } }
+			atla_past_szeto_planning_visible = { check_variable = { atla_past_id = 1 } }
+			atla_past_szeto_logistics_visible = { check_variable = { atla_past_id = 1 } }
+			atla_past_szeto_avatar_visible = { check_variable = { atla_past_id = 1 } }
+			atla_past_szeto_lavabender_visible = { check_variable = { atla_past_id = 1 } }
+			atla_past_szeto_grand_advisor_visible = { check_variable = { atla_past_id = 1 } }
+
+			atla_past_yangchen_name_visible = { check_variable = { atla_past_id = 2 } }
+			atla_past_yangchen_portrait_visible = { check_variable = { atla_past_id = 2 } }
+			atla_past_yangchen_heading_visible = { check_variable = { atla_past_id = 2 } }
+			atla_past_yangchen_attack_visible = { check_variable = { atla_past_id = 2 } }
+			atla_past_yangchen_defense_visible = { check_variable = { atla_past_id = 2 } }
+			atla_past_yangchen_planning_visible = { check_variable = { atla_past_id = 2 } }
+			atla_past_yangchen_logistics_visible = { check_variable = { atla_past_id = 2 } }
+			atla_past_yangchen_avatar_visible = { check_variable = { atla_past_id = 2 } }
+			atla_past_yangchen_spiritually_connected_visible = { check_variable = { atla_past_id = 2 } }
+			atla_past_yangchen_healer_visible = { check_variable = { atla_past_id = 2 } }
+
+			atla_past_kuruk_name_visible = { check_variable = { atla_past_id = 3 } }
+			atla_past_kuruk_portrait_visible = { check_variable = { atla_past_id = 3 } }
+			atla_past_kuruk_heading_visible = { check_variable = { atla_past_id = 3 } }
+			atla_past_kuruk_attack_visible = { check_variable = { atla_past_id = 3 } }
+			atla_past_kuruk_defense_visible = { check_variable = { atla_past_id = 3 } }
+			atla_past_kuruk_planning_visible = { check_variable = { atla_past_id = 3 } }
+			atla_past_kuruk_logistics_visible = { check_variable = { atla_past_id = 3 } }
+			atla_past_kuruk_avatar_visible = { check_variable = { atla_past_id = 3 } }
+			atla_past_kuruk_waterbender_visible = { check_variable = { atla_past_id = 3 } }
+			atla_past_kuruk_spirit_hunter_visible = { check_variable = { atla_past_id = 3 } }
+			atla_past_kuruk_damaged_visible = { check_variable = { atla_past_id = 3 } }
+
+			atla_past_kyoshi_name_visible = { check_variable = { atla_past_id = 4 } }
+			atla_past_kyoshi_portrait_visible = { check_variable = { atla_past_id = 4 } }
+			atla_past_kyoshi_heading_visible = { check_variable = { atla_past_id = 4 } }
+			atla_past_kyoshi_epithet_visible = { check_variable = { atla_past_id = 4 } }
+			atla_past_kyoshi_attack_visible = { check_variable = { atla_past_id = 4 } }
+			atla_past_kyoshi_defense_visible = { check_variable = { atla_past_id = 4 } }
+			atla_past_kyoshi_planning_visible = { check_variable = { atla_past_id = 4 } }
+			atla_past_kyoshi_logistics_visible = { check_variable = { atla_past_id = 4 } }
+			atla_past_kyoshi_avatar_visible = { check_variable = { atla_past_id = 4 } }
+			atla_past_kyoshi_lavabender_visible = { check_variable = { atla_past_id = 4 } }
+			atla_past_kyoshi_chin_usurper_visible = { check_variable = { atla_past_id = 4 } }
+
+			atla_past_roku_name_visible = { check_variable = { atla_past_id = 5 } }
+			atla_past_roku_portrait_visible = { check_variable = { atla_past_id = 5 } }
+			atla_past_roku_heading_visible = { check_variable = { atla_past_id = 5 } }
+			atla_past_roku_attack_visible = { check_variable = { atla_past_id = 5 } }
+			atla_past_roku_defense_visible = { check_variable = { atla_past_id = 5 } }
+			atla_past_roku_planning_visible = { check_variable = { atla_past_id = 5 } }
+			atla_past_roku_logistics_visible = { check_variable = { atla_past_id = 5 } }
+			atla_past_roku_avatar_visible = { check_variable = { atla_past_id = 5 } }
+			atla_past_roku_lavabender_visible = { check_variable = { atla_past_id = 5 } }
+			atla_past_roku_roku_fire_crown_visible = { check_variable = { atla_past_id = 5 } }
+		}
+		effects = {
+			atla_past_back_click = { set_variable = { show_avatar = 1 } }
+			atla_past_close_click = {
+				clear_variable = atla_journal_page
+				set_variable = { show_avatar = 0 }
+			}
+		}
+	}
+}

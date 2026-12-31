@@ -1,5 +1,4 @@
 # Scripted GUI Pie Chart example by Yard1
-# Feel free to use in your mods, but give credits to Yard1 (both in code, with comments; and on your download page)
 
 scripted_gui = {
 	
@@ -14,6 +13,9 @@ scripted_gui = {
 		}
 		effects = {
 			boost_culture_click = {
+				ROOT = {
+					add_political_power = -0.5
+				}
 				add_boosting_effect = yes
 			}
 			stop_boost_culture_click = {
@@ -23,25 +25,34 @@ scripted_gui = {
 		triggers = {
 			boost_culture_click_enabled = {
 				ROOT = {
-					amount_taken_ideas = {
-						amount > 0
-						slots = {
-							minister_of_culture
-						}
+					has_political_power > 0.49
+					any_character = {
+						is_character_slot = minister_of_culture
+					}
+				}
+				is_controlled_by = ROOT
+				NOT = {
+					OR = {
+						has_dynamic_modifier = { modifier = boost_fire }
+						has_dynamic_modifier = { modifier = boost_water }
+						has_dynamic_modifier = { modifier = boost_earth }
+						has_dynamic_modifier = { modifier = boost_air }
+						has_dynamic_modifier = { modifier = boost_pluralist }
 					}
 				}
 			}
 			boost_culture_visible = {
-				NOT = {
-					has_dynamic_modifier = { modifier = boost_fire }
-					has_dynamic_modifier = { modifier = boost_water }
-					has_dynamic_modifier = { modifier = boost_earth }
-					has_dynamic_modifier = { modifier = boost_air }
-					has_dynamic_modifier = { modifier = boost_pluralist }
-				}
 				is_controlled_by = ROOT
+				NOT = {
+					OR = {
+						has_dynamic_modifier = { modifier = boost_fire }
+						has_dynamic_modifier = { modifier = boost_water }
+						has_dynamic_modifier = { modifier = boost_earth }
+						has_dynamic_modifier = { modifier = boost_air }
+						has_dynamic_modifier = { modifier = boost_pluralist }
+					}
+				}
 			}
-
 			stop_boost_culture_click_enabled = {
 				
 			}

@@ -4,15 +4,14 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "countryfactionview"
-		position = { x=-606 y=78}
-		show_position = { x=-6 y =78 }
+		position = { x=-606 y=116}
+		show_position = { x=-6 y =116 }
 		show_animation_type = decelerated
 		hide_animation_type = accelerated
 		animation_time = 300
 		size = { width=550 height=100%% }
-		margin = { top = 0 bottom = -5 }
+		margin = { top = 0 bottom = 4 }
 
-		#hide_sound = menu_close_window
 		show_sound = menu_open_window
 
 		background = {
@@ -63,7 +62,7 @@ guiTypes = {
 
 			iconType = {
 				name = "faction_icon"
-				position = { x = 60 y = 110 }
+				position = { x = 65 y = 110 } 
 				spriteType = "GFX_faction_logo_generic_democratic"
 				centerposition = yes
 			}
@@ -78,17 +77,18 @@ guiTypes = {
 
 			instantTextboxType = {
 				name = "faction_name"
-				position = { x = 120 y = 60 }
+				position = { x = 118 y = 60 } 
 				font = "hoi_24header"
 				maxWidth = 300
-				maxHeight = 20
-				fixedsize = yes
+				maxHeight = 48 				
+				fixedsize = yes 			
+				vertical_alignment = center 
 				format = left
 			}
 
 			instantTextboxType = {
 				name = "manifest_name"
-				position = { x = 120 y =100 }
+				position = { x = 120 y = 103 } 
 				font = "hoi_18mbs"
 				maxWidth = 250
 				maxHeight = 20
@@ -178,7 +178,6 @@ guiTypes = {
 				}
 
 				gridBoxType = {
-					#contains faction_influence_item
 					name = "countries_grid"
 					position = { x = 110 y = 15 }
 					size = { width = 100%% height = 100%% }
@@ -248,7 +247,6 @@ guiTypes = {
 				quadTextureSprite ="GFX_tiled_generic_overlay_bg1_small"
 				alwaystransparent = yes
 			}
-# GOAL_SECTION_BEGIN
 			containerWindowType = {
 				name = "goals_section"
 				size = { width = 100% height = 100% }
@@ -278,7 +276,7 @@ guiTypes = {
 					size = { width = 100%% height = 100%% }
 
 					background = {
-						name = "scroll_dummy_background" # Without this, scrollbar won't appear
+						name = "scroll_dummy_background"
 						spriteType ="GFX_tiled_window_transparent"
 					}
 
@@ -366,7 +364,7 @@ guiTypes = {
 							iconType ={
 								name ="long_term_icon"
 								spriteType = "GFX_faction_term_diagram_icon_small"
-								position = { x= 360 y = 0 }
+								position = { x = 375 y = 0 } 
 								frame = 3
 								alwaystransparent = yes
 							}
@@ -374,7 +372,7 @@ guiTypes = {
 							instantTextboxType = {
 								name = "long_term_header"
 
-								position = { x = 380 y = 0 }
+								position = { x = 395 y = 0 } 
 								font = "hoi_18mbs"
 								text = "LONG_TERM"
 								maxWidth = 100
@@ -384,7 +382,7 @@ guiTypes = {
 							}
 
 							gridBoxType = {
-								name = "SHORT_TERM" #dynamicly set
+								name = "SHORT_TERM"
 								position = { x = 14 y = 32 }
 								size = { width = 100%% height = 100%% }
 								slotsize = { width = @goal_item_width height = @goal_item_height }
@@ -392,7 +390,7 @@ guiTypes = {
 								format = "UPPER_LEFT"
 							}
 							gridBoxType = {
-								name = "MEDIUM_TERM" #dynamicly set
+								name = "MEDIUM_TERM"
 								position = { x = 188 y = 32 }
 								size = { width = 100%% height = 100%% }
 								slotsize = { width = @goal_item_width height = @goal_item_height }
@@ -400,7 +398,7 @@ guiTypes = {
 								format = "UPPER_LEFT"
 							}
 							gridBoxType = {
-								name = "LONG_TERM" #dynamicly set
+								name = "LONG_TERM"
 								position = { x = 364 y = 32 }
 								size = { width = 100%% height = 100%% }
 								slotsize = { width = @goal_item_width height = @goal_item_height }
@@ -413,7 +411,6 @@ guiTypes = {
 				}
 			}
 
-# GOALS_SECTION_END
 			containerWindowType = {
 				name = "rules_section"
 
@@ -425,7 +422,7 @@ guiTypes = {
 				size = { width = 100%% height = 100%% }
 
 				background = {
-					name = "scroll_dummy_background" # Without this, scrollbar won't appear
+					name = "scroll_dummy_background"
 					spriteType ="GFX_tiled_window_transparent"
 				}
 
@@ -497,7 +494,7 @@ guiTypes = {
 				size = { width = 100%% height = 100%% }
 
 				background = {
-					name = "scroll_dummy_background" # Without this, scrollbar won't appear
+					name = "scroll_dummy_background"
 					spriteType ="GFX_tiled_window_transparent"
 				}
 
@@ -699,7 +696,7 @@ guiTypes = {
 				size = { width = 100%% height = 100%% }
 
 				background = {
-					name = "scroll_dummy_background" # Without this, scrollbar won't appear
+					name = "scroll_dummy_background"
 					spriteType ="GFX_tiled_window_transparent"
 				}
 
@@ -714,14 +711,12 @@ guiTypes = {
 				}
 			}
 
-
-
 				containerWindowType = {
 					name = "army_sizer"
 					size = { width=100% height=900 }
 
 					containerWindowType = {
-						name = "faction_member_upgrade_manpower" #name is based of off token to dynamically fill in information
+						name = "faction_member_upgrade_manpower"
 						position = { x = 10 y = 0 }
 						size = { width = 526 height = 40 }
 
@@ -948,9 +943,9 @@ guiTypes = {
 
 							gridBoxType = {
 								name = "doctrine_folder_grid"
-								position = { x = 0 y = 4 }
+								position = { x = -28 y = 4 }
 								size = { width = 100% height = 100%% }
-								slotsize = { width = 144 height = 120 }
+								slotsize = { width = 126 height = 120 }
 								add_horizontal = yes
 								format = "UPPER_LEFT"
 								max_slots_vertical = 1
@@ -1009,7 +1004,7 @@ guiTypes = {
 				size = { width = 100%% height = 100%% }
 
 				background = {
-					name = "scroll_dummy_background" # Without this, scrollbar won't appear
+					name = "scroll_dummy_background"
 					spriteType ="GFX_tiled_window_transparent"
 				}
 
@@ -1236,7 +1231,6 @@ guiTypes = {
 		name = "rule_type_item_container"
 		position = { x = 0 y = 0 }
 		size = { width = 500 height = 90 }
-		#Orientation = lower_left
 
 		background = {
 			name = "background"
@@ -1261,7 +1255,6 @@ guiTypes = {
 			font = "hoi_16mbs"
 		}
 
-		# The type tooltip is localized with Country and Faction environment
 		instantTextboxType = {
 			name = "label"
 			position = { x=64 y=16 }
@@ -1294,7 +1287,6 @@ guiTypes = {
 		name = "filter_rule_type_item_container"
 		position = { x = 0 y = 0 }
 		size = { width = 50 height = 90 }
-		#Orientation = lower_left
 
 		buttonType = {
 			name = "filter_button"
@@ -1329,7 +1321,6 @@ guiTypes = {
 		name = "filter_goal_group_item_container"
 		position = { x = 0 y = 0 }
 		size = { width = 500 height = 90 }
-		#Orientation = lower_left
 
 		buttonType = {
 			name = "filter_button"
@@ -1419,8 +1410,6 @@ guiTypes = {
 				alwaystransparent = yes
 				centerposition = yes
 			}
-			
-
 
 			instantTextboxType = {
 				name = "label"
@@ -1436,17 +1425,14 @@ guiTypes = {
 		}
 	}
 
-
-
 	positionType = {
 		name = "show_filter_offset"
-		#y value is used for additional Y offset for when filter buttons are active
 		position = { x=0 y=50 }
 	}
 
 	containerWindowType = {
 		name = "change_rule_window"
-		position = { x = 540 y = 80 }
+		position = { x = 540 y = 118 }
 		fade_time = 500
 		fade_type = linear
 		size = { width=520 height=590 }
@@ -1681,7 +1667,7 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "change_goal_window"
-		position = { x = 540 y = 80 }
+		position = { x = 540 y = 118 }
 		fade_time = 500
 		fade_type = linear
 		size = { width=520 height=626 }
@@ -1993,7 +1979,6 @@ guiTypes = {
 		name = "filter_goal_type_item_container"
 		position = { x = 0 y = 0 }
 		size = { width = 500 height = 90 }
-		#Orientation = lower_left
 
 		buttonType = {
 			name = "filter_button"
@@ -2006,8 +1991,8 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "faction_list_window"
-		position = { x = 45 y = 80 }
-		show_position = { x= 545 y = 80 }
+		position = { x = 45 y = 118 }
+		show_position = { x= 545 y = 118 }
 		show_animation_type = decelerated
 		hide_animation_type = accelerated
 		animation_time = 300
@@ -2063,13 +2048,6 @@ guiTypes = {
 			quadTextureSprite = "GFX_mini_bg"
 		}
 
-		iconType = {
-			name = "faction_icon"
-			spriteType = "GFX_faction_logo_generic_miniature"
-			position = { x = 5 y = 4}
-			alwaystransparent = yes
-		}
-
 		instantTextboxType = {
 			name = "name"
 			position = { x = 40 y = 10 }
@@ -2096,6 +2074,14 @@ guiTypes = {
 			font = "hoi_18mbs"
 			text = "FPP"
 			maxWidth = 80
+		}
+		
+		iconType = {
+			name = "faction_icon"
+			spriteType = "GFX_faction_logo_generic_miniature"
+			position = { x = 20 y = 21}
+			alwaystransparent = yes
+			centerposition = yes
 		}
 	}
 
@@ -2355,21 +2341,12 @@ guiTypes = {
 		}
 	}
 
-
-
-
 	containerWindowType = {
-		# Localized with:
-		#  * State - The state for the project
-		#  * Building - The facility
-		#  * (optional) Scientist - The scientist assigned to the facility
-		#  * (optional) Project - The project being researched in the facility.
 
 		name = "faction_program_item"
 		size = { width=515 height=210 }
 		clipping = yes
 
-		#gets hidden if you are not the owner
 		buttonType = {
 			name = "open_program"
 			size = { x=515 y=10 }
@@ -2497,7 +2474,6 @@ guiTypes = {
 			name = "member_scientists_window"
 			position = { x = 260 y = 25 }
 				gridBoxType = {
-					#contains "member_scientist_item"
 					name = "member_scientists_grid"
 					position = { x = 40 y = 10 }
 					size = { width = 200 height = 60 }
@@ -2509,7 +2485,7 @@ guiTypes = {
 		}
 
 		containerWindowType = {
-			name = "scientist_window" #lead
+			name = "scientist_window"
 			position = { x = 10 y = 55 }
 
 
@@ -2573,7 +2549,6 @@ guiTypes = {
 			}
 
 			gridBoxType = {
-				# contains "skill_level_entry"
 				name = "skill_levels"
 				position = { x = 75 y = 35 }
 				size = { width = 200 height = 30 }
@@ -2583,7 +2558,6 @@ guiTypes = {
 			}
 
 			gridBoxType = {
-				# contains "scientist_trait_entry"
 				name = "scientist_trait_icons"
 				position = { x = 85 y = 55 }
 				size = { width = 200 height = 32 }
@@ -2732,8 +2706,6 @@ containerWindowType = {
 			name = "supreme_leader_container"
 			position = { x = 25 y = 20 }
 			size = { width = 100 height = 150 }
-
-
 
 			ButtonType = {
 				name = "portrait_btn_empty"
@@ -3076,7 +3048,6 @@ containerWindowType = {
 			maxWidth = 200
 			maxHeight = 16
 			fixedsize = yes
-			#alwaystransparent = yes
 		}
 
 		instantTextboxType = {
@@ -3088,7 +3059,6 @@ containerWindowType = {
 			maxWidth = 300
 			fixedsize = yes
 			maxHeight = 16
-			#alwaystransparent = yes
 		}
 
 		instantTextboxType = {

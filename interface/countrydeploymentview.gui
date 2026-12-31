@@ -9,7 +9,6 @@ guiTypes = {
 		animation_time = 300
 		size = { width=550 height=100%% }
 
-		#hide_sound = menu_close_window
 		show_sound = menu_open_window
 
 		background = {
@@ -27,7 +26,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "deployment_title"
 			position = { x = 45 y = 8 }
-			textureFile = ""
+			
 			font = "hoi_36header"
 			borderSize = {x = 0 y = 0}
 			text = "DEPLOYMENT_DEPLOYMENT_LABEL"
@@ -142,8 +141,8 @@ guiTypes = {
 		
 		containerWindowType = {
 			name = "templates"
-			position = { x=2 y=138 }
-			size = { width=375 height=100%% }
+			position = { x=2 y=140 }
+			size = { width=371 height=100%% }
 			verticalScrollbar = "right_vertical_slider"
 			scroll_wheel_factor = 40
 			smooth_scrolling = yes
@@ -166,8 +165,8 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "show_decommissioned_templates_window"
-			position = { x=1 y=96 }
-			size = { width=373 height=44 }
+			position = { x=10 y=100 }
+			size = { width=355 height=38 }
 
 			background = {
 				name = "Background"
@@ -176,19 +175,19 @@ guiTypes = {
 
 			buttonType = {
 				name = "checkbox"
-				position = { x = 18 y = 7 }
+				position = { x = 9 y = 4 }
 				quadTextureSprite ="GFX_generic_checkbox"
 				clicksound = click_checkbox
 			}
 
 			instantTextboxType = {
 				name = "text"
-				position = { x = 59 y = 11 }
-				textureFile = ""
+				position = { x = 50 y = 8 }
+				
 				font = "hoi_20b"
 				borderSize = {x = 0 y = 0 }
 				text = "SHOW_DECOMMISSIONED_TEMPLATES"
-				maxWidth = 288
+				maxWidth = 295
 				maxHeight = 20
 				format = left
 				fixedsize = yes
@@ -233,7 +232,6 @@ guiTypes = {
 				scroll_wheel_factor = 40
 				smooth_scrolling = yes
 				margin = { top = 7 bottom = 7 right = 6 }
-				#clipping = no
 
 				background = {
 					name = "Background"
@@ -321,7 +319,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name"
 			position = { x = 65 y = 25 }
-			textureFile = ""
+			
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
 			text = "Maus"
@@ -399,10 +397,17 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
+		iconType = {
+			name = "allow_as_hq_icon"
+			spriteType = "GFX_allow_as_hq_icon"
+			position = { x = 7 y = 10 }
+			frame = 3
+		}
+
 		instantTextboxType = {
 			name = "name"
 			position = { x = 102 y = 20 }
-			textureFile = ""
+			
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
 			maxWidth = 198
@@ -513,7 +518,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name"
 			position = { x = 110 y = 15 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 0 y = 0}
 			text = "Maus"
@@ -607,7 +612,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name"
 			position = { x = 110 y = 15 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 0 y = 0}
 			text = "Maus"
@@ -771,7 +776,7 @@ guiTypes = {
 			expandButton = {
 				name = "expand_button"
 				position = { x = 30 y = 7 }
-				quadTextureSprite ="GFX_collapse_or_close" # Frame 1 = down, 2 = up, 3 = cancel
+				quadTextureSprite ="GFX_collapse_or_close"
 				buttonFont = "Main_14_black"
 				Orientation = "UPPER_RIGHT"
 				clicksound = click_default
@@ -887,7 +892,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name"
 			position = { x = 9 y = 8 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 0 y = 0}
 			maxWidth = 215

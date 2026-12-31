@@ -1,0 +1,190 @@
+atla_avatar_team_left = {
+	base = 198
+	modifier = {
+		set_temp_variable = { atla_team_count = global.avatar_team^num }
+		subtract_from_temp_variable = { atla_team_count = 1 }
+		clamp_temp_variable = { var = atla_team_count min = 0 max = 6 }
+		multiply_temp_variable = { atla_team_count = -33 }
+		add = atla_team_count
+	}
+}
+
+atla_avatar_slot_1 = {
+	base = 1
+	modifier = { add = mtth:atla_avatar_team_left }
+}
+
+atla_avatar_slot_2 = {
+	base = 67
+	modifier = { add = mtth:atla_avatar_team_left }
+}
+
+atla_avatar_slot_3 = {
+	base = 133
+	modifier = { add = mtth:atla_avatar_team_left }
+}
+
+atla_avatar_slot_4 = {
+	base = 199
+	modifier = { add = mtth:atla_avatar_team_left }
+}
+
+atla_avatar_slot_5 = {
+	base = 265
+	modifier = { add = mtth:atla_avatar_team_left }
+}
+
+atla_avatar_slot_6 = {
+	base = 331
+	modifier = { add = mtth:atla_avatar_team_left }
+}
+
+atla_active_goodwill = {
+	base = 0
+	modifier = {
+		atla_aang_lifetime = yes
+		has_variable = atla_aang_goodwill
+		add = atla_aang_goodwill
+	}
+}
+
+atla_companion_count = {
+	base = 0
+	modifier = {
+		set_temp_variable = { atla_count = global.avatar_team^num }
+		subtract_from_temp_variable = { atla_count = 1 }
+		clamp_temp_variable = { var = atla_count min = 0 max = 6 }
+		add = atla_count
+	}
+}
+
+atla_state_fraction = {
+	base = 0
+	modifier = {
+		set_temp_variable = { atla_meter = global.avatar_state }
+		clamp_temp_variable = { var = atla_meter min = 0 max = 100 }
+		multiply_temp_variable = { atla_meter = 0.01 }
+		add = atla_meter
+	}
+}
+
+atla_extra_power = {
+	base = 0
+	modifier = {
+		set_temp_variable = { atla_scaled = mtth:atla_state_fraction }
+		multiply_temp_variable = { atla_scaled = 1.50 }
+		add = atla_scaled
+	}
+}
+
+atla_state_power = {
+	base = 0.50
+	modifier = { add = mtth:atla_extra_power }
+}
+
+atla_extra_defence = {
+	base = 0
+	modifier = {
+		set_temp_variable = { atla_scaled = mtth:atla_state_fraction }
+		multiply_temp_variable = { atla_scaled = 0.75 }
+		add = atla_scaled
+	}
+}
+
+atla_state_defence = {
+	base = 0.25
+	modifier = { add = mtth:atla_extra_defence }
+}
+
+atla_extra_org = {
+	base = 0
+	modifier = {
+		set_temp_variable = { atla_scaled = mtth:atla_state_fraction }
+		multiply_temp_variable = { atla_scaled = -0.60 }
+		add = atla_scaled
+	}
+}
+
+atla_state_org = {
+	base = -0.30
+	modifier = { add = mtth:atla_extra_org }
+}
+
+atla_extra_strength = {
+	base = 0
+	modifier = {
+		set_temp_variable = { atla_scaled = mtth:atla_state_fraction }
+		multiply_temp_variable = { atla_scaled = -0.40 }
+		add = atla_scaled
+	}
+}
+
+atla_state_strength = {
+	base = -0.10
+	modifier = { add = mtth:atla_extra_strength }
+}
+
+atla_group_teachers = {
+	base = 0
+	modifier = {
+		is_in_array = { array = global.avatar_team value = token:SWT_katara }
+		add = 1
+	}
+	modifier = {
+		is_in_array = { array = global.avatar_team value = token:SWT_sokka }
+		add = 1
+	}
+	modifier = {
+		is_in_array = { array = global.avatar_team value = token:ATLA_toph }
+		add = 1
+	}
+	modifier = {
+		is_in_array = { array = global.avatar_team value = token:ATLA_zuko }
+		add = 1
+	}
+}
+
+atla_best_element_skill = {
+	base = 0
+	modifier = {
+		set_temp_variable = { atla_best = global.avatar_airbender_skill }
+		clamp_temp_variable = { var = atla_best min = global.avatar_waterbender_skill max = 100 }
+		clamp_temp_variable = { var = atla_best min = global.avatar_earthbender_skill max = 100 }
+		clamp_temp_variable = { var = atla_best min = global.avatar_firebender_skill max = 100 }
+		add = atla_best
+	}
+}
+
+atla_aang_first_impression = {
+	base = 0
+	modifier = {
+		set_temp_variable = { atla_initial = modifier@avatar_opinion_modifier }
+		add_to_temp_variable = { atla_initial = 50 }
+		clamp_temp_variable = { var = atla_initial min = -100 max = 50 }
+		add = atla_initial
+	}
+}
+
+atla_base_attack = {
+	base = 0
+	modifier = { NOT = { has_variable = global.atla_base_attack } add = 1 }
+	modifier = { has_variable = global.atla_base_attack add = global.atla_base_attack }
+}
+
+atla_base_defense = {
+	base = 0
+	modifier = { NOT = { has_variable = global.atla_base_defense } add = 1 }
+	modifier = { has_variable = global.atla_base_defense add = global.atla_base_defense }
+}
+
+atla_base_planning = {
+	base = 0
+	modifier = { NOT = { has_variable = global.atla_base_planning } add = 1 }
+	modifier = { has_variable = global.atla_base_planning add = global.atla_base_planning }
+}
+
+atla_base_logistics = {
+	base = 0
+	modifier = { NOT = { has_variable = global.atla_base_logistics } add = 1 }
+	modifier = { has_variable = global.atla_base_logistics add = global.atla_base_logistics }
+}

@@ -1,0 +1,2716 @@
+guiTypes = {
+  
+	############## avatar #################
+
+	containerWindowType = {
+		name = "avatar_container"
+		position = { x = -285 y = 46 }
+		Orientation = UPPER_RIGHT
+
+		buttonType ={
+			name ="avatar_button"
+			buttonFont = "hoi_16mbs"
+			spriteType = "GFX_topbar_avatar"
+			position = { x=10 y=0 }
+			Orientation = "UPPER_RIGHT"
+			shortcut = "shift+a"
+			clicksound = click_default
+			scale = 1.0
+
+			pdx_tooltip = "AVATAR_TOOLTIP"
+		}
+	}
+
+	containerWindowType = {
+		name = "countryavatarview"
+		position = { x = -520 y = -330 }
+		size = { width = 1040 height = 660 }
+		orientation = center
+		moveable = yes
+		fade_time = 200
+		fade_type = linear
+		click_to_front = yes
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+		}
+
+		iconType = {
+			name = "atla_journal_parchment"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_atla_calendar_valley"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "atla_title_stroke"
+			position = { x = 526 y = 37 }
+			spriteType = "GFX_ink_1"
+			centerPosition = yes
+			scale = 0.71
+			alwaystransparent = yes
+		}
+
+		instantTextboxType = {
+			name = "avatar_title"
+			position = { x = 376 y = 16 }
+			text = "AVATAR_TITLE"
+			font = "hoi_30header"
+			maxWidth = 288
+			maxHeight = 42
+			format = centre
+			vertical_alignment = center
+			alwaystransparent = yes
+		}
+
+
+		containerWindowType = {
+			name = "avatar_record"
+			position = { x = 16 y = 44 }
+			size = { width = 280 height = 601 }
+
+			iconType = {
+				name = "portrait_heading_ink"
+				position = { x = 144 y = 26 }
+				spriteType = "GFX_ink_2"
+				centerPosition = yes
+				scale = 0.92
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "portrait_heading"
+				position = { x = 20 y = 8 }
+				text = "ATLA_JOURNAL_PROFILE"
+				font = "hoi_20b"
+				maxWidth = 224
+				maxHeight = 40
+				format = centre
+				vertical_alignment = center
+				alwaystransparent = yes
+			}
+
+			containerWindowType = {
+				name = "journal_identity"
+				position = { x = 0 y = 8 }
+				size = { width = 280 height = 310 }
+
+				iconType = {
+					name = "avatar_portrait"
+					position = { x = 62 y = 54 }
+					spriteType = "GFX_avatar_aang"
+					pdx_tooltip = "ATLA_AVATAR_PORTRAIT_TOOLTIP"
+				}
+
+				iconType = {
+					name = "atla_misu_portrait"
+					position = { x = 62 y = 54 }
+					spriteType = "GFX_avatar_misu"
+					pdx_tooltip = "AVATAR_MISU_TOOLTIP"
+				}
+
+				iconType = {
+					name = "leader_frame2"
+					position = { x = 54 y = 44 }
+					spriteType = "GFX_pol_leader_frame"
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "avatar_name"
+					position = { x = 61 y = 267 }
+					text = "ATLA_JOURNAL_NAME"
+					font = "hoi_18mbs"
+					maxWidth = 158
+					maxHeight = 32
+					format = centre
+					vertical_alignment = center
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "journal_diplomacy"
+				position = { x = 14 y = 316 }
+				size = { width = 252 height = 111 }
+
+				iconType = {
+					name = "avatar_age_brush"
+					position = { x = 59 y = 17 }
+					spriteType = "GFX_ink_2"
+					centerPosition = yes
+					scale = 0.55
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "avatar_age"
+					position = { x = 0 y = 5 }
+					text = "AVATAR_AGE"
+					font = "hoi_16mbs"
+					maxWidth = 95
+					maxHeight = 26
+					format = centre
+					vertical_alignment = center
+					pdx_tooltip = "AVATAR_AGE_TOOLTIP"
+				}
+
+				iconType = {
+					name = "avatar_age_seal"
+					position = { x = 119 y = 18 }
+					spriteType = "GFX_wax"
+					centerPosition = yes
+					scale = 0.68
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "avatar_age_value"
+					position = { x = 99 y = 5 }
+					text = "ATLA_SEALED_AGE"
+					font = "hoi_16mbs"
+					maxWidth = 40
+					maxHeight = 26
+					format = centre
+					vertical_alignment = center
+					pdx_tooltip = "AVATAR_AGE_TOOLTIP"
+				}
+
+				iconType = {
+					name = "avatar_homecountry_brush"
+					position = { x = 59 y = 54 }
+					spriteType = "GFX_ink_2"
+					centerPosition = yes
+					scale = 0.55
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "avatar_homecountry"
+					position = { x = 0 y = 42 }
+					text = "ATLA_SEALED_NATION"
+					font = "hoi_16mbs"
+					maxWidth = 95
+					maxHeight = 26
+					format = centre
+					vertical_alignment = center
+					pdx_tooltip = "AVATAR_HOMECOUNTRY_TOOLTIP"
+				}
+
+				iconType = {
+					name = "avatar_homecountry_seal"
+					position = { x = 119 y = 55 }
+					spriteType = "GFX_wax"
+					centerPosition = yes
+					scale = 0.68
+					alwaystransparent = yes
+				}
+
+				iconType = {
+					name = "avatar_air_home"
+					position = { x = 119 y = 55 }
+					spriteType = "GFX_avatar_air"
+					centerPosition = yes
+					scale = 0.36
+					pdx_tooltip = "AVATAR_AIRNOMADS"
+					pdx_tooltip_delayed = "AVATAR_AIR_ELEMENT_TOOLTIP"
+				}
+
+				iconType = {
+					name = "avatar_water_home"
+					position = { x = 119 y = 55 }
+					spriteType = "GFX_avatar_water"
+					centerPosition = yes
+					scale = 0.36
+					pdx_tooltip = "AVATAR_WATERTRIBES"
+					pdx_tooltip_delayed = "AVATAR_WATER_ELEMENT_TOOLTIP"
+				}
+
+				iconType = {
+					name = "avatar_fire_home"
+					position = { x = 119 y = 55 }
+					spriteType = "GFX_avatar_fire"
+					centerPosition = yes
+					scale = 0.36
+					pdx_tooltip = "AVATAR_FIRENATION"
+					pdx_tooltip_delayed = "AVATAR_FIRE_ELEMENT_TOOLTIP"
+				}
+
+				iconType = {
+					name = "avatar_earth_home"
+					position = { x = 119 y = 55 }
+					spriteType = "GFX_avatar_earth"
+					centerPosition = yes
+					scale = 0.36
+					pdx_tooltip = "AVATAR_EARTHKINGDOM"
+					pdx_tooltip_delayed = "AVATAR_EARTH_ELEMENT_TOOLTIP"
+				}
+
+				iconType = {
+					name = "avatar_influence_brush"
+					position = { x = 59 y = 91 }
+					spriteType = "GFX_ink_2"
+					centerPosition = yes
+					scale = 0.55
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "avatar_influence"
+					position = { x = 0 y = 79 }
+					text = "AVATAR_INFLUENCE"
+					font = "hoi_16mbs"
+					maxWidth = 95
+					maxHeight = 26
+					format = centre
+					vertical_alignment = center
+					pdx_tooltip = "AVATAR_INFLUENCE_TOOLTIP"
+				}
+
+				iconType = {
+					name = "avatar_influence_seal"
+					position = { x = 119 y = 92 }
+					spriteType = "GFX_wax"
+					centerPosition = yes
+					scale = 0.68
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "avatar_influence_value"
+					position = { x = 99 y = 79 }
+					text = "AVATAR_INFLUENCE_TEXT"
+					font = "hoi_16mbs"
+					maxWidth = 40
+					maxHeight = 26
+					format = centre
+					vertical_alignment = center
+					pdx_tooltip = "AVATAR_INFLUENCE_VALUE_TOOLTIP"
+				}
+
+				containerWindowType = {
+					name = "journal_opinion"
+					position = { x = 146 y = 3 }
+					size = { width = 105 height = 65 }
+
+					background = {
+						name = "journal_opinion_back"
+						quadTextureSprite = "GFX_tiled_plain_bg_small"
+						alwaystransparent = yes
+					}
+
+					instantTextboxType = {
+						name = "avatar_opinion_value"
+						position = { x = 4 y = 7 }
+						text = "ATLA_JOURNAL_OPINION"
+						font = "hoi_16mbs"
+						maxWidth = 97
+						maxHeight = 25
+						format = centre
+						vertical_alignment = center
+						pdx_tooltip = "ATLA_OPINION_TT"
+					}
+
+					instantTextboxType = {
+						name = "atla_opinion_tier"
+						position = { x = 3 y = 31 }
+						text = "ATLA_OPINION_TIER"
+						font = "hoi_16mbs"
+						maxWidth = 99
+						maxHeight = 25
+						format = centre
+						vertical_alignment = center
+						pdx_tooltip = "ATLA_OPINION_TT"
+					}
+				}
+			}
+
+			iconType = {
+				name = "avatar_location_unknown"
+				position = { x = 24 y = 449 }
+				spriteType = "GFX_terrain_unknown"
+				scale = 0.83
+				pdx_tooltip = "AVATAR_ICEBERG"
+			}
+
+			iconType = {
+				name = "avatar_location_captured"
+				position = { x = 24 y = 449 }
+				spriteType = "GFX_terrain_prison"
+				scale = 0.83
+				pdx_tooltip = "AVATAR_PRISON"
+			}
+
+			iconType = {
+				name = "avatar_location_ship"
+				position = { x = 24 y = 449 }
+				spriteType = "GFX_terrain_fire_ship"
+				scale = 0.83
+				pdx_tooltip = "AVATAR_ON_BOAT"
+			}
+
+			iconType = {
+				name = "avatar_location"
+				position = { x = 24 y = 449 }
+				spriteType = "GFX_terrain_unknown"
+				scale = 0.83
+				pdx_tooltip = "AVATAR_LOCATION_NAME"
+			}
+
+			iconType = {
+				name = "avatar_location_appa"
+				position = { x = 24 y = 449 }
+				spriteType = "GFX_terrain_airbison"
+				scale = 0.83
+				pdx_tooltip = "AVATAR_EN_ROUTE"
+			}
+
+			containerWindowType = {
+				name = "journal_location_plate"
+				position = { x = 24 y = 554 }
+				size = { width = 232 height = 35 }
+
+				background = {
+					name = "journal_location_plate_bg"
+					quadTextureSprite = "GFX_atla_journal_leather"
+					alwaystransparent = yes
+				}
+			}
+
+			instantTextboxType = {
+				name = "atla_location_caption"
+				position = { x = 25 y = 557 }
+				text = "ATLA_JOURNAL_LOCATION"
+				font = "hoi_16mbs"
+				maxWidth = 230
+				maxHeight = 29
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "AVATAR_LOCATION_TOOLTIP"
+			}
+		}
+
+
+		containerWindowType = {
+			name = "benderstatistics"
+			position = { x = 744 y = 44 }
+			size = { width = 280 height = 601 }
+
+			iconType = {
+				name = "mastery_heading_ink"
+				position = { x = 144 y = 26 }
+				spriteType = "GFX_ink_2"
+				centerPosition = yes
+				scale = 0.92
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "mastery_heading"
+				position = { x = 20 y = 8 }
+				text = "ATLA_MASTERY_HEADING"
+				font = "hoi_20b"
+				maxWidth = 224
+				maxHeight = 40
+				format = centre
+				vertical_alignment = center
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "journal_medallion_air"
+				position = { x = 45 y = 89 }
+				spriteType = "GFX_atla_journal_ring"
+				centerPosition = yes
+				scale = 0.78
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "air_logo"
+				position = { x = 45 y = 89 }
+				spriteType = "GFX_avatar_air"
+				centerPosition = yes
+				scale = 0.65
+				pdx_tooltip = "AVATAR_AIR"
+				pdx_tooltip_delayed = "AVATAR_AIR_ELEMENT_TOOLTIP"
+			}
+
+			instantTextboxType = {
+				name = "air_label"
+				position = { x = 78 y = 59 }
+				text = "ATLA_JOURNAL_AIR"
+				font = "hoi4_typewriter16_inverted"
+				maxWidth = 115
+				maxHeight = 27
+				format = left
+				vertical_alignment = center
+				pdx_tooltip = "AVATAR_AIR_TOOLTIP"
+			}
+
+			containerWindowType = {
+				name = "air_gauge"
+				position = { x = 77 y = 88 }
+				size = { width = 175 height = 30 }
+
+				iconType = {
+					name = "air_skill"
+					position = { x = 4 y = 4 }
+					spriteType = "GFX_atla_journal_air_progress"
+					pdx_tooltip = "AVATAR_AIR_TOOLTIP"
+				}
+
+				iconType = {
+					name = "air_bar"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_production_progressbar_frame2"
+					alwaystransparent = yes
+				}
+			}
+
+			instantTextboxType = {
+				name = "air_value"
+				position = { x = 193 y = 59 }
+				text = "ATLA_JOURNAL_AIR_VALUE"
+				font = "hoi4_typewriter16_inverted"
+				maxWidth = 58
+				maxHeight = 27
+				format = right
+				vertical_alignment = center
+				pdx_tooltip = "AVATAR_AIR_TOOLTIP"
+			}
+
+			iconType = {
+				name = "journal_medallion_water"
+				position = { x = 45 y = 177 }
+				spriteType = "GFX_atla_journal_ring"
+				centerPosition = yes
+				scale = 0.78
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "water_logo"
+				position = { x = 45 y = 177 }
+				spriteType = "GFX_avatar_water"
+				centerPosition = yes
+				scale = 0.65
+				pdx_tooltip = "AVATAR_WATER"
+				pdx_tooltip_delayed = "AVATAR_WATER_ELEMENT_TOOLTIP"
+			}
+
+			instantTextboxType = {
+				name = "water_label"
+				position = { x = 78 y = 147 }
+				text = "ATLA_JOURNAL_WATER"
+				font = "hoi4_typewriter16_inverted"
+				maxWidth = 115
+				maxHeight = 27
+				format = left
+				vertical_alignment = center
+				pdx_tooltip = "AVATAR_WATER_TOOLTIP"
+			}
+
+			containerWindowType = {
+				name = "water_gauge"
+				position = { x = 77 y = 176 }
+				size = { width = 175 height = 30 }
+
+				iconType = {
+					name = "water_skill"
+					position = { x = 4 y = 4 }
+					spriteType = "GFX_atla_journal_water_progress"
+					pdx_tooltip = "AVATAR_WATER_TOOLTIP"
+				}
+
+				iconType = {
+					name = "water_bar"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_production_progressbar_frame2"
+					alwaystransparent = yes
+				}
+			}
+
+			instantTextboxType = {
+				name = "water_value"
+				position = { x = 193 y = 147 }
+				text = "ATLA_JOURNAL_WATER_VALUE"
+				font = "hoi4_typewriter16_inverted"
+				maxWidth = 58
+				maxHeight = 27
+				format = right
+				vertical_alignment = center
+				pdx_tooltip = "AVATAR_WATER_TOOLTIP"
+			}
+
+			iconType = {
+				name = "journal_medallion_earth"
+				position = { x = 45 y = 265 }
+				spriteType = "GFX_atla_journal_ring"
+				centerPosition = yes
+				scale = 0.78
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "earth_logo"
+				position = { x = 45 y = 265 }
+				spriteType = "GFX_avatar_earth"
+				centerPosition = yes
+				scale = 0.65
+				pdx_tooltip = "AVATAR_EARTH"
+				pdx_tooltip_delayed = "AVATAR_EARTH_ELEMENT_TOOLTIP"
+			}
+
+			instantTextboxType = {
+				name = "earth_label"
+				position = { x = 78 y = 235 }
+				text = "ATLA_JOURNAL_EARTH"
+				font = "hoi4_typewriter16_inverted"
+				maxWidth = 115
+				maxHeight = 27
+				format = left
+				vertical_alignment = center
+				pdx_tooltip = "AVATAR_EARTH_TOOLTIP"
+			}
+
+			containerWindowType = {
+				name = "earth_gauge"
+				position = { x = 77 y = 264 }
+				size = { width = 175 height = 30 }
+
+				iconType = {
+					name = "earth_skill"
+					position = { x = 4 y = 4 }
+					spriteType = "GFX_atla_journal_earth_progress"
+					pdx_tooltip = "AVATAR_EARTH_TOOLTIP"
+				}
+
+				iconType = {
+					name = "earth_bar"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_production_progressbar_frame2"
+					alwaystransparent = yes
+				}
+			}
+
+			instantTextboxType = {
+				name = "earth_value"
+				position = { x = 193 y = 235 }
+				text = "ATLA_JOURNAL_EARTH_VALUE"
+				font = "hoi4_typewriter16_inverted"
+				maxWidth = 58
+				maxHeight = 27
+				format = right
+				vertical_alignment = center
+				pdx_tooltip = "AVATAR_EARTH_TOOLTIP"
+			}
+
+			iconType = {
+				name = "journal_medallion_fire"
+				position = { x = 45 y = 353 }
+				spriteType = "GFX_atla_journal_ring"
+				centerPosition = yes
+				scale = 0.78
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "fire_logo"
+				position = { x = 45 y = 353 }
+				spriteType = "GFX_avatar_fire"
+				centerPosition = yes
+				scale = 0.65
+				pdx_tooltip = "AVATAR_FIRE"
+				pdx_tooltip_delayed = "AVATAR_FIRE_ELEMENT_TOOLTIP"
+			}
+
+			instantTextboxType = {
+				name = "fire_label"
+				position = { x = 78 y = 323 }
+				text = "ATLA_JOURNAL_FIRE"
+				font = "hoi4_typewriter16_inverted"
+				maxWidth = 115
+				maxHeight = 27
+				format = left
+				vertical_alignment = center
+				pdx_tooltip = "AVATAR_FIRE_TOOLTIP"
+			}
+
+			containerWindowType = {
+				name = "fire_gauge"
+				position = { x = 77 y = 352 }
+				size = { width = 175 height = 30 }
+
+				iconType = {
+					name = "fire_skill"
+					position = { x = 4 y = 4 }
+					spriteType = "GFX_atla_journal_fire_progress"
+					pdx_tooltip = "AVATAR_FIRE_TOOLTIP"
+				}
+
+				iconType = {
+					name = "fire_bar"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_production_progressbar_frame2"
+					alwaystransparent = yes
+				}
+			}
+
+			instantTextboxType = {
+				name = "fire_value"
+				position = { x = 193 y = 323 }
+				text = "ATLA_JOURNAL_FIRE_VALUE"
+				font = "hoi4_typewriter16_inverted"
+				maxWidth = 58
+				maxHeight = 27
+				format = right
+				vertical_alignment = center
+				pdx_tooltip = "AVATAR_FIRE_TOOLTIP"
+			}
+
+			iconType = {
+				name = "journal_medallion_spirit"
+				position = { x = 45 y = 441 }
+				spriteType = "GFX_atla_journal_ring"
+				centerPosition = yes
+				scale = 0.78
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "spirit_logo"
+				position = { x = 45 y = 441 }
+				spriteType = "GFX_avatar_spirit"
+				centerPosition = yes
+				scale = 0.59
+				pdx_tooltip = "AVATAR_SPIRITUALITY"
+				pdx_tooltip_delayed = "AVATAR_SPIRIT_TOOLTIP"
+			}
+
+			instantTextboxType = {
+				name = "spirit_label"
+				position = { x = 78 y = 411 }
+				text = "ATLA_JOURNAL_SPIRITUALITY"
+				font = "hoi4_typewriter16_inverted"
+				maxWidth = 115
+				maxHeight = 27
+				format = left
+				vertical_alignment = center
+				pdx_tooltip = "AVATAR_SPIRITUALITY_TOOLTIP"
+			}
+
+			containerWindowType = {
+				name = "spirit_gauge"
+				position = { x = 77 y = 440 }
+				size = { width = 175 height = 30 }
+
+				iconType = {
+					name = "spirituality"
+					position = { x = 4 y = 4 }
+					spriteType = "GFX_atla_journal_spirit_progress"
+					pdx_tooltip = "AVATAR_SPIRITUALITY_TOOLTIP"
+				}
+
+				iconType = {
+					name = "spirit_bar"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_production_progressbar_frame2"
+					alwaystransparent = yes
+				}
+			}
+
+			instantTextboxType = {
+				name = "spirit_value"
+				position = { x = 193 y = 411 }
+				text = "ATLA_JOURNAL_SPIRITUALITY_VALUE"
+				font = "hoi4_typewriter16_inverted"
+				maxWidth = 58
+				maxHeight = 27
+				format = right
+				vertical_alignment = center
+				pdx_tooltip = "AVATAR_SPIRITUALITY_TOOLTIP"
+			}
+
+			iconType = {
+				name = "avatar_state_recess"
+				position = { x = 45 y = 529 }
+				spriteType = "GFX_generic_circle_background"
+				centerPosition = yes
+				scale = 2.65
+				alwaystransparent = yes
+				frame = 5
+			}
+
+			iconType = {
+				name = "journal_medallion_avatar"
+				position = { x = 45 y = 529 }
+				spriteType = "GFX_atla_journal_ring"
+				centerPosition = yes
+				scale = 0.78
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "avatar_logo"
+				position = { x = 45 y = 529 }
+				spriteType = "GFX_avatar_avatar"
+				centerPosition = yes
+				scale = 0.49
+				pdx_tooltip = "AVATAR_STATE"
+				pdx_tooltip_delayed = "AVATAR_AVATAR_TOOLTIP"
+			}
+
+			instantTextboxType = {
+				name = "avatar_label"
+				position = { x = 78 y = 499 }
+				text = "ATLA_JOURNAL_STATE"
+				font = "hoi4_typewriter16_inverted"
+				maxWidth = 115
+				maxHeight = 27
+				format = left
+				vertical_alignment = center
+				pdx_tooltip = "AVATAR_STATE_TOOLTIP"
+			}
+
+			containerWindowType = {
+				name = "avatar_gauge"
+				position = { x = 77 y = 528 }
+				size = { width = 175 height = 30 }
+
+				iconType = {
+					name = "avatar_state"
+					position = { x = 4 y = 4 }
+					spriteType = "GFX_atla_journal_avatar_progress"
+					pdx_tooltip = "AVATAR_STATE_TOOLTIP"
+				}
+
+				iconType = {
+					name = "avatar_bar"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_production_progressbar_frame2"
+					alwaystransparent = yes
+				}
+			}
+
+			instantTextboxType = {
+				name = "avatar_value"
+				position = { x = 193 y = 499 }
+				text = "ATLA_JOURNAL_STATE_VALUE"
+				font = "hoi4_typewriter16_inverted"
+				maxWidth = 58
+				maxHeight = 27
+				format = right
+				vertical_alignment = center
+				pdx_tooltip = "AVATAR_STATE_TOOLTIP"
+			}
+
+		}
+
+
+		containerWindowType = {
+			name = "journal_team_window"
+			position = { x = 292 y = 64 }
+			size = { width = 456 height = 115 }
+
+			background = {
+				name = "journal_team_back"
+				quadTextureSprite = "GFX_tiled_plain_bg_small"
+			}
+
+			containerWindowType = {
+				name = "team_heading_strip"
+				position = { x = 10 y = 3 }
+				size = { width = 436 height = 36 }
+
+				background = {
+					name = "team_heading_strip_back"
+					quadTextureSprite = "GFX_atla_journal_leather"
+				}
+
+				instantTextboxType = {
+					name = "atla_travel_count"
+					position = { x = 9 y = 0 }
+					text = "ATLA_PARTY_COUNT"
+					font = "hoi_18mbs"
+					maxWidth = 82
+					maxHeight = 36
+					fixedsize = yes
+					format = centre
+					vertical_alignment = center
+					pdx_tooltip = "AVATAR_TEAM_TOOLTIP"
+				}
+
+				instantTextboxType = {
+					name = "team_heading"
+					position = { x = 96 y = 0 }
+					text = "AVATAR_TEAM"
+					font = "hoi_20b"
+					maxWidth = 244
+					maxHeight = 36
+					format = centre
+					vertical_alignment = center
+					pdx_tooltip = "AVATAR_TEAM_TOOLTIP"
+				}
+			}
+
+			containerWindowType = {
+				name = "journal_teacher_map"
+				position = { x = 10 y = 39 }
+				size = { width = 436 height = 68 }
+
+				background = {
+					name = "journal_teacher_map_bg"
+					quadTextureSprite = "GFX_atla_journal_map"
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "avatarteam"
+				position = { x = 30 y = 40 }
+				size = { width = 396 height = 68 }
+
+				iconType = {
+					name = "team_1_portrait"
+					position = { x = 1 y = 0 }
+					pdx_tooltip = "AVATAR_TEAM_1_TOOLTIP"
+				}
+
+				iconType = {
+					name = "team_2_portrait"
+					position = { x = 67 y = 0 }
+					pdx_tooltip = "AVATAR_TEAM_2_TOOLTIP"
+				}
+
+				iconType = {
+					name = "team_3_portrait"
+					position = { x = 133 y = 0 }
+					pdx_tooltip = "AVATAR_TEAM_3_TOOLTIP"
+				}
+
+				iconType = {
+					name = "team_4_portrait"
+					position = { x = 199 y = 0 }
+					pdx_tooltip = "AVATAR_TEAM_4_TOOLTIP"
+				}
+
+				iconType = {
+					name = "team_5_portrait"
+					position = { x = 265 y = 0 }
+					pdx_tooltip = "AVATAR_TEAM_5_TOOLTIP"
+				}
+
+				iconType = {
+					name = "team_6_portrait"
+					position = { x = 331 y = 0 }
+					pdx_tooltip = "AVATAR_TEAM_6_TOOLTIP"
+				}
+
+			}
+
+			iconType = {
+				name = "atla_team_empty"
+				position = { x = 119 y = 33 }
+				spriteType = "GFX_avatar_team_header"
+				pdx_tooltip = "AVATAR_TEAM_TOOLTIP"
+			}
+		}
+
+		buttonType = {
+			name = "atla_open_relations"
+			position = { x = 182 y = 435 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonText = "ATLA_RELATIONS"
+			buttonFont = "hoi_16mbs"
+			clicksound = "click_default"
+		}
+
+		buttonType = {
+			name = "atla_manage_friends"
+			position = { x = 637 y = 70 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonText = "ATLA_MANAGE"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_VIEW_PARTY_TT"
+		}
+
+		buttonType = {
+			name = "atla_past_toggle"
+			position = { x = 29 y = 13 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "ATLA_PAST_AVATARS"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "atla_atlas_toggle"
+			position = { x = 944 y = 27 }
+			quadTextureSprite = "GFX_help_button"
+			buttonFont = "hoi_16mbs"
+			clicksound = "click_default"
+			pdx_tooltip = "ATLA_ATLAS_TOGGLE_TT"
+		}
+
+		buttonType = {
+			name = "avatar_close"
+			buttonFont = "hoi_16mbs"
+			position = { x = 977 y = 23 }
+			quadTextureSprite = "GFX_closebutton"
+			shortcut = "ESCAPE"
+			clicksound = click_close
+			pdx_tooltip = "CLOSE"
+		}
+	}
+
+
+	containerWindowType = {
+		name = "atla_overview"
+		position = { x = 292 y = 179 }
+		size = { width = 456 height = 460 }
+
+		containerWindowType = {
+			name = "atla_command_panel"
+			position = { x = 0 y = 0 }
+			size = { width = 456 height = 280 }
+
+			background = {
+				name = "journal_command_back"
+				quadTextureSprite = "GFX_tiled_window2_1b_border"
+			}
+
+			containerWindowType = {
+				name = "command_heading_strip"
+				position = { x = 10 y = 6 }
+				size = { width = 436 height = 43 }
+
+				background = {
+					name = "command_heading_strip_back"
+					quadTextureSprite = "GFX_atla_journal_leather"
+				}
+
+				instantTextboxType = {
+					name = "command_heading"
+					position = { x = 130 y = 3 }
+					text = "ATLA_COMMAND_TITLE"
+					font = "hoi_20b"
+					maxWidth = 176
+					maxHeight = 36
+					format = centre
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_STATE_HELP"
+				}
+			}
+
+			iconType = {
+				name = "atla_state_order_mark"
+				position = { x = 40 y = 27 }
+				spriteType = "GFX_avatar_avatar"
+				centerPosition = yes
+				scale = 0.40
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "atla_state_order_level"
+				position = { x = 318 y = 9 }
+				text = "ATLA_STATE_METER"
+				font = "hoi_18mbs"
+				maxWidth = 96
+				maxHeight = 36
+				format = right
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_STATE_HELP"
+			}
+
+			containerWindowType = {
+				name = "atla_command_details"
+				position = { x = 24 y = 50 }
+				size = { width = 408 height = 178 }
+
+				background = {
+					name = "atla_command_details_bg"
+					quadTextureSprite = "GFX_tiled_plain_bg_small"
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "atla_base_caption"
+					position = { x = 15 y = 5 }
+					text = "ATLA_SKILL_HEADER"
+					font = "hoi_16mbs"
+					maxWidth = 130
+					maxHeight = 29
+					format = left
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_BASE_TT"
+				}
+
+				iconType = {
+					name = "atla_base_attack_icon"
+					position = { x = 159 y = 20 }
+					spriteType = "GFX_trait_attack"
+					centerPosition = yes
+					scale = 0.82
+					pdx_tooltip = "ATLA_BASE_TT"
+				}
+
+				instantTextboxType = {
+					name = "atla_base_attack"
+					position = { x = 174 y = 5 }
+					text = "ATLA_BASE_ATTACK"
+					font = "hoi_18mbs"
+					maxWidth = 27
+					maxHeight = 29
+					format = centre
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_BASE_TT"
+				}
+
+				iconType = {
+					name = "atla_base_defense_icon"
+					position = { x = 224 y = 20 }
+					spriteType = "GFX_trait_defense"
+					centerPosition = yes
+					scale = 0.82
+					pdx_tooltip = "ATLA_BASE_TT"
+				}
+
+				instantTextboxType = {
+					name = "atla_base_defense"
+					position = { x = 239 y = 5 }
+					text = "ATLA_BASE_DEFENSE"
+					font = "hoi_18mbs"
+					maxWidth = 27
+					maxHeight = 29
+					format = centre
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_BASE_TT"
+				}
+
+				iconType = {
+					name = "atla_base_planning_icon"
+					position = { x = 289 y = 20 }
+					spriteType = "GFX_trait_planning"
+					centerPosition = yes
+					scale = 0.82
+					pdx_tooltip = "ATLA_BASE_TT"
+				}
+
+				instantTextboxType = {
+					name = "atla_base_planning"
+					position = { x = 304 y = 5 }
+					text = "ATLA_BASE_PLANNING"
+					font = "hoi_18mbs"
+					maxWidth = 27
+					maxHeight = 29
+					format = centre
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_BASE_TT"
+				}
+
+				iconType = {
+					name = "atla_base_logistics_icon"
+					position = { x = 354 y = 20 }
+					spriteType = "GFX_trait_logistics"
+					centerPosition = yes
+					scale = 0.82
+					pdx_tooltip = "ATLA_BASE_TT"
+				}
+
+				instantTextboxType = {
+					name = "atla_base_logistics"
+					position = { x = 369 y = 5 }
+					text = "ATLA_BASE_LOGISTICS"
+					font = "hoi_18mbs"
+					maxWidth = 27
+					maxHeight = 29
+					format = centre
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_BASE_TT"
+				}
+
+				containerWindowType = {
+					name = "atla_stats_divider"
+					position = { x = 12 y = 34 }
+					size = { width = 384 height = 4 }
+
+					background = {
+						name = "atla_stats_divider_bg"
+						quadTextureSprite = "GFX_atla_journal_rule"
+						alwaystransparent = yes
+					}
+				}
+
+				iconType = {
+					name = "atla_state_attack_icon"
+					position = { x = 22 y = 51 }
+					spriteType = "GFX_attack_texticon"
+					centerPosition = yes
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "atla_state_attack"
+					position = { x = 39 y = 38 }
+					text = "ATLA_STATE_ATTACK"
+					font = "hoi_16mbs"
+					maxWidth = 252
+					maxHeight = 26
+					format = left
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_STATE_HELP"
+				}
+
+				instantTextboxType = {
+					name = "atla_state_attack_value"
+					position = { x = 294 y = 38 }
+					text = "ATLA_STATE_POWER_VALUE"
+					font = "hoi_18mbs"
+					maxWidth = 96
+					maxHeight = 26
+					format = right
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_STATE_HELP"
+				}
+
+				containerWindowType = {
+					name = "journal_effect_rule_0"
+					position = { x = 12 y = 62 }
+					size = { width = 384 height = 4 }
+
+					background = {
+						name = "journal_effect_rule_0_bg"
+						quadTextureSprite = "GFX_atla_journal_rule"
+						alwaystransparent = yes
+					}
+				}
+
+				iconType = {
+					name = "atla_state_breakthrough_icon"
+					position = { x = 22 y = 77 }
+					spriteType = "GFX_defense_attack_texticon"
+					centerPosition = yes
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "atla_state_breakthrough"
+					position = { x = 39 y = 64 }
+					text = "ATLA_STATE_BREAKTHROUGH"
+					font = "hoi_16mbs"
+					maxWidth = 252
+					maxHeight = 26
+					format = left
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_STATE_HELP"
+				}
+
+				instantTextboxType = {
+					name = "atla_state_breakthrough_value"
+					position = { x = 294 y = 64 }
+					text = "ATLA_STATE_POWER_VALUE"
+					font = "hoi_18mbs"
+					maxWidth = 96
+					maxHeight = 26
+					format = right
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_STATE_HELP"
+				}
+
+				containerWindowType = {
+					name = "journal_effect_rule_1"
+					position = { x = 12 y = 88 }
+					size = { width = 384 height = 4 }
+
+					background = {
+						name = "journal_effect_rule_1_bg"
+						quadTextureSprite = "GFX_atla_journal_rule"
+						alwaystransparent = yes
+					}
+				}
+
+				iconType = {
+					name = "atla_state_defence_icon"
+					position = { x = 22 y = 103 }
+					spriteType = "GFX_defense_2_texticon"
+					centerPosition = yes
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "atla_state_defence"
+					position = { x = 39 y = 90 }
+					text = "ATLA_STATE_DEFENCE"
+					font = "hoi_16mbs"
+					maxWidth = 252
+					maxHeight = 26
+					format = left
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_STATE_HELP"
+				}
+
+				instantTextboxType = {
+					name = "atla_state_defence_value"
+					position = { x = 294 y = 90 }
+					text = "ATLA_STATE_DEFENCE_VALUE"
+					font = "hoi_18mbs"
+					maxWidth = 96
+					maxHeight = 26
+					format = right
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_STATE_HELP"
+				}
+
+				containerWindowType = {
+					name = "journal_effect_rule_2"
+					position = { x = 12 y = 114 }
+					size = { width = 384 height = 4 }
+
+					background = {
+						name = "journal_effect_rule_2_bg"
+						quadTextureSprite = "GFX_atla_journal_rule"
+						alwaystransparent = yes
+					}
+				}
+
+				iconType = {
+					name = "atla_state_org_icon"
+					position = { x = 22 y = 129 }
+					spriteType = "GFX_organization_texticon"
+					centerPosition = yes
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "atla_state_org"
+					position = { x = 39 y = 116 }
+					text = "ATLA_STATE_ORG"
+					font = "hoi_16mbs"
+					maxWidth = 252
+					maxHeight = 26
+					format = left
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_STATE_HELP"
+				}
+
+				instantTextboxType = {
+					name = "atla_state_org_value"
+					position = { x = 294 y = 116 }
+					text = "ATLA_STATE_ORG_VALUE"
+					font = "hoi_18mbs"
+					maxWidth = 96
+					maxHeight = 26
+					format = right
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_STATE_HELP"
+				}
+
+				containerWindowType = {
+					name = "journal_effect_rule_3"
+					position = { x = 12 y = 140 }
+					size = { width = 384 height = 4 }
+
+					background = {
+						name = "journal_effect_rule_3_bg"
+						quadTextureSprite = "GFX_atla_journal_rule"
+						alwaystransparent = yes
+					}
+				}
+
+				iconType = {
+					name = "atla_state_strength_icon"
+					position = { x = 22 y = 155 }
+					spriteType = "GFX_manpower_texticon"
+					centerPosition = yes
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "atla_state_strength"
+					position = { x = 39 y = 142 }
+					text = "ATLA_STATE_STRENGTH"
+					font = "hoi_16mbs"
+					maxWidth = 252
+					maxHeight = 26
+					format = left
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_STATE_HELP"
+				}
+
+				instantTextboxType = {
+					name = "atla_state_strength_value"
+					position = { x = 294 y = 142 }
+					text = "ATLA_STATE_STRENGTH_VALUE"
+					font = "hoi_18mbs"
+					maxWidth = 96
+					maxHeight = 26
+					format = right
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_STATE_HELP"
+				}
+			}
+
+			iconType = {
+				name = "atla_cost_mark"
+				position = { x = 39 y = 250 }
+				spriteType = "GFX_honour_texticon"
+				centerPosition = yes
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "command_base"
+				position = { x = 52 y = 233 }
+				text = "ATLA_JOURNAL_BASE"
+				font = "hoi_16mbs"
+				maxWidth = 138
+				maxHeight = 34
+				format = left
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_STATE_HELP"
+			}
+
+			instantTextboxType = {
+				name = "command_base_value"
+				position = { x = 191 y = 233 }
+				text = "ATLA_JOURNAL_BASE_VALUE"
+				font = "hoi_18mbs"
+				maxWidth = 40
+				maxHeight = 34
+				format = right
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_STATE_HELP"
+			}
+
+			instantTextboxType = {
+				name = "atla_backlash_risk"
+				position = { x = 234 y = 233 }
+				text = "ATLA_RISK_STATUS"
+				font = "hoi_16mbs"
+				maxWidth = 180
+				maxHeight = 34
+				format = right
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_RISK_TT"
+			}
+		}
+
+		containerWindowType = {
+			name = "atla_recruit_panel"
+			position = { x = 0 y = 280 }
+			size = { width = 456 height = 180 }
+
+			background = {
+				name = "atla_recruit_panel_back"
+				quadTextureSprite = "GFX_tiled_window2_1b_border"
+			}
+
+			containerWindowType = {
+				name = "atla_recruit_heading_strip"
+				position = { x = 10 y = 6 }
+				size = { width = 436 height = 43 }
+
+				background = {
+					name = "atla_recruit_heading_strip_back"
+					quadTextureSprite = "GFX_atla_journal_leather"
+				}
+
+				instantTextboxType = {
+					name = "atla_recruit_heading"
+					position = { x = 3 y = 3 }
+					text = "ATLA_COMMAND_ASSIGNED"
+					font = "hoi_20b"
+					maxWidth = 430
+					maxHeight = 36
+					format = centre
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_COMMAND_HELP"
+				}
+			}
+
+			containerWindowType = {
+				name = "atla_nation_skill"
+				position = { x = 24 y = 48 }
+				size = { width = 408 height = 57 }
+
+				background = {
+					name = "atla_nation_skill_bg"
+					quadTextureSprite = "GFX_tiled_plain_bg_small"
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "atla_nation_skill_text"
+					position = { x = 14 y = 4 }
+					text = "ATLA_COMMAND_REQUIREMENT"
+					font = "hoi_16mbs"
+					maxWidth = 239
+					maxHeight = 24
+					format = left
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_COMMAND_HELP"
+				}
+
+				instantTextboxType = {
+					name = "atla_nation_threshold"
+					position = { x = 254 y = 4 }
+					text = "ATLA_COMMAND_THRESHOLD"
+					font = "hoi_16mbs"
+					maxWidth = 136
+					maxHeight = 24
+					format = right
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_COMMAND_HELP"
+				}
+
+				instantTextboxType = {
+					name = "atla_command_trust"
+					position = { x = 14 y = 28 }
+					text = "ATLA_OPINION_REQUIREMENT"
+					font = "hoi_16mbs"
+					maxWidth = 239
+					maxHeight = 24
+					format = left
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_OPINION_TT"
+				}
+
+				instantTextboxType = {
+					name = "atla_command_min"
+					position = { x = 254 y = 28 }
+					text = "ATLA_OPINION_MIN"
+					font = "hoi_16mbs"
+					maxWidth = 136
+					maxHeight = 24
+					format = right
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_OPINION_TT"
+				}
+			}
+
+			instantTextboxType = {
+				name = "atla_invitation_prompt"
+				position = { x = 18 y = 105 }
+				text = "ATLA_COMMAND_INVITE"
+				font = "hoi_16mbs"
+				maxWidth = 420
+				maxHeight = 27
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_COMMAND_HELP"
+			}
+
+			instantTextboxType = {
+				name = "command_status"
+				position = { x = 18 y = 105 }
+				text = "ATLA_COMMAND_STATUS"
+				font = "hoi_16mbs"
+				maxWidth = 420
+				maxHeight = 27
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_COMMAND_HELP"
+			}
+		}
+
+		buttonType = {
+			name = "atla_avatar_appoint"
+			position = { x = 98 y = 412 }
+			quadTextureSprite = "GFX_button_261x34"
+			buttonText = "ATLA_COMMAND_APPOINT"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_COMMAND_HELP"
+		}
+	}
+
+	containerWindowType = {
+		name = "atla_party_early"
+		position = { x = 292 y = 179 }
+		size = { width = 456 height = 460 }
+
+		background = {
+			name = "atla_party_bg"
+			quadTextureSprite = "GFX_tiled_window2_1b_border"
+		}
+
+		containerWindowType = {
+			name = "atla_party_header"
+			position = { x = 10 y = 6 }
+			size = { width = 436 height = 43 }
+
+			background = {
+				name = "atla_party_header_bg"
+				quadTextureSprite = "GFX_atla_journal_leather"
+			}
+
+			instantTextboxType = {
+				name = "atla_party_title"
+				position = { x = 19 y = 3 }
+				text = "ATLA_PARTY_TITLE"
+				font = "hoi_20b"
+				maxWidth = 310
+				maxHeight = 36
+				format = left
+				vertical_alignment = center
+				alwaystransparent = yes
+			}
+		}
+
+		instantTextboxType = {
+			name = "atla_party_status"
+			position = { x = 21 y = 46 }
+			text = "ATLA_PARTY_STATUS"
+			font = "hoi_16mbs"
+			maxWidth = 414
+			maxHeight = 39
+			format = centre
+			vertical_alignment = center
+			pdx_tooltip = "ATLA_VIEW_PARTY_TT"
+		}
+
+		buttonType = {
+			name = "atla_party_back"
+			position = { x = 345 y = 12 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonText = "ATLA_RETURN"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_VIEW_OVERVIEW_TT"
+		}
+
+		containerWindowType = {
+			name = "atla_card_bumi"
+			position = { x = 14 y = 87 }
+			size = { width = 211 height = 177 }
+
+			background = {
+				name = "atla_card_bumi_back"
+				quadTextureSprite = "GFX_tiled_plain_bg_small"
+			}
+
+			containerWindowType = {
+				name = "journal_bumi_insignia"
+				position = { x = 6 y = 6 }
+				size = { width = 199 height = 78 }
+
+				background = {
+					name = "journal_bumi_insignia_bg"
+					quadTextureSprite = "GFX_atla_journal_leather"
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "atla_card_bumi_portrait"
+				position = { x = 14 y = 10 }
+				size = { width = 65 height = 67 }
+
+				iconType = {
+					name = "atla_card_bumi_portrait_card"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_Portrait_ATLA_bumi_small"
+					pdx_tooltip = "ATLA_TRAVEL_BUMI_TT"
+				}
+			}
+
+			instantTextboxType = {
+				name = "atla_card_bumi_name"
+				position = { x = 76 y = 16 }
+				text = "ATLA_bumi"
+				font = "hoi_20b"
+				maxWidth = 120
+				maxHeight = 28
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_BUMI_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_bumi_role"
+				position = { x = 73 y = 44 }
+				text = "ATLA_FRIEND"
+				font = "hoi_16mbs"
+				maxWidth = 126
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_BUMI_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_bumi_bonus"
+				position = { x = 9 y = 80 }
+				text = "ATLA_TRAVEL_BUMI_BONUS"
+				font = "hoi_16mbs"
+				maxWidth = 193
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_BUMI_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_bumi_need"
+				position = { x = 10 y = 103 }
+				text = "ATLA_FRIEND_NEED"
+				font = "hoi_16mbs"
+				maxWidth = 191
+				maxHeight = 22
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_RECRUIT_TT"
+			}
+		}
+
+		containerWindowType = {
+			name = "atla_card_kuzon"
+			position = { x = 231 y = 87 }
+			size = { width = 211 height = 177 }
+
+			background = {
+				name = "atla_card_kuzon_back"
+				quadTextureSprite = "GFX_tiled_plain_bg_small"
+			}
+
+			containerWindowType = {
+				name = "journal_kuzon_insignia"
+				position = { x = 6 y = 6 }
+				size = { width = 199 height = 78 }
+
+				background = {
+					name = "journal_kuzon_insignia_bg"
+					quadTextureSprite = "GFX_atla_journal_leather"
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "atla_card_kuzon_portrait"
+				position = { x = 14 y = 10 }
+				size = { width = 65 height = 67 }
+
+				iconType = {
+					name = "atla_card_kuzon_portrait_card"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_Portrait_ATLA_kuzon_small"
+					pdx_tooltip = "ATLA_TRAVEL_KUZON_TT"
+				}
+			}
+
+			instantTextboxType = {
+				name = "atla_card_kuzon_name"
+				position = { x = 76 y = 16 }
+				text = "ATLA_kuzon"
+				font = "hoi_20b"
+				maxWidth = 120
+				maxHeight = 28
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_KUZON_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_kuzon_role"
+				position = { x = 73 y = 44 }
+				text = "ATLA_FRIEND"
+				font = "hoi_16mbs"
+				maxWidth = 126
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_KUZON_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_kuzon_bonus"
+				position = { x = 9 y = 80 }
+				text = "ATLA_TRAVEL_KUZON_BONUS"
+				font = "hoi_16mbs"
+				maxWidth = 193
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_KUZON_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_kuzon_need"
+				position = { x = 10 y = 103 }
+				text = "ATLA_FRIEND_NEED"
+				font = "hoi_16mbs"
+				maxWidth = 191
+				maxHeight = 22
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_RECRUIT_TT"
+			}
+		}
+
+		containerWindowType = {
+			name = "atla_card_pasang"
+			position = { x = 14 y = 271 }
+			size = { width = 211 height = 177 }
+
+			background = {
+				name = "atla_card_pasang_back"
+				quadTextureSprite = "GFX_tiled_plain_bg_small"
+			}
+
+			containerWindowType = {
+				name = "journal_pasang_insignia"
+				position = { x = 6 y = 6 }
+				size = { width = 199 height = 78 }
+
+				background = {
+					name = "journal_pasang_insignia_bg"
+					quadTextureSprite = "GFX_atla_journal_leather"
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "atla_card_pasang_portrait"
+				position = { x = 14 y = 10 }
+				size = { width = 65 height = 67 }
+
+				iconType = {
+					name = "atla_card_pasang_portrait_card"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_Portrait_ATLA_pasang_small"
+					pdx_tooltip = "ATLA_TRAVEL_PASANG_TT"
+				}
+			}
+
+			instantTextboxType = {
+				name = "atla_card_pasang_name"
+				position = { x = 76 y = 16 }
+				text = "ATLA_pasang"
+				font = "hoi_20b"
+				maxWidth = 120
+				maxHeight = 28
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_PASANG_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_pasang_role"
+				position = { x = 73 y = 44 }
+				text = "ATLA_MASTER"
+				font = "hoi_16mbs"
+				maxWidth = 126
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_PASANG_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_pasang_bonus"
+				position = { x = 9 y = 80 }
+				text = "ATLA_TRAVEL_PASANG_BONUS"
+				font = "hoi_16mbs"
+				maxWidth = 193
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_PASANG_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_pasang_need"
+				position = { x = 10 y = 103 }
+				text = "ATLA_MASTER_NEED"
+				font = "hoi_16mbs"
+				maxWidth = 191
+				maxHeight = 22
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_RECRUIT_TT"
+			}
+		}
+
+		containerWindowType = {
+			name = "atla_card_tashi"
+			position = { x = 231 y = 271 }
+			size = { width = 211 height = 177 }
+
+			background = {
+				name = "atla_card_tashi_back"
+				quadTextureSprite = "GFX_tiled_plain_bg_small"
+			}
+
+			containerWindowType = {
+				name = "journal_tashi_insignia"
+				position = { x = 6 y = 6 }
+				size = { width = 199 height = 78 }
+
+				background = {
+					name = "journal_tashi_insignia_bg"
+					quadTextureSprite = "GFX_atla_journal_leather"
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "atla_card_tashi_portrait"
+				position = { x = 14 y = 10 }
+				size = { width = 65 height = 67 }
+
+				iconType = {
+					name = "atla_card_tashi_portrait_card"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_Portrait_ATLA_tashi_small"
+					pdx_tooltip = "ATLA_TRAVEL_TASHI_TT"
+				}
+			}
+
+			instantTextboxType = {
+				name = "atla_card_tashi_name"
+				position = { x = 76 y = 16 }
+				text = "ATLA_tashi"
+				font = "hoi_20b"
+				maxWidth = 120
+				maxHeight = 28
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_TASHI_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_tashi_role"
+				position = { x = 73 y = 44 }
+				text = "ATLA_MASTER"
+				font = "hoi_16mbs"
+				maxWidth = 126
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_TASHI_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_tashi_bonus"
+				position = { x = 9 y = 80 }
+				text = "ATLA_TRAVEL_TASHI_BONUS"
+				font = "hoi_16mbs"
+				maxWidth = 193
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_TASHI_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_tashi_need"
+				position = { x = 10 y = 103 }
+				text = "ATLA_MASTER_NEED"
+				font = "hoi_16mbs"
+				maxWidth = 191
+				maxHeight = 22
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_RECRUIT_TT"
+			}
+		}
+
+		buttonType = {
+			name = "atla_recruit_bumi"
+			position = { x = 45 y = 217 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "ATLA_TRAVEL_BUMI_ACTION"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_TRAVEL_BUMI_TT"
+		}
+
+		buttonType = {
+			name = "atla_recruit_kuzon"
+			position = { x = 262 y = 217 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "ATLA_TRAVEL_KUZON_ACTION"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_TRAVEL_KUZON_TT"
+		}
+
+		buttonType = {
+			name = "atla_recruit_pasang"
+			position = { x = 45 y = 401 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "ATLA_TRAVEL_PASANG_ACTION"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_TRAVEL_PASANG_TT"
+		}
+
+		buttonType = {
+			name = "atla_recruit_tashi"
+			position = { x = 262 y = 401 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "ATLA_TRAVEL_TASHI_ACTION"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_TRAVEL_TASHI_TT"
+		}
+	}
+
+	containerWindowType = {
+		name = "atla_party_late"
+		position = { x = 292 y = 179 }
+		size = { width = 456 height = 460 }
+
+		background = {
+			name = "atla_party_late_bg"
+			quadTextureSprite = "GFX_tiled_window2_1b_border"
+		}
+
+		containerWindowType = {
+			name = "atla_party_late_header"
+			position = { x = 10 y = 6 }
+			size = { width = 436 height = 43 }
+
+			background = {
+				name = "atla_party_late_header_bg"
+				quadTextureSprite = "GFX_atla_journal_leather"
+			}
+
+			instantTextboxType = {
+				name = "atla_party_late_title"
+				position = { x = 19 y = 3 }
+				text = "ATLA_PARTY_TITLE"
+				font = "hoi_20b"
+				maxWidth = 310
+				maxHeight = 36
+				format = left
+				vertical_alignment = center
+				alwaystransparent = yes
+			}
+		}
+
+		instantTextboxType = {
+			name = "atla_party_late_status"
+			position = { x = 21 y = 46 }
+			text = "ATLA_PARTY_STATUS"
+			font = "hoi_16mbs"
+			maxWidth = 414
+			maxHeight = 20
+			format = centre
+			vertical_alignment = center
+			pdx_tooltip = "ATLA_VIEW_PARTY_TT"
+		}
+
+		instantTextboxType = {
+			name = "atla_party_late_training"
+			position = { x = 16 y = 66 }
+			text = "ATLA_PARTY_LESSON"
+			font = "hoi_16mbs"
+			maxWidth = 424
+			maxHeight = 20
+			format = centre
+			vertical_alignment = center
+			pdx_tooltip = "ATLA_LESSON_HELP"
+		}
+
+		buttonType = {
+			name = "atla_party_late_back"
+			position = { x = 345 y = 12 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonText = "ATLA_RETURN"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_VIEW_OVERVIEW_TT"
+		}
+
+		containerWindowType = {
+			name = "atla_card_katara"
+			position = { x = 14 y = 87 }
+			size = { width = 211 height = 177 }
+
+			background = {
+				name = "atla_card_katara_back"
+				quadTextureSprite = "GFX_tiled_plain_bg_small"
+			}
+
+			containerWindowType = {
+				name = "journal_katara_insignia"
+				position = { x = 6 y = 6 }
+				size = { width = 199 height = 78 }
+
+				background = {
+					name = "journal_katara_insignia_bg"
+					quadTextureSprite = "GFX_atla_journal_leather"
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "atla_card_katara_portrait"
+				position = { x = 14 y = 10 }
+				size = { width = 65 height = 67 }
+
+				iconType = {
+					name = "atla_card_katara_portrait_card"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_Portrait_SWT_katara_small"
+					pdx_tooltip = "ATLA_TRAVEL_KATARA_TT"
+				}
+			}
+
+			instantTextboxType = {
+				name = "atla_card_katara_name"
+				position = { x = 76 y = 16 }
+				text = "SWT_katara"
+				font = "hoi_20b"
+				maxWidth = 120
+				maxHeight = 28
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_KATARA_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_katara_role"
+				position = { x = 73 y = 44 }
+				text = "ATLA_FRIEND"
+				font = "hoi_16mbs"
+				maxWidth = 126
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_KATARA_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_katara_bonus"
+				position = { x = 9 y = 80 }
+				text = "ATLA_TRAVEL_KATARA_BONUS"
+				font = "hoi_16mbs"
+				maxWidth = 193
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_KATARA_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_katara_need"
+				position = { x = 10 y = 103 }
+				text = "ATLA_FRIEND_NEED"
+				font = "hoi_16mbs"
+				maxWidth = 191
+				maxHeight = 22
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_RECRUIT_TT"
+			}
+		}
+
+		containerWindowType = {
+			name = "atla_card_sokka"
+			position = { x = 231 y = 87 }
+			size = { width = 211 height = 177 }
+
+			background = {
+				name = "atla_card_sokka_back"
+				quadTextureSprite = "GFX_tiled_plain_bg_small"
+			}
+
+			containerWindowType = {
+				name = "journal_sokka_insignia"
+				position = { x = 6 y = 6 }
+				size = { width = 199 height = 78 }
+
+				background = {
+					name = "journal_sokka_insignia_bg"
+					quadTextureSprite = "GFX_atla_journal_leather"
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "atla_card_sokka_portrait"
+				position = { x = 14 y = 10 }
+				size = { width = 65 height = 67 }
+
+				iconType = {
+					name = "atla_card_sokka_portrait_card"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_Portrait_SWT_sokka_small"
+					pdx_tooltip = "ATLA_TRAVEL_SOKKA_TT"
+				}
+			}
+
+			instantTextboxType = {
+				name = "atla_card_sokka_name"
+				position = { x = 76 y = 16 }
+				text = "SWT_sokka"
+				font = "hoi_20b"
+				maxWidth = 120
+				maxHeight = 28
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_SOKKA_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_sokka_role"
+				position = { x = 73 y = 44 }
+				text = "ATLA_FRIEND"
+				font = "hoi_16mbs"
+				maxWidth = 126
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_SOKKA_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_sokka_bonus"
+				position = { x = 9 y = 80 }
+				text = "ATLA_TRAVEL_SOKKA_BONUS"
+				font = "hoi_16mbs"
+				maxWidth = 193
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_SOKKA_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_sokka_need"
+				position = { x = 10 y = 103 }
+				text = "ATLA_FRIEND_NEED"
+				font = "hoi_16mbs"
+				maxWidth = 191
+				maxHeight = 22
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_RECRUIT_TT"
+			}
+		}
+
+		containerWindowType = {
+			name = "atla_card_toph"
+			position = { x = 14 y = 271 }
+			size = { width = 211 height = 177 }
+
+			background = {
+				name = "atla_card_toph_back"
+				quadTextureSprite = "GFX_tiled_plain_bg_small"
+			}
+
+			containerWindowType = {
+				name = "journal_toph_insignia"
+				position = { x = 6 y = 6 }
+				size = { width = 199 height = 78 }
+
+				background = {
+					name = "journal_toph_insignia_bg"
+					quadTextureSprite = "GFX_atla_journal_leather"
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "atla_card_toph_portrait"
+				position = { x = 14 y = 10 }
+				size = { width = 65 height = 67 }
+
+				iconType = {
+					name = "atla_card_toph_portrait_card"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_Portrait_ATLA_toph_small"
+					pdx_tooltip = "ATLA_TRAVEL_TOPH_TT"
+				}
+			}
+
+			instantTextboxType = {
+				name = "atla_card_toph_name"
+				position = { x = 76 y = 16 }
+				text = "ATLA_toph"
+				font = "hoi_20b"
+				maxWidth = 120
+				maxHeight = 28
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_TOPH_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_toph_role"
+				position = { x = 73 y = 44 }
+				text = "ATLA_MASTER"
+				font = "hoi_16mbs"
+				maxWidth = 126
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_TOPH_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_toph_bonus"
+				position = { x = 9 y = 80 }
+				text = "ATLA_TRAVEL_TOPH_BONUS"
+				font = "hoi_16mbs"
+				maxWidth = 193
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_TOPH_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_toph_need"
+				position = { x = 10 y = 103 }
+				text = "ATLA_MASTER_NEED"
+				font = "hoi_16mbs"
+				maxWidth = 191
+				maxHeight = 22
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_RECRUIT_TT"
+			}
+		}
+
+		containerWindowType = {
+			name = "atla_card_zuko"
+			position = { x = 231 y = 271 }
+			size = { width = 211 height = 177 }
+
+			background = {
+				name = "atla_card_zuko_back"
+				quadTextureSprite = "GFX_tiled_plain_bg_small"
+			}
+
+			containerWindowType = {
+				name = "journal_zuko_insignia"
+				position = { x = 6 y = 6 }
+				size = { width = 199 height = 78 }
+
+				background = {
+					name = "journal_zuko_insignia_bg"
+					quadTextureSprite = "GFX_atla_journal_leather"
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "atla_card_zuko_portrait"
+				position = { x = 14 y = 10 }
+				size = { width = 65 height = 67 }
+
+				iconType = {
+					name = "atla_card_zuko_portrait_card"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_Portrait_ATLA_zuko_small"
+					pdx_tooltip = "ATLA_TRAVEL_ZUKO_TT"
+				}
+			}
+
+			instantTextboxType = {
+				name = "atla_card_zuko_name"
+				position = { x = 76 y = 16 }
+				text = "ATLA_zuko"
+				font = "hoi_20b"
+				maxWidth = 120
+				maxHeight = 28
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_ZUKO_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_zuko_role"
+				position = { x = 73 y = 44 }
+				text = "ATLA_MASTER"
+				font = "hoi_16mbs"
+				maxWidth = 126
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_ZUKO_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_zuko_bonus"
+				position = { x = 9 y = 80 }
+				text = "ATLA_TRAVEL_ZUKO_BONUS"
+				font = "hoi_16mbs"
+				maxWidth = 193
+				maxHeight = 25
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_TRAVEL_ZUKO_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_card_zuko_need"
+				position = { x = 10 y = 103 }
+				text = "ATLA_MASTER_NEED"
+				font = "hoi_16mbs"
+				maxWidth = 191
+				maxHeight = 22
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_RECRUIT_TT"
+			}
+		}
+
+		buttonType = {
+			name = "atla_recruit_katara"
+			position = { x = 45 y = 217 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "ATLA_TRAVEL_KATARA_ACTION"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_TRAVEL_KATARA_TT"
+		}
+
+		buttonType = {
+			name = "atla_recruit_sokka"
+			position = { x = 262 y = 217 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "ATLA_TRAVEL_SOKKA_ACTION"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_TRAVEL_SOKKA_TT"
+		}
+
+		buttonType = {
+			name = "atla_recruit_toph"
+			position = { x = 45 y = 401 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "ATLA_TRAVEL_TOPH_ACTION"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_TRAVEL_TOPH_TT"
+		}
+
+		buttonType = {
+			name = "atla_recruit_zuko"
+			position = { x = 262 y = 401 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "ATLA_TRAVEL_ZUKO_ACTION"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_TRAVEL_ZUKO_TT"
+		}
+	}
+
+	containerWindowType = {
+		name = "atla_influence_view"
+		position = { x = 292 y = 179 }
+		size = { width = 456 height = 460 }
+
+		background = {
+			name = "atla_influence_view_bg"
+			quadTextureSprite = "GFX_tiled_window2_1b_border"
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "atla_influence_header"
+			position = { x = 10 y = 6 }
+			size = { width = 436 height = 43 }
+
+			background = {
+				name = "atla_influence_header_bg"
+				quadTextureSprite = "GFX_atla_journal_leather"
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "atla_influence_title"
+				position = { x = 15 y = 3 }
+				text = "ATLA_RELATIONS_HEADER"
+				font = "hoi_20b"
+				maxWidth = 301
+				maxHeight = 36
+				format = left
+				vertical_alignment = center
+			}
+		}
+
+		containerWindowType = {
+			name = "atla_table"
+			position = { x = 14 y = 53 }
+			size = { width = 428 height = 230 }
+
+			background = {
+				name = "atla_table_bg"
+				quadTextureSprite = "GFX_tiled_plain_bg_small"
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "atla_country_label"
+				position = { x = 19 y = 4 }
+				text = "ATLA_COUNTRY"
+				font = "hoi_16mbs"
+				maxWidth = 201
+				maxHeight = 27
+				format = left
+				vertical_alignment = center
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "atla_status_label"
+				position = { x = 227 y = 4 }
+				text = "ATLA_ACTIVITY"
+				font = "hoi_16mbs"
+				maxWidth = 99
+				maxHeight = 27
+				format = centre
+				vertical_alignment = center
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "atla_opinion_label"
+				position = { x = 327 y = 4 }
+				text = "ATLA_SCORE"
+				font = "hoi_16mbs"
+				maxWidth = 66
+				maxHeight = 27
+				format = right
+				vertical_alignment = center
+				alwaystransparent = yes
+			}
+
+			containerWindowType = {
+				name = "atla_standings_line"
+				position = { x = 11 y = 30 }
+				size = { width = 406 height = 4 }
+
+				background = {
+					name = "atla_standings_line_bg"
+					quadTextureSprite = "GFX_atla_journal_rule"
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "atla_scroll"
+				position = { x = 9 y = 36 }
+				size = { width = 409 height = 185 }
+
+				verticalScrollbar = "right_vertical_slider"
+				scroll_wheel_factor = 37
+				smooth_scrolling = yes
+				clipping = yes
+
+				gridBoxType = {
+					name = "atla_country_grid"
+					position = { x = 0 y = 0 }
+					size = { width = 385 height = 185 }
+					slotsize = { width = 385 height = 37 }
+					max_slots_horizontal = 1
+					format = "UPPER_LEFT"
+				}
+			}
+		}
+
+		instantTextboxType = {
+			name = "atla_visit_status"
+			position = { x = 20 y = 285 }
+			text = "ATLA_VISIT_STATUS"
+			font = "hoi_16mbs"
+			maxWidth = 416
+			maxHeight = 28
+			format = centre
+			vertical_alignment = center
+			pdx_tooltip = "ATLA_VISIT_TT"
+		}
+
+		containerWindowType = {
+			name = "atla_visit_buttons"
+			position = { x = 14 y = 315 }
+			size = { width = 428 height = 65 }
+
+			background = {
+				name = "atla_visit_buttons_bg"
+				quadTextureSprite = "GFX_tiled_plain_bg_small"
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "atla_travel_label"
+				position = { x = 12 y = 2 }
+				text = "ATLA_VISIT_COST"
+				font = "hoi_16mbs"
+				maxWidth = 202
+				maxHeight = 24
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_VISIT_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_guard_label"
+				position = { x = 214 y = 2 }
+				text = "ATLA_GUARD_COST"
+				font = "hoi_16mbs"
+				maxWidth = 202
+				maxHeight = 24
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_GUARD_TT"
+			}
+		}
+
+		containerWindowType = {
+			name = "atla_rivals"
+			position = { x = 14 y = 385 }
+			size = { width = 428 height = 65 }
+
+			background = {
+				name = "atla_rivals_bg"
+				quadTextureSprite = "GFX_tiled_plain_bg_small"
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "atla_insult_label"
+				position = { x = 12 y = 2 }
+				text = "ATLA_INSULT_COST"
+				font = "hoi_16mbs"
+				maxWidth = 202
+				maxHeight = 24
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_INSULT_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_hunt_label"
+				position = { x = 214 y = 2 }
+				text = "ATLA_HUNT_COST"
+				font = "hoi_16mbs"
+				maxWidth = 202
+				maxHeight = 24
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_HUNT_TT"
+			}
+		}
+
+		buttonType = {
+			name = "atla_influence_back"
+			position = { x = 345 y = 12 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonText = "ATLA_RETURN"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_VIEW_OVERVIEW_TT"
+		}
+
+		buttonType = {
+			name = "atla_visit_button"
+			position = { x = 53 y = 339 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "ATLA_VISIT_BUTTON"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_VISIT_TT"
+		}
+
+		buttonType = {
+			name = "atla_guard_button"
+			position = { x = 255 y = 339 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "ATLA_GUARD_BUTTON"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_GUARD_TT"
+		}
+
+		buttonType = {
+			name = "atla_insult_button"
+			position = { x = 53 y = 409 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "ATLA_INSULT_BUTTON"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_INSULT_TT"
+		}
+
+		buttonType = {
+			name = "atla_hunt_button"
+			position = { x = 255 y = 409 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "ATLA_HUNT_BUTTON"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "ATLA_HUNT_TT"
+		}
+	}
+
+	containerWindowType = {
+		name = "atla_court_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 385 height = 37 }
+
+		iconType = {
+			name = "atla_court_flag"
+			quadTextureSprite = "GFX_flag_small"
+			position = { x = 7 y = 4 }
+			pdx_tooltip = "ATLA_COURT_TT"
+		}
+
+		instantTextboxType = {
+			name = "atla_court_name"
+			position = { x = 37 y = 0 }
+			text = "ATLA_COURT_NAME"
+			font = "hoi_16mbs"
+			maxWidth = 181
+			maxHeight = 35
+			format = left
+			vertical_alignment = center
+			pdx_tooltip = "ATLA_COURT_TT"
+		}
+
+		instantTextboxType = {
+			name = "atla_court_role"
+			position = { x = 218 y = 0 }
+			text = "ATLA_COURT_ROLE"
+			font = "hoi_16mbs"
+			maxWidth = 99
+			maxHeight = 35
+			format = centre
+			vertical_alignment = center
+			pdx_tooltip = "ATLA_COURT_TT"
+		}
+
+		instantTextboxType = {
+			name = "atla_court_value"
+			position = { x = 318 y = 0 }
+			text = "ATLA_COURT_VALUE"
+			font = "hoi_16mbs"
+			maxWidth = 65
+			maxHeight = 35
+			format = right
+			vertical_alignment = center
+			pdx_tooltip = "ATLA_COURT_TT"
+		}
+
+		containerWindowType = {
+			name = "atla_row_line"
+			position = { x = 3 y = 33 }
+			size = { width = 380 height = 4 }
+
+			background = {
+				name = "atla_row_line_bg"
+				quadTextureSprite = "GFX_atla_journal_rule"
+				alwaystransparent = yes
+			}
+		}
+	}
+}

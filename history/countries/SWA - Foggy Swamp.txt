@@ -1,10 +1,7 @@
 capital = 117
 
-OOB = "SWA_12"
+oob = "SWA_12"
 
-
-
-#set_research_slots = 1
 set_convoys = 10
 set_stability = 0.4 
 set_war_support = 0.6
@@ -13,16 +10,13 @@ set_war_support = 0.6
 set_country_flag = WAT_navy
 set_country_flag = WATER_special_forces
 
-# EAR_generic_starting_tech = yes
 water_generic_starting_tech = yes
 
 if = {
 	limit = {
 		not = { has_dlc = "Man the Guns" }
 	}
-	set_technology = {
-		
-	}
+	
 }
 if = {
 	limit = {
@@ -64,9 +58,6 @@ add_ideas = {
 	no_education
 }
 
-#set_cosmetic_tag = SWA_puppet
-
-
 recruit_character = SWA_head_of_intelligence_1
 recruit_character = SWA_head_of_intelligence_2
 recruit_character = SWA_head_of_intelligence_3
@@ -90,6 +81,7 @@ recruit_character = SWA_huu
 recruit_character = SWA_due
 
 recruit_character = SWA_tho
+recruit_character = SWA_generic
 
 
 bender_conscription_effect = yes
@@ -105,10 +97,7 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #       ###   #### 
 
 
-52.5.16 ={
-
-	#set_cosmetic_tag = SWA_puppet
-
+0052.5.16 ={
 
 	set_politics = {
 		ruling_party = water_culture
@@ -127,46 +116,30 @@ permanent_spirits_and_modifiers = yes
 
 }
 
-
-
-
  ## #####  ##  ###  #####       #  ##    #
 #     #   #  # #  #   #        ## #  #  #
  #    #   #### ###    #       # # #  # #  #
   #   #   #  # #  #   #         # #  # #  #
 ##    #   #  # #  #   #         #  ##   ##
 
+0106.2.4 ={
 
-
-106.2.4 ={
-
-	#set_cosmetic_tag = SWA_puppet
 
 	retire_character = SWA_otang
-
-	set_technology = {
-
-		}
 
 	if = {
 		limit = {
 			NOT = { has_dlc = "Man the Guns" }
 		}
-		set_technology = {
-			
-		}
+		
 	}
 	if = {
 		limit = {
 			has_dlc = "Man the Guns"
 		}
-		set_technology = {
-			
-		}
+		
 	
 	}
-
-
 
 }
 
@@ -177,14 +150,8 @@ permanent_spirits_and_modifiers = yes
   #   #   #  # #  #   #         #   #   #
 ##    #   #  # #  #   #         #   #   #
 
+0111.10.30 ={
 
-
-
-111.10.30 ={
-
-	#set_cosmetic_tag = SWA_puppet
 
 }
 
-# Different Ideology Leaders
-recruit_character = SWA_generic

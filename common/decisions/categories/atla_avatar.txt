@@ -1,0 +1,11 @@
+atla_hosting_avatar = {
+	icon = air_council
+	allowed = { always = yes }
+	visible = {
+		atla_aang_host_decisions = yes
+		NOT = { has_country_flag = hide_country_decisions }
+	}
+	visible_when_empty = yes
+	scripted_gui = atla_host_summary
+	priority = { base = 1100 }
+}

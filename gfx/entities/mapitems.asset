@@ -1,7 +1,8 @@
 
-
-
-### avatar entities
+entity = {
+	name = "serpents_pass_entity"
+	pdxmesh = "serpents_pass_mesh"
+}
 
 entity = {
 	name = "great_comet_entity"
@@ -23,9 +24,6 @@ entity = {
 		event = { time = 0.1 node="front" sound = { soundeffect = "great_comet_sound" } }
     }
 }
-
-
-### avatar ambient objects
 
 entity = {
 	name = "earth_stones_entity"
@@ -54,17 +52,6 @@ entity = {
 	pdxmesh = "water_wall_mesh"
 }
 
-
-
-
-
-
-#### vanilla frame + other
-
-
-
-
-# Entity for the ambient wind sound effect.
 entity = {
 	name = "ambient_wind_entity"
 
@@ -74,12 +61,9 @@ entity = {
 	}
 }
 
-# Entity for the ambient water sound effect.
 entity = {
 	name = "ambient_water_entity"
 
-	# Only enable mesh for debugging
-	#pdxmesh = "ambient_water_mesh"
 
 	default_state = "idle"
 	state = { name = "idle" state_time = 1

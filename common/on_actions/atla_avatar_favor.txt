@@ -1,0 +1,44 @@
+on_actions = {
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = { atla_aang_lifetime = yes }
+				set_temp_variable = { atla_opinion_gain = -20 }
+				atla_aang_add_goodwill = yes
+				if = {
+					limit = { FROM = { atla_air_nomad_country = yes } }
+					atla_aang_reject_current_leader = yes
+				}
+				else = { atla_check_aang_commission = yes }
+			}
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					atla_aang_lifetime = yes
+					atla_aang_rejects_leader = no
+					FROM = { atla_air_nomad_country = yes }
+				}
+				atla_aang_reject_current_leader = yes
+			}
+		}
+	}
+
+	on_monthly = {
+		effect = {
+			atla_rebuild_opinion = yes
+			if = {
+				limit = {
+					is_ai = yes
+					atla_aang_contactable = yes
+					atla_aang_contender = yes
+					atla_aang_can_receive = yes
+				}
+				atla_ai_seek_aang = yes
+			}
+		}
+	}
+}

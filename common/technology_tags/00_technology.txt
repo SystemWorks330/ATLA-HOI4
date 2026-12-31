@@ -1,5 +1,3 @@
-# Do not change tags in here without changing every other reference to them.
-# If adding new technology, make sure they are uniquely named.
 
 technology_categories = {
 
@@ -83,7 +81,6 @@ technology_categories = {
 	cat_farm_output
 	ranch_tech
 
-	###### vanilla
 
 	light_air
 	medium_air
@@ -225,12 +222,6 @@ technology_folders = {
 		}
 		ledger = army
 	}
-	#snw_special_forces_folder = { 
-	#	available = { 
-	#		has_country_flag = SNW_special_forces
-	#	}
-	#	ledger = army
-	#}
 	air_special_forces_folder = { 
 		available = { 
 			has_dynamic_modifier = { modifier = air_nation }
@@ -318,13 +309,6 @@ technology_folders = {
 		ledger = navy
 	}
 
-	special_forces_doctrine_folder = {
-		ledger = army
-		ledger = navy
-		ledger = air
-		doctrine = yes
-	}
-
 	industry_folder = {
 		ledger = civilian
 	}
@@ -347,6 +331,9 @@ technology_folders = {
 	air_doctrine_folder = {
 		ledger = air
 		doctrine = yes
+	}
+	innovation_army_folder = {
+		ledger = hidden 
 	}
 }
 

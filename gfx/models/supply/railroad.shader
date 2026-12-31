@@ -198,11 +198,7 @@ VertexShader =
 			
 			Out.vUV = v.vUV;
 			
-			// scale railway width
-			// disabled for now. doesn't look good anyway
-			// Out.vUV.y = lerp( Out.vUV.y < 0.5 ? -4 : 5, Out.vUV.y, vRailwayAlpha );
 			
-			// Output the screen-space texture coordinates
 			Out.vScreenCoord.x = ( Out.vPosition.x * 0.5 + Out.vPosition.w * 0.5 );
 			Out.vScreenCoord.y = ( Out.vPosition.w * 0.5 - Out.vPosition.y * 0.5 );
 		#ifdef PDX_OPENGL
@@ -250,13 +246,11 @@ PixelShader =
 			#endif
 
 			#ifdef PDX_GRADIENT_BORDERS
-				// Gradient Borders
 				float2 map_uv = float2( ( ( vPos.x+0.5f ) / MAP_SIZE_X ), ( ( vPos.z+0.5f-MAP_SIZE_Y ) / -MAP_SIZE_Y ));
 				
 				float vBloomAlpha = 0.0f;
 				gradient_border_apply( Color.rgb, vNormal, map_uv, GradientBorderChannel1, GradientBorderChannel2, 1.0f, vGBCamDistOverride_GBOutlineCutoff.zw, vGBCamDistOverride_GBOutlineCutoff.xy, vBloomAlpha );
 
-				// Secondary color mask
 				secondary_color_mask( Color.rgb, vNormal, map_uv, ProvinceSecondaryColorMap, vBloomAlpha );	
 			#endif
 

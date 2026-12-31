@@ -1,8 +1,4 @@
 
-
-##### walls
-
-
 entity = {
 	name = "building_wall_destroyed"
 	pdxmesh = "building_wall_destroyed"
@@ -114,28 +110,12 @@ entity = {
 	}
 }
 
-
-
-
-
 #####
 entity = {
 	name = "building_air_base"
-	pdxmesh = "building_air_base"	
-	scale = 1.4
-	
-	locator = { name = "damage_locator_01"	position = { 1.35 0.0 -0.35 } }
-	locator = { name = "damage_locator_02"	position = { -0.8 0.6 0.4 } }
-	locator = { name = "damage_locator_03"	position = { 0.15 0.0 -0.65 } }
-	
 	default_state = "idle"
-	state = { name = "idle" 
-	}
-	state = { name = "damaged" 
-		event = { time = 0.1 node="damage_locator_01" particle = "building_damaged_particle" }
-		event = { time = 0.1 node="damage_locator_02" particle = "building_damaged_particle" }
-		event = { time = 0.1 node="damage_locator_03" particle = "building_damaged_particle" }
-	}
+	state = { name = "idle" }
+	state = { name = "damaged" }
 }
 
 entity = {
@@ -304,8 +284,6 @@ entity = {
 	}
 }
 
-
-
 entity = {
 	name = "building_supply_node"
 	pdxmesh = "supply_station_mesh"
@@ -313,8 +291,6 @@ entity = {
 	state = { name = "idle"	animation = "idle" }
 	scale = 1
 }
-
-
 
 entity = {
 	name = "trade_node_port_01_entity"
@@ -337,11 +313,7 @@ entity = {
 	pdxmesh = "trade_node_hub_03_mesh"
 }
 
-
-
 #################### avatar buildings #######################################
-
-
 
 entity = {
 	name = "building_farm"

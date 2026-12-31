@@ -1,10 +1,9 @@
 capital = 329
 
-OOB = "SAT_12"
+oob = "SAT_12"
 
 AIR_generic_starting_tech = yes
 
-#set_research_slots = 2
 
 set_convoys = 100
 
@@ -67,7 +66,6 @@ every_character = {
 	set_character_flag = airbender_monk
 }
 
-### important to recruit non monks after this effect
 
 recruit_character = SAT_aang
 recruit_character = SAT_appa
@@ -88,8 +86,6 @@ SAT_monk_pasang = {
 	set_character_flag = appointed_to_council
 }
 
-
-
 AIR_choose_council_members = yes
 
 set_variable = { council_name_1:harmony = 1 }
@@ -106,8 +102,6 @@ set_variable = { AIR_council_politics = 200 }
 
 AIR_recalc_council_support = yes
 
-
-
 if = {
 	limit = {
 		has_start_date < 13.1.1
@@ -117,14 +111,11 @@ if = {
 
 }
 
-create_faction = Air_Nomads
+create_faction_from_template = faction_template_atla_air_nomads
 add_to_faction = WAT
 add_to_faction = EAT
 add_to_faction = SAT
 add_to_faction = NAT
-
-
-
 
 bender_conscription_effect = yes
 factory_output_calc = yes
@@ -139,13 +130,12 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #       ###   #### 
 
 
-52.5.16 ={
+0052.5.16 ={
 	set_politics = {
 		ruling_party = air_culture
 		elections_allowed = no
 	}
-	#set_cosmetic_tag = SAT_exterminated
-	OOB = "empty"
+	oob = "empty"
 	retire_character = SAT_monk_pasang
 	retire_character = SAT_monk_gyatso
 	clr_country_flag = air_council_active

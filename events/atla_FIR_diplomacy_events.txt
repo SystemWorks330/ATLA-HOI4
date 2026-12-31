@@ -1,0 +1,18 @@
+add_namespace = atla_post_temple
+
+country_event = {
+	id = atla_post_temple.1
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = FIR
+		is_ai = yes
+		country_exists = EAR
+		NOT = { has_war_with = EAR }
+	}
+
+	immediate = {
+		set_country_flag = atla_post_temple_diplomacy_ready
+	}
+}

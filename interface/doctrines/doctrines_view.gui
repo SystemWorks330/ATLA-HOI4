@@ -1,5 +1,5 @@
 guiTypes = {
-	@doctrine_track_width = 424 # Includes margin of 30 px to each side, so actual content is 360px
+	@doctrine_track_width = 424
 	@doctrine_track_height = 764
 
 	containerWindowType = {
@@ -87,7 +87,7 @@ guiTypes = {
                     			instantTextBoxType = {
 						name = "bonus_text"
 						position = { x = -2 y = 0 }
-						textureFile = ""
+						
 						font = "hoi_16mbs"
 						borderSize = {x = 4 y = 4}
 						text = "-10%"
@@ -126,13 +126,13 @@ guiTypes = {
 
 			positionType = {
 				name = "doctrine_list_start_offset"
-				position = { x = -50 y = 0 } # When the doctrine selection list appears, it will animate in with this start offset
+				position = { x = -50 y = 0 }
 			}
 
 			containerWindowType = {
 				name = "tracks_container"
-				position = { x = 0 y = 145 } # X-position will be set through code to center the tracks
-				size = { width = 100 height = 100 } # Width and Height will be set through code to adapt to the number of tracks and spacing between tracks
+				position = { x = 0 y = 145 }
+				size = { width = 100 height = 100 }
 				orientation = center_up
 				
 				gridBoxType = { 
@@ -140,7 +140,6 @@ guiTypes = {
 					slotsize = { width = @doctrine_track_width height = @doctrine_track_height }
 					size = { width = 100%% height = 100%% }
 					format = "UPPER_LEFT"
-					# 'max_track_columns' and 'max_track_rows' can be scripted per grand doctrine
 				}
 			}
 
@@ -166,7 +165,6 @@ guiTypes = {
 		}
 
 		gridBoxType = {
-			# Will be filled with *doctrine_folder_tab*
 			name = "folders_grid"
 			position = { x = 128 y = 1 }
 			slotsize = { width = 256 height = 62 }
@@ -182,7 +180,7 @@ guiTypes = {
 			position = { x = 16 y = 0 }
 			quadTextureSprite = "GFX_specialforcesdoctrine_tab_large"
 			frame = 2
-			no_clicksound = yes # Sound is played through code, scripted through the doctrine folder scripts
+			no_clicksound = yes
 		}
 
 		instantTextBoxType = {
@@ -344,12 +342,12 @@ guiTypes = {
 
 		containerWindowType = {
 			name = reward_container
-			position = { x = 56 y = 44 } # Dynamic - based on reward_container_left/right
+			position = { x = 56 y = 44 }
 
 			containerWindowType = {
 				name = highlight_container
 				fade_time = 3000
-				fade_delay = 150 # Dynamic - this amount of delay is added between each subsequent reward
+				fade_delay = 150
 				fade_type = linear
 				iconType = {
 					name = "preview_highlight_icon"
@@ -378,12 +376,12 @@ guiTypes = {
 			name = "level"
 			spriteType = "GFX_mastery_reward_level"
 			frame = 1
-			position = { x = 36 y = 71 } # Dynamic - based on reward_level_left/right
+			position = { x = 36 y = 71 }
 			alwaystransparent = yes
 		}
 
 		instantTextboxType = {
-			name = "mastery_text" # Dynamic - based on mastery_text_left/right
+			name = "mastery_text"
 			position = { x = -40 y = 48 }
 			maxWidth = 40
 			maxHeight = 50
@@ -411,7 +409,7 @@ guiTypes = {
 				iconType = {
 					position = { x = -15 y = 0 }
 					name = "track_bg_image"
-					spriteType = "GFX_grand_battleplan_bg" # This sprite can be scripted per track
+					spriteType = "GFX_grand_battleplan_bg"
 					alwaystransparent = yes
 				}
 			}
@@ -446,7 +444,7 @@ guiTypes = {
 				drag_scroll = { left }
 				
 				background = {
-					name = "scroll_dummy_background" # Without this, scrollbar won't appear
+					name = "scroll_dummy_background"
 					spriteType ="GFX_tiled_window_transparent"
 				}
 
@@ -522,7 +520,7 @@ guiTypes = {
 					name = "bonus_text"
 					position = { x = -196 y = -2 }
 					orientation = upper_right
-					textureFile = ""
+					
 					font = "hoi_16mbs"
 					borderSize = {x = 4 y = 4}
 					text = "-10%"
@@ -572,7 +570,7 @@ guiTypes = {
 			iconType = {
 				name = "milestone_bg_icon"
 				position = { x = -150 y = -1 }
-				quadTextureSprite = "GFX_doctrine_decor_land" # This sprite can be scripted per track
+				quadTextureSprite = "GFX_doctrine_decor_land"
 				alwaystransparent = yes
 			}
 
@@ -593,7 +591,7 @@ guiTypes = {
 			iconType = {
 				name = "milestone_icon"
 				position = { x = -11 y = 6 }
-				quadTextureSprite = "GFX_doctrine_milestone_operations_land" # This sprite can be scripted per track
+				quadTextureSprite = "GFX_doctrine_milestone_operations_land"
 				frame = 2
 			}
 		}
@@ -662,14 +660,12 @@ guiTypes = {
 				smooth_scrolling = yes
 				margin = { top = 10 bottom = 10 left = 10 right = 10 }
 				
-				# Without this background, scrolling doesn't work properly..
 				background = {
 					name = "background"
 					spriteType = "GFX_tiled_paper_small_bg"
 				}
 
 				gridBoxType = {
-					# contains doctrine_list_item
 					name = "doctrines_grid"
 					position = { x = -128 y = 0 }
 					size = { width = 500 height = 100%% }

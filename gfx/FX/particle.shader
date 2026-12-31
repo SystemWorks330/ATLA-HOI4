@@ -99,7 +99,6 @@ VertexShader =
 			#ifdef NO_BILLBOARD
 				float2 vSinCos;
 
-				// Yaw
 				sincos( v.vRotation.x * ( 3.14159265359f / 180.0f ), vSinCos.x, vSinCos.y );
 				float3x3 R0 = Create3x3( 
 								float3( vSinCos.y, 0, -vSinCos.x ), 
@@ -107,14 +106,12 @@ VertexShader =
 								float3( vSinCos.x, 0, vSinCos.y ) );
 
 
-				// Pitch
 				sincos( v.vRotation.y * ( 3.14159265359f / 180.0f ), vSinCos.x, vSinCos.y );	
 				float3x3 R1 = Create3x3( 
 								float3( 1, 0, 0 ), 
 								float3( 0, vSinCos.y, -vSinCos.x ), 
 								float3( 0, vSinCos.x, vSinCos.y ) );
 
-				// Roll
 				sincos( v.vRotation.z * ( 3.14159265359f / 180.0f ), vSinCos.x, vSinCos.y );
 				float3x3 R2 = Create3x3( 
 								float3( vSinCos.y, -vSinCos.x, 0 ), 
@@ -161,8 +158,6 @@ PixelShader =
 {
 	MainCode PixelSimpleParticle
 	[[
-		//#define PARTICLE_SHADOWS
-		//#define PARTICLE_CAMERA_POINTLIGHT
 		float4 main( VS_OUTPUT_SIMPLEPARTICLE In ) : PDX_COLOR
 		{
 			float4 vColor = tex2D( DiffuseMap, In.vUV0 ) * In.vColor;
@@ -182,7 +177,7 @@ PixelShader =
 			float3 posToLight = cameraPointlight._Position - In.vPos;
 			float lightDistance = length(posToLight);
 			
-			float lightIntensity = cameraPointlight._Color * saturate((cameraPointlight._Radius - lightDistance) / cameraPointlight._Falloff);// * 0.3;
+			float lightIntensity = cameraPointlight._Color * saturate((cameraPointlight._Radius - lightDistance) / cameraPointlight._Falloff);
 			vColor.rgb += lightIntensity * diffuse * HdrRange;
 		#endif
 

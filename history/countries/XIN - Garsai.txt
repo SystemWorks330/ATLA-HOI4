@@ -1,6 +1,6 @@
 capital = 124
 
-OOB = "XIN_12"
+oob = "XIN_12"
 
  
 set_country_flag = EARTH_special_forces
@@ -11,9 +11,7 @@ if = {
 	limit = {
 		not = { has_dlc = "Man the Guns" }
 	}
-	set_technology = {
-		
-	}
+	
 }
 if = {
 	limit = {
@@ -29,13 +27,9 @@ if = {
 
 }
 
-#set_research_slots = 2
 set_convoys = 10
 set_stability = 0.55 
 set_war_support = 0.6
-
-
-
 
 set_politics = {
 	ruling_party = earth_culture
@@ -61,22 +55,8 @@ add_ideas = {
 	no_education
 }
 
-#set_cosmetic_tag = GAR_puppet
-
-#if = {
-#	limit = {
-#		has_dlc = "Together for Victory"
-#	}
-#	set_autonomy = {
-#		target = WUL
-#		autonomous_state = autonomy_county
-#	}
-#	else = {
-#		puppet = WUL
-#	}
-#}
-
 recruit_character = XIN_bao
+recruit_character = XIN_generic
 
 bender_conscription_effect = yes
 factory_output_calc = yes
@@ -91,15 +71,10 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #       ###   #### 
 
 
-52.5.16 ={
+0052.5.16 ={
 
-	OOB = "XIN_52"
+	oob = "XIN_52"
 
-	#set_cosmetic_tag = GAR_puppet
-	#add_to_war = {
-	#	targeted_alliance = EAR
-	#	enemy = FIR
-	#}
 
 set_stability = 0.75
 set_war_support = 0.5
@@ -160,44 +135,18 @@ set_technology = {
 
 }
 
-
-
-
  ## #####  ##  ###  #####       #  ##    #
 #     #   #  # #  #   #        ## #  #  #
  #    #   #### ###    #       # # #  # #  #
   #   #   #  # #  #   #         # #  # #  #
 ##    #   #  # #  #   #         #  ##   ##
 
+0106.2.4 ={
 
 
-106.2.4 ={
-
-	#set_cosmetic_tag = GAR_puppet
-
-	OOB = "empty"
+	oob = "empty"
 	set_naval_oob = "empty"
-# 	set_technology = {
 
-# }
-
-# if = {
-# 	limit = {
-# 		NOT = { has_dlc = "Man the Guns" }
-# 	}
-# 	set_technology = {
-		
-# 	}
-# }
-# if = {
-# 	limit = {
-# 		has_dlc = "Man the Guns"
-# 	}
-# 	set_technology = {
-		
-# 	}
-
-# }
 }
 
 
@@ -207,16 +156,10 @@ set_technology = {
   #   #   #  # #  #   #         #   #   #
 ##    #   #  # #  #   #         #   #   #
 
+0111.10.30 ={
 
 
-
-111.10.30 ={
-
-	#set_cosmetic_tag = GAR_puppet
-
-	OOB = "empty"
+	oob = "empty"
 
 }
 
-# Different Ideology Leaders
-recruit_character = XIN_generic

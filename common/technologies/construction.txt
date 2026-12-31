@@ -232,6 +232,7 @@ technologies = {
 		}
 		path = {
 			leads_to_tech = farm_united
+			ignore_for_layout = yes
 			research_cost_coeff = 1
 		}
 		
@@ -1091,12 +1092,6 @@ technologies = {
 		}	
 	}
 
-
-
-
-
-
-
 	lumber_1 = {
 		dependencies = {
 			kinectics = 1
@@ -1435,10 +1430,6 @@ technologies = {
 		dependencies = {
 			astronomy = 1
 		}
-		#enable_building = {
-		#	building = harbour
-		#	level = 50
-		#}
 		production_cost_harbour_factor = -0.1
 
 		on_research_complete = {
@@ -1515,12 +1506,6 @@ technologies = {
 			wood_construction
 		}	
 	}
-
-
-
-
-
-
 
 	quarry_1 = {
 		dependencies = {
@@ -2743,10 +2728,6 @@ technologies = {
 		}	
 	}
 
-
-
-
-
 	depot_1 = {
 		dependencies = {
 			measurements = 1
@@ -2756,10 +2737,6 @@ technologies = {
 			level = 5
 		}
 
-		#path = {
-		#	leads_to_tech = depot_2
-		#	research_cost_coeff = 1
-		#}
 		
 		research_cost = 0.5
 		folder = {
@@ -2791,11 +2768,6 @@ technologies = {
 			level = 3
 		}
 
-		#### disabled til works
-		#enable_building = {
-		#	building = rail_way
-		#	level = 2
-		#}
 
 		path = {
 			leads_to_tech = shops_1
@@ -2811,6 +2783,7 @@ technologies = {
 		}
 		path = {
 			leads_to_tech = wall_1
+			ignore_for_layout = yes
 			research_cost_coeff = 1
 		}
 
@@ -2866,11 +2839,6 @@ technologies = {
 			level = 6
 		}
 
-		#### disabled til works
-		#enable_building = {
-		#	building = rail_way
-		#	level = 4
-		#}
 		production_cost_rail_way_factor = -0.1
 
 		path = {
@@ -2927,11 +2895,6 @@ technologies = {
 			level = 10
 		}
 
-		#### disabled til works
-		#enable_building = {
-		#	building = rail_way
-		#	level = 5
-		#}
 		production_cost_rail_way_factor = -0.1
 
 		path = {
@@ -2985,11 +2948,6 @@ technologies = {
 			magnetism = 1
 		}
 
-		#### disabled til works
-		#enable_building = {
-		#	building = rail_way
-		#	level = 8
-		#}
 		production_cost_rail_way_factor = -0.1
 
 		on_research_complete = {
@@ -3054,11 +3012,6 @@ technologies = {
 
 		production_cost_rail_way_factor = -0.2
 
-		#### disabled til works
-		#enable_building = {
-		#	building = rail_way
-		#	level = 10
-		#}
 		
 		research_cost = 0.5
 		folder = {
@@ -3612,36 +3565,6 @@ technologies = {
 			stone_construction
 		}	
 	}
-	
-	
-	#granary_1 = {
-#
-	#	enable_building = {
-	#		building = supply_depot
-	#		level = 20
-	#	}
-#
-	#	path = {
-	#		leads_to_tech = granary_2
-	#		research_cost_coeff = 1
-	#	}
-	#
-	#	research_cost = 1.8
-	#	folder = {
-	#		name = construction_folder
-	#		position = { x = 16 y = 4 }
-	#	}
-	#	
-	#	ai_will_do = {
-	#		factor = 100
-	#	}
-	#	
-	#	categories = {
-	#		construction
-	#		resource_construction
-	#		stone_construction
-	#	}	
-	#}
 
 	scout_tower_1 = {
 		dependencies = {
@@ -3850,9 +3773,6 @@ technologies = {
 			air_construction
 		}	
 	}
-
-
-
 
 ######################### air ##############################
 
@@ -4467,10 +4387,5 @@ technologies = {
 			air_construction
 		}	
 	}
-
-
-
-
-
 
 }

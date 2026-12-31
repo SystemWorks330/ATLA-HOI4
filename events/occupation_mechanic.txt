@@ -6,7 +6,6 @@ country_event = {
 	title = occupation_mechanic.1.title
 	desc = occupation_mechanic.1.desc
 	
-	# todo lar
 	picture = GFX_report_event_occupation
 	
 	is_triggered_only = yes
@@ -23,8 +22,7 @@ country_event = {
 				NOT = {
 					any_country_with_original_tag = {
 						original_tag_to_check = FROM.FROM
-						is_puppet_of = PREV # if already created one do not create another
-						#has_autonomy_state = autonomy_collaboration_government
+						is_puppet_of = PREV
 					}
 				}
 			}
@@ -43,7 +41,6 @@ country_event = {
 
 	option = {
 		name = occupation_mechanic.1.b
-		# do nothing
 		
 		ai_chance = {
 			base = 100
@@ -52,7 +49,6 @@ country_event = {
 }
 
 
-# create uprising
 country_event = {
 	id = occupation_mechanic.2
 	
@@ -76,7 +72,6 @@ country_event = {
 				
 				set_temp_variable = { civil_war_country_picked = 0 }
 				if = {
-					## pick an existing civil war country
 					limit = {
 						FROM = {
 							tag = PREV
@@ -97,11 +92,9 @@ country_event = {
 				}
 				
 				if = {
-					## create a new country if necesarry
 					limit = {
 						check_variable = { civil_war_country_picked = 0 } 
 						FROM = {
-							#if resistance country exists and not at war with occupier (whitepaced/subjected etc) create a country instead
 							exists = yes
 							NOT = { has_war_with = occupier_country }
 						}
@@ -115,11 +108,9 @@ country_event = {
 				}
 				
 				
-				# change ideology if necessary
 				if = {
 					limit = { 
 						var:occupied_country = {
-							#only change ideology if we are not creating a new country and old country is not existing
 							OR = {
 								exists = no
 								NOT = { tag = new_occupied_country }
@@ -127,31 +118,59 @@ country_event = {
 						}
 					}
 					
-					# booleans that will be allowed to change ideology
 					set_temp_variable = { allowed_party_air_culture = 1 }
 					set_temp_variable = { allowed_party_earth_culture = 1 }
 					set_temp_variable = { allowed_party_fire_culture = 1 }
 					set_temp_variable = { allowed_party_water_culture = 1 }
 					set_temp_variable = { allowed_party_pluralist_culture = 1 }
 					
-					# do not change ideology of occupier country
-					var:occupier_country = {
-						remove_from_allowed_party = yes
+					if = {
+						limit = { var:occupier_country = { has_government = air_culture } }
+						set_temp_variable = { allowed_party_air_culture = 0 }
+					}
+					if = {
+						limit = { var:occupier_country = { has_government = earth_culture } }
+						set_temp_variable = { allowed_party_earth_culture = 0 }
+					}
+					if = {
+						limit = { var:occupier_country = { has_government = fire_culture } }
+						set_temp_variable = { allowed_party_fire_culture = 0 }
+					}
+					if = {
+						limit = { var:occupier_country = { has_government = water_culture } }
+						set_temp_variable = { allowed_party_water_culture = 0 }
+					}
+					if = {
+						limit = { var:occupier_country = { has_government = pluralist_culture } }
+						set_temp_variable = { allowed_party_pluralist_culture = 0 }
 					}
 					
 					if = {
-						# if occupied country exists and different than new country
-						# it is white peaced & subject of occupier. ignore its ideology as well
 						limit = { NOT = { check_variable = { new_occupied_country = occupied_country } } }
-						var:occupied_country = {
-							remove_from_allowed_party = yes
+						if = {
+							limit = { var:occupied_country = { has_government = air_culture } }
+							set_temp_variable = { allowed_party_air_culture = 0 }
+						}
+						if = {
+							limit = { var:occupied_country = { has_government = earth_culture } }
+							set_temp_variable = { allowed_party_earth_culture = 0 }
+						}
+						if = {
+							limit = { var:occupied_country = { has_government = fire_culture } }
+							set_temp_variable = { allowed_party_fire_culture = 0 }
+						}
+						if = {
+							limit = { var:occupied_country = { has_government = water_culture } }
+							set_temp_variable = { allowed_party_water_culture = 0 }
+						}
+						if = {
+							limit = { var:occupied_country = { has_government = pluralist_culture } }
+							set_temp_variable = { allowed_party_pluralist_culture = 0 }
 						}
 					}
 					
-					# change government if necesarry
 					var:new_occupied_country = {
 						if = {
-							# check if our current ideology is OK
 							limit = { 
 								OR = {
 									AND = {
@@ -213,7 +232,6 @@ country_event = {
 					}
 				}
 				
-				# create resistance template for armies to spawn
 				var:new_occupied_country = {
 					if = {
 						limit = { NOT = { has_country_flag = created_civil_war_template } }
@@ -244,7 +262,6 @@ country_event = {
 						impassable = no
 					}
 					
-					# move our armies to back home
 					teleport_armies = {
 						limit = { 
 							OR = {
@@ -255,7 +272,6 @@ country_event = {
 						to_state_array = owned_controlled_states
 					}
 					
-					# transfer state
 					if = {
 						limit = { has_resistance = yes }
 						set_resistance = 0
@@ -271,9 +287,6 @@ country_event = {
 							}
 						}
 						
-						# create resistance units, number is relative to size of industry
-						#set_temp_variable = { num_units_to_create = building_level@arms_factory }
-						#add_to_temp_variable = { num_units_to_create = building_level@industrial_complex } 
 						divide_temp_variable = { num_units_to_create = 3 }
 						add_to_temp_variable = { num_units_to_create = 2 }
 						round_temp_variable = num_units_to_create
@@ -288,8 +301,6 @@ country_event = {
 						}
 					}
 					
-					# also check neighbouring core states of the occupier that are not captured yet
-					# move our armies so they are not surrounded/create pockets
 					every_neighbor_state = {
 						limit = {
 							is_owned_and_controlled_by = occupied_country
@@ -317,7 +328,6 @@ country_event = {
 					}
 				}
 			
-				# create war if necesarry
 				if = {
 					limit = { NOT = { has_war_with = new_occupied_country } }
 					declare_war_on = { target = new_occupied_country type = annex_everything }
@@ -352,7 +362,6 @@ country_event = {
 
 }
 
-### occupy state event
 country_event = {
 	id = occupation_mechanic.4
 	title = occupation_mechanic.4.title
@@ -372,7 +381,6 @@ country_event = {
 
 }
 
-### core state event
 country_event = {
 	id = occupation_mechanic.5
 	title = {

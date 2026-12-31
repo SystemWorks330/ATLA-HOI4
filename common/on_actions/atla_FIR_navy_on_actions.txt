@@ -1,0 +1,43 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = { tag = FIR }
+				if = {
+					limit = {
+						has_war = yes
+						has_capitulated = no
+						any_enemy_country = {
+							any_controlled_state = {
+								is_coastal = yes
+								FIR = {
+									OR = {
+										has_naval_invasion_against_state = {
+											state = PREV
+											activated = yes
+										}
+										AND = {
+											is_ai = yes
+											has_naval_invasion_against_state = {
+												state = PREV
+												preparation > 0.0
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = atla_fire_navy_logistics } } }
+						add_dynamic_modifier = { modifier = atla_fire_navy_logistics }
+					}
+				}
+				else_if = {
+					limit = { has_dynamic_modifier = { modifier = atla_fire_navy_logistics } }
+					remove_dynamic_modifier = { modifier = atla_fire_navy_logistics }
+				}
+			}
+		}
+	}
+}

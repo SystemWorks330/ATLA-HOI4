@@ -11,17 +11,17 @@
  
  industrial_complex:0 "Manufactory"
  industrial_complex_plural:0 "Manufactories"
- industrial_complex_desc:0 "This building provides the state with a small amount of civilian capacity." #\n\nCost:(£civ_factory_output -§Y10§! per existing §YManufactory§! level)
+ industrial_complex_desc:0 "This building provides the state with a small amount of civilian capacity."
  industrial_complex_extended:0 "§YManufactory§! \nA civil workshop with low output, but very independent and reliable. Can be converted to a Smithy if needed. \n\nMax Level: §Y50§! \nHealth: §Y6§! \nEmployees: §Y40§!\n \nOutput: §G+[?ROOT.manufactory_output]§! £civ_factory_output \n\nCost: £civ_factory_output §Y25000§!"
 
  arms_factory:0 "£smithy|2  Smithy"
  arms_factory_plural:0 "Smithies"
- arms_factory_desc:0 "This building provides the state with a small amount of military capacity." # \n\nCost:(£civ_factory_output -§Y20§! per existing §YSmithy§! level)
+ arms_factory_desc:0 "This building provides the state with a small amount of military capacity."
  arms_factory_extended:0 "§YSmithy§! \nA weapons workshop with low output, but every weapon is made with love. Can be converted to a Manufactory if needed. \n\nMax Level: §Y50§! \nHealth: §Y6§! \nEmployees: §Y40§!\n \nDaily Fuel Burning: §R-24§! \nOutput: §G+[?ROOT.smithy_output]§! £mil_factory \n\nCost: £civ_factory_output §Y22000§!"
 
  factory:0 "£factory|2  Factory"
  factory_plural:0 "Factories"
- factory_desc:0 "This building is viable for any kind of military production. It has to be build near rivers or oceans." # \n\nCost:(£civ_factory_output -§Y500§! per existing §YFactory§! level) \n\nIt provides the state with:\n
+ factory_desc:0 "This building is viable for any kind of military production. It has to be build near rivers or oceans."
  factory_extended:0 "§YFactory§! \nMass production of military equipment and heavy material. \n\nMax Level: §Y[?factory_level]§! \nHealth: §Y5§! \nEmployees: §Y500§!\n \nDaily Fuel Burning: §R-120§! \nOutput: §G+[?ROOT.factory_output]§! £mil_factory \n\nCost: £civ_factory_output §Y60000§!"
  
  harbour:0 "£harbour|2  Harbour"
@@ -31,7 +31,7 @@
 
  dockyard:0 "£dockyard_factory|2  Dockyard"
  dockyard_plural:0 "£dockyard_factory|2  Dockyards"
- dockyard_desc:0 "This building provides the state with industry for building new ships. It also is a great fishing spot." # \n\nCost:(£civ_factory_output -§Y50§! per existing §YNaval Dockyard§! level)
+ dockyard_desc:0 "This building provides the state with industry for building new ships. It also is a great fishing spot."
  dockyard_extended:0 "§YDockyard§! \nA heavy shipyard for advanced naval production. \n\nMax Level: §Y[?dockyard_level]§! \nHealth: §Y4§! \nEmployees: §Y200§!\n\nOutput: §G+[?ROOT.dockyard_output]§! £dockyard_texticon \n\nCost: £civ_factory_output §Y20000§!"
 
  granary:0 "Granary"
@@ -170,7 +170,7 @@
  farm:0 "£farming|2  Farm"
  farm_plural:0 "£farming|2  Farms"
  farm_desc:0 "Farms are the oldest and most fundamental invention of civilisation. \n\n£import_texticon  Requirements:£resource_deposites|3 \n\n£export_texticon  Output: £resources_strip|1 +£economy_resources|1 "
- farm_extended:0 "§YFarm§! \nFarms are the oldest and most fundamental invention of civilisation. \n\nMax Level: §Y[?farm_level]§! \nHealth: §Y9§! \nEmployees: §Y600§!\n\nRequirements: §R-1§!£resource_deposites|3 \nOutput: §G+[?ROOT.farm_output]§! £resources_strip|1  §G+[?ROOT.farm_output_2]§! £economy_resources|1 \n\nCost: £civ_factory_output §Y3700§!"
+ farm_extended:0 "§YFarm§! \nFarms are the oldest and most fundamental invention of civilisation. \n\nMax Level: §Y[?ROOT.modifier@farm_level_max|Y0]§! \nHealth: §Y9§! \nEmployees: §Y600§!\n\nRequirements: §R-1§!£resource_deposites|3 \nOutput: §G+[?ROOT.farm_output]§! £resources_strip|1  §G+[?ROOT.farm_output_2]§! £economy_resources|1 \n\nCost: £civ_factory_output §Y3700§!"
  
  mill:0 "£milling|2  Mill"
  mill_plural:0 "£milling|2  Mills"
@@ -224,6 +224,7 @@
  BUILDING_CURRENT_MAX_LEVEL_SHARED_SLOTS:0 "Max $BUILDING|Y$ in a State: $MAXLEVEL|Y$"
  BUILDING_TERRAIN_MAX_LEVEL: "Current Max level in $TERRAIN|H$: $MAXLEVEL|H$"
  BUILDING_TERRAIN_BASE_MAX_LEVEL: "Base: $MAXLEVEL|H$"
+ BUILDING_STATE_CATEGORY_MAX_LEVEL: "State category Max level for $CATEGORY|H$: $MAXLEVEL|H$"
  BUILDING_LEVEL_HEALTH:0 "Level health: $VALUE|%2Y$"
  AIR_DEFENSE_IN_STATE:1 "\n§HIndustry bombing damage reduction:§! $TOT_INDUSTRY|%G$\n§HOther bombing damage reduction:§! $TOT|%G$\nAnti-Air: $AA|-%$\n"
  RADAR_ONMAP_TOOLTIP:0 "§HRadar station§! level: $LVL|G$/$TOT|H$\nBelongs to: $WHO|H$"
@@ -241,3 +242,25 @@
  GUN_EMPLACEMENT_BUILDING: "§YMulti-Charge Large Caliber Gun Emplacement§!"
  BUILDING_STATE_MODIFIER_FORMATTER_HEADING: "$BUILDING|H$ state modifiers:"
  SPECIAL_FACILITY_BUILDING: "$NAME|Y$"
+ STATE_CATEGORY_tiny_island: "Tiny Island"
+ STATE_CATEGORY_small_island: "Small Island"
+ STATE_CATEGORY_large_island: "Large Island"
+ STATE_CATEGORY_city: "City"
+ STATE_CATEGORY_large_city: "Large City"
+ STATE_CATEGORY_town: "Town"
+ STATE_CATEGORY_large_town: "Large Town"
+ STATE_CATEGORY_enclave: "Enclave"
+ STATE_CATEGORY_metropolis: "Metropolis"
+ STATE_CATEGORY_pastoral: "Pastoral"
+ STATE_CATEGORY_rural: "Rural"
+ STATE_CATEGORY_megalopolis: "Megalopolis"
+ STATE_CATEGORY_wasteland: "Wasteland"
+ STRATEGIC_LOCATION_EXTRA_LEVEL: "Max level $BUILDING|Y$: $AMOUNT|=+$"
+ STRATEGIC_LOCATION_DESC: "§YStrategic Location§!"
+ BUILDING_DEPENDENCY_ERROR_DESC: "A $BUILDING|Y$ of level $LEVEL|Y$ is required in the province"
+ BUILDING_GROUP_TOOLTIP: "\nYou can have up to $LEVEL|R$ of these buildings per state. This cap is shared with:"
+ BUILDING_GROUP_SHARED_NAME_ENTRY: " - $NAME$"
+ energy_infrastructure: "Reinforced Electrical Grid"
+ industrial_infrastructure: "High Capacity Electrical Grid"
+ energy_infrastructure_desc: "Reinforced electrical supply lines and power infrastructure with a system of multiple redundancy ensures that our factories keep producing no matter what."
+ industrial_infrastructure_desc: "Augmentations to the existing civilian power infrastructure give us higher capabilities for high-intensity industrial operations."

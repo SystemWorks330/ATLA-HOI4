@@ -14,8 +14,8 @@ struct AnimationData
 	float2 TextureStretch;
 	float AnimationOffset;
 	float BlendFactor;
-	float Type; // 1 = Scrolling, 2 = Rotating, 3 = Pulse
-	float BlendMode; // 0 = Add, 1 = Multiply, 2 = Overlay
+	float Type;
+	float BlendMode;
 	float ClampAnimation;
 };
 
@@ -41,7 +41,7 @@ float2 GetAnimatedTexcoord(float2 Texcoord, AnimationData Data)
 	float2 AnimatedTexcoord = vec2(0.0);
 	float2 OffsetAndScaledTexcoord = (Data.RotationOffset + Texcoord - vec2(0.5)) * Data.UVScale.xy * Data.TextureStretch;
 	
-	if (Data.Type == 1) // Scrolling
+	if (Data.Type == 1)
 	{
 		AnimatedTexcoord = float2(dot(OffsetAndScaledTexcoord, Data.Rotation.xy), dot(OffsetAndScaledTexcoord, Data.Rotation.zw));
 		
@@ -51,7 +51,7 @@ float2 GetAnimatedTexcoord(float2 Texcoord, AnimationData Data)
 
 		AnimatedTexcoord += float2(0.5, 0.5 * Data.UVScale.w);
 	}
-	else if (Data.Type == 2) // Scrolling
+	else if (Data.Type == 2)
 	{
 		AnimatedTexcoord = float2(dot(OffsetAndScaledTexcoord, Data.Rotation.xy), dot(OffsetAndScaledTexcoord, Data.Rotation.zw));
 		
@@ -68,25 +68,24 @@ float4 Blend(float4 Dest, float4 Source, AnimationData Data)
 {
 	float4 Result = float4(1.0, 0.0, 1.0, 1.0);
 	
-	if (Data.BlendMode == 0) // Add
+	if (Data.BlendMode == 0)
 	{
 		Result.rgb = lerp(Dest.rgb, Dest.rgb + Source.rgb, Source.a);
 		Result.a = max(Dest.a, Source.a);
 	}
 
-	if (Data.BlendMode == 1) // Multiply
+	if (Data.BlendMode == 1)
 	{
 		Result = Dest * Source;
 	}
 
-	if (Data.BlendMode == 2) // Overlay
+	if (Data.BlendMode == 2)
 	{
-		// no idea what this is doing
 		Result.rgb = lerp(Dest.rgb * Source.rgb * 2.0, 1.0 - (2.0 * (1.0 - Dest.rgb) * (1.0 - Source.rgb)), step(0.5, Dest.rgb));
 		Result.a = Source.a;
 	}
 
-	if (Data.BlendMode == 3) // Normal (classic alpha blending with support for transparent destination)
+	if (Data.BlendMode == 3)
 	{
 		Result.rgb = lerp(Dest.rgb * Dest.a, Source.rgb, Source.a);
 		Result.a = max(Source.a, Dest.a);
@@ -121,7 +120,7 @@ float4 Animate(float4 BaseColor, in sampler2D MaskTextureSampler, float2 MaskTex
     float4 Mask = tex2D( MaskTextureSampler, MaskTexcoord );
 	float4 Anim = vec4(0.0);
 			
-	if (Data.Type == 3) // Pulse
+	if (Data.Type == 3)
 	{
 		Anim = vec4(Data.AnimationOffset);
 	}

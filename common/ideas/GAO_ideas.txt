@@ -1,0 +1,27 @@
+ideas = {
+
+	hidden_ideas = {
+		pearl_of_the_south_spirit = {
+			
+			removal_cost = -1
+
+			on_add = {
+				set_variable = { victory_condition = token:pearl_of_the_south_spirit }
+			}
+
+			cancel = {
+				NOT = {
+					check_variable = { victory_condition = token:pearl_of_the_south_spirit }
+				}
+			}
+			
+			modifier = {
+				stability_factor = 0.1
+				subject_influence = 0.5
+				income = 0.05
+			}
+		}
+
+	}
+
+}

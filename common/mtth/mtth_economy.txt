@@ -190,9 +190,6 @@ steel_cost = {
 	}
 }
 
-
-
-
 farm_grain_gain = {
 	base = 0
 	modifier = {
@@ -883,17 +880,6 @@ steel_beam_factory_steel_beam_gain = {
 	}
 }
 
-
-
-
-
-
-
-
-
-
-
-
 farm_bonus = {
 	base = 0
 	modifier = {
@@ -1402,33 +1388,6 @@ industrial_zone = {
 	}
 }
 
-#industrial_zone_modifier_1 = {
-#	base = 0
-#	modifier = {
-#		set_temp_variable = { zone_size = 0 }
-#		add_to_temp_variable = { zone_size = building_level@factory }
-#		add_to_temp_variable = { zone_size = building_level@steel_beam_factory }
-#		add_to_temp_variable = { zone_size = building_level@steelworks }
-#
-#		multiply_temp_variable = { zone_size = -0.01 }
-#		multiply_temp_variable = { zone_size = -0.02 }
-#
-#		add = zone_size
-#	}
-#}
-#industrial_zone_modifier_2 = {
-#	base = 0
-#	modifier = {
-#		set_temp_variable = { zone_size = 0 }
-#		add_to_temp_variable = { zone_size = building_level@factory }
-#		add_to_temp_variable = { zone_size = building_level@steel_beam_factory }
-#		add_to_temp_variable = { zone_size = building_level@steelworks }
-#
-#		multiply_temp_variable = { zone_size = -0.01 }
-#
-#		add = zone_size
-#	}
-#}
 industrial_zone_modifier_3 = {
 	base = 0
 	modifier = {
@@ -1895,7 +1854,6 @@ self_employed_food_supply = {
 			var = output
 			min = 0
 		}
-		#multiply_temp_variable = { output = 0.5 }
 		round_temp_variable = output
 
 		factor = output
@@ -2353,9 +2311,6 @@ missing_workers_resource_modifier = {
 	}
 }
 
-
-
-
 local_urbanisation_cap = {
 	base = 0
 	modifier = {
@@ -2442,7 +2397,7 @@ urbanisation_taxation_efficiency = {
 	modifier = {
 		set_temp_variable = { efficiency = urbanisation_cap }
 		multiply_temp_variable = { efficiency = 0.01 }  
-		multiply_temp_variable = { efficiency = 0.25 }   ## 0%-25% max
+		multiply_temp_variable = { efficiency = 0.25 }
 
 		multiply_temp_variable = { efficiency = urbanisation_percentage }
 		
@@ -2462,7 +2417,7 @@ urbanisation_prosperity_cap = {
 		set_temp_variable = { efficiency = 50 }
 		subtract_from_temp_variable = { efficiency = urbanisation_cap }
 		multiply_temp_variable = { efficiency = -0.01 }
-		multiply_temp_variable = { efficiency = 1 }  ## -50% - 50%
+		multiply_temp_variable = { efficiency = 1 }
 
 		multiply_temp_variable = { efficiency = urbanisation_percentage }
 		

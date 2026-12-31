@@ -1,0 +1,10 @@
+atla_start_one_year_buildup = {
+	if = {
+		limit = { NOT = { has_country_flag = atla_one_year_buildup_started } }
+		set_country_flag = atla_one_year_buildup_started
+		remove_ideas = legacy_of_roku_and_sozin
+		add_ideas = ruthless_expansionism
+		add_timed_idea = { idea = atla_ruthless_construction_drive days = 365 }
+		activate_mission = atla_fir_one_year_buildup
+	}
+}

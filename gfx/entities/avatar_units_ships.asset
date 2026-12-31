@@ -1,12 +1,9 @@
 
-
-
 ####
-# FREIGHTER
 ####
 
 entity = { 
-	name = "transport_entity" 
+	name = "atla_transport_entity" 
 	pdxmesh = "generic_transport_mesh"
 	
 	default_state = idle
@@ -60,78 +57,9 @@ entity = {
 }
 
 ####
-# FREIGHTER on traderoutes
 ####
 
-entity = { 
-	name = "westerngfx_traderoute_convoy" 
-	pdxmesh = "generic_freighter_LP_mesh"
-	
-	default_state = idle
-	state = { name = "idle"		animation = "idle" animation_blend_time = 0.3 
-		#event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_transport_route }}
-		event = { time = 0 node="front_moving_water_effect" particle = "ship_moving_front_fleet_particle"  keep_particle = yes trigger_once = yes }
-		event = { time = 0 node="back_moving_water_effect" particle = "ship_moving_back_fleet_particle"  keep_particle = yes trigger_once = yes }
-	}
-	state = { name = "move"	animation = "idle" animation_blend_time = 0.3 
-	}
-	state = { name = "death"	animation = "death" animation_blend_time = 0.3 looping = no }
-	
-	scale = 0.4
-}
-
-#entity = { 
-#	name = "traderoute_convoy" 
-#	pdxmesh = "generic_transport_LP_mesh"
-#	
-#	default_state = idle
-#	state = { name = "idle"		animation = "idle" animation_blend_time = 0.3 
-#		#event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_transport_route }}
-#		event = { time = 0 node="front_moving_water_effect" particle = "ship_moving_front_fleet_particle"  #keep_particle = yes trigger_once = yes }
-#		event = { time = 0 node="back_moving_water_effect" particle = "ship_moving_back_fleet_particle"  #keep_particle = yes trigger_once = yes }
-#	}
-#	state = { name = "move"	animation = "move" animation_blend_time = 0.3 
-#	}
-#	state = { name = "death"	animation = "death" animation_blend_time = 0.3 looping = no }
-#	
-#	scale = 0.4
-#}
-#entity = { 
-#	name = "firenation_gfx_traderoute_convoy" 
-#	pdxmesh = "firenation_gfx_transport_LP_mesh"
-#	
-#	default_state = idle
-#	state = { name = "idle"		animation = "idle" animation_blend_time = 0.3 
-#		#event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_transport_route }}
-#		event = { time = 0 node="front_moving_water_effect" particle = "ship_moving_front_fleet_particle"  #keep_particle = yes trigger_once = yes }
-#		event = { time = 0 node="back_moving_water_effect" particle = "ship_moving_back_fleet_particle"  #keep_particle = yes trigger_once = yes }
-#	}
-#	state = { name = "move"	animation = "move" animation_blend_time = 0.3 
-#	}
-#	state = { name = "death"	animation = "death" animation_blend_time = 0.3 looping = no }
-#	
-#	scale = 0.4
-#}
-#entity = { 
-#	name = "earthkingdom_gfx_traderoute_convoy" 
-#	pdxmesh = "earthkingdom_gfx_transport_LP_mesh"
-#	
-#	default_state = idle
-#	state = { name = "idle"		animation = "idle" animation_blend_time = 0.3 
-#		#event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_transport_route }}
-#		event = { time = 0 node="front_moving_water_effect" particle = "ship_moving_front_fleet_particle"  #keep_particle = yes trigger_once = yes }
-#		event = { time = 0 node="back_moving_water_effect" particle = "ship_moving_back_fleet_particle"  #keep_particle = yes trigger_once = yes }
-#	}
-#	state = { name = "move"	animation = "move" animation_blend_time = 0.3 
-#	}
-#	state = { name = "death"	animation = "death" animation_blend_time = 0.3 looping = no }
-#	
-#	scale = 0.4
-#}
-
-
 ####
-# YACHT
 ####
 
 entity = { 
@@ -148,7 +76,7 @@ entity = {
 	}
 
 	state = { name = "attack"			animation = "attack" animation_blend_time = 0.3 
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_small_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_small_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "ships_destroyer_attack" } }
 			
 		game_data = {
@@ -158,8 +86,8 @@ entity = {
 	state = { name = "defend"			animation = "defend" animation_blend_time = 0.3 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_small_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_small_particle"  keep_particle = yes }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "ships_destroyer_attack" } }
 		
 		game_data = {
@@ -169,8 +97,6 @@ entity = {
 	state = { name = "damaged_attack" looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
 		event = { time = 0 node="hit_effect_locator1" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { sound = { soundeffect = "ships_destroyer_attacked" } }
-				#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }	
-		#event = { time = 0.5 node="damaged_smoke1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_small_particle"  keep_particle = yes  }
 		event = { time = 0.2 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
@@ -180,16 +106,9 @@ entity = {
 	}
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
-		#event = { time = 0 node="waterfoam_01" particle = "ship_fire_water_particle"  keep_particle = yes }	
+
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_small_particle"  keep_particle = yes sound = { soundeffect = "ships_destroyer_attack" } }
 		
-		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
-				
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_small_particle"  keep_particle = yes sound = { soundeffect = "ships_destroyer_attack" } }	 	#mussleflash
-		#event = { time = 0.5 node="cannon_locator2" particle = "ship_fire_particle"  keep_particle = yes }		
-		#event = { time = 0.7 node="cannon_locator3" particle = "ship_fire_particle"  keep_particle = yes }		
-		
-		#event = { time = 0 node="damaged_smoke1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { sound = { soundeffect = "ship_destroyer_damaged_attacking_01" } }
 				
@@ -217,12 +136,11 @@ entity = {
 	}
 	
 	state = { name = "damaged_defend_loop"				animation = "damaged_defend"   animation_blend_time = 0.3 
-		#event = { time = 0 node="waterfoam_01" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_small_particle"  keep_particle = yes sound = { soundeffect = "ships_destroyer_attack" } }	 	#mussleflash
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_small_particle"  keep_particle = yes sound = { soundeffect = "ships_destroyer_attack" } }
 		
 		
 		event = { time = 0 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
@@ -236,16 +154,8 @@ entity = {
 	}
 	
 	state = { name = "death"	animation = "death"   animation_blend_time = 0.3  looping = no
-		#event = { time = 0 node="waterfoam_01" particle = "ship_fire_water_particle"  keep_particle = yes }
 	
-		#event = { time = 0 node="damaged_smoke1" particle = "ship_damaged_smoke_particle"  keep_particle = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes }	
-		#
 		event = { time = 0 particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 0.4 node="hit_effect_locator1" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 0.7 node="back2_cannon_muzzle" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 1.2 node="front2_cannon_muzzle" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 1.6 node="damaged_smoke1" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "ships_destroyer_death" } }
 			}
 	
@@ -254,7 +164,6 @@ entity = {
 }
 
 ####
-# FIRE HEAVY CRUISER
 ####
 
 entity = {
@@ -271,8 +180,8 @@ entity = {
 	}
 
 	state = { name = "attack"			animation = "attack" animation_blend_time = 0.3 
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "ships_heavy_cruiser_attack" } }
 				
 		game_data = {
@@ -284,15 +193,15 @@ entity = {
 	state = { name = "defend"			animation = "defend" animation_blend_time = 0.3 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = big }
@@ -304,8 +213,6 @@ entity = {
 	state = { name = "damaged_attack" looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
 		event = { time = 0 node="hit_effect_locator1" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { sound = { soundeffect = "ships_heavy_cruiser_attacked" } }
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }	
-		#event = { time = 0.5 node="damaged_smoke1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0.2 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		game_data = {
@@ -315,17 +222,10 @@ entity = {
 	}
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
-		#event = { time = 0 node="waterfoam_01" particle = "ship_fire_water_particle"  keep_particle = yes }	
-		
-		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
-				
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash
+
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "ships_heavy_cruiser_attack" } }
-		#event = { time = 0.5 node="cannon_locator2" particle = "ship_fire_particle"  keep_particle = yes }		
-		#event = { time = 0.7 node="cannon_locator3" particle = "ship_fire_particle"  keep_particle = yes }		
 		
-		#event = { time = 0 node="damaged_smoke1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "heavy_cruiser_damaged_attacked_loop" } }
@@ -339,24 +239,14 @@ entity = {
 	state = { name = "damaged_defend" looping = no animation = "damaged_defend" state_time = 3 next_state = damaged_defend_loop
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		
-		
-		#event = { time = 0 node="hit_effect_locator1" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 0.2 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }	
-		
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		
-		
 
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = big }
@@ -367,22 +257,20 @@ entity = {
 	}
 	
 	state = { name = "damaged_defend_loop"				animation = "damaged_defend"   animation_blend_time = 0.3 
-		#event = { time = 0 node="waterfoam_01" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } } 	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		
-		#event = { time = 0 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "heavy_cruiser_damaged_defend_loop" } }
@@ -396,16 +284,8 @@ entity = {
 	}
 	
 	state = { name = "death"	animation = "death"   animation_blend_time = 0.3  looping = no
-		#event = { time = 0 node="waterfoam_01" particle = "ship_fire_water_particle"  keep_particle = yes }
 	
-		#event = { time = 0 node="damaged_smoke1" particle = "ship_damaged_smoke_particle"  keep_particle = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes }	
-		#
 		event = { node = "hit_effect_locator1" time = 0 particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 0.4 node="hit_effect_locator1" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 0.7 node="back2_cannon_muzzle" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 1.2 node="front2_cannon_muzzle" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 1.6 node="damaged_smoke1" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "ships_heavy_cruiser_death" } }
 	}
 	
@@ -413,7 +293,6 @@ entity = {
 }
 
 ####
-# FIRE LIGHT CRUISER
 ####
 
 entity = {
@@ -434,7 +313,7 @@ entity = {
 	}
 
 	state = { name = "attack"				animation = "attack"   animation_blend_time = 0.3 	
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "light_cruiser_attack" } }
 		
 		game_data = {
@@ -444,15 +323,15 @@ entity = {
 	
 	state = { name = "defend"				animation = "defend"   animation_blend_time = 0.3 
 				
-		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 				
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = small }
@@ -462,11 +341,10 @@ entity = {
 	}
 	
 	state = { name = damaged_attack looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }	 	#waterfoam	
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0.6 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 		
 		game_data = {
@@ -476,13 +354,11 @@ entity = {
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
 		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "light_cruiser_attack_damaged" } }
 		
@@ -496,13 +372,9 @@ entity = {
 		
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { time = 0.2 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		#event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash	
-		#event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 		
@@ -517,13 +389,13 @@ entity = {
 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
@@ -546,7 +418,6 @@ entity = {
 
 
 ####
-# FIRE FRIGATE
 ####
 
 entity = { 
@@ -563,7 +434,7 @@ entity = {
 	}
 
 	state = { name = "attack"			animation = "attack" animation_blend_time = 0.3 
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_small_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_small_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "ships_destroyer_attack" } }
 		
 		game_data = {
@@ -573,8 +444,8 @@ entity = {
 	state = { name = "defend"			animation = "defend" animation_blend_time = 0.3 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_small_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_small_particle"  keep_particle = yes }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "ships_destroyer_attack" } }
 		
 		game_data = {
@@ -584,8 +455,6 @@ entity = {
 	state = { name = "damaged_attack" looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
 		event = { time = 0 node="hit_effect_locator1" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { sound = { soundeffect = "ships_destroyer_attacked" } }
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }	
-		#event = { time = 0.5 node="damaged_smoke1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_small_particle"  keep_particle = yes  }
 		event = { time = 0.2 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
@@ -595,16 +464,9 @@ entity = {
 	}
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
-		#event = { time = 0 node="waterfoam_01" particle = "ship_fire_water_particle"  keep_particle = yes }	
+
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_small_particle"  keep_particle = yes sound = { soundeffect = "ships_destroyer_attack" } }
 		
-		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
-				
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_small_particle"  keep_particle = yes sound = { soundeffect = "ships_destroyer_attack" } }	 	#mussleflash
-		#event = { time = 0.5 node="cannon_locator2" particle = "ship_fire_particle"  keep_particle = yes }		
-		#event = { time = 0.7 node="cannon_locator3" particle = "ship_fire_particle"  keep_particle = yes }		
-		
-		#event = { time = 0 node="damaged_smoke1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { sound = { soundeffect = "ship_destroyer_damaged_attacking_01" } }
 		
@@ -632,12 +494,11 @@ entity = {
 	}
 	
 	state = { name = "damaged_defend_loop"				animation = "damaged_defend"   animation_blend_time = 0.3 
-		#event = { time = 0 node="waterfoam_01" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_small_particle"  keep_particle = yes sound = { soundeffect = "ships_destroyer_attack" } }	 	#mussleflash
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_small_particle"  keep_particle = yes sound = { soundeffect = "ships_destroyer_attack" } }
 		
 		
 		event = { time = 0 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
@@ -651,16 +512,8 @@ entity = {
 	}
 	
 	state = { name = "death"	animation = "death"   animation_blend_time = 0.3  looping = no
-		#event = { time = 0 node="waterfoam_01" particle = "ship_fire_water_particle"  keep_particle = yes }
 	
-		#event = { time = 0 node="damaged_smoke1" particle = "ship_damaged_smoke_particle"  keep_particle = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes }	
-		#
 		event = { time = 0 particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 0.4 node="hit_effect_locator1" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 0.7 node="back2_cannon_muzzle" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 1.2 node="front2_cannon_muzzle" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 1.6 node="damaged_smoke1" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "ships_destroyer_death" } }
 	}
 	
@@ -670,7 +523,6 @@ entity = {
 
 
 ####
-# FIRE BATTLESHIP
 ####
 
 entity = {
@@ -688,8 +540,8 @@ entity = {
 	}
 
 	state = { name = "attack"				animation = "attack"   animation_blend_time = 0.3 	
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { time = 0 sound = { soundeffect = super_heavy_battleship_attack }}
 		
 		game_data = {
@@ -701,15 +553,15 @@ entity = {
 		
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.2 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.25 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.3 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.2 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.25 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.3 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.2 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash	
-		event = { time = 0.25 node="front2_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash	
-		event = { time = 0.3 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }		#mussleflash	
-		event = { time = 0.35 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }		#mussleflash
+		event = { time = 0.2 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.25 node="front2_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.3 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { time = 0 sound = { soundeffect = super_heavy_battleship_defend }}
 		
 		game_data = {
@@ -721,11 +573,10 @@ entity = {
 	}
 	
 	state = { name = "damaged_attack" looping = no animation = "damaged_attack" state_time = 3 next_state = "damaged_attack_looping"
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0.6 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 sound = { soundeffect = super_heavy_battleship_attacked }}
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = big }
@@ -735,13 +586,11 @@ entity = {
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
 		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 sound = { soundeffect = super_heavy_battleship_damaged_attack }}
 		
 		game_data = {
@@ -757,15 +606,15 @@ entity = {
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0.5 node="hit_effect_locator3" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.7 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }		
-		event = { time = 0.2 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.25 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.3 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.2 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.25 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.3 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.2 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash	
-		event = { time = 0.25 node="front2_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash	
-		event = { time = 0.3 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }		#mussleflash	
-		event = { time = 0.35 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }		#mussleflash
+		event = { time = 0.2 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.25 node="front2_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.3 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { time = 0 sound = { soundeffect = super_heavy_battleship_damaged_defend }}
 		event = { time = 0 sound = { soundeffect = super_heavy_battleship_attacked }}
 		
@@ -781,15 +630,15 @@ entity = {
 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.2 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.25 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.3 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.2 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.25 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.3 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.2 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash	
-		event = { time = 0.25 node="front2_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash	
-		event = { time = 0.3 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }		#mussleflash	
-		event = { time = 0.35 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }		#mussleflash	
+		event = { time = 0.2 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.25 node="front2_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.3 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
@@ -814,7 +663,6 @@ entity = {
 
 
 ####
-# SUPER HEAVY BATTLESHIP
 ####
 
 entity = {
@@ -832,8 +680,8 @@ entity = {
 	}
 
 	state = { name = "attack"				animation = "attack"   animation_blend_time = 0.3 	
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { time = 0 sound = { soundeffect = super_heavy_battleship_attack }}
 		
 		game_data = {
@@ -845,15 +693,15 @@ entity = {
 		
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.2 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.25 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.3 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.2 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.25 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.3 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.2 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash	
-		event = { time = 0.25 node="front2_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash	
-		event = { time = 0.3 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }		#mussleflash	
-		event = { time = 0.35 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }		#mussleflash
+		event = { time = 0.2 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.25 node="front2_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.3 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { time = 0 sound = { soundeffect = super_heavy_battleship_defend }}
 		
 		game_data = {
@@ -865,11 +713,10 @@ entity = {
 	}
 	
 	state = { name = "damaged_attack" looping = no animation = "damaged_attack" state_time = 3 next_state = "damaged_attack_looping"
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0.6 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 sound = { soundeffect = super_heavy_battleship_attacked }}
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = big }
@@ -879,13 +726,11 @@ entity = {
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
 		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 sound = { soundeffect = super_heavy_battleship_damaged_attack }}
 		
 		game_data = {
@@ -901,15 +746,15 @@ entity = {
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0.5 node="hit_effect_locator3" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.7 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }		
-		event = { time = 0.2 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.25 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.3 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.2 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.25 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.3 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.2 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash	
-		event = { time = 0.25 node="front2_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash	
-		event = { time = 0.3 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }		#mussleflash	
-		event = { time = 0.35 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }		#mussleflash
+		event = { time = 0.2 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.25 node="front2_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.3 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { time = 0 sound = { soundeffect = super_heavy_battleship_damaged_defend }}
 		event = { time = 0 sound = { soundeffect = super_heavy_battleship_attacked }}
 		
@@ -925,15 +770,15 @@ entity = {
 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.2 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.25 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.3 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.2 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.25 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.3 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.2 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash	
-		event = { time = 0.25 node="front2_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash	
-		event = { time = 0.3 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }		#mussleflash	
-		event = { time = 0.35 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }		#mussleflash	
+		event = { time = 0.2 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.25 node="front2_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.3 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
@@ -958,7 +803,6 @@ entity = {
 
 
 ####
-# GALLEY
 ####
 
 entity = {
@@ -975,8 +819,8 @@ entity = {
 	}
 
 	state = { name = "attack"			animation = "attack" animation_blend_time = 0.3 
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "ships_heavy_cruiser_attack" } }
 		
 		game_data = {
@@ -988,15 +832,15 @@ entity = {
 	state = { name = "defend"			animation = "defend" animation_blend_time = 0.3 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = big }
@@ -1008,8 +852,6 @@ entity = {
 	state = { name = "damaged_attack" looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
 		event = { time = 0 node="hit_effect_locator1" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { sound = { soundeffect = "ships_heavy_cruiser_attacked" } }
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }	
-		#event = { time = 0.5 node="damaged_smoke1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0.2 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		game_data = {
@@ -1019,17 +861,10 @@ entity = {
 	}
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
-		#event = { time = 0 node="waterfoam_01" particle = "ship_fire_water_particle"  keep_particle = yes }	
-		
-		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
-				
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }	 	#mussleflash
+
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "ships_heavy_cruiser_attack" } }
-		#event = { time = 0.5 node="cannon_locator2" particle = "ship_fire_particle"  keep_particle = yes }		
-		#event = { time = 0.7 node="cannon_locator3" particle = "ship_fire_particle"  keep_particle = yes }		
 		
-		#event = { time = 0 node="damaged_smoke1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "heavy_cruiser_damaged_attacked_loop" } }
@@ -1043,24 +878,14 @@ entity = {
 	state = { name = "damaged_defend" looping = no animation = "damaged_defend" state_time = 3 next_state = damaged_defend_loop
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		
-		
-		#event = { time = 0 node="hit_effect_locator1" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 0.2 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }	
-		
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		
-		
 
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = big }
@@ -1071,22 +896,20 @@ entity = {
 	}
 	
 	state = { name = "damaged_defend_loop"				animation = "damaged_defend"   animation_blend_time = 0.3 
-		#event = { time = 0 node="waterfoam_01" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } } 	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }
+		event = { time = 0.2 node="front2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "ships_heavy_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.2 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.2 node="front2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		
-		#event = { time = 0 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "heavy_cruiser_damaged_defend_loop" } }
@@ -1100,16 +923,8 @@ entity = {
 	}
 	
 	state = { name = "death"	animation = "death"   animation_blend_time = 0.3  looping = no
-		#event = { time = 0 node="waterfoam_01" particle = "ship_fire_water_particle"  keep_particle = yes }
 	
-		#event = { time = 0 node="damaged_smoke1" particle = "ship_damaged_smoke_particle"  keep_particle = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes }	
-		#
 		event = { node = "hit_effect_locator1" time = 0 particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 0.4 node="hit_effect_locator1" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 0.7 node="back2_cannon_muzzle" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 1.2 node="front2_cannon_muzzle" particle = "ship_explosion_particle"  keep_particle = yes }
-		#event = { time = 1.6 node="damaged_smoke1" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "ships_heavy_cruiser_death" } }
 	}
 	
@@ -1127,7 +942,6 @@ entity = {
 
 
 ####
-# BARQUE
 ####
 
 entity = {
@@ -1145,7 +959,7 @@ entity = {
 	}
 
 	state = { name = "attack"				animation = "attack"   animation_blend_time = 0.3 	
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "light_cruiser_attack" } }
 		
 		game_data = {
@@ -1155,15 +969,15 @@ entity = {
 	
 	state = { name = "defend"				animation = "defend"   animation_blend_time = 0.3 
 				
-		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 				
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = small }
@@ -1173,11 +987,10 @@ entity = {
 	}
 	
 	state = { name = damaged_attack looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }	 	#waterfoam	
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0.6 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 		
 		game_data = {
@@ -1187,13 +1000,11 @@ entity = {
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
 		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "light_cruiser_attack_damaged" } }
 		
@@ -1207,13 +1018,9 @@ entity = {
 		
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { time = 0.2 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		#event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash	
-		#event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 		
@@ -1228,13 +1035,13 @@ entity = {
 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
@@ -1257,7 +1064,6 @@ entity = {
 
 
 ####
-# JUNK
 ####
 
 entity = {
@@ -1275,7 +1081,7 @@ entity = {
 	}
 
 	state = { name = "attack"				animation = "attack"   animation_blend_time = 0.3 	
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "light_cruiser_attack" } }
 		
 		game_data = {
@@ -1285,15 +1091,15 @@ entity = {
 	
 	state = { name = "defend"				animation = "defend"   animation_blend_time = 0.3 
 				
-		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 				
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = small }
@@ -1303,11 +1109,10 @@ entity = {
 	}
 	
 	state = { name = damaged_attack looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }	 	#waterfoam	
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0.6 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 		
 		game_data = {
@@ -1317,13 +1122,11 @@ entity = {
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
 		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "light_cruiser_attack_damaged" } }
 		
@@ -1337,13 +1140,9 @@ entity = {
 		
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { time = 0.2 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		#event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash	
-		#event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
@@ -1358,13 +1157,13 @@ entity = {
 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
@@ -1387,7 +1186,6 @@ entity = {
 
 
 ####
-# HEAVY JUNK
 ####
 
 entity = {
@@ -1405,7 +1203,7 @@ entity = {
 	}
 
 	state = { name = "attack"				animation = "attack"   animation_blend_time = 0.3 	
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "light_cruiser_attack" } }
 		
 		game_data = {
@@ -1415,15 +1213,15 @@ entity = {
 	
 	state = { name = "defend"				animation = "defend"   animation_blend_time = 0.3 
 				
-		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 				
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = small }
@@ -1433,11 +1231,10 @@ entity = {
 	}
 	
 	state = { name = damaged_attack looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }	 	#waterfoam	
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0.6 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
 		game_data = {
@@ -1447,13 +1244,11 @@ entity = {
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
 		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "light_cruiser_attack_damaged" } }
 
@@ -1467,13 +1262,9 @@ entity = {
 		
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { time = 0.2 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		#event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash	
-		#event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
@@ -1488,13 +1279,13 @@ entity = {
 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
@@ -1517,7 +1308,6 @@ entity = {
 
 
 ####
-# WARSHIP
 ####
 
 entity = {
@@ -1535,7 +1325,7 @@ entity = {
 	}
 
 	state = { name = "attack"				animation = "attack"   animation_blend_time = 0.3 	
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "light_cruiser_attack" } }
 		
 		game_data = {
@@ -1545,15 +1335,15 @@ entity = {
 	
 	state = { name = "defend"				animation = "defend"   animation_blend_time = 0.3 
 				
-		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 				
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = small }
@@ -1563,11 +1353,10 @@ entity = {
 	}
 	
 	state = { name = damaged_attack looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }	 	#waterfoam	
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0.6 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
 		game_data = {
@@ -1577,13 +1366,11 @@ entity = {
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
 		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "light_cruiser_attack_damaged" } }
 
@@ -1597,13 +1384,9 @@ entity = {
 		
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { time = 0.2 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		#event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash	
-		#event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
@@ -1618,13 +1401,13 @@ entity = {
 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
@@ -1647,7 +1430,6 @@ entity = {
 
 
 ####
-# WATER CANOE
 ####
 
 entity = {
@@ -1665,7 +1447,7 @@ entity = {
 	}
 
 	state = { name = "attack"				animation = "attack"   animation_blend_time = 0.3 	
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "light_cruiser_attack" } }
 		
 		game_data = {
@@ -1675,15 +1457,15 @@ entity = {
 	
 	state = { name = "defend"				animation = "defend"   animation_blend_time = 0.3 
 				
-		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 				
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = small }
@@ -1693,11 +1475,10 @@ entity = {
 	}
 	
 	state = { name = damaged_attack looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }	 	#waterfoam	
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0.6 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
 		game_data = {
@@ -1707,13 +1488,11 @@ entity = {
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
 		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "light_cruiser_attack_damaged" } }
 
@@ -1727,13 +1506,9 @@ entity = {
 		
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { time = 0.2 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		#event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash	
-		#event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
@@ -1748,13 +1523,13 @@ entity = {
 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
@@ -1777,7 +1552,6 @@ entity = {
 
 
 ####
-# WATER RAFT
 ####
 
 entity = {
@@ -1795,7 +1569,7 @@ entity = {
 	}
 
 	state = { name = "attack"				animation = "attack"   animation_blend_time = 0.3 	
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "light_cruiser_attack" } }
 		
 		game_data = {
@@ -1805,15 +1579,15 @@ entity = {
 	
 	state = { name = "defend"				animation = "defend"   animation_blend_time = 0.3 
 				
-		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 				
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = small }
@@ -1823,11 +1597,10 @@ entity = {
 	}
 	
 	state = { name = damaged_attack looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }	 	#waterfoam	
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0.6 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
 		game_data = {
@@ -1837,13 +1610,11 @@ entity = {
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
 		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "light_cruiser_attack_damaged" } }
 
@@ -1857,13 +1628,9 @@ entity = {
 		
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { time = 0.2 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		#event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash	
-		#event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
@@ -1878,13 +1645,13 @@ entity = {
 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
@@ -1907,7 +1674,6 @@ entity = {
 
 
 ####
-# WATER CUTTER
 ####
 
 entity = {
@@ -1925,7 +1691,7 @@ entity = {
 	}
 
 	state = { name = "attack"				animation = "attack"   animation_blend_time = 0.3 	
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "light_cruiser_attack" } }
 		
 		game_data = {
@@ -1935,15 +1701,15 @@ entity = {
 	
 	state = { name = "defend"				animation = "defend"   animation_blend_time = 0.3 
 				
-		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 				
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = small }
@@ -1953,11 +1719,10 @@ entity = {
 	}
 	
 	state = { name = damaged_attack looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }	 	#waterfoam	
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0.6 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
 		game_data = {
@@ -1967,13 +1732,11 @@ entity = {
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
 		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "light_cruiser_attack_damaged" } }
 
@@ -1987,13 +1750,9 @@ entity = {
 		
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { time = 0.2 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		#event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash	
-		#event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
@@ -2008,13 +1767,13 @@ entity = {
 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
@@ -2037,7 +1796,6 @@ entity = {
 
 
 ####
-# WATER HEAVY CUTTER
 ####
 
 entity = {
@@ -2055,7 +1813,7 @@ entity = {
 	}
 
 	state = { name = "attack"				animation = "attack"   animation_blend_time = 0.3 	
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "light_cruiser_attack" } }
 		
 		game_data = {
@@ -2065,15 +1823,15 @@ entity = {
 	
 	state = { name = "defend"				animation = "defend"   animation_blend_time = 0.3 
 				
-		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 				
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = small }
@@ -2083,11 +1841,10 @@ entity = {
 	}
 	
 	state = { name = damaged_attack looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }	 	#waterfoam	
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0.6 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
 		game_data = {
@@ -2097,13 +1854,11 @@ entity = {
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
 		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "light_cruiser_attack_damaged" } }
 
@@ -2117,13 +1872,9 @@ entity = {
 		
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { time = 0.2 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		#event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash	
-		#event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
@@ -2138,13 +1889,13 @@ entity = {
 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
@@ -2167,7 +1918,6 @@ entity = {
 
 
 ####
-# WATER WARSHIP
 ####
 
 entity = {
@@ -2185,7 +1935,7 @@ entity = {
 	}
 
 	state = { name = "attack"				animation = "attack"   animation_blend_time = 0.3 	
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes }
 		event = { sound = { soundeffect = "light_cruiser_attack" } }
 		
 		game_data = {
@@ -2195,15 +1945,15 @@ entity = {
 	
 	state = { name = "defend"				animation = "defend"   animation_blend_time = 0.3 
 				
-		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash
+		event = { time = 0 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 				
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = small }
@@ -2213,11 +1963,10 @@ entity = {
 	}
 	
 	state = { name = damaged_attack looping = no animation = "damaged_attack" state_time = 3 next_state = damaged_attack_looping
-		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }	 	#waterfoam	
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0.6 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
 		game_data = {
@@ -2227,13 +1976,11 @@ entity = {
 	
 	state = { name = "damaged_attack_looping"				animation = "damaged_attack"   animation_blend_time = 0.3 
 		
-		#event = { time = 0 node="miss_effect_locator1" particle = "water_impact_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		#event = { time = 0 node="damaged_smoke2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
 		event = { sound = { soundeffect = "light_cruiser_attack_damaged" } }
 
@@ -2247,13 +1994,9 @@ entity = {
 		
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { time = 0.2 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		#event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		#event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash	
-		#event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes  }		#mussleflash
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
@@ -2268,13 +2011,13 @@ entity = {
 
 		event = { time = 0 particle = "ship_fire_water_shockwave_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
-		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }	 	#waterfoam
+		event = { time = 0.05 node="front1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.35 node="back2_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
+		event = { time = 0.55 node="back1_cannon_watereffect" particle = "ship_fire_water_particle"  keep_particle = yes }
 		
-		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }	 	#mussleflash	
-		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
-		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }		#mussleflash	
+		event = { time = 0.05 node="front1_cannon_muzzle" particle  = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.35 node="back2_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
+		event = { time = 0.55 node="back1_cannon_muzzle" particle = "ship_fire_particle"  keep_particle = yes sound = { soundeffect = "light_cruiser_attack" } }
 
 		event = { time = 0 node="hit_effect_locator3" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
@@ -2297,7 +2040,6 @@ entity = {
 
 
 ####
-# WATER SUBMARINE 
 ####
 
 entity = { 
@@ -2306,7 +2048,6 @@ entity = {
 	
 	default_state = idle
 	state = { name = "idle"	animation = "idle" animation_blend_time = 0.3 
-	#	event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_light_cruiser }}
 		event = { time = 0 particle = "submarine_idle_particle"  keep_particle = yes  }
 	}
 	
@@ -2342,7 +2083,6 @@ entity = {
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_explosion_particle"  keep_particle = yes }	
 		event = { time = 0.2 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
-	#	event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
 		game_data = {
 			hitmiss_effect = { time = 0.15 type = small }
@@ -2355,7 +2095,6 @@ entity = {
 		
 		event = { time = 0 node="hit_effect_locator2" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
-	#	event = { sound = { soundeffect = "light_cruiser_attack_damaged" } }
 
 		game_data = {
 			hitmiss_effect = { time = 0.15 type = small }
@@ -2372,7 +2111,6 @@ entity = {
 		event = { time = 0 node="hit_effect_locator1" particle = "ship_explosion_particle"  keep_particle = yes }
 		event = { time = 0.2 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
-	#	event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
 
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = small }
@@ -2388,7 +2126,6 @@ entity = {
 
 		event = { time = 0 node="hit_effect_locator1" particle = "ship_damaged_smoke_particle"  keep_particle = yes trigger_once = yes }
 		
-	#	event = { sound = { soundeffect = "light_cruiser_defend_damaged_01" } }
 	
 		game_data = {
 			hitmiss_effect = { time = 0.1 type = small }
@@ -2397,7 +2134,6 @@ entity = {
 	
 	state = { name = "death"	animation = "death"   animation_blend_time = 0.3  looping = no
 		event = { time = 0 particle = "ship_explosion_particle"  keep_particle = yes }
-	#	event = { sound = { soundeffect = "ships_destroyer_death" } }
 	}
 	
 	scale = 2.0

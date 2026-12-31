@@ -1,0 +1,48 @@
+defined_text = {
+	name = AtlaAtlasLegend
+	text = { trigger = { has_variable = atla_detail } localization_key = ATLA_ATLAS_LEGEND_CONTROL }
+	text = { trigger = { has_variable = atla_friendly } localization_key = ATLA_ATLAS_LEGEND_FRIENDLY }
+	text = { trigger = { has_variable = atla_original } localization_key = ATLA_ATLAS_LEGEND_ART }
+	text = { localization_key = ATLA_ATLAS_LEGEND_VISITS }
+}
+
+defined_text = {
+	name = AtlaAtlasList
+	text = { trigger = { has_variable = atla_detail } localization_key = ATLA_ATLAS_NATIONS_COUNT }
+	text = { trigger = { has_variable = atla_friendly } localization_key = ATLA_ATLAS_FRIENDLY_COUNT }
+	text = { localization_key = ATLA_ATLAS_COUNT }
+}
+
+defined_text = {
+	name = AtlaAtlasAttendance
+	text = {
+		trigger = { is_in_array = { array = global.atla_journey_nations value = atla_atlas_nation } }
+		localization_key = ATLA_ATLAS_VISITED
+	}
+	text = { localization_key = ATLA_ATLAS_NOT_VISITED }
+}
+
+defined_text = {
+	name = AtlaAtlasStance
+	text = {
+		trigger = { var:atla_atlas_nation = { atla_hostile_to_avatar = yes } }
+		localization_key = ATLA_TEMPLE_HOSTILE
+	}
+	text = {
+		trigger = { var:atla_atlas_nation = { atla_aang_rejects_leader = yes } }
+		localization_key = ATLA_TIER_SHUNNED
+	}
+	text = {
+		trigger = { NOT = { check_variable = { atla_atlas_score < 60 } } }
+		localization_key = ATLA_TIER_TRUST
+	}
+	text = {
+		trigger = { NOT = { check_variable = { atla_atlas_score < 25 } } }
+		localization_key = ATLA_TIER_FRIENDLY
+	}
+	text = {
+		trigger = { NOT = { check_variable = { atla_atlas_score < 0 } } }
+		localization_key = ATLA_TIER_NEUTRAL
+	}
+	text = { localization_key = ATLA_TIER_WARY }
+}

@@ -74,7 +74,7 @@ VertexShader =
 		 	VS_OUTPUT Out;
 		
 			float4 pos = float4( v.vPosition, 1.0f );
-			pos.y -= 0.1f;//2.0f;
+			pos.y -= 0.1f;
 			pos.x += fOffsetX;
 			Out.vPos = pos.xyz;
 		   	Out.vPosition  = mul( ViewProj, pos );	
@@ -98,8 +98,6 @@ PixelShader =
 
 		float3 CalculateLighting( float3 prepos, float4 vScreenCoord, float3 vNormal, float4 vColor )
 		{
-			// Using the general lighting system makes the arrows looks terrible,
-			// especially at night. Let's use much simplified lighting against some static light.
 			float3 diffuseLight = vec3(0.0); 
 			float3 vLightSourceDirection = normalize( float3( 0.4, -1, -0.55 ) );
 			float NdotL = dot( vNormal, -vLightSourceDirection );
@@ -126,7 +124,6 @@ PixelShader =
 			float vBodyV = frac( v.vTexCoord.y * 0.00001f ) * BODY;
 			float vArrowV = BODY + ( vArrowDiff / vArrowPart ) * ARROW;
 			
-			//Calculate color
 			float4 OutColorBody = tex2D( DiffuseTexture, float2( vBodyV, v.vTexCoord.x * 0.5f ) );
 			float4 OutColorBodyPass = tex2D( DiffuseTexture, float2( vBodyV, 0.5f + v.vTexCoord.x * 0.5f ) );
 			float4 OutColorArrow = tex2D( DiffuseTexture, float2( vArrowV, v.vTexCoord.x * 0.5f ) );
@@ -137,7 +134,6 @@ PixelShader =
 					lerp( OutColorBodyPass, OutColorArrowPass, vArrow ),
 					vPassed );
 			
-			//Calculate normal
 			float3 NormalBody = normalize( tex2D( NormalMap, float2( vBodyV, v.vTexCoord.x * 0.5f ) ).rbg  - 0.5f  );
 			float3 NormalBodyPass = normalize( tex2D( NormalMap, float2( vBodyV, 0.5f + v.vTexCoord.x * 0.5f ) ).rbg - 0.5f  );
 			float3 NormalArrow = normalize( tex2D( NormalMap, float2( vArrowV, v.vTexCoord.x * 0.5f ) ).rbg - 0.5f );
@@ -151,17 +147,7 @@ PixelShader =
 			float3x3 TBN = Create3x3( v.vTangent, v.vBitangent, float3( 0, 1, 0 ) );
 			vNormal = normalize( mul( TBN, vNormal ) );
 			 
-			//Calculate Specular 
-			//float4 SpecBody = tex2D( SpecularMap, float2( vBodyV, v.vTexCoord.x * 0.5f ) );
-			//float4 SpecBodyPass = tex2D( SpecularMap, float2( vBodyV, 0.5f + v.vTexCoord.x * 0.5f ) );
-			//float4 SpecArrow = tex2D( SpecularMap, float2( vArrowV, v.vTexCoord.x * 0.5f ) );
-			//float4 SpecArrowPass = tex2D( SpecularMap, float2( vArrowV, 0.5f + v.vTexCoord.x * 0.5f ) );					
-			//float4 vSpecColor = lerp(
-			//		lerp( SpecBody, SpecArrow, vArrow ),
-			//		lerp( SpecBodyPass, SpecArrowPass, vArrow ),
-			//		vPassed );
 	
-			//Lightning
 			OutColor.rgb = CalculateLighting( v.vWorldSpacePos, float4( 0,0,0,0 ), vNormal, OutColor );
 			
 			float vFadeLength = vProgress_MoveArmy.z + 0.5f;

@@ -159,7 +159,7 @@ ConstantBuffer( 3, 32 ) # For arrow shader
 	float4 vOfsX_vOfsTex_vOfsFx;
 	float vBodyUvScale;
 	float vSecondaryBodyUvScale;
-	float vTextureVariantScale; // 1.0f / (number of variants)
+	float vTextureVariantScale;
 	float fCullingOffset;
 	float vShadowFactor;
 	float vNormalMapFactor;
@@ -172,8 +172,6 @@ ConstantBuffer( 4, 32 ) # For symbol shader
 	float4 Position_Scale;
 	float4 vTime_IsSelected_IsIntersect_Rot;
 };
-
-
 
 VertexShader =
 {
@@ -255,13 +253,11 @@ PixelShader =
 	{
 		vWaterValue = 0;
 
-		// Calculate heightmap normal
 		float3 normal = normalize( tex2D( HeightNormal, vUvTerrain ).rbg - 0.5f );
 
 	#ifdef NO_SHADER_TEXTURE_LOD
 		return normal;
 	#else
-		// Calculate terrain tile normal
 		float vAllSame;
 		float4 IndexU;
 		float4 IndexV;
@@ -281,24 +277,19 @@ PixelShader =
 			terrain_normal += terrain_normalRD + terrain_normalLU + terrain_normalRU;
 			terrain_normal *= 0.25f;
 		}
-		//return normalize( terrain_normal );
 
 		float3 water_normal;
 		SampleWater( vUvTerrain, vTime, water_normal, LeanTexture1, LeanTexture2 );
-		//return water_normal;
 
-		// Ignore topology normal when over the water
 		normal = lerp( normal, float3( 0, 1, 0 ), vWaterValue );
 
-		// Interpolate between water and land normal
 		terrain_normal = lerp( terrain_normal, water_normal, vWaterValue );
 		terrain_normal = normalize( terrain_normal );
 
-		// Blend normals
-		float3 zaxis = normal; //normal
-		float3 xaxis = cross( zaxis, float3( 0, 0, 1 ) ); //tangent
+		float3 zaxis = normal;
+		float3 xaxis = cross( zaxis, float3( 0, 0, 1 ) );
 		xaxis = normalize( xaxis );
-		float3 yaxis = cross( xaxis, zaxis ); //bitangent
+		float3 yaxis = cross( xaxis, zaxis );
 		yaxis = normalize( yaxis );
 		normal = xaxis * terrain_normal.x + zaxis * terrain_normal.y + yaxis * terrain_normal.z;
 		return normal;
@@ -307,7 +298,7 @@ PixelShader =
 
 	float3 CalculateLighting( float3 prepos, float4 vScreenCoord, float3 vNormal, float4 vColor )
 	{
-		float3 reflectiveColor = vec3(0.0f); // ArrowColor
+		float3 reflectiveColor = vec3(0.0f);
 		LightingProperties lightingProperties;
 		lightingProperties._WorldSpacePos = prepos;
 		lightingProperties._ToCameraDir = normalize(vCamPos - prepos);
@@ -344,7 +335,6 @@ PixelShader =
 	[[
 		float4 main( VS_OUTPUT_MAPARROW Input ) : PDX_COLOR
 		{
-			//return float4( 1, 0, 1, 1 );
 			float vIsHead = Input.uv_isHead_variant.z < 0.5f ? 0.0f : 1.0f;
 			float vTextureVariant = 1.0f - step( Input.uv_isHead_variant.w, 0.0f );
 			
@@ -353,12 +343,12 @@ PixelShader =
 			float2 vUV;
 			vUV.x = Input.uv_isHead_variant.x * 0.5f + ( vIsHead * 0.5f );
 			float vHeadV = Input.uv_isHead_variant.y;
-			float vBodyV = ( ( Input.uv_isHead_variant.y - 0.5f ) * vVariantBodyUvScale + 0.5f + vTextureVariant ) * vTextureVariantScale; // Adjust UV vertically to select the correct packed texture variant.
+			float vBodyV = ( ( Input.uv_isHead_variant.y - 0.5f ) * vVariantBodyUvScale + 0.5f + vTextureVariant ) * vTextureVariantScale;
 			vUV.y = lerp( vBodyV, vHeadV, vIsHead );
 
 			float vWaterValue = 0;
 			float3 vNormal = vNormalMapFactor * CalculateTerrainNormal( Input.uv_terrain, Input.uv_terrain_id, vWaterValue, vTime_IsSelected_FadeInOut.x );
-			vUV += vNormal.xz * ( /*vNormal.y **/ MAP_ARROW_NORMALS_STR_TERR );
+			vUV += vNormal.xz * (  MAP_ARROW_NORMALS_STR_TERR );
 			vUV -= vNormal.xz * ( vWaterValue * MAP_ARROW_NORMALS_STR_WATER );
 			vUV = clamp( vUV, 0.001f, 0.998f );
 
@@ -378,9 +368,9 @@ PixelShader =
 			float4 vArrowColor = lerp( ArrowColor, ArrowSecondaryColor, vTextureVariant );
 		#if 1
 			vArrowColor.rgb = RGBtoHSV(vArrowColor.rgb);
-			vArrowColor.r = mod( vArrowColor.r, 6.0 ); //H
-			vArrowColor.g *= 1.5; //S bump up the saturation and light
-			vArrowColor.b *= 1.0; //V
+			vArrowColor.r = mod( vArrowColor.r, 6.0 );
+			vArrowColor.g *= 1.5;
+			vArrowColor.b *= 1.0;
 			vArrowColor.rgb = HSVtoRGBPost(vArrowColor.rgb);
 
 			float4 vColor = saturate( vPattern * vArrowColor );
@@ -402,12 +392,11 @@ PixelShader =
 	[[
 		float4 main( VS_OUTPUT_MAPARROW Input ) : PDX_COLOR
 		{
-			//return float4( 1, 0, 1, 1 );
 			float vTextureVariant = 1.0f - step( Input.uv_isHead_variant.w, 0.0f );
 			
 			float vVariantBodyUvScale = lerp( vBodyUvScale, vSecondaryBodyUvScale, vTextureVariant );
 			float2 vUV = Input.uv_isHead_variant.xy;
-			vUV.y = ( ( vUV.y - 0.5f ) * vVariantBodyUvScale + 0.5f + vTextureVariant ) * vTextureVariantScale; // Adjust UV vertically to select the correct packed texture variant.
+			vUV.y = ( ( vUV.y - 0.5f ) * vVariantBodyUvScale + 0.5f + vTextureVariant ) * vTextureVariantScale;
 
 			float vWaterValue = 0;
 			float3 vNormal = vNormalMapFactor * CalculateTerrainNormal( Input.uv_terrain, Input.uv_terrain_id, vWaterValue, vTime_IsSelected_FadeInOut.x );
@@ -418,7 +407,6 @@ PixelShader =
 			float4 vMask = tex2D( TexMask, vUV );
 			vMask -= ( ( sin( vTime_IsSelected_FadeInOut.x * MAP_ARROW_SEL_BLINK_SPEED ) * MAP_ARROW_SEL_BLINK_RANGE + 1.0f - MAP_ARROW_SEL_BLINK_RANGE * 0.5f ) * 0.5f ) * vTime_IsSelected_FadeInOut.y;
 			vMask = saturate( vMask );
-			//clip( vMask.a <= 0 ? -1 : 1 );
 			vMask.rgb = vMask.rgb * ArrowMask.rgb * vMask.a;
 			float vMaskValue = saturate( vMask.r + vMask.g + vMask.b );
 			clip( vMaskValue <= 0 ? -1 : 1 );
@@ -428,9 +416,9 @@ PixelShader =
 			float4 vArrowColor = lerp( ArrowColor, ArrowSecondaryColor, vTextureVariant );
 			#if 1
 				vArrowColor.rgb = RGBtoHSV(vArrowColor.rgb);
-				vArrowColor.r = mod( vArrowColor.r, 6.0 ); //H
-				vArrowColor.g *= 2.0; //S bump up the saturation and light
-				vArrowColor.b *= 1.5; //V
+				vArrowColor.r = mod( vArrowColor.r, 6.0 );
+				vArrowColor.g *= 2.0;
+				vArrowColor.b *= 1.5;
 				vArrowColor.rgb = HSVtoRGBPost(vArrowColor.rgb);
 
 				float4 vColor = saturate( vPattern * vArrowColor );
@@ -456,27 +444,19 @@ PixelShader =
 	[[
 		float4 main( VS_OUTPUT_MAPSYMBOL Input ) : PDX_COLOR
 		{
-			//return float4( 1, 0, 1, 1 );
 		
-			// Calculate terrain/water normal
 			float2 vUV = Input.uv;
 			float vWaterValue = 0;
 			float3 vNormal = CalculateTerrainNormal( Input.uv_terrain, Input.uv_terrain_id, vWaterValue, vTime_IsSelected_IsIntersect_Rot.x );
 			vUV += vNormal.xz * ( vNormal.y * MAP_ARROW_NORMALS_STR_TERR );
 			vUV -= vNormal.xz * ( vWaterValue * MAP_ARROW_NORMALS_STR_WATER );
-			//float3 vNormal = float3( 0, 1, 0 );
 		
-			// Grab texture color
 			float4 vColor = tex2D( TexPattern, vUV );
 			vColor *= SymbolColor;
 		
-			// Blinking transparency
-			//vColor.a -= ( ( sin( vTime_IsSelected.x * MAP_ARROW_SEL_BLINK_SPEED ) * MAP_ARROW_SEL_BLINK_RANGE + 1.0f - MAP_ARROW_SEL_BLINK_RANGE * 0.5f ) * 0.5f ) * vTime_IsSelected.y;
-			//clip( vColor.a );
 		
 			vColor.rgb = CalculateLighting( Input.prepos, Input.vScreenCoord, vNormal, vColor );
 			vColor.rgb = ApplyDistanceFog( vColor.rgb, Input.prepos );
-			//vColor.rgb = DayNight( vColor.rgb, CalcGlobeNormal( Input.prepos.xz ) );
 			return vColor;
 		}
 	]]

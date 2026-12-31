@@ -7,30 +7,14 @@ battle_trigger = {
 	OR = {
 		AND = {
 			frontage_full = yes
-			reserves > 3		###  4 and higher
+			reserves > 3
 		}
-		reserves > 9			###  10 and higher
+		reserves > 9
 	}
 }
 
 has_initiative = {
-	OR = {
-		AND = {
-			recon_advantage > 0
-			skill_advantage > -4
-		}
-		AND = {
-			recon_advantage < 0
-			skill_advantage > 5
-		}
-		AND = {
-			NOT = {
-				recon_advantage > 0
-				recon_advantage < 0
-			}
-			skill_advantage > 0
-		}
-	}
+	skill_advantage > 0
 }
 
 no_special_terrain = {

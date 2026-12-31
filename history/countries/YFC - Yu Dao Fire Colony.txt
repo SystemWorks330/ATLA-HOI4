@@ -7,7 +7,6 @@ set_country_flag = FIR_special_forces
 
 
 set_technology = {
-# infantry
 	basic_spear_1 = 1
 	spear_2 = 1
 	basic_sword_1 = 1
@@ -16,9 +15,7 @@ set_technology = {
 	polearm_2 = 1
 	basic_armor = 1
 	heavy_armor_1 = 1
-	#heavy_armor_2 = 1
 
-# ranged
 	ranged_weapons = 1
 	bow0 = 1
 	light_armor_0 = 1
@@ -26,30 +23,21 @@ set_technology = {
 	arrow0 = 1
 	ballista0 = 1
 	bolt0 = 1
-	#catapult0 = 1
-	#projectile0 =1
 
-# support
 	tech_support = 1
 	tech_military_police = 1
 	tech_engineers = 1
 	tech_scouts = 1
 
-# mounted
 	light_cavalry_1 = 1
-	#heavy_cavalry_1 = 1
 
-# special
 	firebender_equipment_1 = 1
 	trebuchets_1 = 1
 
-# doctrine
 	power = 1
 
-# reform
 	reform_0 = 1
 
-# construction
 	farm_1 = 1
 	ranch_1 = 1
 	animal_weaving_1 = 1
@@ -73,7 +61,6 @@ set_technology = {
 	coastal_fortress_1 = 1
 	depot_1 = 1
 
- # industry
  	basic_construction = 1
  	basic_production = 1
 	gathering_tech_1 = 1
@@ -112,12 +99,9 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #       ###   #### 
 
 
-52.5.16 ={
-	#add_to_war = {
-	#	targeted_alliance = FIR
-	#	enemy = EAR
-	#}
-	OOB="YFC_52"
+recruit_character = YFC_generic
+0052.5.16 ={
+	oob="YFC_52"
 	add_ideas =  {
 		fire_benders_only
 		generic_army_1
@@ -126,21 +110,19 @@ permanent_spirits_and_modifiers = yes
 	add_war_support = 0.6
 	add_stability = 0.52
 	set_technology = {
-		### Inventions
 		measurements = 1
 		kinectics = 1
 		wind_manipulation = 1
 		domestication = 1
 		metaphysics = 1
 		writing = 1
-		### Support Equipment
 		tech_engineers2 = 1
 		tech_transport = 1
 		tech_field_hospital = 1
 		tech_scavenger2 = 1
 		tech_combat_pioneers = 1
 		tech_transport = 1
-		### Society
+		
 		conservative_0 = 1
 		conservative_economy_0 = 1
 		conservative_education_0 = 1
@@ -149,7 +131,7 @@ permanent_spirits_and_modifiers = yes
 		conservative_medicine_0 = 1
 		reform_1 = 1
 		conservative_1 = 1
-		#Land Doctrine
+		
 		standing_army = 1
 		scouts_and_spies = 1
 		army_movement = 1
@@ -157,13 +139,11 @@ permanent_spirits_and_modifiers = yes
 		coordination1 = 1
 		coordination2 = 1
 		coordination3 = 1
-		#Naval Doctrine
+		
 		fleet_in_being_1 = 1
 		galley_tactics_1 = 1
 	}
 }
-
-
 
  ## #####  ##  ###  #####       #  ##    #
 #     #   #  # #  #   #        ## #  #  #
@@ -171,10 +151,8 @@ permanent_spirits_and_modifiers = yes
   #   #   #  # #  #   #         # #  # #  #
 ##    #   #  # #  #   #         #  ##   ##
 
-
-
-106.2.4 ={
-	OOB="YFC_106"
+0106.2.4 ={
+	oob="YFC_106"
 }
 
  ## #####  ##  ###  #####       #   #   #
@@ -183,13 +161,8 @@ permanent_spirits_and_modifiers = yes
   #   #   #  # #  #   #         #   #   #
 ##    #   #  # #  #   #         #   #   #
 
-
-
-
-111.10.30 ={
+0111.10.30 ={
 
 }
 
-# Different Ideology Leaders
 recruit_character = YFC_chey
-recruit_character = YFC_generic

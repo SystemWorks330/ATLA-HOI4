@@ -102,13 +102,9 @@ PixelShader =
 		
 			float4 OutColor = tex2D( BaseTexture, v.vTexCoord0.xy );
 					
-			//hair colors
-			//0     0.5   1.0
-			//c1 -> c2 -> c3	
 			float4 ctmp = lerp( HairColor1, HairColor2, saturate(OutColor.g * 2) );
 			ctmp = lerp( ctmp, HairColor3, saturate((OutColor.g - 0.5)*2 ));
 			
-			//ctmp.rgb *= OutColor.r;
 			ctmp.a = OutColor.a * Over_Alpha.y;
 			OutColor += Over_Alpha.x * float4( 0.1, 0.1, 0.1, 0.0 );
 			return ctmp;

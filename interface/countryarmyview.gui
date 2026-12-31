@@ -30,7 +30,7 @@ guiTypes = {
 
 		iconType = {
 			name = "ship_icon"
-			position = {x=44 y=16} # Y is centered in code
+			position = {x=44 y=16}
 			spriteType = "GFX_navalcombat_ship_icon_unknown"
 			centerposition = yes
 			scale = 0.9
@@ -87,24 +87,41 @@ guiTypes = {
 
 		iconType = {
 			name = "navy_overview_ship_entry_bg"
-			position = {x=-14 y=6} 
+			position = {x=-14 y=6}
 			spriteType = "GFX_overview_filter_entry"
+			alwaystransparent = yes
 		}
 
 		instantTextboxType = {
-			name = "sub_units_count" 
+			name = "sub_units_count"
 			position = {x=-4 y=5}
 			font = "hoi_18mbs"
 			maxWidth = 30
 			maxHeight = 23
 			format = left
+			alwaystransparent = yes
 		}
 		iconType = {
 			name = "sub_unit_icon"
-			position = {x=29 y=22} # Y is centered in code
+			position = {x=29 y=22}
 			spriteType = "GFX_navalcombat_ship_icon_unknown"
 			centerposition = yes
 			scale = 0.7
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "filter_button"
+			position = {x=-14 y=6}
+			size = {x=80 y=29}
+			quadTextureSprite = "GFX_tiled_window_transparent"
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "highlight"
+			position = {x=-14 y=6}
+			spriteType = "GFX_overview_filter_entry_highlight"
+			alwaystransparent = yes
 		}
 	}
 
@@ -148,7 +165,6 @@ guiTypes = {
 		animation_time = 300
 		size = { width=550 height=100%% }
 
-		#hide_sound = ui_window_hide
 		show_sound = menu_open_window
 
 		background = {
@@ -583,6 +599,15 @@ guiTypes = {
 			maxHeight = 20
 			format = center
 		}
+	
+		buttonType = {
+			name = "naval_hq_open"
+			position = {x=-171 y=8}
+			spriteType = "GFX_naval_hq_button"
+			orientation = "UPPER_RIGHT"
+			clicksound = click_default
+			pdx_tooltip = "naval_headquarters"
+		}
 	}
 
 	containerWindowType = {
@@ -645,7 +670,7 @@ guiTypes = {
 
 		iconType = { 
 			name = "icon"
-			spriteType = "GFX_unit_infantry_icon_medium" # <- Replaced in code
+			spriteType = "GFX_unit_infantry_icon_medium"
 			position = { x=6 y=1 }
 			scale= 0.8
 			alwaystransparent = yes
@@ -758,7 +783,7 @@ guiTypes = {
 
 		iconType = { 
 			name = "icon"
-			spriteType = "GFX_unit_infantry_icon_medium" # <- Replaced in code
+			spriteType = "GFX_unit_infantry_icon_medium"
 			position = { x=9 y=9 }
 			alwaystransparent = yes
 		}
@@ -838,7 +863,6 @@ guiTypes = {
 			maxHeight = 23
 			fixedsize = yes
 			format = left
-			#alwaystransparent = yes
 		}
 
 		iconType = {
@@ -870,7 +894,7 @@ guiTypes = {
 
 		iconType = { 
 			name = "icon"
-			spriteType = "GFX_unit_infantry_icon_medium" # <- Replaced in code
+			spriteType = "GFX_unit_infantry_icon_medium"
 			position = { x=4 y=4 }
 			scale = 0.5
 		}
@@ -884,7 +908,7 @@ guiTypes = {
 
 		iconType = { 
 			name = "ace"
-			spriteType = "GFX_ace_none" # <- Replaced in code
+			spriteType = "GFX_ace_none"
 			position = { x=100 y=-1 }
 			scale = 0.8
 		}

@@ -1,0 +1,578 @@
+
+
+THE_EARTHKINGDOM = {
+
+##########################################################
+
+	#     #  ###      #  ###  ###
+	##   ## #   #     # #   # #  #
+	# # # # #####     # #   # ###
+	#  #  # #   # #   # #   # # #
+	#     # #   #  ###   ###  #  #
+
+##########################################################
+
+	free_major_suppress_puppets = {
+
+		icon = earth_crown
+
+		allowed = {
+			
+		}
+
+		available = {
+
+		}
+
+		visible = { 
+			ROOT = {
+				is_in_array = {
+					array = global.earth_kingdom
+					value = THIS.id
+				}
+			}
+			any_country = { 
+				is_subject_of = ROOT
+			}
+			is_faction_leader = yes
+		}
+
+		cost = 200
+
+		fire_only_once = yes
+		days_remove = 210
+		days_re_enable = 160
+
+		modifier = {
+			overlord_influence = 0.5
+		}
+
+		complete_effect = { 
+			
+		}
+
+		remove_effect = { 
+			add_stability = 0.05
+		}
+		ai_will_do = {
+			factor = 0.05
+		}
+	}
+
+##############################################################
+
+	#   #   ###    ####  ####  ###  #      ###   ####  #####
+	#   #  #   #  #     #     #   # #     #   # #      #
+	#   #  #####   ###   ###  ##### #     ##### #  ### ###
+	 # #   #   #      #     # #   # #     #   # #    # #
+	  #    #   #  ####  ####  #   # ##### #   #  ####  #####
+
+##############################################################
+
+
+##########################################################
+
+	 ###  ###  #   # #   # #####  #   #
+	#    #   # #   # ##  #   #    #   #
+	#    #   # #   # # # #   #     ###
+	#    #   # #   # #  ##   #       #
+	 ###  ###   ###  #   #   #    ###
+
+##########################################################
+
+##########################################################
+
+	#  # # #   #  ###  ###   ###  #     #
+	# #  # ##  # #     #  # #   # ##   ##
+	##   # # # # # ### #  # #   # # # # #
+	# #  # #  ## #   # #  # #   # #  #  #
+	#  # # #   #  ###  ###   ###  #     #
+
+##########################################################
+
+
+	county_demand_coronation = {
+
+		icon = earth_coronation
+
+		allowed = {
+			
+		}
+
+		available = {
+			has_autonomy_state = autonomy_kingdom
+			NOT = {
+				has_country_flag = demand_to_overlord
+			}
+		}
+
+		visible = { 
+			ROOT = {
+				is_in_array = {
+					array = global.earth_kingdom
+					value = THIS.id
+				}
+				is_subject = yes
+				has_autonomy_state = autonomy_kingdom
+			}
+			NOT = {
+				has_country_leader_with_trait = king
+			}
+		}
+
+		cost = 300
+
+		fire_only_once = no
+
+		complete_effect = { 
+			set_country_flag = demand_to_overlord
+			OVERLORD = {
+				country_event = {
+					id = struggles_ek.7
+					days = 1
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.05
+		}
+	}
+
+
+	kingdom_diplomacy_to_overlord = {
+
+		icon = green_scroll
+
+		allowed = {
+			
+		}
+
+		available = {
+			
+		}
+
+		visible = { 
+			ROOT = {
+				is_in_array = {
+					array = global.earth_kingdom
+					value = THIS.id
+				}
+				is_subject = yes
+				has_autonomy_state = autonomy_kingdom
+			}
+		}
+
+		cost = 50
+
+		fire_only_once = no
+		days_remove = 100
+
+		modifier = {
+			political_power_factor = -0.1
+			subject_influence = 0.1
+		}
+
+		complete_effect = { 
+			
+		}
+
+		remove_effect = {
+			OVERLORD = {
+				add_political_power = 50
+			}
+		}
+		ai_will_do = {
+			factor = 0.05
+		}
+	}
+
+	kingdom_hold_feast = {
+		
+		icon = earth_feast
+
+		allowed = {
+			
+		}
+
+		available = {
+			
+		}
+
+		visible = { 
+			ROOT = {
+				is_in_array = {
+					array = global.earth_kingdom
+					value = THIS.id
+				}
+				is_subject = yes
+				has_autonomy_state = autonomy_kingdom
+			}
+		}
+
+		cost = 100
+
+		fire_only_once = no
+		days_remove = 45
+		days_re_enable = 365
+
+		modifier = {
+			income = -0.05
+		}
+
+		complete_effect = { 
+			
+		}
+
+		remove_effect = { 
+			every_country = {
+				limit = {
+					is_neighbor_of = ROOT
+					OR = {
+						has_autonomy_state = autonomy_county
+						has_autonomy_state = autonomy_vassalage
+						has_autonomy_state = autonomy_royal_domain
+					}
+				}
+				country_event = {
+					id = struggles_ek.4
+					days = 2
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.05
+		}
+	}
+
+################################################
+
+	#### ###   #### ####
+	#    #  #  #    #   
+	###  ###   ###  ### 
+	#    # #   #    #   
+	#    #  #  #### ####
+
+################################################
+
+
+##############################################################################################
+
+	#     # ####  ### ##### #### ###  #   #     ###  #    #    #  ###  #   #  ### ####
+	#     # #    #      #   #    #  # ##  #    #   # #    #    # #   # ##  # #    #   
+	#  #  # ###   ##    #   ###  ###  # # #    ##### #    #    # ##### # # # #    ### 
+	#  #  # #       #   #   #    # #  #  ##    #   # #    #    # #   # #  ## #    #   
+	 ## ##  #### ###    #   #### #  # #   #    #   # #### #### # #   # #   #  ### ####
+
+###############################################################################################
+
+	western_alliance_creation = {
+
+		icon = western_kingdom
+
+		priority = 600
+
+		allowed = { always = no }
+
+		activation = {
+			
+		}
+
+		visible = {
+			has_country_flag = western_alliance
+		}
+
+		available = {
+			WUL = { has_country_flag = western_alliance }
+			NOW = { has_country_flag = western_alliance }
+			NIX = { has_country_flag = western_alliance }
+			XIN = { has_country_flag = western_alliance }
+			YUE = { has_country_flag = western_alliance }
+			MAK = { has_country_flag = western_alliance }
+			POH = { has_country_flag = western_alliance }
+			TAK = { has_country_flag = western_alliance }
+			HAN = { has_country_flag = western_alliance }
+			MER = { has_country_flag = western_alliance }
+		}
+		days_mission_timeout = 240
+		is_good = no
+		fire_only_once = yes
+
+		timeout_effect = {
+			set_global_flag = western_alliance_creation_done
+			every_country = {
+				limit = {
+					has_country_flag = western_alliance
+				}
+				end_puppet = OVERLORD
+				leave_faction = yes
+				
+				remove_from_array = {
+					array = global.earth_kingdom
+					value = THIS.id
+				}
+			}
+
+		}
+		complete_effect = {
+			set_global_flag = western_alliance_creation_done
+			every_country = {
+				limit = {
+					has_country_flag = western_alliance
+				}
+				
+				end_puppet = OVERLORD
+				leave_faction = yes
+				remove_from_array = {
+					array = global.earth_kingdom
+					value = THIS.id
+				}
+			}
+		}
+	}
+
+	western_alliance_choose_leader = {
+
+		icon = earth_crown
+
+		priority = 500
+
+		allowed = {
+			always = no
+		}
+		visible = {
+			any_country = {
+				NOT = {
+					has_country_flag = western_alliance_leader
+				}
+			}
+			FROM.owner = {
+				NOT = {
+					OR = {
+						has_country_flag = invited_to_western_alliance
+						has_country_flag = western_alliance
+					}
+				}
+				OR = {
+					is_subject = no
+				}
+			}
+		}
+		available = {
+			FROM.owner = {
+				NOT = {
+					has_country_flag = invited_to_western_alliance
+				}
+			}
+		}
+
+		state_target = yes
+		target_trigger = {
+			
+		}
+
+		fire_only_once = no
+		cost = 75
+		days_remove = 30
+
+		modifier = {
+			political_power_factor = -0.5
+		}
+
+		complete_effect = {
+			FROM.owner = {
+				set_country_flag = invited_to_western_alliance
+			}
+		}
+		remove_effect = {
+			FROM.owner = {
+				country_event = {
+					id = western_alliance.2
+					days = 2
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 250
+		}
+	}
+
+	western_alliance_invite_member = {
+
+		icon = green_scroll
+
+		priority = 400
+
+		allowed = {
+			always = no
+		}
+		visible = {
+			FROM.owner = {
+				NOT = {
+					OR = {
+						has_country_flag = invited_to_western_alliance
+						has_country_flag = western_alliance
+					}
+				}
+			}
+		}
+		available = {
+			FROM.owner = {
+				NOT = {
+					has_country_flag = invited_to_western_alliance
+				}
+			}
+			any_country = {
+				OR = {
+					is_subject = no
+				}
+				has_country_flag = western_alliance
+			}
+		}
+
+		state_target = yes
+		target_trigger = {
+			
+		}
+
+		fire_only_once = no
+		cost = 50
+		days_remove = 20
+		days_re_enable = 30
+
+		modifier = {
+			political_power_factor = -0.5
+		}
+
+		complete_effect = {
+			FROM.owner = {
+				set_country_flag = invited_to_western_alliance
+			}
+		}
+		remove_effect = {
+			FROM.owner = {
+				country_event = {
+					id = western_alliance.3
+					days = 2
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 500
+		}
+	}
+
+	leave_the_ek = {
+
+		priority = -1000
+
+		icon = leave_the_ek
+		
+		allowed = {
+			NOT = {
+				tag = global.earth_kingdom_leader
+			}
+		}
+
+		available = {
+			ROOT = {
+				is_subject = no
+				is_faction_leader = no
+				NOT = {
+					tag = global.earth_kingdom_leader
+				}
+			}
+		}
+
+		visible = { 
+			ROOT = {
+				is_in_array = {
+					array = global.earth_kingdom
+					value = THIS.id
+				}
+			}
+		}
+
+		cost = 200
+
+		complete_effect = { 
+			leave_faction = yes
+			remove_from_array = {
+				array = global.earth_kingdom
+				value = THIS.id
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+}
+
+
+earth_factions_category = {
+	
+	join_the_ek = {
+		cost = 200
+
+		allowed = {
+			
+		}
+
+		available = {
+			ROOT = {
+				is_subject = no
+				is_faction_leader = no
+			}
+			has_government = earth_culture
+			NOT = {
+				has_war_with = var:global.earth_kingdom_leader
+			}
+		}
+
+		visible = { 
+			capital_scope = {
+				OR = {
+					is_on_continent = europe
+					is_on_continent = north_america
+					is_on_continent = south_america
+				}
+			}
+			is_in_faction = no
+			NOT = {
+				is_in_array = {
+					array = global.earth_kingdom
+					value = FROM.id
+				}
+			}
+			has_government = earth_culture
+		}
+
+		fire_only_once = no
+		days_re_enable = 20
+
+		complete_effect = { 
+			random_country = {
+				limit = {
+					is_faction_leader = yes
+					is_in_array = {
+						array = global.earth_kingdom
+						value = THIS.id
+					}
+				}
+				country_event = {
+					id = struggles_ek.1
+					days = 2
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.05
+		}
+	}
+
+}

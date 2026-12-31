@@ -43,10 +43,8 @@ VertexStruct VS_OUTPUT
 ConstantBuffer( 0, 0 )
 {
 	float4x4 WorldViewProjectionMatrix; 
-	float4	 FlagCoords; // xy = offset on texture, zw = size on the texture
+	float4	 FlagCoords;
 };
-
-
 
 VertexShader =
 {

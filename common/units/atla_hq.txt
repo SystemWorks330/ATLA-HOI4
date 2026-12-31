@@ -1,0 +1,175 @@
+sub_units = {
+	hq_infantry = {
+		abbreviation = "GD"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = yes
+		required_dlc = { "Thunder at Our Gates" }
+		allow_in_army_hq = yes
+		allow_in_non_army_hq = no
+		type = { infantry }
+		group = melee
+		categories = { category_all_foot category_front_army }
+		combat_width = 2
+		max_strength = 10
+		max_organisation = 25
+		default_morale = 0.4
+		manpower = 20
+		deployment_cost = 2
+		training_time = 60
+		weight = 0.2
+		supply_consumption = 0.05
+		need = {
+			support_equipment = 10
+			transport_equipment = 1
+		}
+	}
+
+	hq_support_company = {
+		abbreviation = "HQ"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = yes
+		required_dlc = { "Thunder at Our Gates" }
+		allow_in_army_hq = yes
+		allow_in_non_army_hq = no
+		regimental = no
+		type = { infantry support }
+		group = support
+		categories = { category_support }
+		affects_speed = no
+		combat_width = 0
+		max_strength = 1
+		max_organisation = 20
+		default_morale = 0.3
+		manpower = 10
+		deployment_cost = 1
+		training_time = 60
+		weight = 0.05
+		supply_consumption = 0.02
+		need = { support_equipment = 5 }
+		essential = { support_equipment }
+		division_3d_model_priority = 99999
+		deployed_leader_modifiers = { skill_bonus_factor = 0.2 }
+	}
+
+	hq_recon = {
+		abbreviation = "SC"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		required_dlc = { "Thunder at Our Gates" }
+		allow_in_army_hq = yes
+		allow_in_non_army_hq = no
+		regimental = no
+		type = { infantry support }
+		group = support
+		categories = { category_support }
+		affects_speed = no
+		combat_width = 0
+		max_strength = 1
+		max_organisation = 20
+		default_morale = 0.3
+		manpower = 10
+		deployment_cost = 1
+		training_time = 60
+		weight = 0.05
+		supply_consumption = 0.02
+		need = { support_equipment = 5 }
+		essential = { support_equipment }
+		deployed_leader_modifiers = { recon_factor = 0.10 }
+	}
+
+	hq_engineer = {
+		abbreviation = "SP"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		required_dlc = { "Thunder at Our Gates" }
+		allow_in_army_hq = yes
+		allow_in_non_army_hq = no
+		regimental = no
+		type = { infantry support }
+		group = support
+		categories = { category_support }
+		affects_speed = no
+		combat_width = 0
+		max_strength = 1
+		max_organisation = 20
+		default_morale = 0.3
+		manpower = 10
+		deployment_cost = 1
+		training_time = 60
+		weight = 0.05
+		supply_consumption = 0.02
+		need = { support_equipment = 5 }
+		essential = { support_equipment }
+		deployed_leader_modifiers = { fortification_damage = 0.20 }
+	}
+
+	hq_field_hospital = {
+		abbreviation = "HL"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		required_dlc = { "Thunder at Our Gates" }
+		allow_in_army_hq = yes
+		allow_in_non_army_hq = no
+		regimental = no
+		type = { infantry support }
+		group = support
+		categories = { category_support }
+		affects_speed = no
+		combat_width = 0
+		max_strength = 1
+		max_organisation = 20
+		default_morale = 0.3
+		manpower = 10
+		deployment_cost = 1
+		training_time = 60
+		weight = 0.05
+		supply_consumption = 0.02
+		need = { support_equipment = 5 }
+		essential = { support_equipment }
+		deployed_leader_modifiers = { wounded_chance_factor = -0.25 }
+	}
+
+	hq_logistics = {
+		abbreviation = "QM"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		required_dlc = { "Thunder at Our Gates" }
+		allow_in_army_hq = yes
+		allow_in_non_army_hq = no
+		regimental = no
+		type = { infantry support }
+		group = support
+		categories = { category_support }
+		affects_speed = no
+		combat_width = 0
+		max_strength = 1
+		max_organisation = 20
+		default_morale = 0.3
+		manpower = 10
+		deployment_cost = 1
+		training_time = 60
+		weight = 0.05
+		supply_consumption = 0.02
+		need = { support_equipment = 5 }
+		essential = { support_equipment }
+		deployed_leader_modifiers = { supply_consumption_factor = -0.05 }
+	}
+}

@@ -85,7 +85,7 @@ FIR_area_priority = {
 
 	ai_strategy = {
 		type = area_priority
-		id = firelands #homeland
+		id = firelands
 		value = 10
 	}
 
@@ -151,7 +151,6 @@ FIR_far_waters = {
 #############################################
 
 
-### lets_not_overdo
 invasion_manager = {
 	allowed = {
 		tag = FIR	
@@ -244,9 +243,6 @@ invasion_manager = {
 	}
 	
 }
-
-
-# lets make sure the earthkingdom is properly invaded
 
 pohuai_invasions = {
 	allowed = {
@@ -445,8 +441,6 @@ pohuai_secured = {
 	}
 	
 }
-
-
 
 yu_dao_invasions = {
 	allowed = {
@@ -792,29 +786,13 @@ colony_conquest = {
 	
 }
 
-
-
-
 fire_invasion_preperation = {
 	allowed = {
 		tag = FIR
 	}
 
-	# only allow invasion on northern ek on every second month
 
 	enable = {
-		#NOT = {
-		#	any_enemy_country = {
-		#		limit = {
-		#			capital_scope = {
-		#				is_on_continent = north_america
-		#			}
-		#		}
-		#		any_core_state = {
-		#			is_controlled_by = FIR
-		#		}
-		#	}
-		#}
 
 		set_temp_variable = { days = global.num_days }
 		modulo_temp_variable = { days = 60 }
@@ -867,11 +845,6 @@ FIR_raid_north_earth_convoys = {
 		value = 1000
 	}
 }
-
-
-
-
-
 
 FIR_deploy_some_units = {
 	enable = {
@@ -937,11 +910,6 @@ FIR_naval_war_with_NWT = {
 				}	
 		}
 	}
-	#ai_strategy = {
-	#	type = area_priority
-	#	id = NWT_coastal_waters
-	#	value = 50
-	#}
 	ai_strategy = {
 		type = invade
 		id = NWT
@@ -1007,46 +975,11 @@ FIR_naval_war_with_SWT = {
 				}	
 		}
 	}
-	#ai_strategy = {
-	#	type = area_priority
-	#	id = SWT_coastal_waters
-	#	value = 50
-	#}
 	ai_strategy = {
 		type = invade
 		id = SWT
 		value = 0
 	}
-	#ai_strategy = {
-	#	type = strike_force_home_base
-	#	id = 168
-	#	value = 70
-	#}
-	#ai_strategy = {
-	#	type = strike_force_home_base
-	#	id = 157
-	#	value = 70
-	#}
-	#ai_strategy = {
-	#	type = strike_force_home_base
-	#	id = 179
-	#	value = 70
-	#}
-	#ai_strategy = {
-	#	type = strike_force_home_base
-	#	id = 145
-	#	value = 70
-	#}
-	#ai_strategy = {
-	#	type = strike_force_home_base
-	#	id = 143
-	#	value = 70
-	#}
-	#ai_strategy = {
-	#	type = strike_force_home_base
-	#	id = 34
-	#	value = 70
-	#}
 	ai_strategy = {
 		type = naval_mission_threshold
 		id = MISSION_PATROL

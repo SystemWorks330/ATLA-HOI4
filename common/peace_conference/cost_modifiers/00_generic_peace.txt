@@ -1,11 +1,7 @@
-# Scripted cost modifiers for peace actions.
-# See documentation.info file for more detailed scripting information.
 
 peace_action_modifiers = {
 
-    ### Take States
 
-    # Is Core of Taker, and taker is not Puppet of someone
     generic_is_core = {
         category = is_core
         peace_action_type = take_states
@@ -13,12 +9,12 @@ peace_action_modifiers = {
         enable = {
             FROM.FROM.FROM = { is_core_of = ROOT.FROM }
             OR = {
-                FROM = { pc_is_puppeted = no } # Taker is free
-                FROM = { tag = ROOT } # Taker might be subject but negotiating for itself
+                FROM = { pc_is_puppeted = no }
+                FROM = { tag = ROOT }
             }
         }
 
-        cost_multiplier = 0.25 # Reduced by ~75%
+        cost_multiplier = 0.25
     }
 
 
@@ -28,13 +24,12 @@ peace_action_modifiers = {
 
         enable = {
             FROM.FROM.FROM = { is_core_of = ROOT.FROM }
-            ROOT.FROM = { pc_is_puppeted = yes } # Taker is puppet or will be
+            ROOT.FROM = { pc_is_puppeted = yes }
         }
 
         cost_multiplier = 0.95
     }
 
-    # State isn't Core of losing country - cheaper to take colonies
     generic_is_not_losers_core = {
         category = is_core
         peace_action_type = take_states
@@ -44,11 +39,10 @@ peace_action_modifiers = {
             NOT = { FROM.FROM.FROM = { is_core_of = ROOT.FROM.FROM } }
         }
 
-        cost_multiplier = 0.95 # Reduced by 5%
+        cost_multiplier = 0.95
     }
 
 
-    # Is Claimed by Taker
     generic_has_claim = {
         category = has_claim
         peace_action_type = take_states
@@ -65,7 +59,6 @@ peace_action_modifiers = {
     }
 
 
-    # Control
     generic_occupies_state = {
         category = occupation
         peace_action_type = { take_states puppet liberate force_government }
@@ -75,9 +68,6 @@ peace_action_modifiers = {
         }
         cost_multiplier = 0.95
     }
-
-
-    ### Ally has Core Modifiers
 
     generic_major_participant_has_core = {
         category = core_of_ally
@@ -98,14 +88,13 @@ peace_action_modifiers = {
     }
 
 
-    # Test to see if we can apply Defensive War modifiers where appropriate without adding a separate wargoal 
     defensive_war_liberate = {
-        category = defensive_war # Should possibly be a "wargoal" category. Esp if we move other wrgoals to here
+        category = defensive_war
         peace_action_type = { liberate force_government }
         enable = {
             OR = {
-                ROOT = { has_defensive_war_with = ROOT.FROM.FROM } # Attacked by country directly
-                AND = { # Loser probably got pulled in by another attacker
+                ROOT = { has_defensive_war_with = ROOT.FROM.FROM }
+                AND = {
                     has_offensive_war = no
                     has_defensive_war = yes
                 }
@@ -117,11 +106,11 @@ peace_action_modifiers = {
 
     defensive_war_take_state = {
         category = defensive_war
-        peace_action_type = take_state
+        peace_action_type = take_states
         enable = {
             OR = {
-                ROOT = { has_defensive_war_with = ROOT.FROM.FROM } # Attacked by country directly
-                AND = { # Loser probably got pulled in by another attacker
+                ROOT = { has_defensive_war_with = ROOT.FROM.FROM }
+                AND = {
                     has_offensive_war = no
                     has_defensive_war = yes
                 }
@@ -129,9 +118,6 @@ peace_action_modifiers = {
         }
         cost_multiplier = 1.1
     }
-
-
-    ### Other
 
     belonged_to_someone_else = {
         category = belonged_to_someone_else
@@ -170,7 +156,7 @@ peace_action_modifiers = {
             ROOT = {
                 has_war_with_wargoal_against = {
                     target = FROM
-                    type = independence_wargoal  # (optional: if not specified any wargoal will do)
+                    type = independence_wargoal
                   }
             }
         }
@@ -178,7 +164,6 @@ peace_action_modifiers = {
     }
 
 
-    # Retake territory spawned into new country
     war_of_independence_crushed = {
         category = other
         peace_action_type = { take_states }

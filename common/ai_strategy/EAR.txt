@@ -1,5 +1,8 @@
 
 defender_defense_dafending = {
+	allowed = {
+		tag = EAR
+	}
 	enable = {
 		original_tag = EAR
 		controls_state = 193
@@ -51,7 +54,9 @@ defender_defense_dafending = {
 }
 
 defender_defense_dafending2 = {
-
+	allowed = {
+		tag = EAR
+	}
 	enable = {
 		original_tag = EAR
 		has_war_with = FIR
@@ -83,7 +88,9 @@ defender_defense_dafending2 = {
 }
 
 defender_defense_dafending3 = {
-
+	allowed = {
+		tag = EAR
+	}
 	enable = {
 		original_tag = EAR
 		has_war_with = FIR
@@ -110,6 +117,9 @@ defender_defense_dafending3 = {
 }
 
 EAR_unit_production = {
+	allowed = {
+		tag = EAR
+	}
 	enable = {
 		original_tag = EAR
 	}
@@ -117,20 +127,7 @@ EAR_unit_production = {
 		always = no
 	}
 	
-	ai_strategy = {
-		type = role_ratio
-		id = defender
-		value = 100
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = offensive
-		value = 0
-	}
 	
-	
-	# Naval unit factors
 	ai_strategy = {
 		type = unit_ratio
 		id = capital_ship
@@ -158,6 +155,9 @@ EAR_unit_production = {
 }
 
 EAR_area_priority = {
+	allowed = {
+		tag = EAR
+	}
 	enable = {
 		original_tag = EAR
 	}
@@ -167,7 +167,7 @@ EAR_area_priority = {
 
 	ai_strategy = {
 		type = area_priority
-		id = firelands #homeland
+		id = firelands
 		value = 20
 	}
 	
@@ -387,7 +387,6 @@ EARTH_slightly_less_decentralised_warfare = {
 			has_dynamic_modifier = { modifier = earth_nation }
 			tag = SWA
 		}
-		#has_war_with = FIR
 		any_allied_country = {
 			has_capitulated = yes
 		}
@@ -567,7 +566,6 @@ EARTH_help_defend_neighbours = {
 	}
 }
 
-# ba sing se, not na sing se
 
 ba_sing_se_defenders = {
 	enable = {
@@ -589,14 +587,10 @@ ba_sing_se_defenders = {
 	ai_strategy = {
 		type = put_unit_buffers
 
-		# ratio of total armeis in country to be buffered
 		ratio = 1
 
-		# ai areas that the orders will use these buffers in
 		area = ba_sing_se
 
-		# by default if you have orders in target areas, the buffer will request less units.
-		# you can override this to disable the feature
 		subtract_invasions_from_need = no
 		subtract_fronts_from_need = no
 	}

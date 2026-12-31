@@ -1,0 +1,165 @@
+atla_hosts_aang = {
+	atla_aang_lifetime = yes
+	atla_aang_hidden_in_ice = no
+	check_variable = { global.avatar = token:SAT_aang }
+	NOT = {
+		has_global_flag = avatar_captured
+		has_global_flag = avatar_on_ship
+		has_global_flag = avatar_en_route
+	}
+	has_variable = global.avatar_location
+	var:global.avatar_location = { is_controlled_by = PREV }
+}
+
+atla_aang_appointed = {
+	has_character = SAT_aang
+	SAT_aang = {
+		has_character_flag = character_born
+		has_character_flag = character_general
+		NOT = { has_character_flag = character_death }
+	}
+}
+
+atla_has_living_aang = {
+	has_character = SAT_aang
+	SAT_aang = { NOT = { has_character_flag = character_death } }
+}
+
+atla_has_nation_element = {
+	OR = {
+		has_dynamic_modifier = { modifier = pluralist_nation }
+		has_dynamic_modifier = { modifier = fire_nation }
+		has_dynamic_modifier = { modifier = earth_nation }
+		has_dynamic_modifier = { modifier = water_nation }
+		has_dynamic_modifier = { modifier = air_nation }
+	}
+}
+
+atla_host_element_pluralist = {
+	OR = {
+		has_dynamic_modifier = { modifier = pluralist_nation }
+		AND = {
+			atla_has_nation_element = no
+			has_government = pluralist_culture
+		}
+	}
+}
+
+atla_host_element_fire = {
+	NOT = {
+		has_dynamic_modifier = { modifier = pluralist_nation }
+	}
+	OR = {
+		has_dynamic_modifier = { modifier = fire_nation }
+		AND = {
+			atla_has_nation_element = no
+			has_government = fire_culture
+		}
+	}
+}
+
+atla_host_element_earth = {
+	NOT = {
+		has_dynamic_modifier = { modifier = pluralist_nation }
+		has_dynamic_modifier = { modifier = fire_nation }
+	}
+	OR = {
+		has_dynamic_modifier = { modifier = earth_nation }
+		AND = {
+			atla_has_nation_element = no
+			has_government = earth_culture
+		}
+	}
+}
+
+atla_host_element_water = {
+	NOT = {
+		has_dynamic_modifier = { modifier = pluralist_nation }
+		has_dynamic_modifier = { modifier = fire_nation }
+		has_dynamic_modifier = { modifier = earth_nation }
+	}
+	OR = {
+		has_dynamic_modifier = { modifier = water_nation }
+		AND = {
+			atla_has_nation_element = no
+			has_government = water_culture
+		}
+	}
+}
+
+atla_host_element_air = {
+	NOT = {
+		has_dynamic_modifier = { modifier = pluralist_nation }
+		has_dynamic_modifier = { modifier = fire_nation }
+		has_dynamic_modifier = { modifier = earth_nation }
+		has_dynamic_modifier = { modifier = water_nation }
+	}
+	OR = {
+		has_dynamic_modifier = { modifier = air_nation }
+		AND = {
+			atla_has_nation_element = no
+			has_government = air_culture
+		}
+	}
+}
+
+atla_aang_mastered_fire = {
+	check_variable = { var = global.avatar_firebender_skill value = 50 compare = greater_than_or_equals }
+}
+
+atla_aang_mastered_earth = {
+	check_variable = { var = global.avatar_earthbender_skill value = 50 compare = greater_than_or_equals }
+}
+
+atla_aang_mastered_water = {
+	check_variable = { var = global.avatar_waterbender_skill value = 50 compare = greater_than_or_equals }
+}
+
+atla_aang_mastered_air = {
+	check_variable = { var = global.avatar_airbender_skill value = 90 compare = greater_than_or_equals }
+}
+
+atla_aang_has_required_mastery = {
+	OR = {
+		AND = { atla_air_nomad_country = yes atla_aang_mastered_air = yes }
+		AND = {
+			atla_air_nomad_country = no
+			OR = {
+				AND = { atla_host_element_fire = yes atla_aang_mastered_fire = yes }
+				AND = { atla_host_element_earth = yes atla_aang_mastered_earth = yes }
+				AND = { atla_host_element_water = yes atla_aang_mastered_water = yes }
+				AND = {
+					atla_host_element_pluralist = yes
+					check_variable = { var = mtth:atla_best_element_skill value = 50 compare = greater_than_or_equals }
+				}
+			}
+		}
+	}
+}
+
+atla_can_appoint_aang = {
+	atla_avatar_unrevealed = no
+	has_war = yes
+	atla_aang_may_serve = yes
+	NOT = { atla_aang_appointed = yes has_variable = global.atla_aang_injury }
+	OR = {
+		atla_has_living_aang = yes
+		SAT = { atla_has_living_aang = yes }
+		any_other_country = { atla_has_living_aang = yes }
+	}
+}
+
+atla_aang_in_command = {
+	has_character_flag = atla_aang_commission
+	is_leading_army = yes
+	is_leading_army_group = no
+	is_border_war = no
+	has_character_flag = character_born
+	has_character_flag = character_general
+	NOT = { has_character_flag = character_death }
+	OWNER = {
+		has_character = SAT_aang
+		atla_avatar_unrevealed = no
+		atla_aang_may_serve = yes
+	}
+}

@@ -1,0 +1,187 @@
+scripted_gui = {
+	atla_journey_map = {
+		context_type = player_context
+		window_name = "atla_atlas_view"
+		visible = {
+			atla_journal_open = yes
+			check_variable = { atla_atlas_open = 2 }
+		}
+		properties = {
+			atla_place_illustration = { image = "GFX_terrain_[?atla_atlas_selected.GetID]" }
+		}
+		triggers = {
+			atla_place_name_visible = { has_variable = atla_atlas_selected }
+			atla_place_illustration_visible = { has_variable = atla_atlas_selected }
+			atla_no_place_visible = { NOT = { has_variable = atla_atlas_selected } }
+			atla_unknown_illustration_visible = { NOT = { has_variable = atla_atlas_selected } }
+		}
+		effects = {
+			atla_atlas_back_click = { atla_close_journey_map = yes }
+			atla_atlas_close_click = {
+				atla_close_journey_map = yes
+				clear_variable = atla_journal_page
+				set_variable = { show_avatar = 0 }
+			}
+			atla_show_log_click = {
+				clear_variable = atla_detail
+				clear_variable = atla_original
+				clear_variable = atla_friendly
+				atla_refresh_map = yes
+			}
+			atla_show_friendly_click = {
+				clear_variable = atla_history_selection
+				clear_variable = atla_detail
+				clear_variable = atla_original
+				set_variable = { atla_friendly = 1 }
+				atla_refresh_map = yes
+			}
+			atla_show_control_click = {
+				clear_variable = atla_history_selection
+				atla_prepare_control = yes
+				clear_variable = atla_original
+				clear_variable = atla_friendly
+				set_variable = { atla_detail = 1 }
+				atla_refresh_map = yes
+			}
+			atla_show_art_click = {
+				clear_variable = atla_detail
+				clear_variable = atla_friendly
+				set_variable = { atla_original = 1 }
+				atla_refresh_map = yes
+			}
+		}
+	}
+
+	atla_country_overlay = {
+		context_type = player_context
+		parent_window_name = "atla_atlas_view"
+		window_name = "atla_visit_layer"
+		visible = {
+			atla_journal_open = yes
+			check_variable = { atla_atlas_open = 2 }
+			NOT = { has_variable = atla_detail }
+		}
+		dynamic_lists = {
+			atla_land_grid = {
+				array = atla_land_tint
+				value = atla_tint
+				index = atla_land_index
+				change_scope = no
+				entry_container = atla_land_entry
+			}
+			atla_map_pins = {
+				array = global.atla_journey_stops
+				index = atla_stop_index
+				value = atla_journey_place
+				change_scope = no
+				entry_container = atla_map_pin_entry
+			}
+		}
+		properties = {
+			atla_land_patch = {
+				image = "GFX_atla_lands_[?global.atla_land_bank^atla_land_index|0]"
+				frame = atla_land_tint^atla_land_index
+				x = global.atla_land_x^atla_land_index
+				y = global.atla_land_y^atla_land_index
+			}
+			atla_map_pin = {
+				x = global.atla_journey_x^atla_stop_index
+				y = global.atla_journey_y^atla_stop_index
+			}
+			atla_map_current = {
+				x = global.atla_journey_x^atla_stop_index
+				y = global.atla_journey_y^atla_stop_index
+			}
+			atla_nation_ring = {
+				x = atla_region_x^atla_selected_index
+				y = atla_region_y^atla_selected_index
+			}
+		}
+		triggers = {
+			atla_nation_ring_visible = { has_variable = atla_selected_index }
+			atla_map_current_visible = {
+				atla_aang_contactable = yes
+				check_variable = { atla_journey_place = global.avatar_location }
+			}
+		}
+		effects = {
+			atla_land_patch_click = {
+				set_variable = { atla_atlas_selected = global.atla_land_state^atla_land_index }
+				atla_select_land = yes
+			}
+			atla_map_pin_click = { atla_select_journey_stop = yes }
+		}
+	}
+
+	atla_country_list = {
+		context_type = player_context
+		parent_window_name = "atla_atlas_view"
+		window_name = "atla_nations_page"
+		visible = {
+			atla_journal_open = yes
+			check_variable = { atla_atlas_open = 2 }
+		}
+		dynamic_lists = {
+			atla_travel_grid = {
+				array = atla_nations
+				index = atla_nation_index
+				value = atla_country
+				change_scope = no
+				entry_container = atla_log_entry
+			}
+		}
+		properties = {
+			atla_row_flag = { image = "[?atla_country.GetFlag]" }
+		}
+		triggers = {
+			atla_nation_name_visible = { has_variable = atla_atlas_nation }
+			atla_nation_opinion_visible = { has_variable = atla_atlas_nation }
+			atla_nation_visit_visible = { has_variable = atla_atlas_nation }
+			atla_pick_land_visible = { NOT = { has_variable = atla_atlas_nation } }
+			atla_log_empty_visible = { NOT = { check_variable = { atla_nations^num > 0 } } }
+			atla_row_selected_visible = { check_variable = { atla_country = atla_atlas_nation } }
+		}
+		effects = { atla_map_row_click = { atla_select_nation = yes } }
+	}
+
+	atla_control_overlay = {
+		context_type = player_context
+		parent_window_name = "atla_atlas_view"
+		window_name = "atla_occupation_layer"
+		visible = {
+			atla_journal_open = yes
+			check_variable = { atla_atlas_open = 2 }
+			has_variable = atla_detail
+			has_global_flag = atla_atlas_projection_v2
+		}
+		dynamic_lists = {
+			atla_plot_grid = {
+				array = global.atla_plot_province
+				value = atla_plot_cell
+				index = atla_plot_index
+				change_scope = no
+				entry_container = atla_plot_entry
+			}
+		}
+		properties = {
+			atla_control_patch = {
+				image = "GFX_atla_control_[?global.province_controllers^atla_plot_cell.GetTag]"
+				frame = global.atla_plot_mask^atla_plot_index
+				x = global.atla_plot_x^atla_plot_index
+				y = global.atla_plot_y^atla_plot_index
+			}
+			atla_target_ring = {
+				x = atla_region_x^atla_selected_index
+				y = atla_region_y^atla_selected_index
+			}
+		}
+		triggers = { atla_target_ring_visible = { has_variable = atla_selected_index } }
+		effects = {
+			atla_control_patch_click = {
+				set_variable = { atla_control_cell = atla_plot_cell }
+				set_variable = { atla_atlas_selected = global.atla_plot_state^atla_plot_index }
+				atla_select_land = yes
+			}
+		}
+	}
+}

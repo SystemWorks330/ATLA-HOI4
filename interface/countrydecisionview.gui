@@ -9,7 +9,6 @@ guiTypes = {
 		animation_time = 300
 		size = { width=550 height=100%% }
 		
-		#hide_sound = menu_close_window
 		show_sound = menu_open_window
 		
 		background = {
@@ -27,7 +26,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "decisionview_title"
 			position = { x = 45 y = 8 }
-			textureFile = ""
+			
 			font = "hoi_36header"
 			borderSize = {x = 0 y = 0}
 			text = "DECISIONVIEW_TITLE"
@@ -50,7 +49,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "decision_grid_container"
 			position = {x=5 y=95}
-			size = {width=-1 height=-10 } # Y Set in code to match the window size, but initial value is used as extra space in height
+			size = {width=-1 height=-10 }
 			Orientation = upper_left
 			verticalScrollbar = "right_vertical_slider"
 			vertical_scroll_step = 41
@@ -67,14 +66,12 @@ guiTypes = {
 				position = { x = 0 y = 0 }
 				size = { width = 520 height = 100%% }
 				slotsize = { width=502 height=1 }
-				#slotsize = { width = 1 height = 1 }
 				max_slots_horizontal = 1
 			}
 		}
 	}
 
 	###########################################
-	# Category container #
 	###########################################
 
 	containerWindowType = {
@@ -86,6 +83,7 @@ guiTypes = {
 
 		buttonType = {
 			name = "icon_header_bg"
+			buttonFont = "hoi_16mbs"
 			position = {x=-4 y=8}
 			spriteType = "GFX_category_header_bg"
 			clicksound = decisions_ui_tab
@@ -101,7 +99,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name_text"
 			position = { x = 74 y = 26 }
-			textureFile = ""
+			
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = ""
@@ -114,6 +112,7 @@ guiTypes = {
 		
 		buttonType = {
 			name = "track_decisions_checkbox"
+			buttonFont = "hoi_16mbs"
 			position = { x = 447 y = 26 }
 			quadTextureSprite = "GFX_checkbox_small5"
 			clicksound = decisions_ui_button
@@ -126,7 +125,6 @@ guiTypes = {
 			quadTextureSprite = "GFX_conveyor_collapse_btn"
 			buttonFont = "hoi_18mbs"
 			clicksound = click_default
-			#alwaystransparent = yes
 			frame = 1
 		}
 	}
@@ -155,7 +153,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "full_text"
 			position = { x = 14 y = 6 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = ""
@@ -165,7 +163,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "short_text"
 			position = { x = 125 y = 9 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = ""
@@ -207,7 +205,6 @@ guiTypes = {
 	}
 
 	###########################################
-	# Category container #
 	###########################################
 
 	containerWindowType = {
@@ -226,7 +223,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name_text"
 			position = { x = 35 y = 29}
-			textureFile = ""
+			
 			font = "hoi4_typewriter22"
 			borderSize = { x = 0 y = 0 }
 			text = "DECISIONSVIEW_EVENT_HEADER"
@@ -235,7 +232,6 @@ guiTypes = {
 			format = left
 		}
 		
-		#Grouped text and checkbox for easier positioning
 		containerWindowType = {
 			name = "minor_event_checkbox_window"
 			position = {x=190 y=35}
@@ -244,6 +240,7 @@ guiTypes = {
 
 			checkBoxType = {
 				name = "popup_minor_events_checkbox"
+				buttonFont = "hoi_16mbs"
 				position = { x = -11 y = -7 }
 				quadTextureSprite = "GFX_generic_checkbox3"
 				clicksound = decisions_ui_button
@@ -253,7 +250,7 @@ guiTypes = {
 			instantTextboxType = {
 				name = "minor_events_popup_text"
 				position = { x = 23 y = -5 }
-				textureFile = ""
+				
 				font = "hoi_16mbs"
 				borderSize = { x = 0 y = 0 }
 				text = "POPUP_MINOR_EVENTS"
@@ -263,7 +260,6 @@ guiTypes = {
 			}
 		}
 		
-		#Grouped text and checkbox for easier positioning
 		containerWindowType = {
 			name = "event_checkbox_window"
 			position = {x=190 y=58}
@@ -272,6 +268,7 @@ guiTypes = {
 
 			checkBoxType = {
 				name = "popup_events_checkbox"
+				buttonFont = "hoi_16mbs"
 				position = { x = -11 y = -7 }
 				quadTextureSprite = "GFX_generic_checkbox3"
 				clicksound = decisions_ui_button
@@ -281,7 +278,7 @@ guiTypes = {
 			instantTextboxType = {
 				name = "events_popup_text"
 				position = { x = 23 y = -5 }
-				textureFile = ""
+				
 				font = "hoi_16mbs"
 				borderSize = { x = 0 y = 0 }
 				text = "POPUP_EVENTS"
@@ -291,7 +288,6 @@ guiTypes = {
 			}
 		}
 
-		#Grouped text and checkbox for easier positioning
 		containerWindowType = {
 			name = "news_checkbox_window"
 			position = {x=340 y=58}
@@ -300,6 +296,7 @@ guiTypes = {
 
 			checkBoxType = {
 				name = "popup_news_checkbox"
+				buttonFont = "hoi_16mbs"
 				position = { x = -11 y = -7 }
 				quadTextureSprite = "GFX_generic_checkbox3"
 				clicksound = decisions_ui_button
@@ -309,7 +306,7 @@ guiTypes = {
 			instantTextboxType = {
 				name = "news_popup_text"
 				position = { x = 23 y = -5 }
-				textureFile = ""
+				
 				font = "hoi_16mbs"
 				borderSize = { x = 0 y = 0 }
 				text = "POPUP_NEWS"
@@ -335,12 +332,10 @@ guiTypes = {
 	}
 
 ###########################################
-# Items that go in the category container #
 ###########################################
 
 
 	#################
-	# Report Events #
 	#################
 
 	containerWindowType = {
@@ -352,6 +347,7 @@ guiTypes = {
 
 		buttonType = {
 			name = "btn_bg"
+			buttonFont = "hoi_16mbs"
 			position = {x=-1 y=0}
 			spriteType = "GFX_event_item_bg"
 			clicksound = click_default
@@ -367,7 +363,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name_text"
 			position = { x = 50 y = 8 }
-			textureFile = ""
+			
 			font = "hoi4_typewriter16"
 			borderSize = { x = 0 y = 0 }
 			text = "event name"
@@ -379,7 +375,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "timer_text"
 			position = { x = 350 y = 9 }
-			textureFile = ""
+			
 			font = "hoi4_typewriter16"
 			borderSize = { x = 0 y = 0 }
 			text = "999"
@@ -390,7 +386,6 @@ guiTypes = {
 	}
 
 	#################################
-	# Decisions and Timed Decisions #
 	#################################
 
 	containerWindowType = {
@@ -427,7 +422,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name_text"
 			position = { x = 63 y = 2 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = ""
@@ -454,7 +449,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "cost_and_timer_text"
 			position = { x = 112 y = 9 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "999"
@@ -465,6 +460,7 @@ guiTypes = {
 		
 		buttonType = {
 			name = "track_decision_checkbox"
+			buttonFont = "hoi_16mbs"
 			position = { x = 437 y = 7 }
 			quadTextureSprite = "GFX_checkbox_small4"
 			clicksound = decisions_ui_button
@@ -473,6 +469,7 @@ guiTypes = {
 
 		buttonType = {
 			name = "btn_select"
+			buttonFont = "hoi_16mbs"
 			position = {x=465 y=6}
 			spriteType = "GFX_decision_select_icon_strip"
 			clicksound = decisions_ui_checkbox
@@ -513,7 +510,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name_text"
 			position = { x = 62 y = 2 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = ""
@@ -541,7 +538,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "timer_text"
 			position = { x = 405 y = 9 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "999"
@@ -553,7 +550,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "cost_and_timer_text"
 			position = { x = 112 y = 9 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "999"
@@ -564,6 +561,7 @@ guiTypes = {
 		
 		buttonType = {
 			name = "track_decision_checkbox"
+			buttonFont = "hoi_16mbs"
 			position = { x = 437 y = 7 }
 			quadTextureSprite = "GFX_checkbox_small4"
 			clicksound = click_checkbox
@@ -572,6 +570,7 @@ guiTypes = {
 
 		buttonType = {
 			name = "btn_select"
+			buttonFont = "hoi_16mbs"
 			position = {x=465 y=4}
 			spriteType = "GFX_decision_select_icon_strip"
 			clicksound = click_default
@@ -628,7 +627,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name_text"
 			position = { x = 62 y = 2 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = ""
@@ -650,7 +649,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "timer_text"
 			position = { x = 405 y = 9 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "999"
@@ -662,7 +661,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "cost_and_timer_text"
 			position = { x = 135 y = 9 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "999"
@@ -673,6 +672,7 @@ guiTypes = {
 
 		buttonType = {
 			name = "btn_select"
+			buttonFont = "hoi_16mbs"
 			position = {x=465 y=6}
 			spriteType = "GFX_decision_select_icon_strip"
 			clicksound = decisions_ui_checkbox
@@ -704,7 +704,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name_text"
 			position = { x = 62 y = 12 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = ""

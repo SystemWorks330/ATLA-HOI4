@@ -1,0 +1,33 @@
+defined_text = {
+	name = AtlaPracticeStatus
+	text = {
+		trigger = { has_variable = global.atla_aang_injury }
+		localization_key = ATLA_COMMAND_RECOVERY
+	}
+	text = {
+		trigger = { has_variable = global.atla_practice_days }
+		localization_key = ATLA_PRACTICE_WAIT
+	}
+	text = { localization_key = ATLA_PRACTICE_READY }
+}
+
+defined_text = {
+	name = AtlaLessonName
+	text = {
+		trigger = { atla_air_nomad_country = yes }
+		localization_key = ATLA_LESSON_AIR
+	}
+	text = {
+		trigger = { atla_host_element_water = yes }
+		localization_key = ATLA_LESSON_WATER
+	}
+	text = {
+		trigger = { atla_host_element_earth = yes }
+		localization_key = ATLA_LESSON_EARTH
+	}
+	text = {
+		trigger = { atla_host_element_fire = yes }
+		localization_key = ATLA_LESSON_FIRE
+	}
+	text = { localization_key = ATLA_LESSON_GENERIC }
+}

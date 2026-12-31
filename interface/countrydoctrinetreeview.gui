@@ -31,18 +31,11 @@ guiTypes = {
 				position = { x=0 y=0 }
 				size = { width = 2700 height = 1400 }
 			}
-	
-	
-			#iconType = {
-			#	name ="mob_warfare_bg"
-			#	spriteType = "GFX_mob_warfare_bg"
-			#	position = { x=85 y=33 }
-			#}	
-			
+
 			instantTextBoxType = {
 				name = "scout_tree"
 				position = { x = 200 y = 205 }
-				textureFile = ""
+				
 				font = "hoi_22tech"
 				borderSize = {x = 0 y = 4}
 				text = "SCOUTS_AND_SPIES_LABLE"
@@ -54,7 +47,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "combat_tree"
 				position = { x = 800 y = 205 }
-				textureFile = ""
+				
 				font = "hoi_22tech"
 				borderSize = {x = 0 y = 4}
 				text = "COMBAT_LABLE"
@@ -66,7 +59,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "movement_tree"
 				position = { x = 1260 y = 205 }
-				textureFile = ""
+				
 				font = "hoi_22tech"
 				borderSize = {x = 0 y = 4}
 				text = "MOVEMENT_LABLE"
@@ -78,7 +71,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "coordination_tree"
 				position = { x = 1860 y = 205 }
-				textureFile = ""
+				
 				font = "hoi_22tech"
 				borderSize = {x = 0 y = 4}
 				text = "COORDINATION_LABLE"
@@ -140,7 +133,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "fleet_in_being_title"
 				position = { x = 120 y = 35 }
-				textureFile = ""
+				
 				font = "hoi_22tech"
 				borderSize = {x = 0 y = 4}
 				text = "TITLE_FLEET_IN_BEING"
@@ -153,7 +146,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "fleet_in_being_desc"
 				position = { x = 130 y = 70 }
-				textureFile = ""
+				
 				font = "hoi_20b"
 				borderSize = {x = 0 y = 4}
 				text = "FLEET_IN_BEING_DESC"
@@ -166,7 +159,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "trade_interdiction_title"
 				position = { x = 610 y = 35 }
-				textureFile = ""
+				
 				font = "hoi_22tech"
 				borderSize = {x = 0 y = 4}
 				text = "TITLE_TRADE_INTERDICTION"
@@ -179,7 +172,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "trade_interdiction_desc"
 				position = { x = 610 y = 70 }
-				textureFile = ""
+				
 				font = "hoi_20b"
 				borderSize = {x = 0 y = 4}
 				text = "TRADE_INTERDICTION_DESC"
@@ -192,7 +185,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "base_strike_title"
 				position = { x = 1085 y = 35 }
-				textureFile = ""
+				
 				font = "hoi_22tech"
 				borderSize = {x = 0 y = 4}
 				text = "TITLE_BASE_STRIKE"
@@ -205,7 +198,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "base_strike_desc"
 				position = { x = 1095 y = 70 }
-				textureFile = ""
+				
 				font = "hoi_20b"
 				borderSize = {x = 0 y = 4}
 				text = "BASE_STRIKE_DESC"
@@ -298,11 +291,6 @@ guiTypes = {
 				position = { x=1100 y=33 }
 			}
 	
-#			iconType = {
-#				name ="strategic_destruction_bg"
-#				spriteType = "GFX_strategic_destruction_bg"
-#				position = { x=1567 y=33 }
-#			}			
 			
 			instantTextBoxType = {
 				name = "strategic_destruction_title"
@@ -375,34 +363,8 @@ guiTypes = {
 				format = center
 				Orientation = "UPPER_LEFT"
 			}
- 			
-# 			instantTextBoxType = {
-#				name = "strategic_destruction_title"
-#				position = { x = 1580 y = 35 }
-#				font = "hoi_22tech"
-#				borderSize = {x = 0 y = 4}
-#				text = "TITLE_STRATEGIC_DESTRUCTION"
-#				maxWidth = 400
-#				maxHeight = 122
-#				format = center
-#				Orientation = "UPPER_LEFT"
-#			}
- 			
-# 			instantTextBoxType = {
-#				name = "strategic_destruction_desc"
-#				position = { x = 1592 y = 70 }
-#				font = "hoi_20b"
-#				borderSize = {x = 0 y = 4}
-#				text = "STRATEGIC_DESTRUCTION_DESC"
-#				maxWidth = 380
-#				maxHeight = 122
-#				format = center
-#				Orientation = "UPPER_LEFT"
-#			}
 
-			
 			gridboxtype = {
-				#strategic_destruction_tree Needs to be named after first tech (air_superiority)
 				name = "air_superiority_tree"
 				position = { x=80 y=172 }
 				size = { width = 427 height = 1335 }
@@ -417,7 +379,6 @@ guiTypes = {
 			}
 
 			gridboxtype = {
-				#battlefield_support_tree Needs to be named after first tech (formation_flying)
 				name = "formation_flying_tree"
 				position = { x=595 y=172 }
 				size = { width = 427 height = 1335 }
@@ -432,7 +393,6 @@ guiTypes = {
 			}
 
 			gridboxtype = {
-				#operational_integrity_tree Needs to be named after first tech (force_rotation)
 				name = "force_rotation_tree"
 				position = { x=1100 y=172 }
 				size = { width = 427 height = 1335 }
@@ -445,236 +405,6 @@ guiTypes = {
 					position = { x=0 y=-150 }					
 				}
 			}
-		}
-
-
-		containerWindowType = {
-			name = "special_forces_doctrine_folder"
-			position = { x=0 y=47 }
-			size = { width = 100%% height = 100%% }
-			margin = { top = 13 left = 13 bottom = 24 right = 25}
-			drag_scroll = { left middle }
-			verticalScrollbar = "right_vertical_slider"
-			horizontalScrollbar = "bottom_horizontal_slider"
-			scroll_wheel_factor = 40
-
-			background = {
-				name = "Background"
-				quadTextureSprite ="GFX_tiled_window_2b_border"
-			}
-
-			containerWindowType = {
-				name = "size_filler"
-				position = { x=0 y=0 }
-				size = { width = 2400 height = 2400 }
-			}
-
-			iconType = {
-				name ="power_bg"
-				spriteType = "GFX_power_bg"
-				position = { x=235 y=0 }
-			}
-			#iconType = {
-			#	name ="power_2_bg"
-			#	spriteType = "GFX_power_2_bg"
-			#	position = { x=235 y=913 }
-			#}
-
-			iconType = {
-				name ="substance_bg"
-				spriteType = "GFX_substance_bg"
-				position = { x=725 y=0 }
-			}
-			iconType = {
-				name ="change_bg"
-				spriteType = "GFX_change_bg"
-				position = { x=1200 y=00 }
-			}
-			iconType = {
-				name ="freedom_bg"
-				spriteType = "GFX_freedom_bg"
-				position = { x=1685 y=0 }
-			}
-
-			#iconType = {
-			#	name ="positiv_jing_bg"
-			#	spriteType = "GFX_positiv_jing_bg"
-			#	position = { x=510 y=1400 }
-			#}	
-			iconType = {
-				name ="neutral_jing_bg"
-				spriteType = "GFX_neutral_jing_bg"
-				position = { x=560 y=1100 }
-				scale = 0.8
-			}
-			#iconType = {
-			#	name ="negativ_jing_bg"
-			#	spriteType = "GFX_negativ_jing_bg"
-			#	position = { x=1655 y=1400 }
-			#}
-
-			iconType = {
-				name ="positiv_jing_two_bg"
-				spriteType = "GFX_positiv_jing_two_bg"
-				position = { x=480 y=2120 }
-			}	
-			iconType = {
-				name ="neutral_jing_two_bg"
-				spriteType = "GFX_neutral_jing_two_bg"
-				position = { x=960 y=2120 }
-			}
-			iconType = {
-				name ="negativ_jing_two_bg"
-				spriteType = "GFX_negativ_jing_two_bg"
-				position = { x=1435 y=2120 }
-			}
-
-			instantTextBoxType = {
-				name = "power_title"
-				position = { x = 270 y = 35 }
-				textureFile = ""
-				font = "hoi_33"
-				borderSize = {x = 0 y = 4}
-				text = "POWER_DOCTRINE_LABEL"
-				maxWidth = 400
-				maxHeight = 122
-				format = center
-				Orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "substance_title"
-				position = { x = 746 y = 35 }
-				textureFile = ""
-				font = "hoi_33"
-				borderSize = {x = 0 y = 4}
-				text = "SUBSTANCE_DOCTRINE_LABEL"
-				maxWidth = 400
-				maxHeight = 122
-				format = center
-				Orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "change_title"
-				position = { x = 1230 y = 35 }
-				textureFile = ""
-				font = "hoi_33"
-				borderSize = {x = 0 y = 4}
-				text = "CHANGE_DOCTRINE_LABEL"
-				maxWidth = 400
-				maxHeight = 122
-				format = center
-				Orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "freedom_title"
-				position = { x = 1710 y = 35 }
-				textureFile = ""
-				font = "hoi_33"
-				borderSize = {x = 0 y = 4}
-				text = "FREEDOM_DOCTRINE_LABEL"
-				maxWidth = 400
-				maxHeight = 122
-				format = center
-				Orientation = "UPPER_LEFT"
-			}
-
-			instantTextBoxType = {
-				name = "positiv_jing_title"
-				position = { x = 510 y = 1135 }
-				textureFile = ""
-				font = "hoi_33"
-				borderSize = {x = 0 y = 4}
-				text = "POSITIV_JING_LABEL"
-				maxWidth = 400
-				maxHeight = 122
-				format = center
-				Orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "neutral_jing_title"
-				position = { x = 990 y = 1135 }
-				textureFile = ""
-				font = "hoi_33"
-				borderSize = {x = 0 y = 4}
-				text = "NEUTRAL_JING_LABEL"
-				maxWidth = 400
-				maxHeight = 122
-				format = center
-				Orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "negativ_jing_title"
-				position = { x = 1470 y = 1135 }
-				textureFile = ""
-				font = "hoi_33"
-				borderSize = {x = 0 y = 4}
-				text = "NEGATIV_JING_LABEL"
-				maxWidth = 400
-				maxHeight = 122
-				format = center
-				Orientation = "UPPER_LEFT"
-			}
-
-			gridboxtype = {
-				name = "power_tree"
-				position = { x=230 y=130 }
-				size = { width = 478 height = 1350 }
-				slotsize = { width=60 height= 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "substance_tree"
-				position = { x=230 y=130 }
-				size = { width = 478 height = 1350 }
-				slotsize = { width=60 height= 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "change_tree"
-				position = { x=230 y=130 }
-				size = { width = 478 height = 1350 }
-				slotsize = { width=60 height= 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "freedom_tree"
-				position = { x=230 y=130 }
-				size = { width = 478 height = 1350 }
-				slotsize = { width=60 height= 60 }
-				format = "UP"				
-			}
-
-			containerWindowType = {
-				name = "techtree_xor_item1"
-				position = { x=445 y=1155 }
-				size = { width=60 height= 60 }
-
-				iconType = {
-					name = "powaa"
-					position = { x=0 y=0 }
-					spriteType = "GFX_techtree_xor_right"
-					pdx_tooltip = MUTUALLY_EXCLUSIVE_TREE
-				}
-				iconType = {
-					name = "owo"
-					position = { x=960 y=0 }
-					spriteType = "GFX_techtree_xor_left"
-					pdx_tooltip = MUTUALLY_EXCLUSIVE_TREE
-				}
-				iconType = {
-					name = "uwu"
-					position = { x=960 y=0 }
-					spriteType = "GFX_techtree_xor_right"
-					pdx_tooltip = MUTUALLY_EXCLUSIVE_TREE
-				}
-				iconType = {
-					name = "reeee"
-					position = { x=1438 y=0 }
-					spriteType = "GFX_techtree_xor_left"
-					pdx_tooltip = MUTUALLY_EXCLUSIVE_TREE
-				}
-			}
-
 		}
 
 		containerWindowType = {
@@ -740,23 +470,6 @@ guiTypes = {
 				format = center
 				alwaystransparent = "yes"
 			}	
-			buttonType = {
-				name = "special_forces_doctrine_folder_tab"
-				position = { x = 518 y = 0 }
-				quadTextureSprite = "GFX_specialforcesdoctrine_tab_large"
-				frame = 1
-				clicksound = ui_doctrine_tab_air
-			}
-			instantTextBoxType = {
-				name = "special_forces_doctrine_folder_title"
-				text = "special_forces"
-				position = { x=568 y=18}
-				font = "hoi_20bs"
-				maxWidth = 160
-				maxHeight = 20
-				format = center
-				alwaystransparent = "yes"
-			}
 		}
 
 		buttonType = {
@@ -797,7 +510,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -833,7 +546,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -869,7 +582,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -878,45 +591,6 @@ guiTypes = {
 			format = center
 		}
 	}
-
-
-	
-	containerWindowType = {
-		name = "techtree_special_forces_doctrine_folder_item"
-		position = { x=-36 y=5 }
-		size = { width = 72 height = 72 }
-		clipping = no
-
-		background = {
-			name = "Background"
-			quadTextureSprite ="GFX_technology_unavailable_item_bg"			
-		}
-
-		iconType = {
-			name = "Icon"
-			position = { x=3 y=3 }
-			spriteType = "GFX_technology_medium"
-			alwaystransparent = yes
-		}
-		iconType = {
-			name = "bonus_icon"
-			position = { x=-1 y=-22 }
-			spriteType = "GFX_tech_bonus"
-		}
-		
-		instantTextBoxType = {
-			name = "bonus"
-			position = { x = -1 y = -22 }
-			textureFile = ""
-			font = "hoi_16mbs"
-			borderSize = {x = 4 y = 4}
-			text = "lol boat"
-			maxWidth = 80
-			maxHeight = 20
-			format = center
-		}
-	}
-
 	
 	containerWindowType = {
 		name = "technology_air_mission_entry"

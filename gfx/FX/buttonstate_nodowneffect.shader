@@ -35,10 +35,8 @@ ConstantBuffer( 0, 0 )
 {
 	float4x4 WorldViewProjectionMatrix;	
 	float4 Color;
-	float vXOffset;	// For textures with more than one frame
+	float vXOffset;
 };
-
-
 
 VertexShader =
 {
@@ -70,9 +68,7 @@ PixelShader =
 			OutColor *= Color;
 			return OutColor;
 		}
-		
-			
-		
+
 	]]
 
 	MainCode PixelShaderDown
@@ -84,9 +80,7 @@ PixelShader =
 			OutColor *= Color;
 			return OutColor;
 		}
-		
-			
-		
+
 	]]
 
 	MainCode PixelShaderDisable

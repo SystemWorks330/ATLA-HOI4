@@ -1,0 +1,129 @@
+guiTypes = {
+	containerWindowType = {
+		name = "atla_host_summary_window"
+		position = { x = 0 y = 0 }
+		size = { width = 496 height = 122 }
+
+		background = {
+			name = "atla_host_summary_window_bg"
+			quadTextureSprite = "GFX_tiled_plain_bg_small"
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "atla_host_map"
+			position = { x = 6 y = 5 }
+			size = { width = 484 height = 110 }
+
+			background = {
+				name = "atla_host_map_bg"
+				quadTextureSprite = "GFX_atla_journal_map"
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "atla_guest_portrait"
+				position = { x = 50 y = 55 }
+				spriteType = "GFX_Portrait_SAT_aang_small"
+				centerPosition = yes
+				pdx_tooltip = "ATLA_AVATAR_PORTRAIT_TOOLTIP"
+			}
+
+			containerWindowType = {
+				name = "atla_guest_record"
+				position = { x = 94 y = 7 }
+				size = { width = 382 height = 96 }
+
+				background = {
+					name = "atla_guest_record_bg"
+					quadTextureSprite = "GFX_tiled_plain_bg_small"
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "atla_guest_opinion"
+					position = { x = 12 y = 4 }
+					text = "ATLA_HOST_OPINION"
+					font = "hoi_18mbs"
+					maxWidth = 190
+					maxHeight = 24
+					format = left
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_OPINION_TT"
+				}
+
+				instantTextboxType = {
+					name = "atla_guest_rank"
+					position = { x = 202 y = 4 }
+					text = "ATLA_OPINION_TIER"
+					font = "hoi_16mbs"
+					maxWidth = 166
+					maxHeight = 24
+					format = right
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_OPINION_TT"
+				}
+
+				containerWindowType = {
+					name = "atla_host_rule"
+					position = { x = 10 y = 29 }
+					size = { width = 362 height = 4 }
+
+					background = {
+						name = "atla_host_rule_bg"
+						quadTextureSprite = "GFX_atla_journal_rule"
+						alwaystransparent = yes
+					}
+				}
+
+				instantTextboxType = {
+					name = "atla_guest_mastery"
+					position = { x = 12 y = 34 }
+					text = "ATLA_COMMAND_REQUIREMENT"
+					font = "hoi_16mbs"
+					maxWidth = 232
+					maxHeight = 20
+					format = left
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_COMMAND_HELP"
+				}
+
+				instantTextboxType = {
+					name = "atla_guest_threshold"
+					position = { x = 244 y = 34 }
+					text = "ATLA_COMMAND_THRESHOLD"
+					font = "hoi_16mbs"
+					maxWidth = 124
+					maxHeight = 20
+					format = right
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_COMMAND_HELP"
+				}
+
+				instantTextboxType = {
+					name = "atla_guest_practice"
+					position = { x = 12 y = 54 }
+					text = "ATLA_HOST_MASTERY"
+					font = "hoi_16mbs"
+					maxWidth = 356
+					maxHeight = 18
+					format = left
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_PRACTICE_INFO"
+				}
+
+				instantTextboxType = {
+					name = "atla_guest_schedule"
+					position = { x = 12 y = 72 }
+					text = "ATLA_HOST_SCHEDULE"
+					font = "hoi_16mbs"
+					maxWidth = 356
+					maxHeight = 19
+					format = left
+					vertical_alignment = center
+					pdx_tooltip = "ATLA_PRACTICE_INFO"
+				}
+			}
+		}
+	}
+}

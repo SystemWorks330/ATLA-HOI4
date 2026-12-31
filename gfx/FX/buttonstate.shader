@@ -53,7 +53,6 @@ PixelShader =
 			AddressU = "Wrap"
 			AddressV = "Wrap"
 		}
-		#This masking texture is the ACTUAL masking texture. The others are for animation
 		MaskingTexture =
 		{
 			Index = 5
@@ -63,9 +62,6 @@ PixelShader =
 			AddressU = "Clamp"
 			AddressV = "Clamp"
 		}
-
-
-
 
 	}
 }
@@ -101,7 +97,6 @@ VertexShader =
 		#endif
 
 		#ifdef MASKING
-			//A bit hacky, but we want the masking texture coordinates to be in the range [0,1]. We turn all 0's to 0 and all nonzero to 1.
 			Out.vMaskingTexCoord = saturate(v.vTexCoord * 1000); 
 		#endif
 		

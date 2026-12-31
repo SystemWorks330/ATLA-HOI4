@@ -58,16 +58,7 @@ guiTypes = {
 			moveable = no
 		}
 
-		# In future iterations we may want to show the same stats for the encountered enemies, as a comparison.
-		# So here it's just a matter of adding the right page, and hooking it up in the code.
 
-		#containerWindowType = {
-		#	name = "page_right"
-		#	position = { x=50%% y=45 }
-		#	size = { width=50%% height=100%% }
-		#	orientation= upper_left
-		#	moveable = no
-		#}
 	}
 
 
@@ -112,11 +103,6 @@ guiTypes = {
 			horizontal = yes
 			clickonly = yes
 				
-#			background = {
-#				name = "Background"	
-#				quadTextureSprite = "GFX_slider_bg"
-#				position = { x= -52 y = -13 }
-#			}
 			
 			slider = {
 				name = "Slider"	
@@ -239,7 +225,7 @@ guiTypes = {
 			size = { width = 610 height = 100%% }
 			slotsize = { width = 610 height = 150 }
 			max_slots_horizontal = 1
-			max_slots_vertical = 6 # Overwritten in code, so it's as many as can fit on the screen.
+			max_slots_vertical = 6
 			format = "UPPER_LEFT"
 		}
 
@@ -275,7 +261,6 @@ guiTypes = {
 			}
 		}
 
-		# Visibility is toggled in code
 		instantTextBoxType = {
 			name = "empty_msg"
 			position = { x = 30 y = 100 }
@@ -407,12 +392,11 @@ guiTypes = {
 					name ="equipments_list"
 					position = { x=0 y=0 }
 					orientation = "UPPER_LEFT"
-					size = { x=580 y=1 } # y is overwritten in code, so it's as tall as the parent window
+					size = { x=580 y=1 }
 					priority = 100
 					borderSize = {x=0 y=0}
 					scrollbartype = "standardlistbox_slider"
 				}
-				# Visibility is toggled in code
 				instantTextBoxType = {
 					name = "empty_msg"
 					position = { x = 5 y = 100 }
@@ -464,12 +448,11 @@ guiTypes = {
 					name ="equipments_list"
 					position = { x=0 y=30 }
 					orientation = "UPPER_LEFT"
-					size = { x=580 y=1 } # y is overwritten in code, so it's as tall as the parent window
+					size = { x=580 y=1 }
 					priority = 100
 					borderSize = {x=0 y=0}
 					scrollbartype = "standardlistbox_slider"
 				}
-				# Visibility is toggled in code
 				instantTextBoxType = {
 					name = "empty_msg"
 					position = { x = 5 y = 100 }
@@ -546,12 +529,11 @@ guiTypes = {
 			name ="div_templates_list"
 			position = { x=25 y=45 }
 			orientation = "UPPER_LEFT"
-			size = { x=580 y=1 } # y is overwritten in code, so it's as tall as the parent window
+			size = { x=580 y=1 }
 			priority = 100
 			borderSize = {x=0 y=0}
 			scrollbartype = "standardlistbox_slider"
 		}
-		# Visibility is toggled in code
 		instantTextBoxType = {
 			name = "empty_msg"
 			position = { x = 30 y = 100 }
@@ -565,7 +547,6 @@ guiTypes = {
 
 ####
 
-	# Entry used for equipment lost by enemy
 	containerWindowType = {
 		name = "combat_log_enemy_loss_item"
 		position = { x=0 y=0 }
@@ -606,7 +587,6 @@ guiTypes = {
 		}
 	}
 
-	# Entry used for equipment lost by us
 	containerWindowType = {
 		name = "combat_log_loss_item"
 		position = { x=0 y=0 }
@@ -748,7 +728,7 @@ guiTypes = {
 			position = { x=139 y=5 }
 			buttonText = ""
 			font = "hoi_18mbs"
-			format = left;
+			format = left
 			borderSize = { x=10 y=0 }
 		}
 		iconType = {
@@ -890,10 +870,6 @@ guiTypes = {
 			name = "atk_modifiers_window"
 			position = { x = 62 y = 3 }
 			size = { width = 25 height = 100 }
-#		background = {
-#			name = "Background"
-#			spriteType ="GFX_tiled_window_small_small"
-#		} 
 			gridBoxType = {
 				name = "gridbox"
 				position = { x = 3 y = 6 }
@@ -908,10 +884,6 @@ guiTypes = {
 			name = "def_modifiers_window"
 			position = { x = 519 y = 3 }
 			size = { width = 25 height = 100 }
-#			background = {
-#				name = "Background"
-#				spriteType ="GFX_tiled_window_small_small"
-#			} 
 			gridBoxType = {
 				name = "gridbox"
 				position = { x = 6 y = 6 }

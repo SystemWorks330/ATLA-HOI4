@@ -58,14 +58,26 @@ on_actions = {
 				country_event = { id = economy.2 }
 				country_event = { id = economy.3 hours = 1 }
 
+				
+				every_controlled_state = {
+					force_update_dynamic_modifier = yes
+				}
 				force_update_dynamic_modifier = yes
 
 				
 
+				set_variable = { army_low_prio_var = 1 }
 				set_variable = { army_medium_prio_var = 3 }
+				set_variable = { army_high_prio_var = 1 }
+				set_variable = { population_low_prio_var = 1 }
 				set_variable = { population_medium_prio_var = 3 }
+				set_variable = { population_high_prio_var = 1 }
+				set_variable = { workers_low_prio_var = 1 }
 				set_variable = { workers_medium_prio_var = 3 }
+				set_variable = { workers_high_prio_var = 1 }
+				set_variable = { occupied_low_prio_var = 1 }
 				set_variable = { occupied_medium_prio_var = 3 }
+				set_variable = { occupied_high_prio_var = 1 }
 
 				set_variable = { army_priority_var = 2 }
 				set_variable = { population_priority_var = 2 }
@@ -439,6 +451,14 @@ on_actions = {
 				}
 
 
+			}
+
+			if = {
+				limit = {
+					country_exists = FIR
+					FIR = { NOT = { has_country_flag = FIR_opening_reserves_initialized } }
+				}
+				FIR = { FIR_initialize_opening_reserves = yes }
 			}
 		}
 	}

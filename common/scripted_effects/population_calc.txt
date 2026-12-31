@@ -1,16 +1,6 @@
 
-### base pop * (1+n)^t
-
-### n = growth rate = 0.005
-
-### t = years
-
-
-
 pop_growth = {
 
-	#### growth rate
-	#set_temp_variable = { growth_rate = 1.005 }
 
 	set_temp_variable = { manpower_temp = THIS.state_population }
 
@@ -61,10 +51,7 @@ pop_growth = {
 	}
 }
 
-
-
 population_counter = {
-	#### population counter
 
 	set_variable = { max_population_k = max_manpower_k }
 	set_variable = { core_population_k = 0 }

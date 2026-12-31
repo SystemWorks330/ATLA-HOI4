@@ -1,0 +1,12 @@
+atla_avatar_opinion_ranking = {
+	targets = {
+		targets_dynamic = yes
+		target_non_existing = no
+		target_array = global.countries
+		target_trigger = { atla_aang_contender = yes }
+		score = {
+			base = 101
+			modifier = { always = yes add = mtth:avatar_opinion }
+		}
+	}
+}

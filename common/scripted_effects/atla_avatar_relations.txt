@@ -1,0 +1,190 @@
+atla_aang_add_goodwill = {
+	if = {
+		limit = { atla_aang_lifetime = yes atla_aang_rejects_leader = no }
+		set_temp_variable = { atla_new_opinion = mtth:avatar_opinion }
+		add_to_temp_variable = { atla_new_opinion = atla_opinion_gain }
+		clamp_temp_variable = { var = atla_new_opinion min = -100 max = 100 }
+		set_variable = { atla_aang_goodwill = atla_new_opinion }
+		subtract_from_variable = { atla_aang_goodwill = mtth:atla_aang_first_impression }
+		set_variable = { avatar_opinion = mtth:avatar_opinion }
+		if = {
+			limit = { atla_avatar_unrevealed = no }
+			set_country_flag = atla_aang_envoys
+		}
+	}
+}
+
+atla_sway_aang = {
+	if = {
+		limit = { atla_can_sway_aang = yes }
+		set_temp_variable = { atla_opinion_gain = 10 }
+		atla_aang_add_goodwill = yes
+		set_variable = { atla_aang_sway_days = 30 }
+	}
+}
+
+atla_gift_aang = {
+	if = {
+		limit = { atla_can_gift_aang = yes }
+		subtract_from_variable = { var = money_variable value = 15 }
+		set_temp_variable = { atla_opinion_gain = 15 }
+		atla_aang_add_goodwill = yes
+		set_variable = { atla_aang_gift_days = 60 }
+	}
+}
+
+atla_aang_tick_relations = {
+	if = {
+		limit = { has_variable = atla_aang_sway_days }
+		subtract_from_variable = { atla_aang_sway_days = 1 }
+		if = {
+			limit = { check_variable = { atla_aang_sway_days < 1 } }
+			clear_variable = atla_aang_sway_days
+		}
+	}
+	if = {
+		limit = { has_variable = atla_aang_gift_days }
+		subtract_from_variable = { atla_aang_gift_days = 1 }
+		if = {
+			limit = { check_variable = { atla_aang_gift_days < 1 } }
+			clear_variable = atla_aang_gift_days
+		}
+	}
+}
+
+atla_travel_with_katara = {
+	if = {
+		limit = {
+			check_variable = { global.avatar_team^num < 7 }
+			NOT = { is_in_array = { array = global.avatar_team value = token:SWT_katara } }
+		}
+		add_to_array = { global.avatar_team = token:SWT_katara }
+	}
+}
+
+atla_travel_with_sokka = {
+	if = {
+		limit = {
+			check_variable = { global.avatar_team^num < 7 }
+			NOT = { is_in_array = { array = global.avatar_team value = token:SWT_sokka } }
+		}
+		add_to_array = { global.avatar_team = token:SWT_sokka }
+	}
+}
+
+atla_travel_with_momo = {
+	if = {
+		limit = {
+			check_variable = { global.avatar_team^num < 7 }
+			NOT = { is_in_array = { array = global.avatar_team value = token:SAT_momo } }
+		}
+		add_to_array = { global.avatar_team = token:SAT_momo }
+	}
+}
+
+atla_invite_bumi = {
+	if = {
+		limit = { atla_can_invite_bumi = yes }
+		add_to_array = { global.avatar_team = token:ATLA_bumi }
+	}
+}
+
+atla_invite_kuzon = {
+	if = {
+		limit = { atla_can_invite_kuzon = yes }
+		add_to_array = { global.avatar_team = token:ATLA_kuzon }
+	}
+}
+
+atla_invite_pasang = {
+	if = {
+		limit = { atla_can_invite_pasang = yes }
+		add_to_array = { global.avatar_team = token:ATLA_pasang }
+	}
+}
+
+atla_invite_tashi = {
+	if = {
+		limit = { atla_can_invite_tashi = yes }
+		add_to_array = { global.avatar_team = token:ATLA_tashi }
+	}
+}
+
+atla_invite_katara = {
+	if = {
+		limit = { atla_can_invite_katara = yes }
+		atla_travel_with_katara = yes
+	}
+}
+
+atla_invite_sokka = {
+	if = {
+		limit = { atla_can_invite_sokka = yes }
+		atla_travel_with_sokka = yes
+	}
+}
+
+atla_invite_toph = {
+	if = {
+		limit = { atla_can_invite_toph = yes }
+		add_to_array = { global.avatar_team = token:ATLA_toph }
+	}
+}
+
+atla_invite_zuko = {
+	if = {
+		limit = { atla_can_invite_zuko = yes }
+		add_to_array = { global.avatar_team = token:ATLA_zuko }
+	}
+}
+
+atla_aang_daily_lessons = {
+	if = {
+		limit = { atla_aang_contactable = yes }
+		if = {
+			limit = { is_in_array = { array = global.avatar_team value = token:SAT_monk_gyatso } }
+			add_to_variable = { global.avatar_airbender_skill = 0.1 }
+		}
+		if = {
+			limit = { is_in_array = { array = global.avatar_team value = token:ATLA_bumi } }
+			add_to_variable = { global.avatar_earthbender_skill = 0.1 }
+		}
+		if = {
+			limit = { is_in_array = { array = global.avatar_team value = token:ATLA_kuzon } }
+			add_to_variable = { global.avatar_firebender_skill = 0.1 }
+		}
+		if = {
+			limit = { is_in_array = { array = global.avatar_team value = token:ATLA_pasang } }
+			add_to_variable = { global.avatar_spirituality = 0.1 }
+		}
+		if = {
+			limit = {
+				check_variable = { global.avatar_state < 100 }
+				OR = {
+					AND = {
+						atla_aang_early_journey = yes
+						is_in_array = { array = global.avatar_team value = token:ATLA_tashi }
+					}
+					atla_group_lesson_ready = yes
+				}
+			}
+			add_to_variable = { global.avatar_state = 0.1 }
+		}
+		if = {
+			limit = { is_in_array = { array = global.avatar_team value = token:SWT_katara } }
+			add_to_variable = { global.avatar_waterbender_skill = 0.1 }
+		}
+		if = {
+			limit = { is_in_array = { array = global.avatar_team value = token:SWT_sokka } }
+			add_to_variable = { global.avatar_spirituality = 0.1 }
+		}
+		if = {
+			limit = { is_in_array = { array = global.avatar_team value = token:ATLA_toph } }
+			add_to_variable = { global.avatar_earthbender_skill = 0.1 }
+		}
+		if = {
+			limit = { is_in_array = { array = global.avatar_team value = token:ATLA_zuko } }
+			add_to_variable = { global.avatar_firebender_skill = 0.1 }
+		}
+	}
+}

@@ -1,13 +1,11 @@
 guiTypes = {
 
-	# Top level window for all map icons
 	containerWindowType = {
 		name = "mapicons_container"
 		position = { x=0 y=0 }
 		size = { width=100%% height=100%% }
 	}
 
-	# Offset for unit counters when zoomed in, only y value used for now
 	positionType = {
 		name = "unit_counter_zoomed_in_offset"
 		position = { x = 0 y = 20 }
@@ -54,13 +52,12 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
-		iconType = {
-			name = "active_ability"
-			spriteType = "GFX_onmap_unit_counter_active_ability"
-			position = { x=32 y=-11 }
-			alwaystransparent = no
-			orientation = center
-			scale = 0.8
+		gridBoxType = {
+			name = "active_abilities"
+			position = { x=55 y=-9 }
+			slotsize = { width=25 height=25 }
+			max_slots_vertical = 1
+			format = "UPPER_LEFT"
 		}
 
 		iconType ={
@@ -158,6 +155,43 @@ guiTypes = {
 			name ="onmap_action_icon"
 			spriteType = "GFX_onmap_action_icon"
 			position = { x=54 y=7 }
+		}
+
+		iconType = {
+			name = "general_portrait"
+			spriteType = "GFX_portrait_unknown"
+			position = { x=36 y=3 }
+			alwaystransparent = yes
+			scale = 0.10
+		}
+
+		positionType = {
+			name = "unit_counter_hq_x_offset"
+			position = { x = -20 y = 0 }
+		}
+
+		iconType = {
+			name = "hq_badge"
+			spriteType = "GFX_hq_badge_bg"
+			position = { x=-20 y=0 }
+		}
+
+		iconType = {
+			name = "leader_enroute"
+			spriteType = "GFX_leader_en_route"
+			position = { x=-20 y=0 }
+		}
+	}
+
+	containerWindowType = {
+		name = "active_ability_item"
+		size = { width = 20 height = 20 }
+
+		iconType = {
+			name = "active_ability"
+			spriteType = "GFX_onmap_unit_counter_active_ability"
+			orientation = center
+			scale = 0.8
 		}
 	}
 
@@ -259,7 +293,7 @@ guiTypes = {
 			containerWindowType = {
 				name = "spotting_bar_fg_container"
 				position = { x=1 y=1 }
-				size = { width = 4 height = 27 } #size of bar fg
+				size = { width = 4 height = 27 }
 				clipping = yes
 
 				iconType = {
@@ -314,7 +348,6 @@ guiTypes = {
 			name ="pride_of_the_fleet_icon"
 			spriteType = "GFX_NV_icon_pride_small"
 			position = { x=24 y=10 }
-			#scale = 0.55
 			alwaystransparent = yes
 		}
 
@@ -443,7 +476,6 @@ guiTypes = {
 			name = "low_supply"
 			spriteType = "GFX_unitcounter_supply_status_strip"
 			position = { x=24 y=-4 }
-			#alwaystransparent = yes
 			scale = 0.75
 		}
 
@@ -473,13 +505,6 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
-		#iconType = {
-		#	name = "counter_ideology"
-		#	spriteType = "GFX_onmap_unit_counter_ideology"
-		#	position = { x=37 y=0 }
-		#	alwaystransparent = yes
-		#}
-		#
 		iconType = {
 			name = "counter_overlay"
 			spriteType = "GFX_onmap_unit_counter_overlay"
@@ -511,13 +536,6 @@ guiTypes = {
 			format = center
 			alwaystransparent = yes
 		}
-		#iconType = {
-		#	name = "bar_org"
-		#	spriteType = "GFX_mapicon_unit_bar_org"
-		#	position = { x=14 y=8 }
-		#	alwaystransparent = yes
-		#	rotation = 1.5708
-		#}
 		iconType = {
 			name = "bar_str"
 			spriteType = "GFX_mapicon_unit_bar_str"
@@ -569,7 +587,6 @@ guiTypes = {
 		}
 	}
 
-	#### UNIT MAP ICON
 	containerWindowType = {
 		name = "unit_mapicon"
 		position = { x=0 y=0 }
@@ -587,10 +604,8 @@ guiTypes = {
 	}
 
 
-	#### VICTORY POINTS MAP ICON
 	containerWindowType = {
 		name = "victory_point_mapicon"
-		#backGround =""
 		position = { x=0 y=0 }
 		size = { width=160 height=30 }
 		orientation = upper_left
@@ -614,10 +629,8 @@ guiTypes = {
 		}
 	}
 
-	#### CAPITAL MAP ICON
 	containerWindowType = {
 		name = "capital_mapicon"
-		#backGround =""
 		position = { x=0 y=0 }
 		size = { width=160 height=30 }
 		orientation = upper_left
@@ -642,9 +655,6 @@ guiTypes = {
 		}
 	}
 
-
-	#### RESOURCE MAP ICON
-	
 	containerWindowType = {
 		name = "resource_mapicon_item"
 		position = { x = 0 y = 0 }
@@ -671,7 +681,6 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "resource_mapicon"
-		#backGround =""
 		position = { x = 0 y = 0 }
 		size = { width = 100 height = 25 }
 		orientation = upper_left
@@ -694,7 +703,6 @@ guiTypes = {
 		}
 	}
 
-	#### STATE MODIFIER MAP ICON
 
 	containerWindowType = {
 		name = "state_modifier_mapicon"
@@ -712,7 +720,6 @@ guiTypes = {
 		}
 	}
 
-	#### CONSTRUCTION INFO MAP ICON
 	containerWindowType = {
 		name = "construction_info_mapicon"
 		position = { x=0 y=0 }
@@ -766,7 +773,17 @@ guiTypes = {
 				alwaystransparent = yes
 				format = left
 			}
-		}
+		
+
+iconType = {
+				name = "dam_icon"
+				quadTextureSprite = "GFX_dam_icon_small"
+				position = { x=64 y=21 }
+				frame = 1
+				scale = 0.8
+				Orientation = "UPPER_LEFT"
+			}
+}
 
 		containerWindowType = {
 			name = "conversion_info_window"
@@ -819,7 +836,6 @@ guiTypes = {
 				text = ""
 				maxWidth = 52
 				maxHeight = 20
-				#format = center
 				alwaystransparent = yes
 			}
 
@@ -830,16 +846,13 @@ guiTypes = {
 				text = ""
 				maxWidth = 52
 				maxHeight = 20
-				#format = center
 				alwaystransparent = yes
 			}
 		}
 	}
 
-	#### AIR BASES MAP ICON
 	containerWindowType = {
 		name = "air_base_mapicon"
-		#backGround =""
 		position = { x=0 y=0 }
 		size = { width=32 height=32 }
 		orientation = upper_left
@@ -896,7 +909,6 @@ guiTypes = {
 		}
 	}
 
-	#### ROCKET SITE MAP ICON
 	containerWindowType = {
 		name = "rocket_site_mapicon"
 		position = { x=0 y=0 }
@@ -924,7 +936,6 @@ guiTypes = {
 		}
 	}
 	
-	#### GUN EMPLACEMENT MAP ICON
 	containerWindowType = {
 		name = "gun_emplacement_mapicon"
 		position = { x=0 y=0 }
@@ -943,7 +954,6 @@ guiTypes = {
 		}
 	}
 	
-	#### SPECIAL FACILITY MAP ICON
 	containerWindowType = {
 		name = "special_facility_mapicon"
 		position = { x=0 y=0 }
@@ -957,7 +967,6 @@ guiTypes = {
 		}
 	}
 	
-	#### NAVAL HEADQUARTER MAP ICON
 	containerWindowType = {
 		name = "naval_headquarter_mapicon"
 		position = { x=0 y=0 }
@@ -971,10 +980,8 @@ guiTypes = {
 		}
 	}
 
-	#### NAVAL BASES MAP ICON
 	containerWindowType = {
 		name = "naval_base_mapicon"
-		#backGround =""
 		position = { x=0 y=0 }
 		size = { width=32 height=32 }
 		orientation = upper_left
@@ -1011,11 +1018,10 @@ guiTypes = {
 	}
 
 
-	#### NAVAL COMBAT RESULTS MAP ICON
 	containerWindowType = {
 		name = "naval_combat_results_mapicon"
 		position = { x=0 y=0 }
-		size = { width=19 height=24 } # WARNING: To make sure icon will not be misplaced, set the size to the true size of the content
+		size = { width=19 height=24 }
 		orientation = upper_left
 		clipping = no
 
@@ -1027,11 +1033,10 @@ guiTypes = {
 	}
 
 
-	#### NAVAL COMBAT MAP ICON
 	containerWindowType = {
 		name = "naval_combat_mapicon"
 		position = { x=0 y=0 }
-		size = { width=33 height=43 } # WARNING: To make sure icon will not be misplaced, set the size to the true size of the content
+		size = { width=33 height=43 }
 		orientation = upper_left
 		clipping = no
 
@@ -1105,16 +1110,12 @@ guiTypes = {
 	}
 
 
-	#### LAND COMBAT MAP ICON
 	containerWindowType = {
 		name = "land_combat_mapicon"
-		#backGround =""
 		position = { x=0 y=0 }
-		size = { width=35 height=34 } # WARNING: To make sure icon will not be misplaced, set the size to the true size of the content
+		size = { width=35 height=34 }
 		clipping = no
 		orientation = upper_left
-
-
 
 		iconType={
 			name ="battle_indicator_direction"
@@ -1173,10 +1174,8 @@ guiTypes = {
 		clipping = no
 	}
 
-	#### AIR MISSIONS MAP ICON
 	containerWindowType = {
 		name = "air_mission_mapicon"
-		#backGround =""
 		position = { x=0 y=0 }
 		size = { width=128 height=32 }
 		orientation = upper_left
@@ -1203,9 +1202,8 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "air_mission_mapicon_entry"
-		#backGround =""
 		position = { x=0 y=0 }
-		size = { width=42 height=21 } # WARNING: To make sure icon will not be misplaced, set the size to the true size of the content
+		size = { width=42 height=21 }
 		orientation = upper_left
 
 		iconType = {
@@ -1265,9 +1263,8 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "naval_mission_mapicon_entry"
-		#backGround =""
 		position = { x=0 y=0 }
-		size = { width=42 height=66 } # WARNING: To make sure icon will not be misplaced, set the size to the true size of the content
+		size = { width=42 height=66 }
 		orientation = upper_left
 
 		buttonType = {
@@ -1316,7 +1313,6 @@ guiTypes = {
 		}
 	}
 	
-	#### STRATEGIC LOCATION MAP ICON
 	containerWindowType = {
 		name = "strategic_location_mapicon"
 		position = { x=0 y=0 }
@@ -1325,22 +1321,19 @@ guiTypes = {
 		
 		buttonType ={
 			name ="bg_btn"
-			spriteType = "GFX_NV_icon_pride" # Replaced from code
+			spriteType = "GFX_NV_icon_pride"
 			position = { x=0 y=0 }
 			scale = 0.55
 		}
 	}
 	
-	#### NAVAL MISSIONS MAP ICON
 	containerWindowType = {
 		name = "naval_mission_mapicon"
-		#backGround =""
 		position = { x=0 y=0 }
 		orientation = upper_left
 
 		containerWindowType = {
 			name = "content"
-			#backGround =""
 			position = { x=0 y=0 }
 			orientation = upper_left
 
@@ -1487,12 +1480,11 @@ guiTypes = {
 		}
 	}
 
-	# Naval mission extension window
 	containerWindowType = {
 		name = "naval_mission_ships"
-		position = {x=0 y=0} # Pos set in code - attached to "naval_mission_mapicon"
+		position = {x=0 y=0}
 		orientation = upper_left
-		size = { width=335 height=147 } # Height set in code, but here is set max height
+		size = { width=335 height=147 }
 		clipping = no
 		moveable = no
 
@@ -1534,9 +1526,9 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "naval_mission_ships_entry"
-		position = {x=0 y=0} # Pos set in code - attached to "naval_mission_mapicon"
+		position = {x=0 y=0}
 		orientation = upper_left
-		size = {width=302 height=24} # Height set in code, but here is set max height
+		size = {width=302 height=24}
 
 		buttonType ={
 			name ="btn"
@@ -1561,10 +1553,9 @@ guiTypes = {
 		}
 	}
 
-	#### NAVAL MINES
 	containerWindowType = {
 		name = "naval_mines_map_icon"
-		position = { x=0 y=-28 } # Pos is attached to "naval_mission_mapicon"
+		position = { x=0 y=-28 }
 		size = { width=71 height=22 }
 		orientation = upper_left
 
@@ -1585,12 +1576,10 @@ guiTypes = {
 		}
 	}
 
-	#### SUPPLY MAP ICON
 	containerWindowType = {
 		name = "supply_mapicon"
-		#backGround =""
 		position = { x=0 y=0 }
-		size = { width=132 height=77 } # X = 3x width of background
+		size = { width=132 height=77 }
 		orientation = upper_left
 
 		iconType ={
@@ -1617,7 +1606,6 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "infra_wnd"
-			#backGround =""
 			position = { x=42 y=0 }
 			size = { width=44 height=77 }
 			orientation = upper_left
@@ -1665,7 +1653,6 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "port_wnd"
-			#backGround =""
 			position = { x=75 y=0 }
 			size = { width=44 height=77 }
 			orientation = upper_left
@@ -1705,11 +1692,10 @@ guiTypes = {
 		}
 	}
 
-	#### PEACE COST MAP ICON
 	containerWindowType = {
 		name = "peace_cost_mapicon"
 		position = { x=0 y=0 }
-		size = { width=100 height=24 } # X = 3x width of background
+		size = { width=100 height=24 }
 		orientation = upper_left
 
 		instantTextboxType = {
@@ -1726,7 +1712,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "adjacency_rule_mapicon"
 		position = { x=0 y=0 }
-		size = { width=32 height=27 } # X = 3x width of background
+		size = { width=32 height=27 }
 		orientation = upper_left
 
 		iconType = {
@@ -1780,7 +1766,6 @@ guiTypes = {
 		}
 	}
 
-	#### DECISIONS MAP ICON
 	containerWindowType = {
 		name = "decision_mapicon_container"
 		position = { x=0 y=0 }
@@ -1789,10 +1774,10 @@ guiTypes = {
 
 		gridboxtype = {
 			name = "decisions_gridbox"
-			position = { x = 0 y = 0 } #Set in code
+			position = { x = 0 y = 0 }
 			size = { width = 100%% height = 100%% }
-			slotsize = { width = 130 height = 40 } ## Anything less than 50 width makes CP custom costs overlap unreadably
-			max_slots_horizontal = 3 #Set in code
+			slotsize = { width = 130 height = 40 }
+			max_slots_horizontal = 3
 		}
 	}
 
@@ -1838,7 +1823,7 @@ guiTypes = {
 			containerWindowType = {
 				name = "spotting_bar_fg_container"
 				position = { x=1 y=1 }
-				size = { width = 4 height = 12 } #size of bar fg
+				size = { width = 4 height = 12 }
 				clipping = yes
 
 				iconType = {
@@ -1902,7 +1887,7 @@ guiTypes = {
 
 			positionType = {
 				name = "cost_text_horizontal_margin"
-				position = { x = 11 y = 11 } # Added to the width of the container when resizing it to fit the text.
+				position = { x = 11 y = 11 }
 			}
 
 			instantTextboxType = {
@@ -1935,10 +1920,8 @@ guiTypes = {
 	}
 
 
-	#### RESISTANCE COMPLIANCE MAP ICON
 	containerWindowType = {
 		name = "resistance_compliance_map_icon"
-		#backGround =""
 		position = { x = 0 y = 0 }
 		size = { width = 100 height = 25 }
 
@@ -1963,7 +1946,6 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "resistance_compliance_map_icon_modifier_entry"
-		#backGround =""
 		position = { x = 0 y = 0 }
 		size = { width = 31 height = 31 }
 
@@ -1987,10 +1969,6 @@ guiTypes = {
 		size = { width=@intel_map_mode_map_icon_box_width height=64 }
 		clipping = no
 
-		#background = {
-		#	name = "bg"
-		#	spriteType = "GFX_tiled_window_small_small"
-		#}
 
 		overlappingElementsBoxType = {
 			name = "entries"
@@ -2001,7 +1979,6 @@ guiTypes = {
 		}
 	}
 
-	# entries should have roughly the same size
 	@intel_map_mode_map_icon_width=48
 	@intel_map_mode_map_icon_height=48
 	containerWindowType = {
@@ -2067,7 +2044,7 @@ guiTypes = {
 		buttonType = {
 			name = "phase_btn"
 			position = { x=4 y=-3 }
-			scale = 0.72 # because we use same as in main view
+			scale = 0.72
 			spriteType = "GFX_phase_infiltration_border_small"
 		}
 
@@ -2086,7 +2063,6 @@ guiTypes = {
 			maxHeight = 20
 			format = center
 			fixedsize=yes
-			#alwaystransparent = yes
 		}
 
 		iconType = {
@@ -2200,19 +2176,6 @@ guiTypes = {
 		position = { x=0 y=0 }
 		size = { width=150 height=90 }
 
-		#background = {
-		#	name = "crypto_on_map_bg"
-		#	spriteType = "GFX_crypto_on_map_bg"
-		#	position = {x = 8  y = 5 }
-
-		#}
-
-		#iconType = {
-		#	name = "frame_icon"
-		#	position = { x=6 y=8 }
-		#	spriteType = "GFX_mapicon_operative_mission_background"
-		#}
-
 		iconType = {
 			name = "large_flag"
 			spriteType = "GFX_mapicon_unit_large_flag_stripe"
@@ -2243,12 +2206,6 @@ guiTypes = {
 			scale = 0.65
 		}
 
-		#iconType = {
-		#	name = "decrytion_bar_bg"
-		#	position = { x = 40 y = 28 }
-		#	spriteType = "GFX_crypto_bar_small_bg"
-		#	alwaystransparent = yes
-		#}
 
 		iconType = {
 			name = "cartouche_icn"
@@ -2438,7 +2395,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "air_and_navy_ledger_view"
 			position = { x=0 y=-32 }
-			size = { width = 25 height = 5 } # added to actual calculated size
+			size = { width = 25 height = 5 }
 
 			background = {
 				name = "Background"
@@ -2623,15 +2580,12 @@ guiTypes = {
 		position = { x=0 y=0 }
 		size = { width = 110 height = 130 }
 		
-		# horizontal grid above the widget with negotiator flags
-		# if a lot of them, they will stack up, like a pile of cards
 		containerWindowType = {
 			name = "flags"
 			position = { x=0 y=0 }
 			size = { width = 100% height = 30 }
 			
 			OverlappingElementsBoxType = {
-				# type negotiator_flag_entry - cf. peaceconferencewindow.gui
 				name = "negotiator_flags"
 				position = { x = 0 y = 0 }
 				size = { x = 100 y = 21 }
@@ -2662,9 +2616,7 @@ guiTypes = {
 				alwaystransparent = yes
 			}
 			
-			# vertical grid with state resources
 			gridBoxType = {
-				# type peace_resource_item
 				name = "resources_grid"
 				position = {x=0 y=25}
 				size = {width=55 height=108}
@@ -2702,13 +2654,13 @@ guiTypes = {
 	containerWindowType = {
 		name = "raid_map_icon"
 		position = { x = 0 y = 0 }
-		size = { width = 0 height = 0 }  # Set size to (0,0) so that icon is centered around its world anchor point instead of somewhere else
+		size = { width = 0 height = 0 }
 		clipping = no
 		orientation = center
 
 		containerWindowType = {
 			name = "raid_map_icon_button_container"
-			position = { x = -15 y = -15 }  # should be negative half the texture size to be centered
+			position = { x = -15 y = -15 }
 			size = { width = 30 height = 30 }
 			clipping = no
 

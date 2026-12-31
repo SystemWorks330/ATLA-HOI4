@@ -1,0 +1,27 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			atla_check_aang_commission = yes
+			if = {
+				limit = { has_country_flag = calculator }
+				if = {
+					limit = { has_variable = global.atla_aang_injury }
+					subtract_from_variable = { global.atla_aang_injury = 1 }
+					if = {
+						limit = { check_variable = { global.atla_aang_injury < 1 } }
+						clear_variable = global.atla_aang_injury
+					}
+				}
+				if = {
+					limit = { has_variable = global.atla_order_days }
+					subtract_from_variable = { global.atla_order_days = 1 }
+					if = {
+						limit = { check_variable = { global.atla_order_days < 1 } }
+						clear_variable = global.atla_order_days
+						clr_global_flag = atla_aang_recalled_during_order
+					}
+				}
+			}
+		}
+	}
+}

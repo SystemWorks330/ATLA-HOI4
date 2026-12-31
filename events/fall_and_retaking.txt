@@ -2,7 +2,6 @@
 add_namespace = far_news
 add_namespace = fir_battle
 
-### taku battle
 country_event = {
 	id = fir_battle.1
 	title = fir_battle.1.t
@@ -35,21 +34,17 @@ country_event = {
 	
 	option = {
 		name = fir_battle.1.a
-		### came to stay
 		FIR = { 
 			activate_mission = taku_conquest_expectations
 			country_event = { days = 60 id = fir_battle.2 } 
 		}
-		#custom_effect_tooltip = conquest_expectations
 	}
 	option = {
 		name = fir_battle.1.b
-		### see how it goes
 	}
 	
 }
 
-### taku concerns
 country_event = {
 	id = fir_battle.2
 	title = fir_battle.2.t
@@ -73,20 +68,17 @@ country_event = {
 	
 	option = {
 		name = fir_battle.2.a
-		### make propaganda
 		
 		add_political_power = -100
 	}
 	option = {
 		name = fir_battle.2.b
-		### hide the truth
 
 		add_war_support = -0.05
 	}
 	
 }
 
-### taku failure
 country_event = {
 	id = fir_battle.10
 	title = fir_battle.10.t
@@ -105,13 +97,11 @@ country_event = {
 	
 	option = {
 		name = fir_battle.10.a
-		### too bad
 
 	}
 	
 }
 
-# fall of taku
 country_event = {
 	id = fir_battle.3
 	title = fir_battle.3.t
@@ -122,7 +112,7 @@ country_event = {
 
 	is_triggered_only = yes
 
-	option = { #a great idea!
+	option = {
 		name = fir_battle.3.a
 		ai_chance = {
 			base = 100
@@ -170,7 +160,7 @@ country_event = {
 		}
 	}
 
-	option = { #rather not
+	option = {
 		name = fir_battle.3.b
 		ai_chance = {
 			base = 0
@@ -265,7 +255,7 @@ news_event = {
 		add_to_variable = {
 			var = weekly_accumulated_exhaustion
 			value = 5
-			tooltip = war_weariness_add_tooltip
+			tooltip = atla_event_war_weariness_add_tooltip
 		}
 	}
 	option = {
@@ -275,7 +265,6 @@ news_event = {
 }
 
 
-### yu dao battle
 country_event = {
 	id = fir_battle.4
 	title = fir_battle.4.t
@@ -317,21 +306,17 @@ country_event = {
 	
 	option = {
 		name = fir_battle.4.a
-		### our bread basket
 		FIR = { 
 			activate_mission = yudao_conquest_expectations
 			country_event = { days = 60 id = fir_battle.5 } 
 		}
-		#custom_effect_tooltip = conquest_expectations
 	}
 	option = {
 		name = fir_battle.4.b
-		### see how it goes
 	}
 	
 }
 
-### yu dao concerns
 country_event = {
 	id = fir_battle.5
 	title = fir_battle.5.t
@@ -355,7 +340,6 @@ country_event = {
 	
 	option = {
 		name = fir_battle.5.a
-		### make propaganda
 		
 		add_political_power = -100
 		add_days_mission_timeout = {
@@ -365,14 +349,12 @@ country_event = {
 	}
 	option = {
 		name = fir_battle.5.b
-		### hide the truth
 
 		add_war_support = -0.05
 	}
 	
 }
 
-### yu dao failure
 country_event = {
 	id = fir_battle.6
 	title = fir_battle.6.t
@@ -391,7 +373,6 @@ country_event = {
 	
 	option = {
 		name = fir_battle.6.a
-		### the war is not going well
 		
 		
 	}
@@ -475,7 +456,7 @@ news_event = {
 		add_to_variable = {
 			var = weekly_accumulated_exhaustion
 			value = 5
-			tooltip = war_weariness_add_tooltip
+			tooltip = atla_event_war_weariness_add_tooltip
 		}
 	}
 	option = {
@@ -484,7 +465,6 @@ news_event = {
 	}
 }
 
-### garsai battle
 country_event = {
 	id = fir_battle.7
 	title = fir_battle.7.t
@@ -525,7 +505,6 @@ country_event = {
 	
 	option = {
 		name = fir_battle.7.a
-		### our bread basket
 		hidden_effect = {
 			FIR = { 
 				activate_mission = garsai_conquest_expectations
@@ -536,12 +515,10 @@ country_event = {
 	}
 	option = {
 		name = fir_battle.7.b
-		### see how it goes
 	}
 	
 }
 
-### garsai concerns
 country_event = {
 	id = fir_battle.8
 	title = fir_battle.8.t
@@ -565,7 +542,6 @@ country_event = {
 	
 	option = {
 		name = fir_battle.8.a
-		### make propaganda
 		
 		add_political_power = -100
 		add_days_mission_timeout = {
@@ -575,14 +551,12 @@ country_event = {
 	}
 	option = {
 		name = fir_battle.8.b
-		### hide the truth
 
 		add_war_support = -0.05
 	}
 	
 }
 
-### garsai failure
 country_event = {
 	id = fir_battle.9
 	title = fir_battle.9.t
@@ -601,14 +575,12 @@ country_event = {
 	
 	option = {
 		name = fir_battle.9.a
-		### the war is not going well
 		
 		
 	}
 	
 }
 
-### ba sing se siege starts battle
 country_event = {
 	id = fir_battle.11
 	title = fir_battle.11.t
@@ -636,7 +608,6 @@ country_event = {
 	option = {
 		name = fir_battle.11.a
 
-		### general irohs siege
 
 		trigger = {
 			has_character = FIR_iroh
@@ -663,7 +634,6 @@ country_event = {
 	option = {
 		name = fir_battle.11.b
 
-		### general ozais siege
 
 		trigger = {
 			has_character = FIR_ozai
@@ -686,7 +656,6 @@ country_event = {
 	option = {
 		name = fir_battle.11.c
 
-		### random general siege
 
 		trigger = {
 			
@@ -702,7 +671,6 @@ country_event = {
 	option = {
 		name = fir_battle.11.d
 
-		### no siege
 
 		trigger = {
 			
@@ -887,7 +855,7 @@ news_event = {
 		add_to_variable = {
 			var = weekly_accumulated_exhaustion
 			value = 5
-			tooltip = war_weariness_add_tooltip
+			tooltip = atla_event_war_weariness_add_tooltip
 		}
 	}
 	option = {

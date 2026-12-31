@@ -205,7 +205,6 @@ legitimacy_war_support = {
 		set_temp_variable = { war_support = 50 }
 		subtract_from_temp_variable = { war_support = centralisation_variable }
 		divide_temp_variable = { war_support = 250 }
-		#clamp_temp_variable = { var = war_support min = 0 }
 		
 		add = war_support
 	}
@@ -217,7 +216,6 @@ legitimacy_stability = {
 		set_temp_variable = { stability = -50 }
 		add_to_temp_variable = { stability = centralisation_variable }
 		divide_temp_variable = { stability = 250 }
-		#clamp_temp_variable = { var = stability min = 0 }
 		
 		add = stability
 	}
@@ -309,6 +307,16 @@ war_weariness_peanalty_2 = {
 	}
 }
 
+spirit_coordination_modifier = {
+	base = 0
+	modifier = {
+		set_temp_variable = { coordination = logistic_spirit_var }
+		multiply_temp_variable = { coordination = 0.03 }
+		subtract_from_temp_variable = { coordination = 1 }
+		
+		add = coordination
+	}
+}
 
 spirit_supply_modifier = {
 	base = 0
@@ -369,6 +377,55 @@ spirit_leader_level_modifier = {
 		multiply_temp_variable = { leader_level = 0.1 }
 		
 		add = leader_level
+	}
+}
+
+naval_spirit_invasion_division_cap = {
+	base = 0
+	modifier = {
+		set_temp_variable = { naval_spirit_value = naval_discipline_spirit_var }
+		multiply_temp_variable = { naval_spirit_value = 1.0 }
+		add = naval_spirit_value
+	}
+}
+naval_spirit_invasion_prep_speed = {
+	base = 0
+	modifier = {
+		set_temp_variable = { naval_spirit_value = naval_discipline_spirit_var }
+		multiply_temp_variable = { naval_spirit_value = 0.001 }
+		add = naval_spirit_value
+	}
+}
+naval_spirit_strike_targetting = {
+	base = 0
+	modifier = {
+		set_temp_variable = { naval_spirit_value = naval_quality_spirit_var }
+		multiply_temp_variable = { naval_spirit_value = 0.001 }
+		add = naval_spirit_value
+	}
+}
+naval_spirit_port_strike = {
+	base = 0
+	modifier = {
+		set_temp_variable = { naval_spirit_value = naval_quality_spirit_var }
+		multiply_temp_variable = { naval_spirit_value = 0.001 }
+		add = naval_spirit_value
+	}
+}
+naval_spirit_escort_efficiency = {
+	base = 0
+	modifier = {
+		set_temp_variable = { naval_spirit_value = naval_coordination_spirit_var }
+		multiply_temp_variable = { naval_spirit_value = 0.001 }
+		add = naval_spirit_value
+	}
+}
+naval_spirit_sortie_efficiency = {
+	base = 0
+	modifier = {
+		set_temp_variable = { naval_spirit_value = naval_coordination_spirit_var }
+		multiply_temp_variable = { naval_spirit_value = 0.001 }
+		add = naval_spirit_value
 	}
 }
 
@@ -521,8 +578,6 @@ bender_k = {
 		add = bender_manpower_k
 	}
 }
-
-
 
 fire_settler_modifier = {
 	base = 0
@@ -736,8 +791,6 @@ refugee_supplies = {
 	}
 }
 
-
-
 animal_breeding = {
 	base = 0
 	modifier = {
@@ -807,6 +860,21 @@ overlord_influence = {
 avatar_opinion = {
 	base = 0
 	modifier = {
+		OR = { atla_aang_lifetime = yes atla_hostile_to_avatar = yes }
+		atla_aang_rejects_leader = yes
+		add = -100
+	}
+	modifier = {
+		atla_aang_lifetime = yes
+		atla_aang_rejects_leader = no
+		set_temp_variable = { atla_personal_opinion = mtth:atla_aang_first_impression }
+		add_to_temp_variable = { atla_personal_opinion = mtth:atla_active_goodwill }
+		clamp_temp_variable = { var = atla_personal_opinion min = -100 max = 100 }
+		add = atla_personal_opinion
+	}
+	modifier = {
+		atla_aang_lifetime = no
+		atla_hostile_to_avatar = no
 		set_temp_variable = { avatar_opinion = 50 }
 
 		set_temp_variable = { avatar_opinion_tension = ROOT.has_added_tension_amount }
@@ -830,6 +898,11 @@ avatar_opinion = {
 opinion_of_avatar = {
 	base = 0
 	modifier = {
+		atla_hostile_to_avatar = yes
+		add = -100
+	}
+	modifier = {
+		atla_hostile_to_avatar = no
 		set_temp_variable = { opinion_of_avatar = global.base_avatar_opinion }
 
 		set_temp_variable = { opinion_of_avatar_modifier = modifier@opinion_of_avatar_modifier }
@@ -849,11 +922,7 @@ opinion_of_avatar = {
 avatar_effect_modifier = {
 	base = 0
 	modifier = {
-		set_temp_variable = { effect_modifier = global.base_avatar_opinion }
-
-		set_temp_variable = { opinion_of_avatar_modifier = modifier@opinion_of_avatar_modifier }
-
-		add_to_temp_variable = { effect_modifier = opinion_of_avatar_modifier }
+		set_temp_variable = { effect_modifier = mtth:opinion_of_avatar }
 
 		multiply_temp_variable = { effect_modifier = 0.001 }
 

@@ -1,0 +1,233 @@
+atla_appoint_aang = {
+	if = {
+		limit = { atla_can_appoint_aang = yes }
+		if = {
+			limit = { NOT = { has_character = SAT_aang } }
+			if = {
+				limit = { SAT = { has_character = SAT_aang } }
+				SAT = {
+					atla_check_aang_commission = yes
+					SAT_aang = { set_nationality = ROOT }
+				}
+			}
+			else = {
+				every_other_country = {
+					limit = { has_character = SAT_aang }
+					atla_check_aang_commission = yes
+					SAT_aang = { set_nationality = ROOT }
+				}
+			}
+		}
+		if = {
+			limit = { has_character = SAT_aang }
+			SAT_aang = {
+				if = {
+					limit = { is_unit_leader = no }
+					atla_restore_aang_role = yes
+				}
+				atla_record_aang_skills = yes
+				set_character_flag = character_born
+				set_character_flag = character_general
+				set_character_flag = atla_aang_commission
+			}
+		}
+	}
+}
+
+atla_apply_avatar_mastery = {
+	if = {
+		limit = { atla_aang_in_command = yes }
+		atla_first_light = yes
+		set_variable = { atla_bonus_power = mtth:atla_extra_power }
+		set_variable = { atla_bonus_defence = mtth:atla_extra_defence }
+		set_variable = { atla_bonus_org = mtth:atla_extra_org }
+		set_variable = { atla_bonus_strength = mtth:atla_extra_strength }
+		add_dynamic_modifier = { modifier = atla_avatar_mastery_bonus days = 4 }
+		set_variable = { global.atla_order_days = 21 }
+		if = {
+			limit = { check_variable = { global.avatar_state < 25 } }
+			random = { chance = 70 atla_aang_loses_control = yes }
+		}
+	}
+}
+
+atla_record_aang_skills = {
+	if = { limit = { NOT = { has_trait = avatar_trait } } add_unit_leader_trait = avatar_trait }
+	if = { limit = { NOT = { has_trait = air_prodigy_trait } } add_unit_leader_trait = air_prodigy_trait }
+	set_variable = { global.atla_base_rank = skill_level }
+	set_variable = { global.atla_base_attack = attack_level }
+	set_variable = { global.atla_base_defense = defense_level }
+	set_variable = { global.atla_base_planning = planning_level }
+	set_variable = { global.atla_base_logistics = logistics_level }
+}
+
+atla_restore_aang_role = {
+	add_corps_commander_role = {
+		traits = { avatar_trait air_prodigy_trait }
+		skill = 1
+		attack_skill = 1
+		defense_skill = 1
+		planning_skill = 1
+		logistics_skill = 1
+	}
+	if = {
+		limit = { check_variable = { global.atla_base_rank > 1 } }
+		for_loop_effect = {
+			start = 1
+			end = global.atla_base_rank
+			add_skill_level = 1
+		}
+	}
+	if = {
+		limit = { check_variable = { global.atla_base_attack > 1 } }
+		for_loop_effect = {
+			start = 1
+			end = global.atla_base_attack
+			add_attack = 1
+		}
+	}
+	if = {
+		limit = { check_variable = { global.atla_base_defense > 1 } }
+		for_loop_effect = {
+			start = 1
+			end = global.atla_base_defense
+			add_defense = 1
+		}
+	}
+	if = {
+		limit = { check_variable = { global.atla_base_planning > 1 } }
+		for_loop_effect = {
+			start = 1
+			end = global.atla_base_planning
+			add_planning = 1
+		}
+	}
+	if = {
+		limit = { check_variable = { global.atla_base_logistics > 1 } }
+		for_loop_effect = {
+			start = 1
+			end = global.atla_base_logistics
+			add_logistics = 1
+		}
+	}
+}
+
+atla_check_aang_commission = {
+	if = {
+		limit = { has_character = SAT_aang }
+		if = {
+			limit = {
+				OR = {
+					has_global_flag = avatar_cycle_broken
+					has_global_flag = avatar_misu
+				}
+			}
+			SAT_aang = {
+				if = {
+					limit = { NOT = { has_character_flag = character_death } }
+					set_character_flag = character_death
+					clr_character_flag = atla_aang_commission
+					clr_character_flag = character_general
+					if = { limit = { is_unit_leader = yes } remove_unit_leader_role = yes }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				SAT_aang = {
+					OR = { has_character_flag = atla_aang_commission has_character_flag = character_general }
+				}
+			}
+			if = {
+				limit = { atla_aang_may_serve = no }
+				SAT_aang = {
+					clr_character_flag = atla_aang_commission
+					clr_character_flag = character_general
+					if = {
+						limit = { is_unit_leader = yes }
+						atla_record_aang_skills = yes
+						if = {
+							limit = { has_variable = global.atla_order_days }
+							set_global_flag = atla_aang_recalled_during_order
+						}
+						remove_unit_leader_role = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { atla_aang_appointed = yes }
+				SAT_aang = {
+					if = {
+						limit = { NOT = { has_character_flag = atla_aang_commission } }
+						set_character_flag = atla_aang_commission
+					}
+					if = { limit = { is_unit_leader = yes } atla_record_aang_skills = yes }
+				}
+			}
+		}
+	}
+}
+
+atla_aang_loses_control = {
+	add_timed_unit_leader_trait = { trait = wounded days = 30 }
+	set_variable = { global.atla_aang_injury = 30 }
+	set_variable = { atla_backlash_attrition = 0.15 }
+	add_dynamic_modifier = { modifier = atla_avatar_backlash days = 7 }
+	set_temp_variable = { atla_hq_state = state_deployed }
+	OWNER = {
+		clear_variable = atla_rampage_state
+		if = {
+			limit = { check_variable = { atla_hq_state > 0 } }
+			var:atla_hq_state = {
+				if = {
+					limit = { is_owned_by = PREV is_controlled_by = PREV atla_aang_has_structure = yes }
+					atla_destroy_structure = yes
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = atla_rampage_state } }
+			var:global.avatar_location = {
+				if = {
+					limit = { is_owned_by = PREV is_controlled_by = PREV atla_aang_has_structure = yes }
+					atla_destroy_structure = yes
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = atla_rampage_state } }
+			random_owned_controlled_state = {
+				limit = { atla_aang_has_structure = yes }
+				atla_destroy_structure = yes
+			}
+		}
+		if = {
+			limit = { is_ai = no }
+			if = {
+				limit = { has_variable = atla_rampage_state }
+				country_event = { id = atla_favor.2 }
+			}
+			else = { country_event = { id = atla_favor.3 } }
+		}
+	}
+}
+
+atla_destroy_structure = {
+	OWNER = { set_variable = { atla_rampage_state = PREV.id } }
+	if = {
+		limit = { check_variable = { building_level@farm > 0 } }
+		remove_building = { type = farm level = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { building_level@industrial_complex > 0 } }
+		remove_building = { type = industrial_complex level = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { building_level@arms_factory > 0 } }
+		remove_building = { type = arms_factory level = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { building_level@infrastructure > 0 } }
+		remove_building = { type = infrastructure level = 1 }
+	}
+}

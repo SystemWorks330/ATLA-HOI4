@@ -126,7 +126,6 @@ technologies = {
 
 	scouts1 = {
 	
-		#xor = { spies1}
 
 		xp_research_type = army
 		xp_unlock_cost = 100
@@ -241,7 +240,6 @@ technologies = {
 	}
 	
 	spies1 = {
-		#xor = { scouts1}
 		xp_research_type = army
 		xp_unlock_cost = 100
 
@@ -887,7 +885,6 @@ technologies = {
 
 	guerilla_warriors = {
 
-		#xor = { legions_and_generals }
 
 		xp_research_type = army
 		xp_unlock_cost = 100
@@ -982,7 +979,6 @@ technologies = {
 		additional_brigade_column_size = 1
 		show_effect_as_desc = yes
 
-		enable_tactic = tactic_approach_battle
 		
 		doctrine = yes
 
@@ -1009,7 +1005,6 @@ technologies = {
 
 	battle1 = {
 		
-		#xor = { battle2 }
 		
 		path = {
 			leads_to_tech = battle3
@@ -1048,7 +1043,6 @@ technologies = {
 	
 	battle2 = {
 
-		#xor = { battle1 }
 
 		path = {
 			leads_to_tech = battle4
@@ -1408,7 +1402,6 @@ technologies = {
 
 	legions_and_generals = {
 
-		#xor = { guerilla_warriors }
 
 		xp_research_type = army
 		xp_unlock_cost = 100
@@ -1489,8 +1482,6 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		#max_commander_army_size = 6  ### doesnt work, only officer scope
-		#max_army_group_size = 1  ### doesnt work, only officer scope
 		command_power_gain = 0.2
 		custom_modifier_tooltip = unlock_best_of_the_best_spirit_tt
 		
@@ -1739,7 +1730,6 @@ technologies = {
 
 	maneuvre1 = {
 
-		#xor = {maneuvre2 }
  
 		xp_research_type = army
 		xp_unlock_cost = 100
@@ -1776,7 +1766,6 @@ technologies = {
 	
 	maneuvre2 = {
 
-		#xor = { maneuvre1 }
 
 		xp_research_type = army
 		xp_unlock_cost = 100
@@ -1886,10 +1875,6 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 
-		#path = {
-		#	leads_to_tech = maneuvre6
-		#	research_cost_coeff = 1
-		#}
 		path = {
 			leads_to_tech = maneuvre7
 			research_cost_coeff = 1
@@ -2120,11 +2105,6 @@ technologies = {
 		}
 
 		path = {
-			leads_to_tech = formation_marching_2
-			research_cost_coeff = 1
-		}
-
-		path = {
 			leads_to_tech = marching_l_1
 			research_cost_coeff = 1
 		}
@@ -2334,8 +2314,6 @@ technologies = {
 		}
 	}
 
-
-
 	coordination_drills = {
 
 		xp_research_type = army
@@ -2377,7 +2355,6 @@ technologies = {
 
 	coordination1 = {
 
-		#xor = { coordination3 }
 
 		xp_research_type = army
 		xp_unlock_cost = 100
@@ -2456,7 +2433,6 @@ technologies = {
 	
 	coordination3 = {
 
-		#xor = { coordination1 }
 
 		xp_research_type = army
 		xp_unlock_cost = 100
@@ -2758,7 +2734,6 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		#fortification_damage = 0.15
 		
 		coordination_bonus = 0.01
 		air_superiority_bonus_in_combat = 0.2

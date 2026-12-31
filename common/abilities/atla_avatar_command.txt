@@ -1,0 +1,42 @@
+ability = {
+	atla_avatar_state = {
+		name = ABILITY_ATLA_AVATAR_STATE
+		desc = ABILITY_ATLA_AVATAR_STATE_DESC
+		icon = GFX_ability_atla_avatar_state
+		sound_effect = command_power_ability_offensive
+		type = army_leader
+		allowed = {
+			atla_aang_in_command = yes
+			NOT = {
+				has_global_flag = atla_aang_recalled_during_order
+				has_variable = global.atla_aang_injury
+			}
+		}
+
+		cost = 0.20
+		duration = 96
+		cooldown = 504
+		unit_modifiers = {
+			offence = 0.50
+			breakthrough_factor = 0.50
+			defence = 0.25
+			org_damage_multiplier = -0.30
+			str_damage_multiplier = -0.10
+		}
+		one_time_effect = {
+			hidden_effect = {
+				OWNER = { SAT_aang = { atla_apply_avatar_mastery = yes } }
+			}
+		}
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				OR = {
+					check_variable = { num_units_offensive_combats > 0 }
+					check_variable = { num_units_defensive_combats > 0 }
+				}
+				add = 2
+			}
+		}
+	}
+}

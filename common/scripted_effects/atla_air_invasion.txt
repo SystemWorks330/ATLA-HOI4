@@ -1,0 +1,281 @@
+atla_prepare_air_invasion = {
+	set_country_flag = atla_air_invasion_committed
+	if = {
+		limit = { OR = { NOT = { has_variable = genocide_preparation } check_variable = { genocide_preparation < 1 } } }
+		set_variable = { genocide_preparation = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = duplicate_units
+		}
+		clr_country_flag = duplicate_units
+		multiply_variable = { genocide_preparation = 2 }
+	}
+}
+
+atla_launch_air_invasion = {
+	set_variable = { atla_air_invasion_leader = country_leader }
+	atla_aang_reject_current_leader = yes
+	if = {
+		limit = { has_country_flag = atla_personal_air_command }
+		atla_deploy_temple_force = yes
+		country_event = { id = atla_command.1 days = 98 }
+	}
+	else = {
+		GIF = {
+			transfer_state = 297
+			add_dynamic_modifier = { modifier = great_comet days = 100 }
+			add_manpower = 4000
+			atla_deploy_temple_force = yes
+		}
+	}
+	EAT = {
+		country_event = {
+			id = eastern.1
+			days = 1
+		}
+		set_major = yes
+	}
+	WAT = {
+		country_event = {
+			id = western.1
+			days = 1
+		}
+		set_major = yes
+	}
+	NAT = {
+		country_event = {
+			id = northern.1
+			days = 1
+		}
+		set_major = yes
+	}
+	SAT = {
+		country_event = {
+			id = southern.1
+			days = 1
+		}
+		set_major = yes
+	}
+	activate_mission = FIR_eastern_temple_attack
+	activate_mission = FIR_western_temple_attack
+	activate_mission = FIR_northern_temple_attack
+	activate_mission = FIR_southern_temple_attack
+	remove_decision = gather_firebender_units
+	remove_decision = FIR_send_royal_guards_as_support
+
+	if = {
+		limit = {
+			is_ai = yes
+			NOT = { has_country_flag = atla_post_temple_diplomacy_scheduled }
+		}
+		set_country_flag = atla_post_temple_diplomacy_scheduled
+		country_event = { id = atla_post_temple.1 hours = 1 }
+	}
+}
+
+
+atla_temple_peace = {
+	if = {
+		limit = { FIR = { has_country_flag = atla_personal_air_command } }
+		white_peace = FIR
+	}
+	else = { white_peace = GIF }
+}
+atla_temple_access = {
+	if = {
+		limit = { FIR = { has_country_flag = atla_personal_air_command } }
+		give_military_access = FIR
+	}
+	else = { give_military_access = GIF }
+}
+
+atla_temple_landing = {
+	if = {
+		limit = { FIR = { has_country_flag = atla_personal_air_command } }
+		transfer_state_to = FIR
+	}
+	else = { transfer_state_to = GIF }
+}
+
+atla_temple_threat = {
+	if = {
+		limit = { FIR = { has_country_flag = atla_personal_air_command } }
+		FIR = { add_named_threat = { threat = 10 name = FIR_air_nomad_genocide } }
+	}
+	else = { GIF = { add_named_threat = { threat = 10 name = FIR_air_nomad_genocide } } }
+}
+
+atla_deploy_temple_force = {
+	division_template = {
+		name = "Comet Expedition"
+		override_model = firebender_entity
+		regiments = {
+			firebender = {
+				x = 0
+				y = 0
+			}
+			firebender = {
+				x = 0
+				y = 1
+			}
+		}
+		is_locked = yes
+	}
+	if = {
+		limit = {
+			FIR = {
+				has_country_flag = south_extra_construction
+				has_country_flag = east_extra_construction
+				has_country_flag = north_extra_construction
+				has_country_flag = west_extra_construction
+			}
+		}
+		add_timed_idea = {
+			idea = transportation_buff
+			days = 100
+		}
+	}
+	WAT = {
+		if = {
+			limit = {
+				has_global_flag = WAT_occupied
+			}
+			every_owned_state = {
+				limit = {
+					is_capital = no
+				}
+				atla_temple_landing = yes
+			}
+		}
+		else = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 112
+						state = 123
+						state = 148
+						state = 216
+						state = 232
+					}
+				}
+				atla_temple_landing = yes
+			}
+		}
+	}
+	112 = {
+		set_variable = {
+			sent_troops = FIR.genocide_preparation
+		}
+		fire_commando = yes
+	}
+	EAT = {
+		if = {
+			limit = {
+				has_global_flag = EAT_occupied
+			}
+			every_owned_state = {
+				limit = {
+					is_capital = no
+				}
+				atla_temple_landing = yes
+			}
+		}
+		else = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 240
+						state = 247
+						state = 421
+						state = 373
+					}
+				}
+				atla_temple_landing = yes
+			}
+		}
+	}
+	240 = {
+		set_variable = {
+			sent_troops = FIR.genocide_preparation
+		}
+		fire_commando = yes
+	}
+	NAT = {
+		if = {
+			limit = {
+				has_global_flag = NAT_occupied
+			}
+			every_owned_state = {
+				limit = {
+					is_capital = no
+				}
+				atla_temple_landing = yes
+			}
+		}
+		else = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 172
+						state = 405
+					}
+				}
+				atla_temple_landing = yes
+			}
+		}
+	}
+	172 = {
+		set_variable = {
+			sent_troops = FIR.genocide_preparation
+		}
+		fire_commando = yes
+	}
+	SAT = {
+		if = {
+			limit = {
+				has_global_flag = SAT_occupied
+			}
+			every_owned_state = {
+				limit = {
+					is_capital = no
+				}
+				atla_temple_landing = yes
+			}
+		}
+		else = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 236
+						state = 412
+						state = 296
+					}
+				}
+				atla_temple_landing = yes
+			}
+		}
+	}
+	412 = {
+		set_variable = {
+			sent_troops = FIR.genocide_preparation
+		}
+		fire_commando = yes
+	}
+	declare_war_on = {
+		target = EAT
+		type = annex_everything
+	}
+	declare_war_on = {
+		target = WAT
+		type = annex_everything
+	}
+	declare_war_on = {
+		target = NAT
+		type = annex_everything
+	}
+	declare_war_on = {
+		target = SAT
+		type = annex_everything
+	}
+}

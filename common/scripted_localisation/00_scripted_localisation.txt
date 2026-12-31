@@ -1,12 +1,3 @@
-# Allows you to create your own dynamic keys
-# to be called in localization.
-# defined_text -> this is it, we're defining the text
-# text -> a discrete entry that can be picked to display in loc.
-# trigger -> determines if a text entry will be picked or not.
-# (The triggers need to be valid for the scope the key is called in
-# (eg Root or From.From).)
-# localization_key -> points to the localization key
-# that'll be used if trigger passes
 
 
 defined_text = {
@@ -97,9 +88,6 @@ defined_text = {
 	}
 }
 
-
-### peace
-
 defined_text = {
 	name = HasPeaceCheck
 	text = {
@@ -185,9 +173,6 @@ defined_text = {
 	}
 }
 
-
-### avatar
-
 defined_text = {
 	name = BrokenCicle
 	text = {
@@ -200,9 +185,6 @@ defined_text = {
 		localization_key = AVATAR_ACTIVE_TOOLTIP
 	}
 }
-
-
-### decisions
 
 defined_text = {
 	name = GetShowHideIcon
@@ -301,7 +283,6 @@ defined_text = {
 	}
 }
 
-### air genocide outcomes
 
 defined_text = {
 	name = GetNorthOutcome
@@ -443,11 +424,6 @@ defined_text = {
 	}
 }
 
-#### legitimacy
-
-
-#### Air Council
-### Air Council
 defined_text = {
 	name = get_air_icon_1
 	text = {
@@ -1183,25 +1159,6 @@ defined_text = {
 	}
 }
 
-defined_text = {
-	name = air_mission_1_name
-	text = {
-		trigger = { check_variable = { air_mission_1_reward = 1 }}
-		localization_key = air_mission_reward_1
-	}
-	text = {
-		trigger = { check_variable = { air_mission_1_reward = 1 }}
-		localization_key = air_mission_reward_1
-	}
-	text = {
-		trigger = { check_variable = { air_mission_1_reward = 1 }}
-		localization_key = air_mission_reward_1
-	}
-	text = {
-		trigger = { check_variable = { air_mission_1_reward = 1 }}
-		localization_key = air_mission_reward_1
-	}
-}
 defined_text = {
 	name = AvatarOpinionMissingChecker
 	text = {

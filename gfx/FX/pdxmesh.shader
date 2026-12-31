@@ -13,7 +13,6 @@ PixelShader =
 		DiffuseMap =
 		{
 			Index = 0
-			#MipMapLodBias = -1.0
 			MagFilter = "Linear"
 			MinFilter = "Linear"
 			MipFilter = "Linear"
@@ -217,15 +216,13 @@ ConstantBuffer( 1, 28 )
 {
 	float4x4 WorldMatrix;
 
-	#// CMeshUserData
 	float4 AtlasCoordinate;
 	float vUVAnimSpeed;
 };
 
-#// this const buffer is only valid for trains
 ConstantBuffer( 1, 28 )
 {
-	float4x4 WorldMatrix2; // an alias of WorldMatrix. i have to put a matrix here to shift train user data by 4x4 matrix since WorldMatrix is actually valud and being used
+	float4x4 WorldMatrix2;
 	float4 TrainColor;
 	float2 TrainAlphaStart;
 	float2 TrainAlphaDir;
@@ -233,7 +230,7 @@ ConstantBuffer( 1, 28 )
 
 ConstantBuffer( 2, 41 )
 {
-	float4x4 matBones[50]; // : Bones :register( c41 ); // 50 * 4 registers 41 - 241 
+	float4x4 matBones[50];
 };
 
 
@@ -433,8 +430,6 @@ PixelShader =
 			vColor = lerp( vColor, SNOW_COLOR, vSnowFade * vOpacity );
 			vSnowAlpha = saturate( vIsSnow * 1.5f ) * vOpacity;
 			
-			//vNormal.y += 0.5f * vSnowFade;
-			//vNormal = normalize( vNormal );
 			
 			return vColor;
 		}
@@ -484,7 +479,7 @@ PixelShader =
 			
 			lightingProperties._SpecularColor = vec3(vProperties.a);
 			#ifdef GLOSSINESS
-				lightingProperties._Glossiness = vProperties.g * 2048.0 * vProperties.g + 0.00001; // Small epsilon to avoid 0^0
+				lightingProperties._Glossiness = vProperties.g * 2048.0 * vProperties.g + 0.00001;
 			#else
 				lightingProperties._Glossiness = SPECULAR_WIDTH;
 			#endif
@@ -495,9 +490,7 @@ PixelShader =
 			float3x3 TBN = Create3x3( normalize( In.vTangent ), normalize( In.vBitangent ), vInNormal );
 			float3 vNormal = normalize(mul( vNormalSample, TBN ));
 			
-			// self shadowing
-			float fShadowTerm = 1.0f;//CalculateShadowCascaded(vPos, ShadowMap);
-			//fShadowTerm = (1.0f - SHADOW_WEIGHT_MESH) + SHADOW_WEIGHT_MESH * fShadowTerm;
+			float fShadowTerm = 1.0f;
 
 			float vSnowAlpha = 0;
 		#ifdef PDX_SNOW
@@ -506,13 +499,11 @@ PixelShader =
 		#endif
 
 		#ifdef PDX_GRADIENT_BORDERS
-			// Gradient Borders
 			float2 map_uv = float2( ( ( vPos.x+0.5f ) / MAP_SIZE_X ), ( ( vPos.z+0.5f-MAP_SIZE_Y ) / -MAP_SIZE_Y ));
 			
 			float vBloomAlpha = 0.0f;
 			gradient_border_apply( vColor.rgb, vNormal, map_uv, GradientBorderChannel1, GradientBorderChannel2, 1.0f, vGBCamDistOverride_GBOutlineCutoff.zw, vGBCamDistOverride_GBOutlineCutoff.xy, vBloomAlpha );
 
-			// Secondary color mask
 			secondary_color_mask( vColor.rgb, vNormal, map_uv, ProvinceSecondaryColorMap, vBloomAlpha );	
 		#endif
 		
@@ -555,24 +546,17 @@ PixelShader =
 		#ifdef EMISSIVE
 			float vDayNightFactor = DayNightFactor( vGlobalNormal );
 			vEmissive = vEmissive * vDayNightFactor;
-			//vColor = lerp( vColor, float3(1,0.7,0), vEmissive * vDayNightFactor );	
 			vColor = lerp( vColor, vDiffuse.rgb, vEmissive );
 			alpha = vEmissive;
 		#endif
 		
 			float FogColorFactor = 0.0;
 			float FogAlphaFactor = 0.0;
-			GetFogFactors( FogColorFactor, FogAlphaFactor, vPos, 0.0 /*In.vPos_Height.w * 1.0 + 2.5*/, FOWNoise, FOWHeight, IntelMap);
+			GetFogFactors( FogColorFactor, FogAlphaFactor, vPos, 0.0 , FOWNoise, FOWHeight, IntelMap);
 			vColor = ApplyFOW( vColor, FogColorFactor, min( FogAlphaFactor, NegFogMultiplier ) );
 
 			vColor.rgb = ApplyDistanceFog( vColor.rgb, vPos );			
 			vColor.rgb = DayNight( vColor.rgb, vGlobalNormal );
-
-/*		#ifdef RIM_LIGHT
-			float vRim = smoothstep( RIM_START, RIM_END, 1.0f - dot( vInNormal, lightingProperties._ToCameraDir ) );
-			vColor.rgb = lerp( vColor.rgb, RIM_COLOR.rgb, vRim );
-		#endif	
-*/			
 
 			DebugReturn(vColor, lightingProperties, fShadowTerm);
 			
@@ -632,14 +616,7 @@ PixelShader =
 			float3 diffuseLight = vec3(0.0);
 			float3 specularLight = vec3(0.0);
 			ImprovedBlinnPhong(BORDER_SUN_INTENSITY, normalize(BORDER_SUN_DIRECTION), lightingProperties, diffuseLight, specularLight);
-		
-			//float3 vEyeDir = normalize( vPos - vCamPos.xyz );
-			//float3 reflection = reflect( vEyeDir, vNormal );
-			//float MipmapIndex = GetEnvmapMipLevel(lightingProperties._Glossiness); 
-			
-			//float3 reflectiveColor = texCUBElod( EnvironmentMap, float4(reflection, MipmapIndex) ).rgb * CubemapIntensity;
-			//specularLight += reflectiveColor * FresnelGlossy(lightingProperties._SpecularColor, -vEyeDir, lightingProperties._Normal, lightingProperties._Glossiness);
-		
+
 			float3 DayAmbientColors[6];
 			DayAmbientColors[0] = AmbientPosX;
 			DayAmbientColors[1] = AmbientNegX;
@@ -652,7 +629,6 @@ PixelShader =
 			float3 diffuse = ((vAmbientColor + diffuseLight) * lightingProperties._Diffuse) * HdrRange;
 			vColor = diffuse + specularLight;
 
-			//vColor.rgb = ApplyDistanceFog( vColor.rgb, vPos );			
 			
 			return float4( vColor, 0 );
 		}

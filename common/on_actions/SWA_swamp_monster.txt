@@ -1,0 +1,23 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			SWA = {
+				SWA_enable_swamp_monsters = yes
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = SWA
+					OR = {
+						NOT = { has_tech = SWA_swamp_monster_training }
+						NOT = { has_template = "Swamp Monsters" }
+					}
+				}
+				SWA_enable_swamp_monsters = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,187 @@
+
+defined_text = {
+	name = AtlaCalendarFlood
+	text = {
+		trigger = { check_variable = { flood_intel < 10 } }
+		localization_key = ATLA_CALENDAR_NO_FORECAST
+	}
+	text = {
+		trigger = { check_variable = { flood_intel < 40 } }
+		localization_key = ATLA_CALENDAR_FLOOD_YEAR
+	}
+	text = {
+		trigger = { check_variable = { flood_intel < 70 } }
+		localization_key = ATLA_CALENDAR_FLOOD_MONTH
+	}
+	text = {
+		trigger = { check_variable = { flood_intel < 90 } }
+		localization_key = ATLA_CALENDAR_FLOOD_DAY
+	}
+	text = { localization_key = ATLA_CALENDAR_FLOOD_LOCATION }
+}
+
+defined_text = {
+	name = AtlaCalendarTornado
+	text = {
+		trigger = { check_variable = { tornado_intel < 10 } }
+		localization_key = ATLA_CALENDAR_NO_FORECAST
+	}
+	text = {
+		trigger = { check_variable = { tornado_intel < 20 } }
+		localization_key = ATLA_CALENDAR_TORNADO_YEAR
+	}
+	text = {
+		trigger = { check_variable = { tornado_intel < 30 } }
+		localization_key = ATLA_CALENDAR_TORNADO_MONTH
+	}
+	text = {
+		trigger = { check_variable = { tornado_intel < 70 } }
+		localization_key = ATLA_CALENDAR_TORNADO_DAY
+	}
+	text = { localization_key = ATLA_CALENDAR_TORNADO_LOCATION }
+}
+
+defined_text = {
+	name = AtlaCalendarDrought
+	text = {
+		trigger = { check_variable = { drought_intel < 20 } }
+		localization_key = ATLA_CALENDAR_NO_FORECAST
+	}
+	text = {
+		trigger = { check_variable = { drought_intel < 40 } }
+		localization_key = ATLA_CALENDAR_DROUGHT_YEAR
+	}
+	text = {
+		trigger = { check_variable = { drought_intel < 60 } }
+		localization_key = ATLA_CALENDAR_DROUGHT_MONTH
+	}
+	text = {
+		trigger = { check_variable = { drought_intel < 80 } }
+		localization_key = ATLA_CALENDAR_DROUGHT_DAY
+	}
+	text = { localization_key = ATLA_CALENDAR_DROUGHT_LOCATION }
+}
+
+defined_text = {
+	name = AtlaCalendarEarthquake
+	text = {
+		trigger = { check_variable = { earthquake_intel < 20 } }
+		localization_key = ATLA_CALENDAR_NO_FORECAST
+	}
+	text = {
+		trigger = { check_variable = { earthquake_intel < 40 } }
+		localization_key = ATLA_CALENDAR_EARTHQUAKE_YEAR
+	}
+	text = {
+		trigger = { check_variable = { earthquake_intel < 60 } }
+		localization_key = ATLA_CALENDAR_EARTHQUAKE_MONTH
+	}
+	text = {
+		trigger = { check_variable = { earthquake_intel < 80 } }
+		localization_key = ATLA_CALENDAR_EARTHQUAKE_DAY
+	}
+	text = { localization_key = ATLA_CALENDAR_EARTHQUAKE_LOCATION }
+}
+
+defined_text = {
+	name = AtlaCalendarVolcano
+	text = {
+		trigger = { check_variable = { volcano_intel < 20 } }
+		localization_key = ATLA_CALENDAR_NO_FORECAST
+	}
+	text = {
+		trigger = { check_variable = { volcano_intel < 40 } }
+		localization_key = ATLA_CALENDAR_VOLCANO_YEAR
+	}
+	text = {
+		trigger = { check_variable = { volcano_intel < 60 } }
+		localization_key = ATLA_CALENDAR_VOLCANO_MONTH
+	}
+	text = {
+		trigger = { check_variable = { volcano_intel < 80 } }
+		localization_key = ATLA_CALENDAR_VOLCANO_DAY
+	}
+	text = { localization_key = ATLA_CALENDAR_VOLCANO_LOCATION }
+}
+
+defined_text = {
+	name = AtlaCalendarFullMoon
+	text = {
+		trigger = {
+			OR = {
+				has_tech = astronomy
+				has_country_flag = full_moon_intel_bought
+			}
+		}
+		localization_key = ATLA_CALENDAR_MOON_DAY
+	}
+	text = { localization_key = ATLA_CALENDAR_MOON_UNKNOWN }
+}
+
+defined_text = {
+	name = AtlaCalendarGreatComet
+	text = {
+		trigger = { check_variable = { great_comet_intel < 10 } }
+		localization_key = ATLA_CALENDAR_NO_FORECAST
+	}
+	text = {
+		trigger = { check_variable = { great_comet_intel < 40 } }
+		localization_key = ATLA_CALENDAR_GREAT_COMET_YEAR
+	}
+	text = {
+		trigger = { check_variable = { great_comet_intel < 80 } }
+		localization_key = ATLA_CALENDAR_GREAT_COMET_MONTH
+	}
+	text = { localization_key = ATLA_CALENDAR_GREAT_COMET_DAY }
+}
+
+defined_text = {
+	name = AtlaCalendarBlackSun
+	text = {
+		trigger = { check_variable = { black_sun_intel < 65 } }
+		localization_key = ATLA_CALENDAR_NO_FORECAST
+	}
+	text = {
+		trigger = { check_variable = { black_sun_intel < 80 } }
+		localization_key = ATLA_CALENDAR_BLACK_SUN_YEAR
+	}
+	text = {
+		trigger = { check_variable = { black_sun_intel < 95 } }
+		localization_key = ATLA_CALENDAR_BLACK_SUN_MONTH
+	}
+	text = { localization_key = ATLA_CALENDAR_BLACK_SUN_DAY }
+}
+
+defined_text = {
+	name = AtlaCalendarLunarEclipse
+	text = {
+		trigger = { check_variable = { lunar_eclipse_intel < 40 } }
+		localization_key = ATLA_CALENDAR_NO_FORECAST
+	}
+	text = {
+		trigger = { check_variable = { lunar_eclipse_intel < 70 } }
+		localization_key = ATLA_CALENDAR_LUNAR_ECLIPSE_YEAR
+	}
+	text = {
+		trigger = { check_variable = { lunar_eclipse_intel < 80 } }
+		localization_key = ATLA_CALENDAR_LUNAR_ECLIPSE_MONTH
+	}
+	text = { localization_key = ATLA_CALENDAR_LUNAR_ECLIPSE_DAY }
+}
+
+defined_text = {
+	name = AtlaCalendarMeteorRain
+	text = {
+		trigger = { check_variable = { meteor_rain_intel < 80 } }
+		localization_key = ATLA_CALENDAR_NO_FORECAST
+	}
+	text = {
+		trigger = { check_variable = { meteor_rain_intel < 90 } }
+		localization_key = ATLA_CALENDAR_COMET_RAIN_YEAR
+	}
+	text = {
+		trigger = { check_variable = { meteor_rain_intel < 95 } }
+		localization_key = ATLA_CALENDAR_COMET_RAIN_MONTH
+	}
+	text = { localization_key = ATLA_CALENDAR_COMET_RAIN_DAY }
+}

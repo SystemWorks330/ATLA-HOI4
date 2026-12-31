@@ -95,7 +95,6 @@ VertexShader =
 			
 			float4 vDistortedPos = vPos - float4( vCamLookAtDir * 0.5f, 0.0f );
 			
-			// move z value slightly closer to camera to avoid intersections with terrain
 			float vNewZ = dot( vDistortedPos, float4( GetMatrixData( ViewProjectionMatrix, 2, 0 ), GetMatrixData( ViewProjectionMatrix, 2, 1 ), GetMatrixData( ViewProjectionMatrix, 2, 2 ), GetMatrixData( ViewProjectionMatrix, 2, 3 ) ) );	
 			
 		   	Out.vPosition  = mul( ViewProjectionMatrix, vPos );	

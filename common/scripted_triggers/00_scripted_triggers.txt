@@ -1,17 +1,3 @@
-#	Example:
-# 
-#	example_trigger = {
-#		tag = GER
-#		is_ai = no
-#	}
-#
-#
-#	In a script file:
-#
-#	trigger = {
-#		exampel_trigger = yes
-#	}
-#
 
 can_ROOT_get_wargoal_on_THIS = {
 	exists = yes
@@ -19,7 +5,6 @@ can_ROOT_get_wargoal_on_THIS = {
 	NOT = { is_subject_of = ROOT }
 }
 
-#Country scope
 
 is_border_conflict_defender_vs_FROM = {
 	has_variable = ROOT.defender_state_vs_@FROM
@@ -47,7 +32,6 @@ has_not_initiated_border_incident_with_ROOT = {
 	}
 }
 
-#State scope
 has_ROOT_at_least_1_div_in_current_state_scope = {
 	custom_trigger_tooltip = {
 		tooltip = at_least_one_division_in_state
@@ -56,7 +40,6 @@ has_ROOT_at_least_1_div_in_current_state_scope = {
 }
 
 
-#State scope
 is_controlled_by_ROOT_or_subject = {
 	custom_trigger_tooltip = {
 		tooltip = is_controlled_by_ROOT_or_subject
@@ -69,7 +52,6 @@ is_controlled_by_ROOT_or_subject = {
 	}
 }
 
-#Country scope
 is_free_or_subject_of_root = {
 	OR = {
 		is_subject = no
@@ -77,7 +59,6 @@ is_free_or_subject_of_root = {
 	}
 }
 
-#State scope
 is_controlled_by_ROOT_or_ally = {
 	custom_trigger_tooltip = {
 		tooltip = is_controlled_by_ROOT_or_ally
@@ -159,5 +140,12 @@ is_in_earth_kingdom = {
 	is_in_array = {
 		array = global.earth_kingdom
 		value = THIS.id
+	}
+}
+
+is_allied_seller_trigger = {
+	custom_trigger_tooltip = {
+		tooltip = subsidy_allied_nation_tt
+		FROM = { is_in_faction_with = ROOT }
 	}
 }

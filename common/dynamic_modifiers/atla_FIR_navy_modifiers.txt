@@ -1,0 +1,17 @@
+atla_fire_navy_logistics = {
+	enable = {
+		tag = FIR
+		has_war = yes
+		has_capitulated = no
+	}
+	remove_trigger = {
+		OR = {
+			NOT = { tag = FIR }
+			has_war = no
+			has_capitulated = yes
+		}
+	}
+	icon = GFX_idea_FIR_first_invasion
+
+	navy_max_range_factor = 9.0
+}

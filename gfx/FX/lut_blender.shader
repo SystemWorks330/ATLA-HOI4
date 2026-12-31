@@ -100,7 +100,6 @@ PixelShader =
 			blend = lerp(blend, tex2Dlod0( BlendLUT2, Input.uv ).rgb, vBlendFactor1);
 		#endif
 			
-			//return float4( 1, 0, 0, 1 );
 			return float4( lerp(base, blend, vBlendFactor2), 1 );
 		}
 	]]

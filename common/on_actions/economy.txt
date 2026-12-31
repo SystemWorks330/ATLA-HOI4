@@ -3,26 +3,20 @@ on_actions = {
 	on_weekly = {
 		effect = {
 
-			### modifiers for factory output
 			factory_output_calc = yes
 
-			### set variables to zero for states to add to it
 			reset_var_to_zero = yes
 
-			### 
 			employment_calculation_country = yes
 
 
 			every_controlled_state = {
 				
 
-				#### view employed number
 				worker_counting_states = yes
 
-				#### taxation and prosperity
 				taxation_state_calc = yes
 
-				#### trade capacity
 				trade_state_calc = yes
 
 				set_temp_variable = { temp_worker_deficit = mtth:workers_needed }
@@ -34,13 +28,9 @@ on_actions = {
 				set_variable = { worker_deficit_k = temp_worker_deficit }
 				add_to_variable = { ROOT.worker_deficit_k = temp_worker_deficit }
 
-
-
-				#### count buildings in states
 				count_buildings_in_states = yes
 
-				### resource deposit construction
-				#deposit_calculations = yes
+				
 			}
 
 			if = {
@@ -50,7 +40,7 @@ on_actions = {
 				every_core_state = {
 
 					set_temp_variable = { occupied_smithy_count = building_level@arms_factory }
-					multiply_temp_variable = { occupied_smithy_count = 2 }    #### because base output of 1 wouldnt be counted so it has to be duplicated to 2
+					multiply_temp_variable = { occupied_smithy_count = 2 }
 					set_temp_variable = { occupied_factory_count = building_level@factory }
 					set_temp_variable = { occupied_harbour_count = building_level@harbour }
 					set_temp_variable = { occupied_dockyard_count = building_level@dockyard }
@@ -100,31 +90,18 @@ on_actions = {
 			add_to_variable = { building_count = air_base_count }
 			add_to_variable = { building_count = granary_count }
 
-
-
-			### calculats countries prosperity
 			national_wealth_calc = yes
 
-			### wages and taxes
 			wages_and_taxes = yes
 
-			### trade 
 			trade_calculation = yes
 
-			###view food
 			set_variable = { food_supply = resource@food_resource }
 			set_variable = { food_supply_real = resource@food_resource }
 			set_variable = { food_traded_away = food_supply_real }
 			subtract_from_variable = { food_traded_away = food_supply }
 
-
-
-
-			##### prices and wealth
 			prices_and_demand = yes
-
-
-			### investment pool
 
 			set_variable = { initiative_chance = modifier@peoples_initiative }
 			clamp_variable = { 
@@ -142,8 +119,6 @@ on_actions = {
 			set_variable = { peoples_ic_points = peoples_investment_ic }
 			multiply_variable = { peoples_ic_points = 10 }
 
-
-
 			employment_calculation_country = yes
 
 			set_temp_variable = { resource_employed_temp = resource_employed }
@@ -152,31 +127,13 @@ on_actions = {
 			set_variable = { production_employed_constant = production_employed }
 
 
-			### cost of maintaining buildings
 			building_upkeep_calc = yes
 
 
-			### factory variable calcualted
 			factory_calculations = yes
-			
-
-
-			### replaced by donations dynamic modifier
-			
-			#### factories added offmap
-			#civil_factory_output = yes
-			#extra_factory_output = yes
-			#extra_dockyard_output = yes
 
 		}
 	}
-
-
-
-
-
-
-
 
 	on_daily = {
 		effect = {
@@ -185,6 +142,7 @@ on_actions = {
 
 			ratio_effects_and_interface = yes
 
+			recalc_civ_buy_clamp = yes
 			money_calculation = yes
 
 			resource_storage_calculation = yes
@@ -213,7 +171,6 @@ on_actions = {
 					add_dynamic_modifier = { modifier = farm_upgrade }
 				}
 				set_temp_variable = { population_growth_temp = state_population }
-				#### 0.03% base growth
 				multiply_temp_variable = { population_growth_temp = 0.03 }
 				multiply_temp_variable = { population_growth_temp = 0.01 }
 

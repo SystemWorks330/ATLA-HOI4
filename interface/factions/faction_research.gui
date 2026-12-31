@@ -7,7 +7,7 @@ guiTypes = {
 		name = "faction_facility_window"
 		animation_time = 300
 		size = { width=450 height=578 }
-		position = { x = 540 y = 80 }
+		position = { x = 540 y = 118 }
 		show_sound = open_sub_window
 		moveable = yes
 		click_to_front = yes
@@ -29,7 +29,6 @@ guiTypes = {
 		}
 
 		gridBoxType = {
-			# contains "project_list_filter_entry"
 			name = "facility_list_filter"
 			position = { x = 30 y = 30 }
 			size = { width = 400 height = 40 }
@@ -54,18 +53,15 @@ guiTypes = {
 			
 			positionType = {
 				name = "cabinet_top_border_size"
-				#The size of the top border for cabinet
 				position = { x = 0 y = @cabinet_top_border_size }
 			}
 			
 			positionType = {
 				name = "history_list_item_size"
-				#The size of history item
 				position = { x = @history_entry_width y = @history_entry_height }
 			}
 
 			gridBoxType = {
-				# contains history_list_item
 				name = "facility_list"
 				position = { x = 14 y = 2 }
 				size = { width = 410 height = 400 }
@@ -168,7 +164,6 @@ guiTypes = {
 		}
 
 		gridBoxType = {
-			# contains "skill_level_entry"
 			name = "skill_levels"
 			position = { x = 75 y = 42 }
 			size = { width = 200 height = 40 }
@@ -178,7 +173,6 @@ guiTypes = {
 		}
 				
 		gridBoxType = {
-			# contains "scientist_trait_entry"
 			name = "scientist_trait_icons"
 			position = { x = 85 y = 65 }
 			size = { width = 200 height = 32 }

@@ -1,0 +1,32 @@
+###########################
+###########################
+
+add_namespace = eastern
+
+country_event = {
+	id = eastern.1
+	title = eastern.1.t
+	desc = eastern.1.d
+	picture = GFX_report_event_east_temple
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+	immediate = {
+		set_country_flag = meetings_disrupted
+	}
+
+	option = {
+		name = eastern.1.a
+		ai_chance = { 
+			base = 99
+		}
+	}
+
+	option = {
+		name = eastern.1.b
+		ai_chance = { 
+			base = 1
+		}
+	}
+}

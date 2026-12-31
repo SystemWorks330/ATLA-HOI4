@@ -8,28 +8,9 @@ guiTypes = {
 		iconType = {
 			name = "special_icon"
 			spriteType = "GFX_terrain_default"
-			#position = { x = 156 y = -20 }
-			#scale = 0.5
 			alwaystransparent = yes
 		}
 
-#		iconType = {
-#			name = "province_header"
-#			position = { x = 0 y = -8 }
-#			spriteType = "GFX_province_header"
-#			Orientation = "UPPER_LEFT"
-#			alwaystransparent = yes
-#		}			
-#
-#		instantTextboxType = {
-#			name = "province"
-#			position = { x = 10 y= -4 }
-#			font = "hoi_18mbs"
-#			maxWidth = 120
-#			maxHeight = 30
-#			text = "[THIS.GetName]"
-#			format = left
-#		}
 	}
 
 	containerWindowType = {
@@ -158,7 +139,7 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "tax_ui_window"
-		position = { x = 380 y = 120 }
+		position = { x = 344 y = 120 }
 		Orientation = UPPER_LEFT
 
 		iconType = {
@@ -184,7 +165,7 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "prosperity_ui_window"
-		position = { x = 480 y = 120 }
+		position = { x = 440 y = 120 }
 		Orientation = UPPER_LEFT
 
 		iconType = {
@@ -224,7 +205,7 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "urbanisation_ui_window"
-		position = { x = 150 y = 120 }
+		position = { x = 140 y = 120 }
 		Orientation = UPPER_LEFT
 
 		iconType = {
@@ -261,20 +242,6 @@ guiTypes = {
 			pdx_tooltip_delayed = "urbanisation_tooltip_delayed"
 		}
 
-		#iconType ={
-		#	name ="prosperity_increase"
-		#	spriteType = "GFX_increase_texticon"
-		#	position = { x=180 y=32 }
-		#	pdx_tooltip = "urbanisation_tooltip"
-		#	pdx_tooltip_delayed = "urbanisation_tooltip_delayed"
-		#}
-		#iconType ={
-		#	name ="prosperity_decrease"
-		#	spriteType = "GFX_decrease_texticon"
-		#	position = { x=180 y=32 }
-		#	pdx_tooltip = "urbanisation_tooltip"
-		#	pdx_tooltip_delayed = "urbanisation_tooltip_delayed"
-		#}
 	}
 
 	containerWindowType = {
@@ -284,6 +251,7 @@ guiTypes = {
 
 		buttonType ={
 			name ="boost_culture"
+			buttonFont = "hoi_16mbs"
 			spriteType = "GFX_boost_culture"
 			position = { x=100 y=-5 }
 			Orientation = "UPPER_RIGHT"
@@ -293,6 +261,7 @@ guiTypes = {
 		}
 		buttonType ={
 			name ="stop_boost_culture"
+			buttonFont = "hoi_16mbs"
 			spriteType = "GFX_boost_culture"
 			position = { x=100 y=-5 }
 			Orientation = "UPPER_RIGHT"
@@ -317,7 +286,7 @@ guiTypes = {
 		clipping = no
 		Orientation = UPPER_LEFT
 		origo = center
-		scale = 0.036 # scale = 1 = 1024px x 1024px
+		scale = 0.036
 		
 
 		iconType = {

@@ -1,3 +1,5 @@
+@animal_x_frames = 72
+
 on_actions = {
 
 
@@ -95,9 +97,6 @@ on_actions = {
 			add_to_variable = { grain_use = medium_bird_grain }
 			add_to_variable = { grain_use = heavy_bird_grain }
 
-
-			##### grain 
-
 			set_variable = { grain_supply = resource@oil }
 			clamp_variable = {
 				var = grain_supply
@@ -125,9 +124,6 @@ on_actions = {
 				add_to_variable = { grain_variable = resource@oil }
 			}
 
-
-			### capacity
-
 			set_variable = { grain_max = 100 }
 			set_temp_variable = { grain_storage = modifier@max_grain_building_k }
 			multiply_temp_variable = { grain_storage = 1000 }
@@ -145,9 +141,6 @@ on_actions = {
 			set_variable = { grain_ratio_percent = grain_variable }
 			divide_variable = { grain_ratio_percent = grain_max }
 			multiply_variable = { grain_ratio_percent = 100 }
-
-
-			### breeding effects
 
 			set_variable = { grain_supply_factor = grain_variable }
 			subtract_from_variable = { grain_supply_factor = grain_use }
@@ -310,14 +303,6 @@ on_actions = {
 				min = 0
 			}
 
-
-			#clamp_variable = {
-			#	var = dragon_cap
-			#	min = 0
-			#}
-
-
-
 			#### breeding effect ####
 
 
@@ -446,7 +431,7 @@ on_actions = {
 						has_dynamic_modifier = { modifier = dragon_moose_herd }
 					}
 					add_to_variable = { controller:dragon_moose_breeding = building_level@ranch }
-					add_to_variable = { controller:states_with_moose_breeding = 1 }
+					add_to_variable = { controller:states_with_dragon_moose_breeding = 1 }
 				}
 				if = {
 					limit = {
@@ -492,7 +477,6 @@ on_actions = {
 			clamp_variable = { var = has_medium_bird_breeding max = 1 }
 			clamp_variable = { var = has_heavy_bird_breeding max = 1 }
 
-			@animal_x_frames = 72
 			set_variable = { x_frames_used = 0 }
 
 			set_variable = { komodo_x = @animal_x_frames }

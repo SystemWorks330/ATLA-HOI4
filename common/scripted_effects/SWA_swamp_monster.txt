@@ -1,0 +1,27 @@
+SWA_enable_swamp_monsters = {
+	if = {
+		limit = {
+			tag = SWA
+		}
+		if = {
+			limit = {
+				NOT = { has_tech = SWA_swamp_monster_training }
+			}
+			set_technology = {
+				SWA_swamp_monster_training = 1
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_template = "Swamp Monsters" }
+			}
+			division_template = {
+				name = "Swamp Monsters"
+				override_model = SWA_swamp_monster_entity
+				regiments = {
+					swamp_monster = { x = 0 y = 0 }
+				}
+			}
+		}
+	}
+}

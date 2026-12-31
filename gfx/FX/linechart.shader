@@ -31,7 +31,6 @@ VertexShader =
 		{
 		    VS_OUTPUT Out;
 		
-			// OpenGL 2.0 does not support int input, backend will bind it as float, so we need an explicit cast
 			int2 nOffsetInt = int2(v.nOffset.x, v.nOffset.y);
             float  vHeight = vColorHeight[nOffsetInt.x].w;
             float  vOtherHeight = vColorHeight[ nOffsetInt.x + nOffsetInt.y ].w;
@@ -40,7 +39,7 @@ VertexShader =
 			vLineVec = normalize( vLineVec );
 			vLineVec = float2( -vLineVec.y, vLineVec.x );
 			
-			float2 vCenterPoint = vScreenPosWidthHeight.xy; // screenpos of widget
+			float2 vCenterPoint = vScreenPosWidthHeight.xy;
 			vCenterPoint.x += v.nOffset.x * vHalfLineWidthScale.y;
 			vCenterPoint.y += vScreenPosWidthHeight.w * (1.0f - vHeight);
 			
@@ -67,8 +66,6 @@ PixelShader =
 		
 	]]
 }
-
-
 
 Effect linechart
 {

@@ -1,28 +1,3 @@
-#	Example:
-# 
-#	example_dynamic_modifier = {
-#		icon = "GFX_idea_unknown" # optional, will show up in guis if icon is specified
-#		enable = { always = yes } #optional, the modifier won't apply if not enabled
-#		remove_trigger = { always = no } #optional, will remove the modifier if true
-#
-#		# list of modifiers
-#		fuel_cost = 321
-#		max_fuel = var_max_fuel # will be taken from a variable
-#	}
-#
-#
-#	In a script file:
-#
-#	effect = {
-#		add_dynamic_modifier = {
-#			modifier = example_dynamic_modifier
-#			scope = GER # optional, if you specify this your dynamic modifier scoped to this scope (root is the effect scope)
-#			days = 14 # optional, will be removed after this many days passes
-#		}
-#	}
-#
-#	can be added to countries, states or unit leaders
-#	will only updated daily, unless forced by force_update_dynamic_modifier effect
 
 genocide_state = {
 	enable = { always = yes }
@@ -33,12 +8,10 @@ genocide_state = {
 
 	icon = GFX_modifiers_genocide_state
 
-	#local_manpower = -1.0
 	local_resources = -0.75 
 	state_production_speed_buildings_factor = -0.5
 	resistance_target = -1.0
 	resistance_activity = -1.0
-	#garrison_factor_modifier = -1
 	compliance_gain = 10
 	resistance_decay = 1
 }
@@ -74,7 +47,6 @@ destroyed_city = {
 	resistance_target = -0.6
 	resistance_activity = -0.6
 	resistance_decay = -0.75
-	#garrison_factor_modifier = -0.5  ### will be reduced by migration
 	monthly_migration_state = -0.05
 	prosperity = -0.5
 }
@@ -238,7 +210,6 @@ firenation_war_camp = {
 
 	icon = GFX_modifiers_firenation_war_camp
 
-	#local_non_core_supply_impact_factor = -0.5
 	local_supplies_for_controller = 0.25
 }
 

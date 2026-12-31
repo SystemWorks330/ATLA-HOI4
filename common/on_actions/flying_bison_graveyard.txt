@@ -1,0 +1,22 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = FIR
+					has_global_flag = west_temple_fallen
+					has_global_flag = south_temple_fallen
+					has_global_flag = north_temple_fallen
+					has_global_flag = east_temple_fallen
+					NOT = { has_global_flag = flying_bison_graveyards_created }
+				}
+				every_state = {
+					limit = { has_dynamic_modifier = { modifier = bison_herd } }
+					remove_dynamic_modifier = { modifier = bison_herd }
+					add_dynamic_modifier = { modifier = flying_bison_graveyard }
+				}
+				set_global_flag = flying_bison_graveyards_created
+			}
+		}
+	}
+}

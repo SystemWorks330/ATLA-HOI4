@@ -20,6 +20,7 @@ guiTypes = {
 			
 			expandButton = {
 				name = "niche_button"
+				buttonFont = "hoi_16mbs"
 				position = {  x=0 y=0 }
 				frame = 1
 				spriteType = "GFX_niche_icon_strip"
@@ -31,7 +32,7 @@ guiTypes = {
 			expandedWindow = {
 				name = "expanded_window"
 				position = { x=25 y=-25 }
-				size = { width=314 height=55 } # the width will be set automatically
+				size = { width=314 height=55 }
 				
 				background = {
 					name = "Background"
@@ -50,28 +51,42 @@ guiTypes = {
 			}
 		}
 	}
-	
+
 	containerWindowType = {
 		name = "div_template_3d_model_entry"
 		position = { x=0 y=0 }
-		size = { width=510 height=44 }
+		size = { width = 510 height = 43 }
 
-		background = {
-			name = "3d_view_entry_bg"		
+		buttonType = {
+			name = "button"
+			buttonFont = "hoi_16mbs"
 			spriteType ="GFX_division_3d_entry"
 		}
-		
+
+		iconType = {
+			position = { x = 5 y = 4 }
+			name ="sprite"
+			quadTextureSprite = "GFX_3d_view_placeholder"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			position = { x = 5 y = 4 }
+			name = "icon_slot_shadow"
+			quadTextureSprite = "GFX_division_3d_entry_icon_sh"
+			alwaystransparent = yes
+		}
+
 		instantTextboxType = {
 			name = "name"
-			position = { x = 19 y = 11 }
-			textureFile = ""
-			font = "hoi_20b"
-			borderSize = {x = 0 y = 0}
-			text = "Maus"
-			maxWidth = 365
+			position = { x = 100 y = 12 }
+			font = "hoi_18mbs"
+			maxWidth = 392
 			maxHeight = 20
+			format = left
 			alwaystransparent = yes
-		}			
+			fixedsize = yes
+		}		
 	}
 	
 	containerWindowType =
@@ -113,11 +128,13 @@ guiTypes = {
 
 		buttonType = {
 			name = "toggle_collapse_button"
+			buttonFont = "hoi_16mbs"
 			quadTextureSprite = "GFX_equipmeny_stats_list_entry_small"
 		}
 		
 		buttonType = {
 			name = "is_type_allowed_button"
+			buttonFont = "hoi_16mbs"
 			position = { x=5 y =4 }
 			quadTextureSprite ="GFX_generic_checkbox3_orange"
 			clicksound = click_checkbox
@@ -156,6 +173,7 @@ guiTypes = {
 
 		buttonType = {
 			name = "is_allowed_button"
+			buttonFont = "hoi_16mbs"
 			position = { x=24 y =5 }
 			quadTextureSprite ="GFX_generic_checkbox3_orange"
 			clicksound = click_checkbox
@@ -197,9 +215,9 @@ guiTypes = {
 	containerWindowType = {
 		name = "countrydivisiondesignerview"
 		position = { x=0 y=0}	
-		size = { width = 1132 height = 553 }
+		size = { width = 1264 height = 720 }
 		moveable = yes
-		fade_time = 1200
+		fade_time = 500
 		fade_type = linear
 		orientation = CENTER
 		origo = center
@@ -207,101 +225,624 @@ guiTypes = {
 		
 
 		background = {
-			name = "Background"		
-			spriteType ="GFX_division_designer_popup_bg"
-			position = { x=0 y=0}
+			name = "Background"
+			spriteType = "GFX_atla_designer_parchment"
 		}
-		
+
+		containerWindowType = {
+			name = "atla_header_paper"
+			position = { x = 404 y = 13 }
+			size = { width = 458 height = 49 }
+			clipping = yes
+
+			containerWindowType = {
+				name = "atla_header_sheet"
+				position = { x = -404 y = -26 }
+				size = { width = 1264 height = 740 }
+
+				background = {
+					name = "atla_header_sheet_back"
+					quadTextureSprite = "GFX_atla_formation_paper"
+					alwaystransparent = yes
+				}
+			}
+		}
+		containerWindowType = {
+			name = "atla_heading"
+			position = { x = 128 y = 11 }
+			size = { width = 440 height = 50 }
+
+			background = {
+				name = "atla_heading_back"
+				quadTextureSprite = "GFX_atla_designer_heading"
+				alwaystransparent = yes
+			}
+		}
+		iconType = {
+			name = "atla_ledger"
+			position = { x = 680 y = 58 }
+			spriteType = "GFX_atla_designer_ledger"
+			alwaystransparent = yes
+		}
+		containerWindowType = {
+			name = "atla_rollers"
+			position = { x = 0 y = 0 }
+			size = { width = 1264 height = 720 }
+
+			background = {
+				name = "atla_rollers_back"
+				quadTextureSprite = "GFX_atla_designer_wood"
+				alwaystransparent = yes
+			}
+		}
+		iconType = {
+			name = "atla_divider_readiness_top"
+			position = { x = 40 y = 173 }
+			spriteType = "GFX_atla_designer_readiness"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "atla_divider_readiness_bottom"
+			position = { x = 40 y = 230 }
+			spriteType = "GFX_atla_designer_readiness"
+			frame = 2
+			alwaystransparent = yes
+		}
+		containerWindowType = {
+			name = "atla_formation_paper"
+			position = { x = 40 y = 280 }
+			size = { width = 524 height = 347 }
+			clipping = yes
+
+			containerWindowType = {
+				name = "atla_formation_sheet"
+				position = { x = -40 y = -293 }
+				size = { width = 1264 height = 740 }
+
+				background = {
+					name = "atla_formation_paper_back"
+					quadTextureSprite = "GFX_atla_formation_paper"
+					alwaystransparent = yes
+				}
+			}
+		}
+		iconType = {
+			name = "atla_spearman"
+			position = { x = 62 y = 340 }
+			spriteType = "GFX_atla_designer_guards"
+			frame = 1
+			scale = 0.90
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "atla_archer"
+			position = { x = 466 y = 340 }
+			spriteType = "GFX_atla_designer_guards"
+			frame = 2
+			scale = 0.90
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "atla_regimental_support_title"
+			position = { x = 184 y = 579 }
+			spriteType = "GFX_atla_regimental_ink"
+			scale = 0.92
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "atla_divider_formation"
+			position = { x = 154 y = 270 }
+			spriteType = "GFX_atla_designer_formation"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "atla_divider_regiment_1"
+			position = { x = 154 y = 281 }
+			spriteType = "GFX_atla_designer_regiment"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "atla_divider_regiment_2"
+			position = { x = 246 y = 281 }
+			spriteType = "GFX_atla_designer_regiment"
+			frame = 2
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "atla_divider_regiment_3"
+			position = { x = 338 y = 281 }
+			spriteType = "GFX_atla_designer_regiment"
+			frame = 3
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "atla_divider_footer"
+			position = { x = 38 y = 632 }
+			spriteType = "GFX_atla_designer_footer"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "colonial_force_flag"
+			quadTextureSprite ="GFX_flag_small"
+			position = { x = 54 y = 93 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "colonial_force_flag_frame"
+			quadTextureSprite ="GFX_div_designer_colonial_flag_frame2"
+			position = { x = 55 y = 86 }
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "hq_overlay_images"
+
+			containerWindowType = {
+				name = "atla_hq_mount"
+				position = { x = 34 y = 66 }
+				size = { width = 638 height = 558 }
+				background = {
+					name = "atla_hq_mount_back"
+					spriteType = "GFX_tiled_plain_bg_small"
+					alwaystransparent = yes
+				}
+			}
+
+			iconType = {
+				name = "hq_composition_background"
+				position = { x = 34 y = 270 }
+				spriteType = "GFX_atla_hq_composition"
+				alwaystransparent = yes
+			}
+			
+			iconType = {
+				name = "hq_modifiers_background"
+				position = { x = 420 y = 270 }
+				spriteType = "GFX_army_hq_modifiers_bg"
+				alwaystransparent = yes
+			}
+			
+			iconType = {
+				name = "hq_header_background"
+				position = { x = 34 y = 66 }
+				spriteType = "GFX_army_hq_designer_header_bg"
+				alwaystransparent = yes
+			}
+			
+			containerWindowType = {
+				name = "hq_header"
+				position = { x = 34 y = 239 }
+				size = { width = 638 height = 32 }
+				
+				background = {
+					name = "hq_header_bar"
+					spriteType = "GFX_tiled_header_1"
+					
+					alwaystransparent = yes
+				}
+			}
+
+			iconType = {
+				name = "atla_hq_joined_frame"
+				position = { x = 34 y = 66 }
+				spriteType = "GFX_atla_hq_rail"
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "hq_composition_label"
+				position = { x = 62 y = 245 }
+				font = "hoi_18mbs"
+				text = "DESIGNER_HQ_COMPOSITION"
+				maxWidth = 330
+				maxHeight = 20
+				format = centre
+				pdx_tooltip = "DESIGNER_HQ_COMPOSITION_DESC"
+			}
+
+			instantTextboxType = {
+				name = "hq_battalions_label"
+				position = { x = 162 y = 379 }
+				font = "hoi_16mbs"
+				text = "DESIGNER_HQ_BATTALIONS_HEADER"
+				maxWidth = 130
+				maxHeight = 20
+				format = centre
+			}
+
+			instantTextboxType = {
+				name = "hq_support_header"
+				position = { x = 57 y = 498 }
+				font = "hoi_16mbs"
+				text = "DESIGNER_HQ_SUPPORT_HEADER"
+				pdx_tooltip = "ATLA_HQ_SUPPORT_HELP"
+				maxWidth = 340
+				maxHeight = 20
+				format = centre
+			}
+
+			instantTextboxType = {
+				name = "hq_modifiers_header"
+				position = { x = 430 y = 245 }
+				font = "hoi_18mbs"
+				text = "DESIGNER_HQ_MODIFIERS_HEADER"
+				maxWidth = 232
+				maxHeight = 20
+				format = centre
+				pdx_tooltip = "DESIGNER_HQ_MODIFIERS_HEADER_DESC"
+			}
+
+			containerWindowType = {
+				name = "hq_modifiers_list"
+				position = { x = 430 y = 282 }
+				size = { width = 232 height = 333 }
+				verticalScrollbar = "right_vertical_slider"
+
+				background = {
+					name = "Background"
+					spriteType = "GFX_tiled_window_transparent"
+				}
+
+				containerWindowType = {
+					name = "content"
+					position = { x = 0 y = 0 }
+					size = { width = 100%% height = 100%% }
+				}
+			}
+
+
+			containerWindowType = {
+				name = "combat_width_view_hq"
+				position = { x = 208 y = 279 }
+
+				instantTextboxType = {
+					position = { x = 0 y = 10 }
+					name = "combat_width_text"
+					text = "15"
+					font = "hoi_18mbs"
+					maxWidth = 40
+					maxHeight = 20
+					format = center
+				}
+			}
+
+		}
+
 		iconType = {
 			name = "select_model"
-			position = { x=35 y=117 }	
+			position = { x = 976 y = 374 }	
 			quadTextureSprite = "GFX_3d_view_placeholder"
 		}		
 		
-		containerWindowType = {
-			name = "border_container"
-			position = { x=29 y=111 }
-			size = { width = 96 height = 90 }
+		buttonType = {
+			name = "toggle_model_selector_button"
+			buttonFont = "hoi_16mbs"
+			position = { x = 974 y = 371 }
+			size = { x = 249 y = 249 }
+			quadTextureSprite = "GFX_tiled_window_transparent"
+			pdx_tooltip = "TOGGLE_MODEL_SELECTOR"
+			clicksound = click_default
+		}
 			
+
+		containerWindowType = {
+			name = "hardness_stat"
+			size = { width = 100 height = 24 }
+			position = { x = 51 y = 196 }
+
 			background = {
-				name ="bg_tech_button"
-				spriteType = "GFX_division_3d_bg"	
-				position = { x=0 y=0 }
-				size = { x=100%% y=100%%}
+				name = "hardness_stat_bg"
+				quadTextureSprite = "GFX_generic_background"
+			}
+			
+			iconType = {
+				position = { x = 7 y = 6 }
+				name = "stat_icon"
+				quadTextureSprite = "GFX_armor_softness_icon"
+				alwaystransparent = yes
+			}
+			
+			instantTextboxType = {
+				position = { x = 45 y = 2 }
+				name = "stat_text"
+				text = "87%"
+				font = "atla_designer_value"
+				maxWidth = 60
+				alwaystransparent = yes
 			}
 		}
+		
+		containerWindowType = {
+			name = "org_stat"
+			size = { width = 80 height = 24 }
+			position = { x = 188 y = 196 }
+
+			background = {
+				name = "org_stat_bg"
+				quadTextureSprite = "GFX_generic_background"
+			}
 			
-		iconType = {
-			name = "can_paradrop_icon"
-			spriteType = "GFX_can_paradrop_icon_small"
-			position = { x = 132 y = 66 }
+			iconType = {
+				position = { x = 8 y = 5 }
+				name = "stat_icon"
+				quadTextureSprite = "GFX_organization_texticon"
+				alwaystransparent = yes
+			}
+			
+			instantTextboxType = {
+				position = { x = 35 y = 2 }
+				name = "stat_text"
+				text = "87%"
+				font = "atla_designer_value"
+				maxWidth = 70
+				alwaystransparent = yes
+			}
 		}
 		
-		iconType = {
-			name = "special_forces_icon"
-			spriteType = "GFX_special_forces_icon"
-			position = { x = 132 y = 96 }
-		}
-	
-		buttonType = {
-			name = "division_equipment_btn"
-			position = { x = 396 y = 70 }
-			quadTextureSprite ="GFX_button_123x34_alt"	
-			buttonText = "DIVISION_EQUIPMENT"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_close
-		}
+		containerWindowType = {
+			name = "strength_stat"
+			size = { width = 80 height = 24 }
+			position = { x = 421 y = 196 }
 
-		iconType = {
-			name = "equipment_warning"
-			spriteType = "GFX_warning_icon_l"
-			position = { x = 496 y = 66 }
-		}
+			background = {
+				name = "strength_stat_bg"
+				quadTextureSprite = "GFX_generic_background"
+			}
 
+			iconType = {
+				position = { x = 8 y = 5 }
+				name = "stat_icon"
+				quadTextureSprite = "GFX_strenght_texticon"
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				position = { x = 35 y = 2 }
+				name = "stat_text"
+				text = "100"
+				font = "atla_designer_value"
+				maxWidth = 40
+				alwaystransparent = yes
+			}
+		}
+		
+		containerWindowType = {
+			name = "speed_stat"
+			size = { width = 115 height = 24 }
+			position = { x = 540 y = 196 }
+
+			background = {
+				name = "speed_stat_bg"
+				quadTextureSprite = "GFX_generic_background"
+			}
+
+			iconType = {
+				position = { x = 6 y = 2 }
+				name = "stat_icon"
+				quadTextureSprite = "GFX_MODIFIER_ARMY_SPEED_FACTOR"
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				position = { x = 40 y = 2 }
+				name = "stat_text"
+				text = "87%"
+				font = "atla_designer_value"
+				maxWidth = 70
+				alwaystransparent = yes
+			}
+		}
+		
+		containerWindowType = {
+			name = "combat_width_view"
+			position = { x = 330 y = 188 }
+
+			instantTextboxType = {
+				position = { x = 0 y = 10 }
+				name = "combat_width_text"
+				text = "15"
+				font = "hoi_18mbs"
+				maxWidth = 40
+				maxHeight = 20
+				format = center
+			}
+		}
+				
+		instantTextboxType = {
+			name = "division_composition_label"
+			position = { x = 220 y = 252 }
+			font = "hoi_16mbs"
+			text = "DESIGNER_DIVISIONAL_COMPOSITION"
+			format = centre
+			maxWidth = 178
+			maxHeight = 20
+		}
+		
 		instantTextboxType = {
 			name = "division_title"
-			position = { x = 105 y = 25 }
-			textureFile = ""
+			position = { x = 139 y = 16 }
 			font = "hoi_36header"
 			borderSize = {x = 0 y = 0}
 			text = "DIVISION_DIVISION"
-			maxWidth = 400
-			maxHeight = 20
+			maxWidth = 408
+			maxHeight = 36
 			format = centre
 		}
-		
+
+		containerWindowType = {
+			name = "template_emblem_slot"
+			
+			iconType = {
+				name = "division_template_icon"
+				spriteType = "GFX_division_template_icon"
+				position = { x = 197 y = 76 }
+			}
+
+			iconType = {
+				name = "hq_badge"
+				spriteType = "GFX_hq_badge_bg"
+				position = { x = 185 y = 107 }
+			}
+		}
+
 		containerWindowType = {
 			name = "subunits"
-			position = { x=0 y=170}	
-			size = { width=100% height=50%% }
+			position = { x = 34 y = 236 }
+			size = { width = 637 height = 388 }
 			verticalScrollbar = "right_vertical_slider"
-			
+
+			instantTextboxType = {
+				name = "support_header_label"
+				position = { x = 533 y = 15 }
+				font = "hoi_16mbs"
+				text = "SUPPORT_HEADER"
+				maxWidth = 100
+				maxHeight = 20
+				format = center
+				pdx_tooltip = "DESIGNER_SUPPORT_COLUMN_TITLE"
+			}
+
+			instantTextboxType = {
+				name = "regimental_support_header_label"
+				position = { x = 141 y = 354 }
+				font = "hoi_16mbs"
+				text = "REGIMENTAL_SUPPORT_HEADER"
+				maxWidth = 250
+				maxHeight = 20
+				format = center
+				pdx_tooltip = "DESIGNER_REGIMENTAL_SUPPORT_COLUMN_TITLE"
+			}
+
 			gridboxtype = {
 				name = "support_grid"
-				position = { x = 78 y = 57 }
-				size = { width = 85 height = 100%% }
-				slotsize = { width = 82 height = 51 }
+				position = { x = 552 y = 39 }
+				size = { width = 82 height = 246 }
+				slotsize = { width = 82 height = 46 }
 				format = "UPPER_LEFT"
 			}
-			
+
 			gridboxtype = {
 				name = "regiments_grid"
-				position = { x = 321 y = 57 }
-				size = { width = 445 height = 100%% }
-				slotsize = { width = 82 height = 51 }
+				position = { x = 136 y = 44 }
+				size = { width = 276 height = 238 }
+				slotsize = { width = 92 height = 46 }
+				max_slots_horizontal = 3
+				max_slots_vertical = 5
+				format = "UPPER_LEFT"
+			}
+
+			gridboxtype = {
+				name = "regiment_support_grid"
+				position = { x = 142 y = 284 }
+				size = { width = 276 height = 56 }
+				slotsize = { width = 92 height = 36 }
+				max_slots_horizontal = 3
+				max_slots_vertical = 1
 				format = "UPPER_LEFT"
 			}
 		}
-		
+
+		containerWindowType = {
+			name = "subunits_hq"
+			position = { x = 34 y = 270 }
+			size = { width = 386 height = 354 }
+			verticalScrollbar = "right_vertical_slider"
+
+			gridboxtype = {
+				name = "regiments_grid_lead"
+				position = { x = 158 y = 45 }
+				size = { width = 102 height = 46 }
+				slotsize = { width = 102 height = 46 }
+				max_slots_horizontal = 1
+				max_slots_vertical = 1
+				format = "UPPER_LEFT"
+			}
+
+			gridboxtype = {
+				name = "regiments_grid"
+				position = { x = 50 y = 149 }
+				size = { width = 318 height = 46 }
+				slotsize = { width = 106 height = 46 }
+				max_slots_horizontal = 3
+				max_slots_vertical = 1
+				format = "UPPER_LEFT"
+			}
+
+			gridboxtype = {
+				name = "support_grid"
+				position = { x = 38 y = 265 }
+				size = { width = 328 height = 56 }
+				slotsize = { width = 82 height = 35 }
+				max_slots_horizontal = 4
+				max_slots_vertical = 1
+				format = "UPPER_LEFT"
+			}
+			containerWindowType = {
+				name = "atla_hq_lead"
+				position = { x = 146 y = 74 }
+				size = { width = 13 height = 5 }
+				clipping = yes
+
+				iconType = {
+					name = "atla_hq_lead_paper"
+					position = { x = -146 y = -74 }
+					spriteType = "GFX_atla_hq_composition"
+					alwaystransparent = yes
+				}
+			}
+			containerWindowType = {
+				name = "atla_hq_left"
+				position = { x = 38 y = 178 }
+				size = { width = 13 height = 5 }
+				clipping = yes
+
+				iconType = {
+					name = "atla_hq_left_paper"
+					position = { x = -38 y = -178 }
+					spriteType = "GFX_atla_hq_composition"
+					alwaystransparent = yes
+				}
+			}
+			containerWindowType = {
+				name = "atla_hq_center"
+				position = { x = 144 y = 178 }
+				size = { width = 13 height = 5 }
+				clipping = yes
+
+				iconType = {
+					name = "atla_hq_center_paper"
+					position = { x = -144 y = -178 }
+					spriteType = "GFX_atla_hq_composition"
+					alwaystransparent = yes
+				}
+			}
+			containerWindowType = {
+				name = "atla_hq_right"
+				position = { x = 250 y = 178 }
+				size = { width = 13 height = 5 }
+				clipping = yes
+
+				iconType = {
+					name = "atla_hq_right_paper"
+					position = { x = -250 y = -178 }
+					spriteType = "GFX_atla_hq_composition"
+					alwaystransparent = yes
+				}
+			}
+		}
+
 		containerWindowType = {
 			name = "info"
-			position = { x=576 y=13}	
-			size = { width=100% height=100%% }
+			position = { x = 692 y = 40 }	
+			size = { width = 538 height = 584 }
 			
 			containerWindowType = {
 				name = "base_stats"
-				position = { x = 10 y = 55 }	
-				size = { width = 176 height = 246 }
+				position = { x = 5 y = 55 }
+				size = { width = 172 height = 244 }
 				clipping = yes
 				
 				background = {
@@ -323,19 +864,20 @@ guiTypes = {
 			
 			instantTextboxType = {
 					name = "base_stats_label"
-					position = { x = 14 y = 34 }
+					position = { x = 12 y = 32 }
 					font = "hoi4_typewriter22"
 					text = "DESIGNER_BASE_STATS_LABEL"
 					maxWidth = 165
 					maxHeight = 20
 					format = left
+					multiline = no
 					fixedsize = yes
 				}
 			
 			containerWindowType = {
 				name = "combat_stats"
-				position = { x = 179 y = 55 }	
-				size = { width = 182 height = 240 }
+				position = { x = 179 y = 55 }
+				size = { width = 172 height = 244 }
 				clipping = yes
 				
 				background = {
@@ -357,19 +899,20 @@ guiTypes = {
 			
 			instantTextboxType = {
 					name = "combat_stats_label"
-					position = { x = 187 y = 34 }
+					position = { x = 185 y = 32 }
 					font = "hoi4_typewriter22"
 					text = "DESIGNER_COMBAT_STATS_LABEL"
 					maxWidth = 165
 					maxHeight = 20
 					format = left
+					multiline = no
 					fixedsize = yes
 				}
 			
 			containerWindowType = {
 				name = "equipment_stats"
-				position = { x = 353 y = 55 }
-				size = { width = 198 height = 244 }			
+				position = { x = 351 y = 55 }
+				size = { width = 175 height = 244 }
 				clipping = yes
 				scroll_wheel_factor = 20
 				smooth_scrolling = yes
@@ -394,29 +937,22 @@ guiTypes = {
 			
 			instantTextboxType = {
 				name = "equipment_stats_label"
-				position = { x = 362 y = 34 }
+				position = { x = 360 y = 32 }
 				font = "hoi4_typewriter22"
 				text = "DESIGNER_EQUIPMENT_STATS_LABEL"
 				maxWidth = 165
 				maxHeight = 20
 				format = left
+				multiline = no
 				fixedsize = yes
-			}
-
-			instantTextboxType = {
-				name = "combat_adjuster_header_label"
-				position = { x = 30 y = 313 }
-				font = "hoi_18mbs"
-				text = "PRODUCTION_ADJUSTERS_LABEL"
-				maxWidth = 140
-				maxHeight = 20
-				format = left
 			}
 			
 			containerWindowType = {
 				name = "adjuster_stats"
-				position = { x = 15 y = 343 }	
-				size = { width = 515 height = 134 }
+				position = { x = 5 y = 340 }
+				size = { width = 255 height = 234 }
+				scroll_wheel_factor = 78
+				smooth_scrolling = yes
 				
 				background = {
 					name = "Background"
@@ -427,198 +963,86 @@ guiTypes = {
 				
 				gridboxtype = {
 					name = "stats_grid"
-					position = { x = 0 y = 0 }
 					size = { width = 100%% height = 100%% }
-					slotsize = { width = 80 height = 62 }
-					max_slots_horizontal = 6
+					slotsize = { width = 77 height = 78 }
+					max_slots_horizontal = 3
 					format = "UPPER_LEFT"
 				}
-			}
-			
-			iconType = {
-				name = "softness"
-				spriteType = "GFX_softness_ratio_small"
-				position = {x=282 y=305}
-			}
-
-			iconType = {
-				name = "softness_ratio_frame"
-				spriteType = "GFX_softness_ratio_frame_small"
-				position = {x=277 y=300}
-				alwaystransparent = yes
-			}
-
-
-			containerWindowType = {
-				name = "armor_softness"
-				size = { width = 42 height = 23 }
-				position = { x=235 y=300 }
-			
-				background = {
-					name = "armor_softness_bg"
-					quadTextureSprite = "GFX_generic_background"
-					alwaystransparent = yes
-				}
-			}
-
-			iconType = {
-				name = "composition_icon"
-				spriteType = "GFX_army_composition_icon"
-				position = {x=203 y=300}
-			}
-			
-			iconType = {
-				name = "armor_softness_icon"
-				spriteType = "GFX_armor_softness_icon"
-				position = {x=240 y=305}
-			}			
-
-			containerWindowType = {
-				name = "inf_softness"
-				size = { width = 42 height = 23 }
-				position = { x=485 y=300 }
-			
-				background = {
-					name = "inf_softness_bg"
-					quadTextureSprite = "GFX_generic_background"
-					alwaystransparent = yes
-				}
-			}
-
-			iconType = {
-				name = "inf_softness_icon"
-				spriteType = "GFX_inf_softness_icon"
-				position = {x=497 y=303}
-			}
-
+			}		
 		}
 		
 		containerWindowType = {
 			name = "cost"
-			size = { width = 70 height = 29 }
-			position = { x=285 y=498 }
+			size = { width = 72 height = 30 }
+			position = { x = 304 y = 655 }
+			orientation = UPPER_LEFT
 			
 			background = {
 				name = "cost_bg"
 				quadTextureSprite = "GFX_generic_background"
-				position = { x = 15 y = 0 }
+				position = { x = 0 y = 0 }
 				alwaystransparent = yes
 			}
 		}
 
 		instantTextboxType = {
 			name = "experience"
-			position = { x = 273 y = 502 }
-			font = "hoi_18mbs"
-			maxWidth = 126
+			position = { x = 306 y = 661 }
+			font = "hoi_16mbs"
+			maxWidth = 68
 			maxHeight = 20
 			format = centre
 			text = "DESIGNER_EXPERIENCE"
 			pdx_tooltip = "CURRENT_EXPERIENCE"
+			orientation = UPPER_LEFT
 		}
 		
 		ButtonType = {
 			name = "duplicate_button"
-			position = { x=170 y=495 }
+			position = { x = 174 y = 652 }
 			quadTextureSprite ="GFX_button_123x34"
 			buttonText = "DESIGNER_DUPLICATE"
-			pdx_tooltip = "DESIGNER_DUPLICATE_DESC"
 			buttonFont = "hoi_18mbs"
 			clicksound = click_default
+			orientation = UPPER_LEFT
 		}
 
 		ButtonType = {
 			name = "reset_button"
-			position = { x=34 y=495 }
+			position = { x = 43 y = 652 }
 			quadTextureSprite ="GFX_button_reset_123x34"
 			buttonText = "DESIGNER_RESET"
 			pdx_tooltip = "DESIGNER_RESET_DESC"
 			buttonFont = "hoi_18mbs"
 			clicksound = click_default
+			orientation = UPPER_LEFT
 		}
 
 		ButtonType = {
 			name = "save_button"
-			position = { x=392 y=495 }
-			quadTextureSprite ="GFX_button_123x34"
+			position = { x = 384 y = 652 }
+			quadTextureSprite ="GFX_button_221x34"
 			buttonText = "DESIGNER_ARMY_SAVE"
 			buttonFont = "hoi_18mbs"
 			clicksound = click_default
+			orientation = UPPER_LEFT
 		}
-
-		iconType = {
-			name ="division_icon_bg"
-			spriteType = "GFX_division_icon_bg"	
-			position = { x=29 y=66 }
-		}		
 
 		ButtonType = {
-			name ="div_templ_symbol_button"
-			spriteType = "GFX_unit_super_heavy_armor_icon_medium"	
-			position = { x=37 y=67 }
+			name = "save_and_deploy_button"
+			position = { x = 613 y = 652 }
+			quadTextureSprite ="GFX_button_261x34"
+			buttonText = "DESIGNER_HQ_SAVE_AND_DEPLOY"
+			buttonFont = "hoi_16mbs"
 			clicksound = click_default
-		}	
-
-		iconType = {
-			name ="division_priority_icon"
-			spriteType = "GFX_division_priority_icon_strip"	
-			position = {  x=105 y=72 }
-			frame = 2
-		}
-		
-		iconType = {
-			name ="division_priority_bg"
-			spriteType = "GFX_division_priority_bg"	
-			position = { x=395 y=116 }
-		}		
-		
-		ButtonType = {
-			name = "priority_button_1"
-			position = { x=404 y=119 }
-			quadTextureSprite ="GFX_div_priority_strip"
-			clicksound = click_default
-		}
-		ButtonType = {
-			name = "priority_button_2"
-			position = { x=440 y=119 }
-			quadTextureSprite ="GFX_div_priority_strip"
-			clicksound = click_default
-		}
-		ButtonType = {
-			name = "priority_button_3"
-			position = { x=476 y=119 }
-			quadTextureSprite ="GFX_div_priority_strip"
-			clicksound = click_default
+			orientation = UPPER_LEFT
 		}
 
-		iconType = {
-			name = "niche_icon_bg"
-			spriteType = "GFX_role_icon_bg"
-			position = { x = 469 y = 167 }
-			alwaystransparent = yes
-		}
-
-		buttonType = {
-			name = "niche_button"
-			position = {  x=478 y=174 }
-			spriteType = "GFX_niche_icon_strip"
-			pdx_tooltip = "DESIGNER_SELECT_NICHE"
-			pdx_tooltip_delayed = "DESIGNER_SELECT_NICHE_DELAYED"
-			pdx_disabled_tooltip = "DESIGNER_SELECT_NICHE_DISABLED"
-			pdx_disabled_tooltip_delayed = "DESIGNER_SELECT_NICHE_DISABLED_DELAYED"
-		}
-
-		iconType = {
-			name = "niche_icon_disabled"
-			spriteType = "GFX_red_cross_small"
-			position = { x = 497 y = 195 }
-			alwaystransparent = yes
-		}
 
 		containerWindowType = {
 			name = "niche_icon_selector"
-			position = { x=519 y=145 }
-			size = { width=390 height=55 }
+			position = { x = 90 y = 178 }
+			size = { width = 398 height = 55 }
 			
 			background = {
 				name = "Background"
@@ -628,8 +1052,8 @@ guiTypes = {
 			
 			containerWindowType = {
 				name = "grid_container"
-				position = { x=9 y=6 }
-				size = { width=390 height=40 }
+				position = { x = 9 y = 6 }
+				size = { width = 380 height = 40 }
 				verticalScrollbar = "right_vertical_slider"
 				
 				background = {
@@ -639,7 +1063,6 @@ guiTypes = {
 				
 				gridBoxType = {
 					name = "buttons_grid"
-					position = { x = 0 y = 0 }
 					size = { width = 100%% height = 100%% }
 					slotsize = { width = 37 height = 37 }
 					max_slots_vertical = 1
@@ -647,44 +1070,18 @@ guiTypes = {
 				}
 			}
 		}
-		
-		iconType = {
-			name = "colonial_force_flag"
-			quadTextureSprite ="GFX_flag_small"
-			position = { x= 34 y = 75 }
-		}
-
-		iconType = {
-			name = "colonial_force_flag_frame"
-			quadTextureSprite ="GFX_div_designer_colonial_flag_frame2"
-			position = { x= 35 y = 68 }
-			alwaystransparent = yes
-		}	
-
-		instantTextboxType = {
-			name = "combat_header_label"
-			position = { x = 230 y = 184 }
-			font = "hoi_18mbs"
-			text = "COMBAT_HEADER"
-			maxWidth = 112
-			maxHeight = 20
-			format = left
-			pdx_tooltip = "DESIGNER_MAIN_COLUMN_TITLE"
-		}
-		
-
 
 		dropDownBoxType = {
 			name = "division_names"
-			position = { x = 154 y = 116 }
-			size = { width = 220 height = 30 }
-			
+			position = { x = 211 y = 132 }
+			size = { width = 275 height = 30 }
+
 
 			containerWindowType = {
 				name = "division_name_bg"
-				size = { width = 220 height = 30 }
+				size = { width = 275 height = 30 }
 
-				
+
 				background = {
 					name = "name_bg"
 					quadTextureSprite = "GFX_generic_background"
@@ -697,147 +1094,62 @@ guiTypes = {
 			iconType = {
 				name = "division_nametag_icon"
 				spriteType = "GFX_division_nametag_icon"
-				position = { x = 20 y = 2 }
-	#			position = { x = 174 y = 135 }
+				position = { x = -16 y = 2 }
 			}
 
 			instantTextboxType = {
 				name = "name"
-				position = { x = 45 y = 5 }
+				position = { x = 25 y = 5 }
 				font = "hoi_18mbs"
 				text = "COMBAT_HEADER"
-				maxWidth = 164
+				maxWidth = 240
 				maxHeight = 20
 				fixedsize = yes
 				format = left
 			}
 
 			expandButton = {
-				name = "expand_button"	
+				name = "expand_button"
 				position = { x = -9 y = 6 }
 				quadTextureSprite ="GFX_expand_button"
 				buttonFont = "Main_14_black"
 				Orientation = "UPPER_RIGHT"
 				clicksound = click_default
 			}
-			
+
 			expandedWindow = {
 				name = "expanded_window"
-				position = { x=10 y= -160 }	
+				position = { x=10 y= -160 }
 				show_position = { x = 10 y = 25 }
 				show_animation_type = decelerated
 				hide_animation_type = accelerated
 				animation_time = 300
-				size = { width=230 height=260 }	
+				size = { width = 285 height = 260 }
 				verticalScrollbar = "right_vertical_slider"
 				scroll_wheel_factor = 45
 				smooth_scrolling = yes
 				margin = { top = 7 bottom = 7 right = 6 }
-				#clipping = no
-				
+
 				background = {
-					name = "Background"		
+					name = "Background"
 					quadTextureSprite ="GFX_tiled_window_1b_thin_border"
-					position = { x = 0 y = 0 }
 				}
-				
+
 				gridBoxType = {
 					name = "names_grid"
 					position = { x = 8 y = 0 }
-					size = { width = 199 height = 100%% }
-					slotsize = { width = 186 height = 30 }
+					size = { width = 179 height = 100%% }
+					slotsize = { width = 166 height = 30 }
 					max_slots_horizontal = 1
 					format = "UPPER_LEFT"
 				}
 			}
 		}
 
-		dropDownBoxType = {
-			name = "divisions"
-			position = { x = 155 y = 72 }
-			size = { width = 220 height = 30 }
-
-		containerWindowType = {
-			name = "division_name_bg"
-			size = { width = 220 height = 30 }
-			
-			background = {
-				name = "name_bg"
-				quadTextureSprite = "GFX_generic_background"
-				position = { x = 15 y = 0 }
-				alwaystransparent = yes
-			}
-		}
-
-		iconType = {
-			name = "division_template_icon"
-			spriteType = "GFX_division_template_icon"
-			position = { x = 20 y = 0 }
-		}
-
-
-			editBoxType = {
-				name = "name"
-				position = { x = 45 y = 5 }
-				font = "hoi_18mbs"
-				size = { x=164 y=20 }
-			}
-
-			expandButton = {
-				name = "expand_button"	
-				position = { x = -9 y = 4 }
-				quadTextureSprite ="GFX_expand_button"
-				buttonFont = "Main_14_black"
-				Orientation = "UPPER_RIGHT"
-				clicksound = click_default
-			}
-			
-			expandedWindow = {
-				name = "expanded_window"
-				position = { x=10 y= -300 }	
-				show_position = { x = 10 y = 27 }
-				show_animation_type = decelerated
-				hide_animation_type = accelerated
-				animation_time = 300
-				size = { width=230 height=325 }	
-				verticalScrollbar = "right_vertical_slider"
-				scroll_wheel_factor = 50
-				smooth_scrolling = yes
-				margin = { top = 7 bottom = 7 right = 6 }
-				#clipping = no
-				
-				background = {
-					name = "Background"		
-					quadTextureSprite ="GFX_tiled_window_1b_thin_border"
-					position = { x = 0 y = 0 }
-				}
-				
-				gridBoxType = {
-					name = "divisions_grid"
-					position = { x = 8 y = 0 }
-					size = { width = 199 height = 100%% }
-					slotsize = { width = 220 height = 50 }
-					max_slots_horizontal = 1
-					format = "UPPER_LEFT"
-				}
-			}
-		}
-
-		instantTextboxType = {
-			name = "support_header_label"
-			position = { x = 56 y = 202 }
-			font = "hoi_18mbs"
-			text = "SUPPORT_HEADER"
-			maxWidth = 110
-			maxHeight = 20
-			format = center
-			pdx_tooltip = "DESIGNER_SUPPORT_COLUMN_TITLE"
-		}
-		
 		containerWindowType = {
 			name = "designerregimentswindow"
-			position = { x= 20 y=40}	
-			size = { width=549 height=459 }
+			position = { x = 31 y = 64 }	
+			size = { width = 642 height = 562 }
 			margin = { top = 14 bottom = 11 }
 			verticalScrollbar = "right_vertical_slider"
 			scroll_wheel_factor = 40
@@ -845,23 +1157,23 @@ guiTypes = {
 			
 			background = {
 				name = "Background"		
-				quadTextureSprite ="GFX_tiled_window"
+				quadTextureSprite ="GFX_atla_designer_options"
 				position = { x=0 y=0}				
 			}
 		
 			instantTextboxType = {
 				name = "regiment_desc_title"
-				position = { x = 100 y = 17 }
-				font = "hoi_18mbs"
+				position = { x = 22 y = 16 }
+				font = "hoi4_typewriter16_inverted"
 				text = "REGIMENT_WINDOW_DESC"
-				maxWidth = 300
-				maxHeight = 20
-				format = center
+				maxWidth = 464
+				maxHeight = 22
+				format = left
 			}
 			
 			ButtonType = {
 				name = "cancel_button"
-				position = { x=400 y=5 }
+				position = { x = 494 y = 8 }
 				quadTextureSprite ="GFX_button_123x34"
 				buttonText = "REGIMENTS_SELECTION_CANCEL"
 				buttonFont = "hoi_18mbs"
@@ -871,9 +1183,9 @@ guiTypes = {
 			
 			gridBoxType = {
 				name = "designer_regiments_grid"
-				position = { x = 20 y = 40 }
-				size = { width = 520 height = 453 }
-				slotsize = { width = 253 height = 69 }
+				position = { x = 61 y = 60 }
+				size = { width = 520 height = 473 }
+				slotsize = { width = 256 height = 69 }
 				max_slots_horizontal = 2
 				format = "UPPER_LEFT"
 			}
@@ -881,39 +1193,33 @@ guiTypes = {
 		
 		buttonType = {
 			name = "close_button"
-			position = { x = -66 y = -1 }
-			quadTextureSprite ="GFX_dd_closebutton"
+			position = { x = 1191 y = 0 }
+			quadTextureSprite ="GFX_atla_designer_close"
 			buttonFont = "Main_14_black"
 			shortcut = "ESCAPE"
-			Orientation = "UPPER_RIGHT"
+			Orientation = UPPER_LEFT
 			clicksound = click_close
 			pdx_tooltip = "CLOSE"
 		}
 
 		instantTextboxType = {
 			name = "production_resources"
-			position = { x= 580 y= 504 }
+			position = { x = 688 y = 28 }
 			font = "hoi_18mbs"
-			maxWidth = 350
+			maxWidth = 302
 			maxHeight = 25
+			fixedsize = yes
+			multiline = no
 			pdx_tooltip = "DIVISION_PRODUCTION_RESOURCE_DESC"
 			format = left
+			orientation = UPPER_LEFT
 		}
 
-		instantTextboxType = {
-			name = "production_value"
-			position = { x= 740 y=503 }
-			font = "hoi_18mbs"
-			maxWidth = 350
-			maxHeight = 25
-			pdx_tooltip = "DIVISION_PRODUCTION_COST_DESC"
-			format = right
-		}
 		
 		containerWindowType = {
 			name = "division_equipment_view"
-			position = { x=13 y=46 }
-			size = { width=512 height=447 }
+			position = { x = 31 y = 64 }
+			size = { width = 642 height = 562 }
 			moveable = no
 			fade_time = 500
 			fade_type = linear
@@ -921,57 +1227,60 @@ guiTypes = {
 
 			background = {
 				name = "Background"		
-				spriteType ="GFX_tiled_plain_bg"
+				spriteType ="GFX_atla_designer_options"
 			}
 
 			iconType = {
 				name = "equip_header"
-				spriteType = "GFX_trade_header"
-				position = { x=-2 y=11 }
+				spriteType = "GFX_equipment_header"
+				position = { x = 2 y = 7 }
 			}
 			
 			instantTextboxType = {
 				name = "division_title"
-				position = { x = 76 y = 16 }
-				textureFile = ""
+				position = { x = 25 y = 12 }
 				font = "hoi_24header"
 				borderSize = {x = 0 y = 0}
 				text = "DIVISION_EQUIPMENT"
 				maxWidth = 352
-				maxHeight = 20
-				format = center
+				maxHeight = 26
+				format = left
 			}
 			
 			buttonType = {
 				name = "close_button"
-				position = {x=-45 y=13}	
+				buttonFont = "hoi_16mbs"
+				position = { x = 598 y = 10 }	
 				spriteType = "GFX_closebutton"
-				orientation = "UPPER_RIGHT"
+				orientation = UPPER_LEFT
 				shortcut = "ESCAPE"
 				clicksound = click_close
 			}
 			
 			buttonType = {
 				name = "is_allowed_button"
-				position = { x=15 y =65 }
+				buttonFont = "hoi_16mbs"
+				position = { x = 16 y = 63 }
 				quadTextureSprite ="GFX_generic_checkbox"
 				clicksound = click_checkbox
 				frame = 1
 			}
-			
+
 			instantTextboxType = {
 				name = "new_equipment_allowed_text"
-				position = { x = 70 y = 70 }
-				font = "hoi_18mbs"
+				position = { x = 58 y = 70 }
+				font = "hoi4_typewriter16_inverted"
 				text = "NEW_EQUIPMENT_ALLOWED"
-				maxWidth = 300
-				maxHeight = 20
+				maxWidth = 236
+				maxHeight = 23
 				format = left
 			}
 
+
 			buttonType = {
 				name = "foreign_equipment_allowed_button"
-				position = { x=245 y =65 }
+				buttonFont = "hoi_16mbs"
+				position = { x = 303 y = 63 }
 				quadTextureSprite ="GFX_generic_checkbox"
 				clicksound = click_checkbox
 				frame = 1
@@ -979,22 +1288,22 @@ guiTypes = {
 
 			instantTextboxType = {
 				name = "foreign_equipment_allowed_text"
-				position = { x = 290 y = 70 }
-				font = "hoi_18mbs"
+				position = { x = 345 y = 70 }
+				font = "hoi4_typewriter16_inverted"
 				text = "ALLOW_FOREIGN_EQUIPMENT"
-				maxWidth = 300
-				maxHeight = 20
+				maxWidth = 282
+				maxHeight = 23
 				format = left
 			}
 			
 			containerWindowType = {
 				name = "equipment_variants"
-				position = {x=10 y=102}
-				size = {width=504 height=341 }
-				margin = {top=15 left=0 bottom=15 right=0}	
+				position = { x = 0 y = 104 }
+				size = { width = 642 height = 458 }
+				margin = {top=15 left=0 bottom=15 right=0}				
 				verticalScrollbar = "right_vertical_slider"
 				scroll_wheel_factor = 40
-				smooth_scrolling = yes			
+				smooth_scrolling = yes
 				
 				background = {
 					name = "Background"
@@ -1003,8 +1312,8 @@ guiTypes = {
 				
 				gridBoxType = {
 					name = "grid"
-					position = {x=20 y=0}
-					size = { width=100%% height=100%% }
+					position = { x = 73 y = 0 }
+					size = { width = 500 height = 100%% }
 					slotsize = { width = 1 height = 1 }
 					max_slots_horizontal = 1
 					format = "UPPER_LEFT"
@@ -1014,8 +1323,8 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "div_templ_custom_icon_view"
-			position = { x=13 y=47 }
-			size = { width=532 height=447 }
+			position = { x = 31 y = 64 }
+			size = { width = 642 height = 562 }
 			moveable = no
 			fade_time = 500
 			fade_type = linear
@@ -1026,13 +1335,13 @@ guiTypes = {
 
 			background = {
 				name = "Background"		
-				spriteType ="GFX_tiled_plain_bg"
+				spriteType ="GFX_atla_designer_options"
 			}
 
 			buttonType = {
 				name = "default"
-				position = { x=150 y=4 }
-				size = { x=504 y=23 }
+				position = { x = 388 y = 8 }
+				size = { x = 221 y = 36 }
 				font = "hoi_16mbs"				
 				buttontext = "DEFAULT_DIV_TEMPL_SYMBOL"
 				quadTextureSprite = "GFX_button_221x34"
@@ -1041,8 +1350,8 @@ guiTypes = {
 			
 			buttonType = {
 				name = "back"
-				position = { x=20 y=4 }
-				size = { x=504 y=23 }
+				position = { x = 21 y = 8 }
+				size = { x = 123 y = 36 }
 				font = "hoi_16mbs"				
 				buttontext = "BACK"
 				quadTextureSprite = "GFX_button_123x34"
@@ -1051,64 +1360,64 @@ guiTypes = {
 
 			gridBoxType = {
 				name = "symbols_grid"
-				position = { x=4 y=44 }
-				size = { width=504 height=400 }
+				position = { x = 21 y = 60 }
+				size = { width = 588 height = 490 }
 				slotsize = { width=84 height=50 }
-				max_slots_horizontal = 6
+				max_slots_horizontal = 7
 				format = "UPPER_LEFT"
 			}
 		}
-	
+
 		containerWindowType = {
 			name = "div_template_select_model"
-			position = { x=538 y=40 }
-			size = { width=567 height=460 }
+			position = { x = 677 y = 51 }
+			size = { width = 561 height = 586 }
 			
 			
 			background = {
 				name = "Background"		
 				spriteType ="GFX_tiled_window"
-				position = { x=-16 y=0 }
+				position = { x = 0 y = 0 }
 			}
 
 			containerWindowType = {
+				name = "atla_preview_mount"
+				position = { x = 18 y = 19 }
+				size = { width = 525 height = 315 }
+				clipping = yes
+
+				iconType = {
+					name = "atla_preview_back"
+					position = { x = -9 y = -7 }
+					spriteType = "GFX_atla_designer_models"
+					alwaystransparent = yes
+				}
+			}
+			containerWindowType = {
 				name = "border_container"
-				position = { x=5 y=13 }
-				size = { width = 524 height = 222 }
-				
+				position = { x = 18 y = 19 }
+				size = { width = 525 height = 315 }
+
 				background = {
 					name ="bg_tech_button"
-					spriteType = "GFX_division_3d_bg"	
+					spriteType = "GFX_division_3d_bg"
 					position = { x=0 y=0 }
 					size = { x=100%% y=100%%}
 				}
 			}
-			
+
 			iconType = {
 				name ="3d_view"
 				quadTextureSprite = "GFX_3d_view_placeholder"
-				position = { x= 12 y = 20 }
+				position = { x = 31 y = 25 }
 			}
-
-				
-			buttonType = {
-				name = "back_button"
-				position = { x=395 y=412 }
-				size = { x=504 y=22 }
-				font = "hoi_16mbs"				
-				buttontext = "BACK"
-				quadTextureSprite = "GFX_button_123x34"
-				clicksound = click_default
-			}		
-
-
 
 			containerWindowType = {
 				name = "grid_container"
-				position = { x=5 y=235}	
-				size = { width=533 height=176 }
+				position = { x = 17 y = 338 }
+				size = { width = 527 height = 172 }
 				verticalScrollbar = "right_vertical_slider"
-				scroll_wheel_factor = 42
+				scroll_wheel_factor = 43
 				smooth_scrolling = yes
 				
 				background = {
@@ -1120,17 +1429,526 @@ guiTypes = {
 				gridBoxType = {
 					name = "buttons_grid"
 					position = { x = 0 y = 0 }
-					size = { width = 490 height = 100%% }
-					slotsize = { width = 490 height = 42 }
+					size = { width = 510 height = 100%% }
+					slotsize = { width = 510 height = 43 }
 					max_slots_horizontal = 1
 					format = "UPPER_LEFT"
 					
 				}
 			}
+
+			dropDownBoxType = {
+				name = "equipment_categories"
+				position = { x = 4 y = 526 }
+				size = { width = 211 height = 30 }
+				expandedOnTop = yes
+
+				containerWindowType = {
+					name = "equipment_categories_bg"
+					size = { width = 211 height = 30 }
+
+					
+					background = {
+						name = "name_bg"
+						quadTextureSprite = "GFX_generic_background"
+						position = { x = 15 y = 0 }
+						alwaystransparent = yes
+					}
+
+				}
+
+				instantTextboxType = {
+					name = "name"
+					position = { x = 24 y = 5 }
+					font = "hoi_18mbs"
+					text = "EQUIPMENT_CATEGORIES_AUTO"
+					maxWidth = 174
+					maxHeight = 20
+					fixedsize = yes
+					format = left
+				}
+
+				expandButton = {
+					name = "expand_button"	
+					position = { x = -9 y = 6 }
+					quadTextureSprite ="GFX_expand_button"
+					buttonFont = "Main_14_black"
+					Orientation = "UPPER_RIGHT"
+					clicksound = click_default
+				}
+				
+				expandedWindow = {
+					name = "expanded_window"
+					position = { x = 10 y = -181 }
+					size = { width=230 height=180 }	
+					verticalScrollbar = "right_vertical_slider"
+					scroll_wheel_factor = 45
+					smooth_scrolling = yes
+					margin = { top = 7 bottom = 7 right = 6 }
+					
+					background = {
+						name = "Background"		
+						quadTextureSprite ="GFX_tiled_window_1b_thin_border"
+						position = { x = 0 y = 0 }
+					}
+					
+					gridBoxType = {
+						name = "equipment_categories_grid"
+						position = { x = 8 y = 0 }
+						size = { width = 199 height = 100%% }
+						slotsize = { width = 186 height = 30 }
+						max_slots_horizontal = 1
+						format = "UPPER_LEFT"
+					}
+				}
+			}
+
+			buttonType = {
+				name = "reset_equipment_categories_filter_button"
+				buttonFont = "hoi_16mbs"
+				position = { x = 234 y = 528 }
+				quadTextureSprite ="GFX_closebutton_small"
+				clicksound = click_close
+				pdx_tooltip = "EQUIPMENT_CATEGORIES_RESET"
+			}		
+
+			containerWindowType = {
+				name = "best_match_window"
+				position = { x = 264 y = 526 }
+				size = { width = 154 height = 36 }
+				clipping = no
+
+				buttonType = {
+					name = "best_match_button"
+					position = { x = 0 y = 0 }
+					font = "hoi_16mbs"			
+					quadTextureSprite = "GFX_generic_checkbox"
+					clicksound = click_default
+					pdx_tooltip = "USE_DEFAULT_MODEL_IN_DIVISION_DESIGNER_TOOLTIP"
+				}	
+				
+				instantTextboxType = {
+					name = "best_match_text"
+					position = { x = 39 y = 7 }
+					font = "hoi_16mbs"
+					text = "USE_DEFAULT_MODEL_IN_DIVISION_DESIGNER"
+					maxWidth = 112
+					maxHeight = 23
+					fixedsize = yes
+					format = left
+					alwaystransparent = yes
+				}
+			}
+
+			buttonType = {
+				name = "back_button"
+				position = { x = 420 y = 524 }
+				buttonFont = "hoi_16mbs"
+				buttonText = "BACK"
+				quadTextureSprite = "GFX_button_123x34"
+				clicksound = click_default
+			}
 		}
+
+		containerWindowType = {
+			name = "non_hq_view"
+			size = { width = 100%% height = 100%% }
+
+			iconType = {
+				name = "composition_icon"
+				spriteType = "GFX_army_composition_icon"
+				position = { x = 196 y = 249 }
+			}
+
+			buttonType = {
+				name = "division_equipment_btn"
+				position = { x = 538 y = 70 }
+				quadTextureSprite = "GFX_button_123x34"
+				buttonText = "DIVISION_EQUIPMENT"
+				buttonFont = "hoi_16mbs"
+				clicksound = click_close
+			}
+
+			iconType = {
+				name = "equipment_warning"
+				spriteType = "GFX_warning_icon_l"
+				position = { x = 523 y = 84 }
+			}
+
+			iconType = {
+				name = "division_icon_bg"
+				spriteType = "GFX_division_icon_bg"
+				position = { x = 49 y = 68 }
+			}
+
+			buttonType = {
+				name = "div_templ_symbol_button"
+				buttonFont = "hoi_16mbs"
+				spriteType = "GFX_unit_super_heavy_armor_icon_medium"
+				position = { x = 59 y = 69 }
+				clicksound = click_default
+			}
+
+			iconType = {
+				name = "division_priority_icon"
+				spriteType = "GFX_division_priority_icon_strip"
+				position = { x = 125 y = 74 }
+				frame = 2
+			}
+
+			iconType = {
+				name = "division_priority_bg"
+				spriteType = "GFX_division_priority_bg"
+				position = { x = 535 y = 125 }
+			}
+
+			buttonType = {
+				name = "priority_button_1"
+				buttonFont = "hoi_16mbs"
+				position = { x = 544 y = 128 }
+				quadTextureSprite = "GFX_div_priority_strip"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "priority_button_2"
+				buttonFont = "hoi_16mbs"
+				position = { x = 580 y = 128 }
+				quadTextureSprite = "GFX_div_priority_strip"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "priority_button_3"
+				buttonFont = "hoi_16mbs"
+				position = { x = 616 y = 127 }
+				quadTextureSprite = "GFX_div_priority_strip"
+				clicksound = click_default
+			}
+
+			iconType = {
+				name = "niche_icon_bg"
+				spriteType = "GFX_role_icon_bg"
+				position = { x = 71 y = 121 }
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "niche_button"
+				buttonFont = "hoi_16mbs"
+				position = { x = 80 y = 125 }
+				spriteType = "GFX_niche_icon_strip"
+				pdx_tooltip = "DESIGNER_SELECT_NICHE"
+				pdx_tooltip_delayed = "DESIGNER_SELECT_NICHE_DELAYED"
+				pdx_disabled_tooltip = "DESIGNER_SELECT_NICHE_DISABLED"
+				pdx_disabled_tooltip_delayed = "DESIGNER_SELECT_NICHE_DISABLED_DELAYED"
+			}
+
+			iconType = {
+				name = "niche_icon_disabled"
+				spriteType = "GFX_red_cross_small"
+				position = { x = 79 y = 146 }
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "can_paradrop_icon"
+				spriteType = "GFX_can_paradrop_icon_small"
+				position = { x = 157 y = 78 }
+			}
+
+			iconType = {
+				name = "special_forces_icon"
+				spriteType = "GFX_special_forces_icon"
+				position = { x = 157 y = 135 }
+			}
+
+			dropDownBoxType = {
+				name = "divisions"
+				position = { x = 211 y = 75 }
+				size = { width = 275 height = 30 }
+
+				containerWindowType = {
+					name = "division_name_bg"
+					size = { width = 275 height = 30 }
+
+					background = {
+						name = "name_bg"
+						quadTextureSprite = "GFX_generic_background"
+						position = { x = 15 y = 0 }
+						alwaystransparent = yes
+					}
+				}
+
+				editBoxType = {
+					name = "name"
+					position = { x = 25 y = 5 }
+					font = "hoi_18mbs"
+					size = { x=240 y=20 }
+				}
+
+				expandButton = {
+					name = "expand_button"
+					position = { x = -9 y = 6 }
+					quadTextureSprite = "GFX_expand_button"
+					buttonFont = "Main_14_black"
+					Orientation = "UPPER_RIGHT"
+					clicksound = click_default
+				}
+
+				expandedWindow = {
+					name = "expanded_window"
+					position = { x = 10 y = -300 }
+					show_position = { x = 10 y = 27 }
+					show_animation_type = decelerated
+					hide_animation_type = accelerated
+					animation_time = 300
+					size = { width = 285 height = 325 }
+					verticalScrollbar = "right_vertical_slider"
+					scroll_wheel_factor = 50
+					smooth_scrolling = yes
+					margin = { top = 7 bottom = 7 right = 6 }
+
+					background = {
+						name = "Background"
+						quadTextureSprite = "GFX_tiled_window_1b_thin_border"
+						position = { x = 0 y = 0 }
+					}
+
+					gridBoxType = {
+						name = "divisions_grid"
+						position = { x = 8 y = 0 }
+						size = { width = 179 height = 100%% }
+						slotsize = { width = 200 height = 50 }
+						max_slots_horizontal = 1
+						format = "UPPER_LEFT"
+					}
+				}
+			}
+		}
+
+		instantTextboxType = {
+			name = "production_value"
+			position = { x = 882 y = 659 }
+			font = "hoi_18mbs"
+			maxWidth = 344
+			maxHeight = 25
+			fixedsize = yes
+			multiline = no
+			pdx_tooltip = "DIVISION_PRODUCTION_COST_DESC"
+			format = right
+			orientation = UPPER_LEFT
+		}
+
+		containerWindowType = {
+			name = "hq_view"
+			size = { width = 100%% height = 100%% }
+
+			buttonType = {
+				name = "div_templ_symbol_button"
+				buttonFont = "hoi_16mbs"
+				spriteType = "GFX_div_templ_121_large"
+				position = { x = 60 y = 101 }
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "division_equipment_btn"
+				position = { x = 514 y = 81 }
+				quadTextureSprite = "GFX_button_123x34"
+				buttonText = "DIVISION_EQUIPMENT"
+				buttonFont = "hoi_16mbs"
+				clicksound = click_close
+			}
+
+			iconType = {
+				name = "equipment_warning"
+				spriteType = "GFX_warning_icon_l"
+				position = { x = 500 y = 89 }
+			}
+
+			iconType = {
+				name = "division_priority_icon"
+				spriteType = "GFX_division_priority_icon_strip"
+				position = { x = 115 y = 91 }
+				frame = 2
+			}
+
+			iconType = {
+				name = "division_priority_bg"
+				spriteType = "GFX_division_priority_bg"
+				position = { x = 512 y = 122 }
+			}
+
+			buttonType = {
+				name = "priority_button_1"
+				buttonFont = "hoi_16mbs"
+				position = { x = 521 y = 125 }
+				quadTextureSprite = "GFX_div_priority_strip"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "priority_button_2"
+				buttonFont = "hoi_16mbs"
+				position = { x = 557 y = 125 }
+				quadTextureSprite = "GFX_div_priority_strip"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "priority_button_3"
+				buttonFont = "hoi_16mbs"
+				position = { x = 593 y = 124 }
+				quadTextureSprite = "GFX_div_priority_strip"
+				clicksound = click_default
+			}
+
+			iconType = {
+				name = "can_paradrop_icon"
+				spriteType = "GFX_can_paradrop_icon_small"
+				position = { x = 427 y = 141 }
+			}
+
+			iconType = {
+				name = "special_forces_icon"
+				spriteType = "GFX_special_forces_icon"
+				position = { x = 452 y = 141 }
+			}
+
+			dropDownBoxType = {
+				name = "divisions"
+				position = { x = 192 y = 108 }
+				size = { width = 220 height = 30 }
+
+				containerWindowType = {
+					name = "division_name_bg"
+					size = { width = 220 height = 30 }
+
+					background = {
+						name = "name_bg"
+						quadTextureSprite = "GFX_generic_background"
+						position = { x = 15 y = 0 }
+						alwaystransparent = yes
+					}
+				}
+
+				editBoxType = {
+					name = "name"
+					position = { x = 25 y = 5 }
+					font = "hoi_18mbs"
+					size = { x=185 y=20 }
+				}
+
+				expandButton = {
+					name = "expand_button"
+					position = { x = -9 y = 4 }
+					quadTextureSprite = "GFX_expand_button"
+					buttonFont = "Main_14_black"
+					Orientation = "UPPER_RIGHT"
+					clicksound = click_default
+				}
+
+				expandedWindow = {
+					name = "expanded_window"
+					position = { x = 10 y = -300 }
+					show_position = { x = 10 y = 27 }
+					show_animation_type = decelerated
+					hide_animation_type = accelerated
+					animation_time = 300
+					size = { width = 230 height = 325 }
+					verticalScrollbar = "right_vertical_slider"
+					scroll_wheel_factor = 50
+					smooth_scrolling = yes
+					margin = { top = 7 bottom = 7 right = 6 }
+
+					background = {
+						name = "Background"
+						quadTextureSprite = "GFX_tiled_window_1b_thin_border"
+						position = { x = 0 y = 0 }
+					}
+
+					gridBoxType = {
+						name = "divisions_grid"
+						position = { x = 8 y = 0 }
+						size = { width = 179 height = 100%% }
+						slotsize = { width = 200 height = 50 }
+						max_slots_horizontal = 1
+						format = "UPPER_LEFT"
+					}
+				}
+			}
+
+			containerWindowType = {
+				name = "deploy_cost_container"
+				size = { width = 70 height = 29 }
+				position = { x = 1100 y = 23 }
+				orientation = UPPER_LEFT
+				
+				background = {
+					name = "deploy_cost_bg"
+					quadTextureSprite = "GFX_generic_background"
+					alwaystransparent = yes
+				}
+				
+				iconType = {
+					name = "hq_deploy_cost_icon"
+					spriteType = "GFX_command_power"
+					position = { x = 8 y = 3 }
+				}
+
+				instantTextboxType = {
+					name = "hq_deploy_cost"
+					font = "hoi_18mbs"
+					maxWidth = 32
+					maxHeight = 21
+					format = left
+					position = { x = 34 y = 4 }
+				}
+			}
+			
+			containerWindowType = {
+				name = "deploy_time_container"
+				size = { width = 90 height = 29 }
+				position = { x = 1002 y = 23 }
+				orientation = UPPER_LEFT
+
+				background = {
+					name = "deploy_time_bg"
+					quadTextureSprite = "GFX_generic_background"
+					alwaystransparent = yes
+				}
+				
+				iconType = {
+					name = "hq_deploy_time_icon"
+					spriteType = "GFX_leader_en_route"
+					position = { x = 6 y = 0 }
+				}
+			
+				instantTextboxType = {
+					name = "hq_deploy_time"
+					font = "hoi_18mbs"
+					position = { x = 30 y = 4 }
+					maxWidth = 55
+					maxHeight = 21
+					format = left
+				}
+			}
+		}
+
+		instantTextboxType = {
+			name = "hq_title"
+			position = { x = 139 y = 16 }
+			font = "hoi_36header"
+			borderSize = { x = 0 y = 0 }
+			text = "DESIGNER_HQ_TITLE"
+			maxWidth = 408
+			maxHeight = 36
+			format = centre
+		}
+
 	}
 
-	# Is override in code to index all possible symbols from subuniticons.gfx.
 	containerWindowType = {
 		name = "div_templ_custom_icon_button"
 		position = { x=0 y=0}	
@@ -1144,6 +1962,7 @@ guiTypes = {
 
 		buttonType = {
 			name = "btn"
+			buttonFont = "hoi_16mbs"
 			position = { x=4 y=4 }
 			size = { x=76 y=42 }
 			quadTextureSprite = "GFX_div_templ_0_large"
@@ -1153,30 +1972,38 @@ guiTypes = {
 	
 	containerWindowType = {
 		name = "designer_division_regiment_slot_entry"
-		position = { x=-84 y=0}	
+		position = { x=0 y=0}	
 		size = { width=76 height=53 }
 		clipping = no
 
 		background = {
-			name = "Background"		
-			spriteType ="GFX_div_unit_item_bg"
+			name = "Background"
+			position = { x = -12 y = 11 }
+			spriteType ="GFX_atla_battalion_slot"
+		}
+		
+		iconType = {
+			name = "atla_battalion_join"
+			position = { x = -12 y = 29 }
+			spriteType = "GFX_atla_designer_join"
+			alwaystransparent = yes
 		}
 
 		iconType = {
 			name = "glowup"
 			spriteType = "GFX_spirit_glow"
-			position = {x=-17 y=-8}
-			scale = 0.70
+			position = { x = 6 y = 9 }
+			scale = 0.40
+			alwaystransparent = yes
 			hide = yes
 		}
 		
 		instantTextboxType = {
 			name = "name"
 			position = { x = 9 y = 22 }
-			textureFile = ""
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
-			text = "Maus"
+			text = ""
 			maxWidth = 65
 			maxHeight = 20
 			format = centre
@@ -1184,6 +2011,7 @@ guiTypes = {
 
 		buttonType = {
 			name = "unit_icon"
+			buttonFont = "hoi_16mbs"
 			position = { x = 1 y = 10 }
 			spriteType = "GFX_locked_icon"
 			Orientation = CENTER_LOWER
@@ -1192,11 +2020,21 @@ guiTypes = {
 
 		buttonType = {
 			name = "invisible_icon"
+			buttonFont = "hoi_16mbs"
 			position = { x = 1 y = 12 }
 			spriteType = "GFX_cost_textbox_inv"
 			Orientation = CENTER_LOWER
 			clicksound = click_default
-		}	
+		}
+
+		buttonType = {
+			name = "unit_icon_hq_remove"
+			buttonFont = "hoi_16mbs"
+			position = { x = 8 y = 16 }
+			spriteType = "GFX_remove_icon"
+			scale = 0.75
+			clicksound = click_default
+		}
 	}
 
 	containerWindowType = {
@@ -1204,59 +2042,48 @@ guiTypes = {
 		position = { x=0 y=0}	
 		size = { width=64 height=53 }
 		clipping = no
-
+		
 		background = {
-			name = "Background"		
-			spriteType ="GFX_div_subunit_item_bg"
+			name = "Background"
+			position = { x = 0 y = 21 }
+			spriteType ="GFX_atla_support_slot"
 			alwaystransparent = yes	
 		}
 		
 		iconType = {
 			name = "glowup"
-			quadTextureSprite = "GFX_bop_glow_effect"
-			position = {x=-4 y=16}
+			quadTextureSprite = "GFX_spirit_glow"
+			position = { x = 7 y = 19 }
+			scale = 0.32
+			alwaystransparent = yes
 			Orientation = CENTER_LOWER
-			scale = 1.0
 			hide = yes
 		}
 		
 		instantTextboxType = {
 			name = "name"
 			position = { x = 3 y = 27 }
-			textureFile = ""
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
-			text = "Maus"
 			maxWidth = 65
 			maxHeight = 20
 			format = centre
-			
-			pdx_tooltip_anchor =
-			{
-				x = -254
-				y = -2
-			}
-			
 		}
-	
+
 		buttonType = {
 			name = "unit_icon"
+			buttonFont = "hoi_16mbs"
 			spriteType = "GFX_locked_icon"
-			position = {x=2 y=16}
+			position = {x=2 y=20}
 			Orientation = CENTER_LOWER
 			scale = 0.8
 			clicksound = click_default
-			
-			pdx_tooltip_anchor = {
-				x = -344
-				y = -2
-			}
-			
-		}	
+		}
 
 		buttonType = {
 			name = "invisible_icon"
-			position = { x = 2 y = 15 }
+			buttonFont = "hoi_16mbs"
+			position = { x = 2 y = 21 }
 			spriteType = "GFX_cost_textbox_inv"
 			Orientation = CENTER_LOWER
 			scale = 0.8
@@ -1284,11 +2111,10 @@ guiTypes = {
 	
 		instantTextboxType = {
 			name = "name"
-			position = { x = 85 y = 25 }
-			textureFile = ""
+			position = { x = 85 y = 5 }
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
-			text = "Maus"
+			text = ""
 			maxWidth = 160
 			maxHeight = 20
 			format = left
@@ -1298,10 +2124,9 @@ guiTypes = {
 		instantTextboxType = {
 			name = "cost"
 			position = { x = 85 y = 41 }
-			textureFile = ""
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
-			text = "Maus"
+			text = ""
 			maxWidth = 160
 			maxHeight = 20
 			format = left
@@ -1330,10 +2155,9 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name"
 			position = { x = 85 y = 5 }
-			textureFile = ""
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
-			text = "Maus"
+			text = ""
 			maxWidth = 160
 			maxHeight = 20
 			format = left
@@ -1343,38 +2167,39 @@ guiTypes = {
 		instantTextboxType = {
 			name = "cost"
 			position = { x = 85 y = 41 }
-			textureFile = ""
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
-			text = "Maus"
+			text = ""
 			maxWidth = 160
 			maxHeight = 20
 			format = left
 			alwaystransparent = yes
 		}
-		
+
 		iconType = {
 			name = "special_forces_icon"
 			spriteType = "GFX_special_forces_icon"
-			position = { x = 216 y = 5 }
+			position = { x = 216 y = 10 }
 		}
-		
+
 		iconType = {
 			name = "can_paradrop_icon"
 			spriteType = "GFX_can_paradrop_icon_small"
-			position = { x = 216 y = 30 }
+			position = { x = 216 y = 35 }
 			frame = 2
 		}
 	}
-	
+
 	containerWindowType = {
 		name = "designer_division_entry"
 		size = { width = 198 height = 50 }
 		clipping = no
-		
-		background = {
-			name = "Background"
+
+		buttonType = {
+			name = "Button"
+			buttonFont = "hoi_16mbs"
 			quadTextureSprite ="GFX_mini_tooltip"
+			size = { x = 198 y = 50 }
 			clicksound = click_default
 		}
 
@@ -1384,11 +2209,10 @@ guiTypes = {
 			position = { x=-6 y=3 }
 			alwaystransparent = yes
 		}
-	
+
 		instantTextboxType = {
 			name = "name"
 			position = { x = 58 y = 5 }
-			textureFile = ""
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
 			text = "DESIGNER_CREATE_NEW_DIVISION"
@@ -1396,6 +2220,7 @@ guiTypes = {
 			maxHeight = 40
 			fixedsize = yes
 			format = left
+			alwaystransparent = yes
 		}
 	}
 	
@@ -1413,10 +2238,9 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name"
 			position = { x = 5 y = 5 }
-			textureFile = ""
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
-			text = "Maus"
+			text = ""
 			maxWidth = 170
 			maxHeight = 30
 			fixedsize = yes
@@ -1429,35 +2253,52 @@ guiTypes = {
 		name = "designer_stat_entry"
 		size = { width = 155 height = 20 }
 		clipping = no
-
-		instantTextboxType = {
-			name = "label"
-			position = { x = 0 y = 6 }
-			textureFile = ""
-			font = "hoi4_typewriter16_inverted"
-			borderSize = {x = 0 y = 0}
-			text = "Name"
-			maxWidth = 130
-			maxHeight = 20
-			format = left
-			multiline = no
-			fixedsize = yes			
-		}
 	
 		instantTextboxType = {
 			name = "count"
-			position = { x = 83 y = 6 }
-			textureFile = ""
+			position = { x = 78 y = 5 }
 			font = "hoi4_typewriter16_inverted"
-			borderSize = {x = 0 y = 0}
-			text = "count"
-			maxWidth = 80
+			borderSize = { x = 0 y = 0 }
+			text = ""
+			maxWidth = 86
 			maxHeight = 20
 			format = right
 			multiline = no
 		}
+		instantTextboxType = {
+			name = "label"
+			position = { x = 0 y = 5 }
+			font = "hoi4_typewriter16_inverted"
+			borderSize = { x = 0 y = 0 }
+			text = ""
+			maxWidth = 130
+			maxHeight = 20
+			format = left
+			multiline = no
+			fixedsize = yes
+		}
 	}
-	
+
+	containerWindowType = {
+		name = "designer_hq_modifier_entry"
+		size = { width = 226 height = 20 }
+		clipping = no
+
+		positionType = {
+			name = "row_padding"
+			position = { x = 0 y = 6 }
+		}
+
+		instantTextboxType = {
+			name = "text"
+			font = "hoi_16mbs"
+			maxWidth = 226
+			maxHeight = 60
+			format = left
+			multiline = yes
+		}
+	}
+
 	containerWindowType = {
 		name = "designer_adjuster_entry"
 		size = { width = 50 height = 70 }
@@ -1496,7 +2337,7 @@ guiTypes = {
 			frame = 1
 		}
 	}
-	
+
 	containerWindowType = {
 		name = "designer_adjuster_entry_with_modifier"
 		size = { width = 84 height = 75 }

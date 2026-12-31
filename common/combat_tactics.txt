@@ -1,10 +1,6 @@
 #### COMBAT TACTICS ###########################################################
-#
-# NOTE: tactics must start with "tactic_" in their name to work with techs.
 ###############################################################################
 
-# phase = no is the standard phase
-# default = skirmish
 
 phases = {
 	battle
@@ -507,19 +503,11 @@ tactic_sentry_guard = {
 	defender = 0.25
 }
 
-
-
-
 ###  #  #  ##   ### ### ###
 #  # #  # #  # #    #   #  #
 ###  #### ####  ##  ##  #  #
 #    #  # #  #    # #   #  #
 #    #  # #  # ###  ### ###
-
-
-
-
-##### bridge combat
 
 tactic_approach_bridge = {
 
@@ -545,7 +533,6 @@ tactic_approach_bridge = {
 
 	phase = take_bridge
 	
-	#countered_by = tactic_lay_traps
 
 	attacker = 0.05
 	attacker_movement_speed = 0.25
@@ -575,7 +562,6 @@ tactic_prepare_bridge_defense = {
 
 	phase = take_bridge
 	
-	#countered_by = tactic_lay_traps
 
 	defender = 0.1
 }
@@ -861,14 +847,6 @@ tactic_hold_the_riverbank = {
 	attacker_movement_speed = -0.5
 }
 
-
-
-
-
-
-
-######## grand battle
-
 tactic_mass_an_army = {
 
 	is_attacker = yes
@@ -948,7 +926,6 @@ tactic_consolidate_defenses = {
 	
 	countered_by = tactic_surprise_attack
 
-	#attacker = 0.1
 	defender = 0.1
 	attacker_movement_speed = -0.9
 	combat_width = 1
@@ -988,7 +965,6 @@ tactic_surprise_attack = {
 
 	phase = battle
 	
-	#countered_by = tactic_consolidate_defenses
 
 	attacker = 1
 	defender = -0.5
@@ -1193,7 +1169,6 @@ tactic_route_the_enemy = {
 
 	phase = disband
 	
-	#countered_by = tactic_evade_battle
 
 	attacker = 4.5
 	defender = -0.9
@@ -1267,7 +1242,6 @@ tactic_shattered_route = {
 
 	phase = disband
 	
-	#countered_by = tactic_shattered_route
 
 	attacker = 1
 	defender = -0.9
@@ -1737,10 +1711,6 @@ tactic_open_supply_lines = {
 	combat_width = 1
 }
 
-
-
-########disband
-
 tactic_pursue_routers = {
 
 	is_attacker = yes
@@ -1966,11 +1936,6 @@ tactic_send_refugee_wave = {
 	attacker_movement_speed = -1
 }
 
-
-
-#### siege
-
-
 tactic_approach_siege = {
 
 	is_attacker = yes
@@ -1998,8 +1963,6 @@ tactic_approach_siege = {
 	defender = -0.25
 	attacker_movement_speed = 0.1
 }
-
-
 
 tactic_dig_trenches = {
 
@@ -2206,9 +2169,6 @@ tactic_defend_the_walls = {
 
 	defender = 0.1
 }
-
-
-### siege combat
 
 tactic_scale_the_walls = {
 
@@ -2421,12 +2381,6 @@ tactic_repel_assault = {
 	attacker_movement_speed = -0.5
 }
 
-
-
-
-
-### siege defense
-
 tactic_secure_the_breach = {
 
 	is_attacker = yes
@@ -2612,12 +2566,6 @@ tactic_repell_the_assault = {
 
 	defender = 0.15
 }
-
-
-
-
-#### naval invasion
-
 
 tactic_approach_coastline = {
 
@@ -2972,12 +2920,6 @@ tactic_coastal_dugouts = {
 	defender = 0.05
 	attacker_movement_speed = -0.15
 }
-
-
-
-
-#### hold bridgehead
-
 
 tactic_hold_the_landing_grounds = {
 

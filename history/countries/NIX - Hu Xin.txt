@@ -1,6 +1,6 @@
 capital = 62
 
-OOB = "NIX_12"
+oob = "NIX_12"
 
  
 set_country_flag = EARTH_special_forces
@@ -11,9 +11,7 @@ if = {
 	limit = {
 		not = { has_dlc = "Man the Guns" }
 	}
-	set_technology = {
-		
-	}
+	
 }
 if = {
 	limit = {
@@ -29,14 +27,9 @@ if = {
 
 }
 
-#set_research_slots = 2
 set_convoys = 10
 set_stability = 0.55
 set_war_support = 0.6
- 
-
-
-
 
 set_politics = {
 	ruling_party = earth_culture
@@ -63,45 +56,7 @@ add_ideas = {
 }
 
 recruit_character = NIX_paiwei
-
-#if = {
-#	limit = {
-#		has_dlc = "Together for Victory"
-#	}
-#	set_autonomy = {
-#		target = MAK
-#		autonomous_state = autonomy_county
-#	}
-#	else = {
-#		puppet = MAK
-#	}
-#}
-#if = {
-#	limit = {
-#		has_dlc = "Together for Victory"
-#	}
-#	set_autonomy = {
-#		target = YUE
-#		autonomous_state = autonomy_county
-#	}
-#	else = {
-#		puppet = YUE
-#	}
-#}
-#if = {
-#	limit = {
-#		has_dlc = "Together for Victory"
-#	}
-#	set_autonomy = {
-#		target = NOW
-#		autonomous_state = autonomy_vassalage
-#	}
-#	else = {
-#		puppet = NOW
-#	}
-#}
-
-#set_cosmetic_tag = XIN_puppet
+recruit_character = NIX_generic
 
 bender_conscription_effect = yes
 factory_output_calc = yes
@@ -116,21 +71,11 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #       ###   #### 
 
 
-52.5.16 ={
+0052.5.16 ={
 
-	OOB = "NIX_52"
-
-	#set_cosmetic_tag = XIN_puppet
-
-	#add_to_war = {
-	#	targeted_alliance = EAR
-	#	enemy = FIR
-	#}
+	oob = "NIX_52"
 
 }
-
-
-
 
  ## #####  ##  ###  #####       #  ##    #
 #     #   #  # #  #   #        ## #  #  #
@@ -138,11 +83,8 @@ permanent_spirits_and_modifiers = yes
   #   #   #  # #  #   #         # #  # #  #
 ##    #   #  # #  #   #         #  ##   ##
 
-
-
-106.2.4 ={
-	OOB = "empty"
-	#set_cosmetic_tag = XIN_puppet
+0106.2.4 ={
+	oob = "empty"
 }
 
 
@@ -152,14 +94,8 @@ permanent_spirits_and_modifiers = yes
   #   #   #  # #  #   #         #   #   #
 ##    #   #  # #  #   #         #   #   #
 
+0111.10.30 ={
 
-
-
-111.10.30 ={
-
-	#set_cosmetic_tag = XIN_puppet
 
 }
 
-# Different Ideology Leaders
-recruit_character = NIX_generic

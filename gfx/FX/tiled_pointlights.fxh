@@ -40,14 +40,6 @@ PixelShader =
 		}
 	}
 
-	/*
-	float2 LightIndexUV = GetLightIndexUV(lightingProperties._WorldSpacePos);
-	if (LightIndexUV.x < 0 || LightIndexUV.x > 1 || LightIndexUV.y < 0 || LightIndexUV.y > 1)
-		vColor = float3(1, 0, 0);
-	else
-		vColor = float3(0, 1, 0);
-	vColor = tex2D(LightIndexMap, LightIndexUV).rgb; // 0 = b, 1 = g, 2 = r, 3 = a
-	*/
 
 	]]
 }

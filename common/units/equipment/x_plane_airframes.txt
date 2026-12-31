@@ -1,9 +1,6 @@
-# This file must be evaluated after the file(s) defining the archetypes being duplicated.
-# The equipment attributes alias, type, variant_name, and derived_variant_name are not duplicated.
 
 duplicate_archetypes = {
 
-	# small_plane
 
 	small_plane_cas_airframe = {
 		archetype = small_plane_airframe
@@ -68,7 +65,7 @@ duplicate_archetypes = {
 			small_plane_suicide_airframe_3 = rocket_suicide_equipment_1
 		}
 		air_map_icon_frame = 15
-		interface_overview_category_index = -1 # Do not include these in the intel or airforce overview.
+		interface_overview_category_index = -1
 		substitute = cv_small_plane_suicide_airframe
 		forbid_mission_type = training
 	}
@@ -78,11 +75,10 @@ duplicate_archetypes = {
 		ai_type = cv_suicide
 		picture = archetype_rocket_interceptor_equipment
 		air_map_icon_frame = 19
-		interface_overview_category_index = -1 # Do not include these in the intel or airforce overview.
+		interface_overview_category_index = -1
 		forbid_mission_type = training
 	}
 
-	# medium_plane
 
 	medium_plane_fighter_airframe = {
 		archetype = medium_plane_airframe
@@ -117,7 +113,6 @@ duplicate_archetypes = {
 		forbid_mission_type = training
 	}
 
-	# large_plane
 
 	large_plane_maritime_patrol_plane_airframe = {
 		archetype = large_plane_airframe
@@ -126,11 +121,9 @@ duplicate_archetypes = {
 		interface_overview_category_index = 8
 	}
 
-	# Non-BBA archetypes
 
 	jet_fighter_equipment = {
 		only_duplicate_archetype = yes
-		 #module_slots = none # Prevent this archetype from being identified as using the plane designer
 		archetype = small_plane_airframe
 		type = fighter
 		sprite = jet_plane
@@ -143,7 +136,7 @@ duplicate_archetypes = {
 		archetype = small_plane_airframe
 		type = interceptor
 		air_map_icon_frame = 5
-		interface_overview_category_index = -1 # Do not include these in the intel or airforce overview.
+		interface_overview_category_index = -1
 	}
 
 	jet_tac_bomber_equipment = {
@@ -194,18 +187,15 @@ equipments = {
 		air_superiority = 1
 		reliability = 0.8
 
-		# Air vs Navy - low damage / high hit chance / easy to hurt
 		naval_strike_attack = 1
 		naval_strike_targetting = 10
-		surface_detection = 10 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 2.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 10
+		sub_detection = 2.5
 
-		#Space taken in convoy
 		lend_lease_cost = 8
 
 		build_cost_ic = 22
 		resources = {
-			#oil = 1
 			aluminium = 2
 			rubber = 1
 		}
@@ -215,7 +205,6 @@ equipments = {
 
 	}
 
-	# Basic Fighter
 	fighter_equipment_1 = {
 		year = 1936
 
@@ -231,15 +220,14 @@ equipments = {
 
 		build_cost_ic = 24
 		resources = {
-			#oil = 1
 			aluminium = 3
 			rubber = 1
 		}
 
 		naval_strike_attack = 2
 		naval_strike_targetting = 10
-		surface_detection = 13 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 3 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 13
+		sub_detection = 3
 		air_superiority = 1
 		reliability = 0.8
 		lend_lease_cost = 8
@@ -247,7 +235,6 @@ equipments = {
 		fuel_consumption = 0.21
 	}
 
-	# Improved Fighter
 	fighter_equipment_2 = {
 		year = 1940
 
@@ -263,15 +250,14 @@ equipments = {
 
 		build_cost_ic = 26
 		resources = {
-			#oil = 2
 			aluminium = 3
 			rubber = 1
 		}
 
 		naval_strike_attack = 4
 		naval_strike_targetting = 10
-		surface_detection = 16 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 4 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 16
+		sub_detection = 4
 		air_superiority = 1
 		reliability = 0.8
 		lend_lease_cost = 8
@@ -279,7 +265,6 @@ equipments = {
 		fuel_consumption = 0.21
 	}
 
-	# Advanced Fighter
 	fighter_equipment_3 = {
 		year = 1944
 
@@ -295,15 +280,14 @@ equipments = {
 
 		build_cost_ic = 28
 		resources = {
-			#oil = 2
 			aluminium = 4
 			rubber = 1
 		}
 
 		naval_strike_attack = 6
 		naval_strike_targetting = 10
-		surface_detection = 20 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 20
+		sub_detection = 5
 		air_superiority = 1
 		reliability = 0.8
 		lend_lease_cost = 8
@@ -311,7 +295,6 @@ equipments = {
 		fuel_consumption = 0.21
 	}
 
-	# Basic Jet Fighter
 	jet_fighter_equipment_1 = {
 		year = 1945
 
@@ -336,11 +319,10 @@ equipments = {
 			plane_reliability_upgrade
 		}
 
-		# Air vs Navy - low damage / high hit chance / easy to hurt
 		naval_strike_attack = 5
 		naval_strike_targetting = 10
-		surface_detection = 12 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 3 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 12
+		sub_detection = 3
 
 		build_cost_ic = 30
 		resources = {
@@ -355,7 +337,6 @@ equipments = {
 		reliability = 0.8
 	}
 
-	# Improved Jet Fighter
 	jet_fighter_equipment_2 = {
 		year = 1950
 
@@ -370,8 +351,8 @@ equipments = {
 		air_defence = 18
 
 		naval_strike_attack = 5
-		surface_detection = 15 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 4 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 15
+		sub_detection = 4
 
 		build_cost_ic = 32
 		resources = {
@@ -385,7 +366,6 @@ equipments = {
 		reliability = 0.8
 	}
 
-	# Improved Jet Fighter
 	supersonic_fighter_equipment_1 = {
 		year = 1950
 		sprite = supersonic_jet_plane
@@ -400,8 +380,8 @@ equipments = {
 		air_defence = 25
 
 		naval_strike_attack = 5
-		surface_detection = 15 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 4 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 15
+		sub_detection = 4
 
 		build_cost_ic = 39
 		resources = {
@@ -421,7 +401,6 @@ equipments = {
 	#  #  # #      #    #  #  # #  #  #  #   #  # 
 	 ##    #       #   ###  ##  #  #  #  ### #  # 
 
-	# Early Carrier Fighter
 	cv_fighter_equipment_0 = {
 		year = 1933
 
@@ -436,12 +415,12 @@ equipments = {
 		}
 
 		air_range = 456
-		maximum_speed = 297 #CV planes have less speed than their land based counterparts 
+		maximum_speed = 297
 		air_agility = 45
 		air_attack = 9
 		air_defence = 8
 
-		build_cost_ic =	26.4 # cv_version costs 20% more of base archetype
+		build_cost_ic =	26.4
 
 		upgrades = {
 			cv_plane_gun_upgrade
@@ -450,15 +429,12 @@ equipments = {
 			plane_reliability_upgrade
 		}
 
-		# Air vs Navy - low damage / high hit chance / easy to hurt
 		naval_strike_attack = 2
 		naval_strike_targetting = 10
-		surface_detection = 15 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 3.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 15
+		sub_detection = 3.5
 
-		#Space taken in convoy
 		resources = {
-			#oil = 1
 			aluminium = 2
 			rubber = 1
 		}
@@ -470,7 +446,6 @@ equipments = {
 		fuel_consumption = 0.21
 	}
 
-	# Basic Carrier Fighter
 	cv_fighter_equipment_1 = {
 		year = 1936
 
@@ -485,17 +460,16 @@ equipments = {
 		air_attack = 18
 		air_defence = 11
 
-		build_cost_ic = 28.4 # cv_version costs 20% more of base archetype
+		build_cost_ic = 28.4
 		resources = {
-			#oil = 1
 			aluminium = 3
 			rubber = 1
 		}
 
 		naval_strike_attack = 3
 		naval_strike_targetting = 10
-		surface_detection = 18 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 4 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 18
+		sub_detection = 4
 		lend_lease_cost = 8
 		air_superiority = 1
 		reliability = 0.8
@@ -503,7 +477,6 @@ equipments = {
 		fuel_consumption = 0.21
 	}
 
-	# Improved Carrier Fighter
 	cv_fighter_equipment_2 = {
 		year = 1940
 
@@ -518,16 +491,15 @@ equipments = {
 		air_attack = 27
 		air_defence = 13
 
-		build_cost_ic = 30.4 # cv_version costs 20% more of base archetype
+		build_cost_ic = 30.4
 		resources = {
-			#oil = 2
 			aluminium = 3
 			rubber = 1
 		}
 		naval_strike_attack = 6
 		naval_strike_targetting = 10
-		surface_detection = 22 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 4.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 22
+		sub_detection = 4.5
 		lend_lease_cost = 8
 		air_superiority = 1
 		reliability = 0.8
@@ -535,7 +507,6 @@ equipments = {
 		fuel_consumption = 0.21
 	}
 
-	# Advanced Carrier Fighter
 	cv_fighter_equipment_3 = {
 		year = 1944
 
@@ -550,17 +521,16 @@ equipments = {
 		air_attack = 32
 		air_defence = 15
 
-		build_cost_ic = 32.4 # cv_version costs 20% more of base archetype
+		build_cost_ic = 32.4
 		resources = {
-			#oil = 2
 			aluminium = 3
 			rubber = 1
 		}
 
 		naval_strike_attack = 8
 		naval_strike_targetting = 10
-		surface_detection = 25 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 25
+		sub_detection = 5
 		lend_lease_cost = 8
 		air_superiority = 1
 		reliability = 0.8
@@ -574,7 +544,6 @@ equipments = {
 	#  # #  #   # 
 	 ##  #  # ##  
 
-	# Basic CAS
 	CAS_equipment_1 = {
 		year = 1936
 
@@ -608,7 +577,6 @@ equipments = {
 
 		build_cost_ic = 22
 		resources = {
-			#oil = 1
 			aluminium = 2
 			rubber = 1
 		}
@@ -619,7 +587,6 @@ equipments = {
 		fuel_consumption = 0.26
 	}
 
-	# Improved CAS
 	CAS_equipment_2 = {
 		year = 1940
 
@@ -636,22 +603,20 @@ equipments = {
 
 		build_cost_ic = 24
 		resources = {
-			#oil = 1
 			aluminium = 3
 			rubber = 1
 		}
 
 		naval_strike_attack = 5
 		naval_strike_targetting = 10
-		surface_detection = 23 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 5.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 23
+		sub_detection = 5.5
 		air_superiority = 1
 		reliability = 0.8
 		manpower = 20
 		fuel_consumption = 0.26
 	}
 
-	# Advanced CAS
 	CAS_equipment_3 = {
 		year = 1944
 
@@ -668,15 +633,14 @@ equipments = {
 
 		build_cost_ic = 26
 		resources = {
-			#oil = 2
 			aluminium = 3
 			rubber = 1
 		}
 
 		naval_strike_attack = 10
 		naval_strike_targetting = 10
-		surface_detection = 27 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 6.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 27
+		sub_detection = 6.5
 		air_superiority = 1
 		reliability = 0.8
 		manpower = 20
@@ -689,7 +653,6 @@ equipments = {
 	#  #  # #      #  # #  #   # 
 	 ##    #        ##  #  # ##  
 
-	# Basic Carrier CAS
 	cv_CAS_equipment_1 = {
 		year = 1936
 
@@ -721,9 +684,8 @@ equipments = {
 			plane_reliability_upgrade
 		}
 
-		build_cost_ic = 26.4 # cv_version costs 20% more of base archetype
+		build_cost_ic = 26.4
 			resources = {
-			#oil = 1
 			aluminium = 2
 			rubber = 1
 		}
@@ -733,11 +695,10 @@ equipments = {
 		manpower = 20
 		fuel_consumption = 0.26
 
-		surface_detection = 10 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 7.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 10
+		sub_detection = 7.5
 	}
 
-	# Improved Carrier CAS
 	cv_CAS_equipment_2 = {
 		year = 1940
 
@@ -753,24 +714,22 @@ equipments = {
 		air_defence = 16
 		air_ground_attack = 13
 
-		build_cost_ic = 28.4 # cv_version costs 20% more of base archetype
+		build_cost_ic = 28.4
 		resources = {
-			#oil = 1
 			aluminium = 3
 			rubber = 1
 		}
 
 		naval_strike_attack = 7
 		naval_strike_targetting = 10
-		surface_detection = 20 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 10 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 20
+		sub_detection = 10
 		air_superiority = 1
 		reliability = 0.8
 		manpower = 20
 		fuel_consumption = 0.26
 	}
 
-	# Advanced Carrier CAS
 	cv_CAS_equipment_3 = {
 		year = 1944
 
@@ -786,17 +745,16 @@ equipments = {
 		air_defence = 20
 		air_ground_attack = 18
 
-		build_cost_ic = 30.4 # cv_version costs 20% more of base archetype
+		build_cost_ic = 30.4
 		resources = {
-			#oil = 2
 			aluminium = 3
 			rubber = 1
 		}
 
 		naval_strike_attack = 13
 		naval_strike_targetting = 10
-		surface_detection = 30 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 15 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 30
+		sub_detection = 15
 		air_superiority = 1
 		reliability = 0.8
 		manpower = 20
@@ -809,7 +767,6 @@ equipments = {
 	#  # #  #  # #  #  # #       #  # #  # #   # #  # #   #  # 
 	#  # #  #   #   #  # ###     ###   ##  #   # ###  ### #  # 
 
-	# Basic nav_bomber
 	nav_bomber_equipment_1 = {
 		year = 1936
 
@@ -836,15 +793,13 @@ equipments = {
 			plane_reliability_upgrade
 		}
 
-		# Air vs Navy - high damage / medium hit chance / easy to hurt
 		naval_strike_attack = 15
 		naval_strike_targetting = 7.5
-		surface_detection = 15 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 10 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 15
+		sub_detection = 10
 
 		build_cost_ic = 26
 		resources = {
-			#oil = 1
 			aluminium = 2
 			rubber = 1
 		}
@@ -855,7 +810,6 @@ equipments = {
 		fuel_consumption = 0.28
 	}
 
-	# Improved nav_bomber
 	nav_bomber_equipment_2 = {
 		year = 1940
 
@@ -870,12 +824,11 @@ equipments = {
 		air_defence = 14
 		naval_strike_attack = 20
 		naval_strike_targetting = 10
-		surface_detection = 25 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 15 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 25
+		sub_detection = 15
 
 		build_cost_ic = 28
 		resources = {
-			#oil = 1
 			aluminium = 3
 			rubber = 1
 		}
@@ -886,7 +839,6 @@ equipments = {
 		fuel_consumption = 0.28
 	}
 
-	# Advanced nav_bomber
 	nav_bomber_equipment_3 = {
 		year = 1944
 
@@ -901,12 +853,11 @@ equipments = {
 		air_defence = 16
 		naval_strike_attack = 25
 		naval_strike_targetting = 12.5
-		surface_detection = 35 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 18 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 35
+		sub_detection = 18
 
 		build_cost_ic = 30
 		resources = {
-			#oil = 2
 			aluminium = 3
 			rubber = 1
 		}
@@ -923,7 +874,6 @@ equipments = {
 	#  #  # #      #  # #  #  # #  #  # #       #  # #  # #   # #  # #   #  # 
 	 ##    #       #  # #  #   #   #  # ###     ###   ##  #   # ###  ### #  # 
 
-	 # Basic Carrier nav_bomber
 	cv_nav_bomber_equipment_1 = {
 		year = 1936
 
@@ -945,7 +895,7 @@ equipments = {
 		air_attack = 6
 		air_defence = 13
 
-		build_cost_ic = 31.2 # cv_version costs 20% more of base archetype
+		build_cost_ic = 31.2
 
 		upgrades = {
 			cv_plane_naval_upgrade
@@ -954,14 +904,12 @@ equipments = {
 			plane_reliability_upgrade
 		}
 
-		# Air vs Navy - high damage / medium hit chance / easy to hurt
 		naval_strike_attack = 15
 		naval_strike_targetting = 7.5
-		surface_detection = 20 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 10 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 20
+		sub_detection = 10
 
 		resources = {
-			#oil = 1
 			aluminium = 2
 			rubber = 1
 		}
@@ -972,7 +920,6 @@ equipments = {
 		fuel_consumption = 0.28
 	}
 
-	# Improved Carrier nav_bomber
 	cv_nav_bomber_equipment_2 = {
 		year = 1940
 
@@ -988,11 +935,10 @@ equipments = {
 		air_defence = 15
 		naval_strike_attack = 20
 		naval_strike_targetting = 10
-		surface_detection = 25 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 15 # For airwing of 100 planes (Destroyer I: 5 sub detection )
-		build_cost_ic = 33.2 # cv_version costs 20% more of base archetype
+		surface_detection = 25
+		sub_detection = 15
+		build_cost_ic = 33.2
 		resources = {
-			#oil = 1
 			aluminium = 3
 			rubber = 1
 		}
@@ -1002,7 +948,6 @@ equipments = {
 		fuel_consumption = 0.28
 	}
 
-	# Advanced Carrier nav_bomber
 	cv_nav_bomber_equipment_3 = {
 		year = 1944
 
@@ -1018,11 +963,10 @@ equipments = {
 		air_defence = 17
 		naval_strike_attack = 25
 		naval_strike_targetting = 12.5
-		surface_detection = 35 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 18 # For airwing of 100 planes (Destroyer I: 5 sub detection )
-		build_cost_ic = 35.2 # cv_version costs 20% more of base archetype
+		surface_detection = 35
+		sub_detection = 18
+		build_cost_ic = 35.2
 		resources = {
-			#oil = 2
 			aluminium = 3
 			rubber = 1
 		}
@@ -1038,7 +982,6 @@ equipments = {
 	#  # #  # #  # # # #    #       #  #  #  #  #   #  # #  # #   #     #  #  # #  #   # 
 	#  #  ##   ##  # # ###  #      ### #  #  #  ### #  #  ##  ### #     #   ##  #  # ##  
 
-	# Basic Rocket Interceptor
 	rocket_interceptor_equipment_1 = {
 		year = 1944
 
@@ -1075,7 +1018,6 @@ equipments = {
 		naval_strike_targetting = 10
 	}
 
-	# Improved Rocket Interceptor
 	rocket_interceptor_equipment_2 = {
 		year = 1945
 
@@ -1102,7 +1044,6 @@ equipments = {
 		naval_strike_targetting = 10
 	}
 
-	# Advanced Rocket Interceptor
 	rocket_interceptor_equipment_3 = {
 		year = 1946
 
@@ -1135,7 +1076,6 @@ equipments = {
 	  # #  #  #  #  #  #  #  # #       #  # #  # #  # #    #  
 	##   ##  ###  ##  ### ###  ###      ##  #  # #  # #    #  
 
-	# Rocket interceptor suicide craft!
 	rocket_suicide_equipment_1 = {
 		year = 1944
 
@@ -1143,7 +1083,7 @@ equipments = {
 		priority = 90
 
 		allow_mission_type = {
-			naval_kamikaze # Mission is always available--doesn't depend on can_use_kamikaze_pilots being true.
+			naval_kamikaze
 		}
 		forbid_mission_type = training
 
@@ -1176,7 +1116,6 @@ equipments = {
 	 #  #  # #  #     #  # #  # #   # #  # #   #  # 
 	 #  #  #  ##      ###   ##  #   # ###  ### #  # 
 
-	 # Early Bomber
 	tac_bomber_equipment_0 = {
 		year = 1933
 
@@ -1206,16 +1145,14 @@ equipments = {
 		air_defence = 15
 		air_bombing = 10
 		air_ground_attack = 3
-		surface_detection = 20 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 20
+		sub_detection = 5
 
 		build_cost_ic = 35
 		resources = {
-			#oil = 1
 			aluminium = 2
 			rubber = 1
 		}
-		# build_cost_ic = 18
 		naval_strike_attack = 4
 		naval_strike_targetting = 6
 
@@ -1226,7 +1163,6 @@ equipments = {
 		fuel_consumption = 0.36
 	}
 
-	# Basic tac_bomber
 	tac_bomber_equipment_1 = {
 		year = 1936
 
@@ -1244,14 +1180,13 @@ equipments = {
 
 		build_cost_ic = 37
 		resources = {
-			#oil = 1
 			aluminium = 3
 			rubber = 1
 		}
 		naval_strike_attack = 8
 		naval_strike_targetting = 6
-		surface_detection = 30 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 7.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 30
+		sub_detection = 7.5
 		manpower = 40
 		lend_lease_cost = 10
 		air_superiority = 1
@@ -1259,7 +1194,6 @@ equipments = {
 		fuel_consumption = 0.36
 	}
 
-	# Improved tac_bomber
 	tac_bomber_equipment_2 = {
 		year = 1940
 
@@ -1277,14 +1211,13 @@ equipments = {
 
 		build_cost_ic = 39
 		resources = {
-			#oil = 1
 			aluminium = 4
 			rubber = 1
 		}
 		naval_strike_attack = 12
 		naval_strike_targetting = 6
-		surface_detection = 40 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 10 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 40
+		sub_detection = 10
 		manpower = 40
 		lend_lease_cost = 10
 		air_superiority = 1
@@ -1292,7 +1225,6 @@ equipments = {
 		fuel_consumption = 0.36
 	}
 
-	# Advanced tac_bomber
 	tac_bomber_equipment_3 = {
 		year = 1944
 
@@ -1310,14 +1242,13 @@ equipments = {
 
 		build_cost_ic = 41
 		resources = {
-			#oil = 1
 			aluminium = 5
 			rubber = 1
 		}
 		naval_strike_attack = 15
 		naval_strike_targetting = 6
-		surface_detection = 50 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 12.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 50
+		sub_detection = 12.5
 		manpower = 40
 		lend_lease_cost = 10
 		air_superiority = 1
@@ -1325,7 +1256,6 @@ equipments = {
 		fuel_consumption = 0.36
 	}
 
-	# Basic Jet tac_bomber
 	jet_tac_bomber_equipment_1 = {
 		year = 1945
 
@@ -1357,11 +1287,10 @@ equipments = {
 			plane_reliability_upgrade
 		}
 
-		# Air vs Navy - high damage / low hit chance / hard to hurt
 		naval_strike_attack = 15
 		naval_strike_targetting = 6
-		surface_detection = 25 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 7.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 25
+		sub_detection = 7.5
 
 		build_cost_ic = 45
 		resources = {
@@ -1376,7 +1305,6 @@ equipments = {
 		fuel_consumption = 0.72
 	}
 
-	# Improved Jet tac_bomber
 	jet_tac_bomber_equipment_2 = {
 		year = 1950
 
@@ -1393,8 +1321,8 @@ equipments = {
 		air_ground_attack = 20
 		naval_strike_attack = 15
 		naval_strike_targetting = 6
-		surface_detection = 30 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 10 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 30
+		sub_detection = 10
 
 		build_cost_ic = 48
 		resources = {
@@ -1432,7 +1360,6 @@ equipments = {
 		air_attack = 36
 		air_defence = 13
 
-		# build_cost_ic = 16
 		naval_strike_attack = 3
 		naval_strike_targetting = 6
 		surface_detection = 5
@@ -1446,7 +1373,6 @@ equipments = {
 
 		build_cost_ic = 28
 		resources = {
-			#oil = 1
 			aluminium = 2
 			rubber = 1
 		}
@@ -1472,14 +1398,13 @@ equipments = {
 
 		build_cost_ic = 30
 		resources = {
-			#oil = 1
 			aluminium = 3
 			rubber = 1
 		}
 		naval_strike_attack = 6
 		naval_strike_targetting = 10
-		surface_detection = 18 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 3.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 18
+		sub_detection = 3.5
 		air_superiority = 1.25
 		reliability = 0.8
 		manpower = 40
@@ -1501,14 +1426,13 @@ equipments = {
 
 		build_cost_ic = 32
 		resources = {
-			#oil = 1
 			aluminium = 4
 			rubber = 1
 		}
 		naval_strike_attack = 9
 		naval_strike_targetting = 10
-		surface_detection = 21 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 4 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 21
+		sub_detection = 4
 		air_superiority = 1.25
 		reliability = 0.8
 		manpower = 40
@@ -1542,8 +1466,8 @@ equipments = {
 		build_cost_ic = 20
 		naval_strike_attack = 0
 		naval_strike_targetting = 0
-		surface_detection = 40 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 10 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 40
+		sub_detection = 10
 		resources = {
 			aluminium = 2
 			rubber = 1
@@ -1574,8 +1498,8 @@ equipments = {
 		}
 		naval_strike_attack = 0
 		naval_strike_targetting = 0
-		surface_detection = 60 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 15 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 60
+		sub_detection = 15
 		air_superiority = 0
 		reliability = 0.8
 		manpower = 40
@@ -1588,7 +1512,6 @@ equipments = {
 	  #  #  #  # #  #  #      #  # #  # #   # #  # #   #  # 
 	##   #  #  # #  #  #      ###   ##  #   # ###  ### #  # 
 
-	# Basic strat_bomber
 	strat_bomber_equipment_1 = {
 		year = 1936
 
@@ -1607,7 +1530,6 @@ equipments = {
 		air_defence = 25
 		air_bombing = 30
 
-		# build_cost_ic = 36
 		upgrades = {
 			plane_bomb_upgrade
 			plane_range_upgrade
@@ -1615,11 +1537,10 @@ equipments = {
 			plane_reliability_upgrade
 		}
 
-		# Air vs Navy - high damage / low hit chance / hard to hurt
 		naval_strike_attack = 1.5
 		naval_strike_targetting = 0.6
-		surface_detection = 10 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 2.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 10
+		sub_detection = 2.5
 
 		build_cost_ic = 60
 		resources = {
@@ -1633,7 +1554,6 @@ equipments = {
 		fuel_consumption = 0.8
 	}
 
-	# Improved strat_bomber
 	strat_bomber_equipment_2 = {
 		year = 1940
 
@@ -1650,21 +1570,19 @@ equipments = {
 
 		build_cost_ic = 62
 		resources = {
-			#oil = 1
 			aluminium = 4
 			rubber = 2
 		}
 		naval_strike_attack = 1.5
 		naval_strike_targetting = 0.6
-		surface_detection = 10 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 2.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 10
+		sub_detection = 2.5
 		air_superiority = 0.01
 		reliability = 0.8
 		manpower = 80
 		fuel_consumption = 0.8
 	}
 
-	# Advanced strat_bomber
 	strat_bomber_equipment_3 = {
 		year = 1944
 
@@ -1681,21 +1599,19 @@ equipments = {
 
 		build_cost_ic = 64
 		resources = {
-			#oil = 1
 			aluminium = 5
 			rubber = 2
 		}
 		naval_strike_attack = 1.5
 		naval_strike_targetting = 0.6
-		surface_detection = 10 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 2.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 10
+		sub_detection = 2.5
 		air_superiority = 0.01
 		reliability = 0.8
 		manpower = 80
 		fuel_consumption = 0.8
 	}
 
-	# Basic Jet strat_bomber
 	jet_strat_bomber_equipment_1 = {
 		year = 1950
 
@@ -1724,11 +1640,10 @@ equipments = {
 		air_superiority = 0.01
 		reliability = 0.8
 
-		# Air vs Navy - high damage / low hit chance / hard to hurt
 		naval_strike_attack = 1.5
 		naval_strike_targetting = 0.6
-		surface_detection = 10 # For airwing of 100 planes (Destroyer I: 20 surface detection)
-		sub_detection = 2.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		surface_detection = 10
+		sub_detection = 2.5
 
 		build_cost_ic = 80
 		resources = {

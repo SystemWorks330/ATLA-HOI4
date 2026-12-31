@@ -1,0 +1,107 @@
+defined_text = {
+	name = AtlaAvatarCommandStatus
+	text = {
+		trigger = { atla_aang_hidden_in_ice = yes }
+		localization_key = ATLA_COMMAND_UNAVAILABLE
+	}
+	text = {
+		trigger = { NOT = { has_global_flag = avatar_born_air } }
+		localization_key = ATLA_COMMAND_UNAVAILABLE
+	}
+	text = {
+		trigger = { has_global_flag = avatar_captured }
+		localization_key = ATLA_COMMAND_CAPTIVE
+	}
+	text = {
+		trigger = { OR = { has_global_flag = avatar_en_route has_global_flag = avatar_on_ship } }
+		localization_key = ATLA_COMMAND_TRAVEL
+	}
+	text = {
+		trigger = { NOT = { atla_hosts_aang = yes } }
+		localization_key = ATLA_COMMAND_AWAY
+	}
+	text = {
+		trigger = { atla_avatar_unrevealed = yes }
+		localization_key = ATLA_COMMAND_UNAVAILABLE
+	}
+	text = {
+		trigger = { atla_aang_rejects_leader = yes }
+		localization_key = ATLA_COMMAND_REJECTED
+	}
+	text = {
+		trigger = { atla_aang_trusts_host = no }
+		localization_key = ATLA_COMMAND_LOW_OPINION
+	}
+	text = {
+		trigger = { has_variable = global.atla_aang_injury }
+		localization_key = ATLA_COMMAND_WOUNDED
+	}
+	text = {
+		trigger = { any_army_leader = { atla_aang_in_command = yes } }
+		localization_key = ATLA_COMMAND_SERVING
+	}
+	text = {
+		trigger = { atla_aang_appointed = yes }
+		localization_key = ATLA_COMMAND_ASSIGN
+	}
+	text = {
+		trigger = { atla_aang_has_required_mastery = no }
+		localization_key = ATLA_COMMAND_TRAIN
+	}
+	text = {
+		trigger = { has_war = no }
+		localization_key = ATLA_COMMAND_PEACE
+	}
+	text = {
+		trigger = { atla_can_appoint_aang = yes }
+		localization_key = ATLA_COMMAND_READY
+	}
+	text = { localization_key = ATLA_COMMAND_UNAVAILABLE }
+}
+
+defined_text = {
+	name = AtlaMasteryRequirement
+	text = {
+		trigger = { atla_air_nomad_country = yes }
+		localization_key = ATLA_MASTERY_AIR
+	}
+	text = {
+		trigger = { atla_host_element_pluralist = yes }
+		localization_key = ATLA_MASTERY_PLURALIST
+	}
+	text = {
+		trigger = { atla_host_element_fire = yes }
+		localization_key = ATLA_MASTERY_FIRE
+	}
+	text = {
+		trigger = { atla_host_element_earth = yes }
+		localization_key = ATLA_MASTERY_EARTH
+	}
+	text = {
+		trigger = { atla_host_element_water = yes }
+		localization_key = ATLA_MASTERY_WATER
+	}
+	text = { localization_key = ATLA_MASTERY_UNKNOWN }
+}
+
+defined_text = {
+	name = AtlaMasteryThreshold
+	text = {
+		trigger = { atla_air_nomad_country = yes }
+		localization_key = ATLA_COMMAND_AIR_MIN
+	}
+	text = { localization_key = ATLA_COMMAND_ELEMENT_MIN }
+}
+
+defined_text = {
+	name = AtlaAangRisk
+	text = {
+		trigger = { has_variable = global.atla_aang_injury }
+		localization_key = ATLA_COMMAND_RECOVERY
+	}
+	text = {
+		trigger = { check_variable = { global.avatar_state < 25 } }
+		localization_key = ATLA_COMMAND_RISK
+	}
+	text = { localization_key = ATLA_COMMAND_SAFE }
+}

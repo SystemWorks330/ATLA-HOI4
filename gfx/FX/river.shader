@@ -184,9 +184,6 @@ ConstantBuffer( 1, 32 )
 	float3 vTimeDirectionSeasonLerp;
 };
 
-
-
-
 VertexShader =
 {
 	MainCode VertexShader
@@ -206,7 +203,6 @@ VertexShader =
 		
 			vTmpPos = mul( ViewProjectionMatrix, vTmpPos );
 			
-			// move z value slightly closer to camera to avoid intersections with terrain
 			float vNewZ = dot( vDistortedPos, float4( GetMatrixData( ViewProjectionMatrix, 2, 0 ), GetMatrixData( ViewProjectionMatrix, 2, 1 ), GetMatrixData( ViewProjectionMatrix, 2, 2 ), GetMatrixData( ViewProjectionMatrix, 2, 3 ) ) );
 			Out.vPosition = float4( vTmpPos.xy, vNewZ, vTmpPos.w );
 			
@@ -216,7 +212,6 @@ VertexShader =
 			Out.vTangent = v.vUV_Tangent.zw;
 			Out.vPrePos_Fade.w = saturate( 1.0f - v.vUV_Tangent.y );
 		
-			// Output the screen-space texture coordinates
 			Out.vScreenCoord.x = ( Out.vPosition.x * 0.5 + Out.vPosition.w * 0.5 );
 			Out.vScreenCoord.y = ( Out.vPosition.w * 0.5 - Out.vPosition.y * 0.5 );
 		#ifdef PDX_OPENGL
@@ -324,7 +319,6 @@ PixelShader =
 		#ifdef LOW_END_GFX
 			float3 normal = waterNormal;
 		#else
-			//float3 vHeightNormal = normalize( tex2D( HeightNormal, Input.vWorldUV ).rbg - 0.5f );
 			float3 vCanalNormal = normalize( tex2D( NormalMap, float2( vNewUV.x, 1.0f - vNewUV.y ) ).rbg - 0.5f );
 			vCanalNormal.z *= vFlip;
 			
@@ -336,7 +330,6 @@ PixelShader =
 			float3 normal = normalize( lerp( waterNormal, vSideNormal, waterSideAlpha.x ) );
 		#endif
 		
-			// Gradient Borders
 			float gradientBorderFactor = 1.0f - gradient_border_camera_distance();
 
 			float vBloomAlpha = 0.0f;	
@@ -402,7 +395,6 @@ PixelShader =
 			float vFastFade = vFadeValue * vFadeValue * vFadeValue * vFadeValue;
 			vFastFade = vFastFade * vFastFade;
 		
-			// fade slower if water, faster if land(help river crossings)
 			float vDesiredFade = (lerp( vFadeValue * 2.0f, 0.0f, saturate( waterSideAlpha.x * 4.0f ) ));
 			float vAlphaMultiplier = saturate(lerp( vDesiredFade, 1.0f, vFastFade ));
 			

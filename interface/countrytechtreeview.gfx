@@ -9,8 +9,8 @@ spriteTypes = {
 		name = "GFX_techtree_details_progress_bar"
 		color = { 0.0 0.5 0.0 }
 		colortwo = { 1.0 0.0 0.0 }
-		textureFile1 = "gfx\\interface\\prod_progress_bar2.dds"
-		textureFile2 = "gfx\\interface\\prod_progress_bar2_bg.dds"
+		textureFile1 = "gfx/interface/prod_progress_bar2.dds"
+		textureFile2 = "gfx/interface/prod_progress_bar2_bg.dds"
 		size = { x = 218 y = 21 }
 		effectFile = "gfx/FX/progress_startend.lua"
 	}
@@ -32,6 +32,14 @@ spriteTypes = {
 		tilingCenter = yes
 		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
 		alwaystransparent = yes	
+	}
+	corneredTileSpriteType = {
+		name = "GFX_tiled_paper_small_bg"
+		size= { x=192 y=192 }
+		textureFile = "gfx/interface/tiles/tiled_paper_bg.dds"
+		borderSize = { x=64 y=64 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"	
 	}
 	corneredTileSpriteType = {
 		name = "GFX_tiled_research_bg2"
@@ -162,6 +170,11 @@ spriteTypes = {
 		noOfFrames = 2		
 	}
 	spriteType = {
+		name = "GFX_innovation_army_folder_tab"
+		textureFile = "gfx/interface/techtree/techtree_doctrine_tab_small.dds"
+		noOfFrames = 2		
+	}
+	spriteType = {
 		name = "GFX_land_doctrine_folder_tab"
 		textureFile = "gfx/interface/techtree/techtree_landdoctrine_tab.dds"
 		noOfFrames = 2		
@@ -271,7 +284,7 @@ spriteTypes = {
 
 	spriteType = {
 		name = "GFX_2d_3d_switch"
-		textureFile = "gfx/interface/divisiondesigner/2d_3d.png"
+		textureFile = "gfx/interface/divisiondesigner/2d_3d.dds"
 		noOfFrames = 2			
 	}
 	
@@ -313,7 +326,7 @@ spriteTypes = {
 	
 	corneredTileSpriteType = {
 		name = "GFX_tiled_window"
-		size= { x=192 y=192 }
+		size= { x=199 y=199 }
 		textureFile = "gfx/interface/tiles/tiled_window.dds"
 		borderSize = { x=64 y=64 }
 		tilingCenter = yes
@@ -377,7 +390,7 @@ spriteTypes = {
 	corneredTileSpriteType = {
 		name = "GFX_tiled_header"
 		size = { x=543 y=41}
-		texturefile = "gfx//interface//header_bg.dds"
+		texturefile = "gfx/interface/header_bg.dds"
 		bordersize = { x=61 y=21}
 		tilingCenter = yes
 		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
@@ -411,7 +424,6 @@ spriteTypes = {
 		looping = yes
 		play_on_show = yes
 		pause_on_loop = 0.0
-#		alwaystransparent = yes
 		effectFile = "gfx/FX/buttonstate_blendframes.lua"
 	}		
 	
@@ -458,7 +470,6 @@ spriteTypes = {
 		looping = yes
 		play_on_show = yes
 		pause_on_loop = 0.0
-#		alwaystransparent = yes
 		effectFile = "gfx/FX/buttonstate_blendframes.lua"
 	}
 	
@@ -519,13 +530,13 @@ spriteTypes = {
 	
 	SpriteType = {
 		name = "GFX_technology_info_bg"
-		textureFile = "gfx/interface/technology_info_bg.dds"
+		textureFile = "gfx/interface/techtree/technology_info_bg.dds"
 		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
 	}
 	
 	frameAnimatedSpriteType = {
 		name = "GFX_technology_currently_researching_item_bg"
-		texturefile = "gfx/interface/researching_anim_strip.dds"
+		texturefile = "gfx/interface/techtree/atla_researching_anim_strip.dds"
 		noOfFrames = 9
 		loadType = "INGAME"
 		transparencecheck = yes
@@ -695,6 +706,45 @@ spriteTypes = {
 		pause_on_loop = 0.0
 	}
 
+	#### land doctrine #####
+	
+	spriteType = {
+		name = "GFX_technology_innovation_army_folder_available_item_bg"
+		textureFile = "gfx/interface/techtree/tech_doctrine_available_item_wide_bg.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_technology_innovation_army_folder_unavailable_item_bg"
+		textureFile = "gfx/interface/techtree/tech_doctrine_unavailable_item_wide_bg.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_technology_innovation_army_folder_branch_item_bg"
+		textureFile = "gfx/interface/techtree/tech_doctrine_branch_item_wide_bg.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_technology_industry_folder_branch_item_bg"
+		textureFile = "gfx/interface/techtree/tech_doctrine_branch_item_wide_bg.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_technology_innovation_army_folder_researched_item_bg"
+		textureFile = "gfx/interface/techtree/tech_landdoctrine_researched_item_wide_bg.dds"
+	}	
+
+	frameAnimatedSpriteType = {
+		name = "GFX_technology_innovation_army_folder_currently_researching_item_bg"
+		texturefile = "gfx/interface/techtree/tech_doctrine_researching_anim_strip_wide.dds"
+		noOfFrames = 9
+		loadType = "INGAME"
+		transparencecheck = yes
+		animation_rate_fps = 15
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+	}
+
 		##### electronics tech #####
 
 	spriteType = {
@@ -787,8 +837,6 @@ spriteTypes = {
 		pause_on_loop = 0.0
 	}
 
-
-
 	spriteType = {
 		name = "GFX_technology_construction_folder_small_available_item_bg"
 		textureFile = "gfx/interface/techtree/tech_doctrine_available_item_bg.dds"
@@ -845,8 +893,6 @@ spriteTypes = {
 		pause_on_loop = 0.0
 	}
 
-
-
 	spriteType = {
 		name = "GFX_technology_invention_folder_small_available_item_bg"
 		textureFile = "gfx/interface/techtree/tech_invention_available_item_bg.dds"
@@ -874,7 +920,6 @@ spriteTypes = {
 		pause_on_loop = 0.0
 	}
 
-#GFX_technology_currently_researching_item_bg
 
 	#### naval tech ######
 
@@ -1162,10 +1207,7 @@ spriteTypes = {
 		name = "GFX_technology_watermtgnavalfolder_researched_item_bg"
 		textureFile = "gfx/interface/techtree/tech_naval_researched_item_bg.dds"
 	}
-	
-	
-	##### infantry tech ######	# infantry has a special small override	
-	
+
 	spriteType = {
 		name = "GFX_technology_infantry_folder_small_unavailable_item_bg"
 		textureFile = "gfx/interface/techtree/tech_doctrine_unavailable_item_bg.dds"
@@ -1186,7 +1228,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/techtree/tech_doctrine_branch_item_bg.dds"
 	}	
 	
-	# support
 	spriteType = {
 		name = "GFX_technology_support_folder_small_unavailable_item_bg"
 		textureFile = "gfx/interface/techtree/tech_doctrine_unavailable_item_bg.dds"
@@ -1214,7 +1255,6 @@ spriteTypes = {
 		pause_on_loop = 0.0
 	}
 
-	# bender
 	spriteType = {
 		name = "GFX_technology_special_forces_folder_small_unavailable_item_bg"
 		textureFile = "gfx/interface/techtree/tech_doctrine_unavailable_item_bg.dds"
@@ -1381,7 +1421,6 @@ spriteTypes = {
 		pause_on_loop = 0.0
 	}
 
-	# tank fire
 	spriteType = {
 		name = "GFX_technology_fir_armour_folder_small_unavailable_item_bg"
 		textureFile = "gfx/interface/techtree/tech_doctrine_unavailable_item_bg.dds"
@@ -1409,7 +1448,6 @@ spriteTypes = {
 		pause_on_loop = 0.0
 	}
 
-	# tank ear
 	spriteType = {
 		name = "GFX_technology_armour_folder_small_unavailable_item_bg"
 		textureFile = "gfx/interface/techtree/tech_doctrine_unavailable_item_bg.dds"
@@ -1437,7 +1475,6 @@ spriteTypes = {
 		pause_on_loop = 0.0
 	}	
 
-	# foreign
 	spriteType = {
 		name = "GFX_technology_support_folder_small_foreign_unavailable_item_bg"
 		textureFile = "gfx/interface/techtree/tech_doctrine_unavailable_item_bg.dds"
@@ -1482,7 +1519,7 @@ spriteTypes = {
 
 	frameAnimatedSpriteType = {
 		name = "GFX_technology_support_folder_foreign_currently_researching_item_bg"
-		texturefile = "gfx/interface/researching_anim_strip.dds"
+		texturefile = "gfx/interface/techtree/atla_researching_anim_strip.dds"
 		noOfFrames = 9
 		loadType = "INGAME"
 		transparencecheck = yes
@@ -1492,7 +1529,6 @@ spriteTypes = {
 		pause_on_loop = 0.0
 	}
 
-	# foreign infantry
 	spriteType = {
 		name = "GFX_technology_infantry_folder_small_foreign_unavailable_item_bg"
 		textureFile = "gfx/interface/techtree/tech_doctrine_unavailable_item_bg.dds"
@@ -1520,7 +1556,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/techtree/tech_landdoctrine_researched_item_bg.dds"
 	}
 
-	# foreign construction
 	spriteType = {
 		name = "GFX_technology_construction_folder_small_foreign_unavailable_item_bg"
 		textureFile = "gfx/interface/techtree/tech_doctrine_unavailable_item_bg.dds"
@@ -1548,7 +1583,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/techtree/tech_landdoctrine_researched_item_bg.dds"
 	}
 
-	# foreign fire mounted
 	spriteType = {
 		name = "GFX_technology_fir_armour_folder_small_foreign_unavailable_item_bg"
 		textureFile = "gfx/interface/techtree/tech_doctrine_unavailable_item_bg.dds"
@@ -1576,7 +1610,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/techtree/tech_landdoctrine_researched_item_bg.dds"
 	}
 
-	# foreign mounted
 	spriteType = {
 		name = "GFX_technology_armour_folder_small_foreign_unavailable_item_bg"
 		textureFile = "gfx/interface/techtree/tech_doctrine_unavailable_item_bg.dds"
@@ -1604,7 +1637,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/techtree/tech_landdoctrine_researched_item_bg.dds"
 	}
 
-	# aircraft folder 
 	spriteType = {
 		name = "GFX_technology_air_techs_folder_foreign_unavailable_item_bg"
 		textureFile = "gfx/interface/techtree/technology_unavailable_item_bg.dds"
@@ -1622,7 +1654,7 @@ spriteTypes = {
 
 	frameAnimatedSpriteType = {
 		name = "GFX_technology_air_techs_folder_foreign_currently_researching_item_bg"
-		texturefile = "gfx/interface/researching_anim_strip.dds"
+		texturefile = "gfx/interface/techtree/atla_researching_anim_strip.dds"
 		noOfFrames = 9
 		loadType = "INGAME"
 		transparencecheck = yes
@@ -1699,7 +1731,6 @@ spriteTypes = {
 	}	
     ##############
 
-		#### artillery tech #####		# artillery has a special small override	
 		
 	spriteType = {
 		name = "GFX_technology_artillery_folder_small_unavailable_item_bg"
@@ -1872,7 +1903,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/technologies/tank_small_icon.dds"
 	}
 
-		#### Techtree line centerpieces, do not touch!! ####
 
 	spriteType = {
 		name = "GFX_techline_center_down_states"
@@ -2110,25 +2140,6 @@ spriteTypes = {
 		pause_on_loop = 0.0
 	}
 	
-#	spriteType = {
-#		name = "GFX_techtree_line_up_dot_currently_researching"
-#		textureFile = "gfx/interface/techtree/techtree_dotline_vertical.dds"
-#	}
-#	
-#	spriteType = {
-#		name = "GFX_techtree_line_down_dot_currently_researching"
-#		textureFile = "gfx/interface/techtree/techtree_dotline_vertical.dds"
-#	}
-#	
-#	spriteType = {
-#		name = "GFX_techtree_line_left_dot_currently_researching"
-#		textureFile = "gfx/interface/techtree/techtree_dotline_horisontal.dds"
-#	}
-#	
-#	spriteType = {
-#		name = "GFX_techtree_line_right_dot_currently_researching"
-#		textureFile = "gfx/interface/techtree/techtree_dotline_horisontal.dds"
-#	}
 	
 	spriteType = {
 		name = "GFX_techtree_xor_up"
@@ -2178,8 +2189,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/divisiondesigner/bg_tech_wide.dds"
 		noOfFrames = 3
 	}
-
-
 
 	spriteType = {
 		name = "GFX_air_doctrine_folder_icon"

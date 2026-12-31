@@ -1,13 +1,11 @@
 # Scripted GUI Pie Chart example by Yard1
-# Feel free to use in your mods, but give credits to Yard1 (both in code, with comments; and on your download page)
 
-# this creates a pie chart of popularities - can be easily adapted to show anything that adds up to 100%
 create_pie_chart = {
 	clear_array = pie_chart
 	resize_array = {
 		array = pie_chart
-		value = 1 # 1 is value for neutrality frame, so we don't have to make a loop for it
-		size = 100 # 100 pieces, each percent is one piece
+		value = 1
+		size = 100
 	}
 	set_temp_variable = { fire_culture_pop = THIS.OWNER:party_popularity@fire_culture }
 	multiply_temp_variable = { fire_culture_pop = 100 }

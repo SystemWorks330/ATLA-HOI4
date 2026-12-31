@@ -55,13 +55,12 @@ Code
 		return float4(pow(aGamma.rgb, vec3(2.2)), aGamma.a);
 	}
 
-	// Standard functions
 	float3 RotateVectorByVector( float3 v1, float3 v2 )
 	{
-		float3 zaxis = v1; //normal
-		float3 xaxis = cross( zaxis, float3( 0, 0, 1 ) ); //tangent
+		float3 zaxis = v1;
+		float3 xaxis = cross( zaxis, float3( 0, 0, 1 ) );
 		xaxis = normalize( xaxis );
-		float3 yaxis = cross( xaxis, zaxis ); //bitangent
+		float3 yaxis = cross( xaxis, zaxis );
 		yaxis = normalize( yaxis );
 		return xaxis * v2.x + zaxis * v2.y + yaxis * v2.z;
 	}
@@ -87,7 +86,6 @@ PixelShader =
 	static const float  STANDARD_vIntensity    = 1.f;
 	static const float STANDARD_HDR_RANGE 	= 0.9f;
 
-	// Photoshop filters, kinda...
 	float3 HuePost( float H )
 	{
 		float X = 1 - abs( ( mod( H, 2 ) ) - 1 );
@@ -141,7 +139,6 @@ PixelShader =
 	    return saturate(float3(R,G,B));
 	}
 
-	// used for manual input, converts to linear
 	float3 HSVtoRGB(float H, float S, float V)
 	{
 		float3 hue = Hue(H);
@@ -191,19 +188,12 @@ PixelShader =
 		float vStrength = 1.0f - cam_distance( FOW_CAMERA_MIN, FOW_CAMERA_MAX );
 		vStrength *= FOW_MAX;
 		return tex2D( TexFoW, float2( ( ( vPos.x + 0.5f ) / MAP_SIZE_X ) * FOW_POW2_X, ( (vPos.z + 0.5f ) / MAP_SIZE_Y) ) * FOW_POW2_Y ).a * vStrength;
-		//return GetFoWColor( vPos, TexFoW ).a;
-		//float vFoWDiffuse = tex2D( FoWDiffuse, ( vPos.xz + 0.5f ) / 256.0f + vFoWOpacity_FoWTime_SnowMudFade_MaxGameSpeed.y * 0.02f ).r;
-		//vFoWDiffuse = sin( ( vFoWDiffuse + frac( vFoWOpacity_FoWTime_SnowMudFade_MaxGameSpeed.y * 0.1f ) ) * 6.28318531f ) * 0.1f;
-		//float vShade = vFoWDiffuse + 0.5f;
-		//float vIsFow = vFoWColor.a;
-		//return lerp( 1.0f, saturate( vIsFow + vShade ), vFoWOpacity_FoWTime_SnowMudFade_MaxGameSpeed.x );
-		//return 1.0f; // <- TODO
 	}
 
 	float CalculateDistanceFogFactor(float3 vPos)
 	{
 		float3 vDiff = vCamPos - vPos;
-		float vFogFactor = 1.0f - abs( normalize( vDiff ).y ); // abs b/c of reflections
+		float vFogFactor = 1.0f - abs( normalize( vDiff ).y );
 		float vSqDistance = dot( vDiff, vDiff );
 
 		float vBegin = FOG_BEGIN;
@@ -258,7 +248,7 @@ PixelShader =
 
 	float GetSnow( float4 vMudSnowColor )
 	{
-		return lerp( vMudSnowColor.b, vMudSnowColor.g, vFoWOpacity_FoWTime_SnowMudFade_MaxGameSpeed.z ); //Get winter;
+		return lerp( vMudSnowColor.b, vMudSnowColor.g, vFoWOpacity_FoWTime_SnowMudFade_MaxGameSpeed.z );
 	}
 
 	float3 ApplySnow( float3 vColor, float3 vPos, inout float3 vNormal, float4 vMudSnowColor, in sampler2D SnowTextureSampler,
@@ -271,7 +261,6 @@ PixelShader =
 		
 		float vIsSnow = GetSnow( vMudSnowColor );
 
-		//Increase snow on ridges
 		float vTransp = vNoise;
 		vTransp += saturate( vPos.y - SNOW_RIDGE_START_HEIGHT )*( saturate( (vNormal.y-0.9f) * 1000.0f )*vIsSnow );
 		vTransp = saturate( vTransp );
@@ -286,13 +275,10 @@ PixelShader =
 		float vMinSnow = smoothstep( 0.0f, 1.0f, vIsSnow );
 		vColor = lerp( vColor, vSnowTexture.a * SNOW_COLOR, vSnowAlphaOut * saturate( vSnowAlpha + ( SNOW_FROST_MIN_EFFECT * vMinSnow ) ) );	
 
-		// if we want to flatten
-		//vNormal.y += 1.0f * vSnowAlpha;
-		//vNormal = normalize( vNormal );
 
 		float3 vSnowNormal = normalize( vSnowTexture.rbg - 0.5f );
 		vSnowNormal = normalize( RotateVectorByVector( vSnowNormal, vNormal ) );
-		vNormal = normalize(lerp( vNormal, vSnowNormal, vSnowAlpha )); // mah physics!
+		vNormal = normalize(lerp( vNormal, vSnowNormal, vSnowAlpha ));
 
 		vSnowAlphaOut = vSnowAlpha;
 		vGlossiness += vSnowTexture.a * vSnowAlpha * SNOW_SPEC_GLOSS_MULT;
@@ -317,17 +303,14 @@ PixelShader =
 		return float3(x, y, z);
 	}
 
-
-	//#define NO_NIGHT
-
-	static const float GMT_OFFSET = 2793.0f; // X position on map, of Greenwitch GMT+0
+	static const float GMT_OFFSET = 2793.0f;
 	static const float FEATHER_MIN = -0.01f;
 	static const float FEATHER_MAX = 0.01f;
 	static const float MOON_FEATHER_MIN = -0.01f;
 	static const float MOON_FEATHER_MAX = 0.01;
 	static const float NIGHT_OPACITY = 0.85f;
 	static const float NIGHT_DARKNESS = 0.5f;
-	static const float SOUTH_POLE_OFFSET = 0.17f; // Our map is missing big parts of globe on north and south
+	static const float SOUTH_POLE_OFFSET = 0.17f;
 	static const float NORTH_POLE_OFFSET = 0.93f;
 	static const float GLOBE_NORMAL_LIMIT = 0.8f;
 
@@ -387,13 +370,10 @@ PixelShader =
 		return vDayColor;
 		#endif
 
-		//return vec3( DayNightFactor( vGlobeNormal ) );
 
-	    // lerp between day and night
 		return lerp( vDayColor, NightifyColor(vDayColor, vBlend), DayNightFactor( vGlobeNormal ) * NIGHT_OPACITY );
 	}
 
-	// Darken the color by the night opacity
 	float3 DayNight( float3 vDayColor, float3 vGlobeNormal )
 	{	
 		return DayNightWithBlend(vDayColor, vGlobeNormal, 1.0f);
@@ -407,20 +387,12 @@ PixelShader =
 
 		float vNightFactor = DayNightFactor( vGlobeNormal );
 
-	    // lerp between day and night
 		float3 Result = lerp( vDayColor, NightifyColor(vDayColor , 0.0f), vNightFactor * NIGHT_OPACITY );
 
 		Result += vCityLightMask * float3(2.0f, 2.0f, 0.3f) * vNightFactor * (1.0f - vFogFactor * vFogFactor);
 
 		return Result;
 	}
-
-
-
-
-
-
-
 
 	struct PointLight
 	{
@@ -455,7 +427,6 @@ PixelShader =
 
 	float3 AmbientLight( float3 WorldNormal, float vDayFactor, float3 DayAmbientColors_[6], float3 NightAmbientColors_[6] ) 
 	{	
-		// add more of bottom ambient below objects
 		WorldNormal = lerp( WorldNormal, normalize(WorldNormal - smoothstep(-0.6, 0.5, dot(WorldNormal, float3(0, -1, 0))) * float3(0, 0.9, 0)), NegFogMultiplier );
 
 		float3 Squared = WorldNormal * WorldNormal; 
@@ -494,13 +465,11 @@ PixelShader =
 		return AmbientLight(WorldNormal, vDayFactor, DayAmbientColors, NightAmbientColors);
 	}
 
-	// Direct lighting
 	float3 FresnelSchlick(float3 SpecularColor, float3 E, float3 H)
 	{
 		return SpecularColor + (vec3(1.0f) - SpecularColor) * pow(1.0 - saturate(dot(E, H)), 5.0);
 	}
 
-	// Indirect lighting
 	float3 FresnelGlossy(float3 SpecularColor, float3 E, float3 N, float Smoothness)
 	{
 		return SpecularColor + (max(vec3(Smoothness), SpecularColor) - SpecularColor) * pow(1.0 - saturate(dot(E, N)), 5.0);
@@ -517,7 +486,6 @@ PixelShader =
 	}
 
 	//------------------------------
-	// Phong -----------------------
 	//------------------------------
 	float3 CalculatePBRSpecularPower( float3 vPos, float3 vNormal, float3 vMaterialSpecularColor, float vSpecularPower, float3 vLightColor, float3 vLightDirIn )
 	{	
@@ -552,11 +520,10 @@ PixelShader =
 
 
 	//------------------------------
-	// Blinn-Phong -----------------
 	//------------------------------
 	float GetNonLinearGlossiness(float aGlossiness)
 	{
-		return exp2(11.0 * aGlossiness); //exp2(GlossScale * Gloss + GlossBias)
+		return exp2(11.0 * aGlossiness);
 	}
 
 	float GetEnvmapMipLevel(float aGlossiness)
@@ -577,7 +544,6 @@ PixelShader =
 		aSpecularLightOut = specColor * aLightColor * NdotL;
 	}
 
-	// TODO other, square, falloff?
 	void ImprovedBlinnPhongPointLight(PointLight aPointlight, LightingProperties aProperties, inout float3 aDiffuseLightOut, inout float3 aSpecularLightOut)
 	{
 		float3 posToLight = aPointlight._Position - aProperties._WorldSpacePos;
@@ -637,7 +603,6 @@ PixelShader =
 	}
 
 	//-------------------------------
-	// Common lighting functions ----
 	//-------------------------------
 	void CalculateSunLight(LightingProperties aProperties, float aShadowTerm, float3 vLightSourceDirection, out float3 aDiffuseLightOut, out float3 aSpecularLightOut )
 	{
@@ -649,7 +614,6 @@ PixelShader =
 		float3 sunIntensity = 
 			SunDiffuseIntensity.rgb * SunDiffuseIntensity.a * aShadowTerm * vDayFactor
 			+ MoonDiffuseIntensity.rgb * MoonDiffuseIntensity.a * aShadowTerm * vNightFactor;
-		//sunIntensity += 0.6f * (1.0f - (vDayFactor  * aShadowTerm + vNightFactor));
 
 
 	#ifdef PDX_IMPROVED_BLINN_PHONG
@@ -689,7 +653,6 @@ PixelShader =
 
 	float3 CalcSnowAmbient( float3 aDiffuseLight, float vSnowFactor )
 	{
-		//float vAmbientIntensity = 1 - saturate(dot(aDiffuseLight, float3(1,1,1)));
 		return float3(0.2, 0.7, 1) * 0.07 * smoothstep(0.0, 0.1, vSnowFactor );
 	}
 
@@ -735,17 +698,8 @@ PixelShader =
 
 
 	//-------------------------------
-	// Debugging --------------------
 	//-------------------------------
-	//#define PDX_DEBUG_NORMAL
-	//#define PDX_DEBUG_DIFFUSE
-	//#define PDX_DEBUG_SPEC
-	//#define PDX_DEBUG_GLOSSINESS
-	//#define PDX_DEBUG_SHADOW
-	//#define PDX_DEBUG_SUN_LIGHT
-	//#define PDX_DEBUG_SUN_LIGHT_WITH_SHADOW
-	//#define PDX_DEBUG_AMBIENT
-	void DebugReturn(inout float3 aReturn, LightingProperties aProperties, float aShadowTerm)//
+	void DebugReturn(inout float3 aReturn, LightingProperties aProperties, float aShadowTerm)
 	{
 	#ifdef PDX_DEBUG_NORMAL
 		aReturn = saturate(aProperties._Normal);
@@ -806,7 +760,6 @@ PixelShader =
 		vResult += tex2D( TexCh, vUV + float2( -vOffsetX,  vOffsetY ) );
 		vResult /= 9;
 		return vResult;
-		//return vCh;
 	#endif
 	}
 
@@ -824,9 +777,8 @@ PixelShader =
 
 	float CalculateBorderStripes( in float2 uv )
 	{
-		// diagonal
 		float t = 3.14159 * 2 / 3;	    
-		float w = BORDER_MAP_TILE;			  // larger value gives smaller width
+		float w = BORDER_MAP_TILE;
 		
 		float stripeVal = cos( ( uv.x * cos( t ) * w ) + ( uv.y * sin( t ) * w ) ); 
 		float camDist = cam_distance( 100.0, 200.0 );
@@ -842,18 +794,16 @@ PixelShader =
 		vCh = vInit;
 
 		const float PulseSpeedMult = 3.5f;
-		float FX = tex2D( gbTex2, uv ).b;
-		vStrength *= lerp( lerp( 0.45f, 1.0f, 1.0f - FX ), 1.0f, ( sin( vGlobalTime * PulseSpeedMult ) + 1.0f ) / 2 );
+		float2 FX_Alpha = tex2D( gbTex2, uv ).bg;
+		vStrength *= lerp( lerp( 0.45f, 1.0f, 1.0f - FX_Alpha.r ), 1.0f, ( sin( vGlobalTime * PulseSpeedMult ) + 1.0f ) / 2 );
 
-		float vFullWidth = 5.25f / 255.0f;//lerp( 5.25f, 0.01f, FX ) / 255.f;
-		float vGradientWidth = 0.5f / 255.0f;//lerp( 0.5f, 0.1f, FX ) / 255.f;
+		float vFullWidth = 5.25f / 255.0f;
+		float vGradientWidth = 0.5f / 255.0f;
 
-		// Grab multisampled border color
 		float4 vGBDist = gradient_border_multisample_alpha( tex2D( gbTex, uv ), gbTex, uv );
 
 		float Alpha = vGBDist.a;
 
-		// Check how much color and how much outline there is
 		float vColorOpacity = Levels( Alpha, 0.0f, vOutlineCutoff );
 		float vOutline = 1.0f - Levels( Alpha, vOutlineCutoff, 1.0f );
 		float vOldOutline = vOutline;
@@ -861,11 +811,8 @@ PixelShader =
 		vOutline *= vOutlineMult;
 
 			
-		// Convert "heightmap" to "fill" regarding camera distance (the whole magic in this function)
 		vColorOpacity = gradient_border_distance_to_alpha( vColorOpacity, vCamDist );
 
-		// Now when vOutline > 0 then vColorOpacity = 0, and other way around.
-		// Never both values will be > 0.
 		vColorOpacity *= floor(vOldOutline);
 	
 
@@ -877,14 +824,9 @@ PixelShader =
 
 		vCh = lerp( vCh, vGBDist.rgb, max( vMaxGradient, vThick )* vStrength);
 
-		// Compensate the brightness since the 2nd layer is now black (not white) although it's alpha is 0
-		vCh *= 1.15f;
-		vCh = min( vCh, float3( 1, 1, 1 ) );
-
-		// Make the outline edge darker
 		vCh = lerp( vCh, vCh * .5, vThick );
 
-		return max( vMaxGradient, vThick );
+		return max( vMaxGradient, vThick ) * FX_Alpha.g;
 	}
 
 	void gradient_border_apply( inout float3 vColor, float3 vNormal, float2 vUV, 
@@ -897,80 +839,35 @@ PixelShader =
 		return;
 	#endif
 
-		// Check the distance of camera (value 0-1)
 		float vGBCamDist = gradient_border_camera_distance();
 
-		// Handle camera distance overriding (unique for each channel)
 		float vGBCamDistCh1 = saturate( ( vGBCamDist * int( 1.0f - vCamDistOverride.x ) ) + vCamDistOverride.x );
 		float vGBCamDistCh2 = saturate( ( vGBCamDist * int( 1.0f - vCamDistOverride.y ) ) + vCamDistOverride.y );
 
-		// Split UV to correct offset in height, as 1st channel is the top half part of the texture, and 2nd channel is bottom half
 		float HalfPix = 0.5f / GB_TextureHeight;
 		vUV.y *= 0.5f - HalfPix;
 		float2 vUV2 = float2( vUV.x, vUV.y + 0.5f );
 
-		// Calculate color and transparency of both channels
 		float3 vGradMix;
 		
 		float vAlpha1 = gradient_border_process_channel( vGradMix, vColor, vGBCamDistCh1, vNormal, vUV, TexCh1, TexCh2, vOutlineMult, vOutlineCutoff.x, GB_STRENGTH_CH1 );
-		// Now mix, the resultat with background
-		float TranspA = 1.0f - tex2D( TexCh2, vUV ).g;		
+		float TranspA = tex2D( TexCh2, vUV ).g;		
 		vColor = lerp( vColor, vGradMix, ( GB_OPACITY_NEAR + ( 1.0f - vGBCamDist ) * ( GB_OPACITY_FAR - GB_OPACITY_NEAR ) ) * TranspA );
 		
 		
 		float vAlpha2 = gradient_border_process_channel( vGradMix, vColor, vGBCamDistCh2, vNormal, vUV2, TexCh1, TexCh2, vOutlineMult, vOutlineCutoff.y, (1.0 - vAlpha1 * GB_STRENGTH_CH1 * GB_FIRST_LAYER_PRIORITY) * GB_STRENGTH_CH2 );
-		float TranspB = 1.0f - tex2D( TexCh2, vUV2 ).g;
+		float TranspB = tex2D( TexCh2, vUV2 ).g;
 		vColor = lerp( vColor, vGradMix, ( GB_OPACITY_NEAR + ( 1.0f - vGBCamDist ) * ( GB_OPACITY_FAR - GB_OPACITY_NEAR ) ) * TranspB );
 		
-	//vColor = GetOverlay( vColor, ToLinear(vGradMix), 0.80);
 
-		// Return some alpha, so the postprocess will ignore gradient borders
-		// when applying season coloring overlay 
-		// (we don't want to affect the colors especially when camera is zoomed out, and
-		//  everything is 100% filled)
 		vBloomAlpha = 1.0f - max( vAlpha1, vAlpha2 );
 	}
 
-	/*
-	float gradient_border_process_channel( out float3 vCh, float3 vInit, float vCamDist, float3 vNormal, float2 uv, in sampler2D gbTex, float vOutlineMult, float vOutlineCutoff, float vStrength )
-	{
-		vCh = vInit;
-
-		// Grab multisampled border color
-		float4 vGBDist = gradient_border_multisample_alpha( tex2D( gbTex, uv ), gbTex, uv );
-		// Check how much color and how much outline there is
-		float vColorOpacity = Levels( vGBDist.a, 0.0f, vOutlineCutoff );
-		float vOutline = 1.0f - Levels( vGBDist.a, vOutlineCutoff, 1.0f );
-		float vOldOutline = vOutline;
-		vOutline *= floor(vColorOpacity);
-		vOutline *= vOutlineMult;
-
-			
-		// Convert "heightmap" to "fill" regarding camera distance (the whole magic in this function)
-		vColorOpacity = gradient_border_distance_to_alpha( vColorOpacity, vCamDist );
-
-		// Now when vOutline > 0 then vColorOpacity = 0, and other way around.
-		// Never both values will be > 0.
-		vColorOpacity *= floor(vOldOutline);
-	
-		float vFullWidth = 2.25f / 255.f;
-		float vGradientWidth = .5f / 255.f;
-
-		float vThick = smoothstep( 0.f, 1.f, Levels( vGBDist.a, vOutlineCutoff - vFullWidth, vOutlineCutoff - vFullWidth + vGradientWidth ) ) ;
-		//vThick *= floor(vOldOutline);
-		float vMaxGradient = max( vColorOpacity, vOutline );
-		vCh = lerp( vCh, vGBDist.rgb,vMaxGradient* vStrength);
-		vCh = lerp( vCh, vCh * .5, vThick );
-	
-		return max( vMaxGradient * 0.5, vThick );
-	}
-	*/
 	
 	float CalculateOccupationMask( in float2 uv )
 	{
-		// diagonal
 		float t = 3.14159 / 8.0;	    
-		float w = SEC_MAP_TILE;			  // larger value gives smaller width
+		float w = SEC_MAP_TILE;
 		
 		float stripeVal = cos( ( uv.x * cos( t ) * w ) + ( uv.y * sin( t ) * w ) ); 
 		float camDist = cam_distance( 300.0, 1200.0 );
@@ -992,7 +889,6 @@ PixelShader =
 	
 	void dominance_fx_apply(inout float3 Color, float3 Normal, float2 UV, in sampler2D Texture1, in sampler2D Texture2, in sampler2D Texture3, float2 OutlineCutoff, float2 CameraDistOverride, float OutlineMult)
 	{
-		// Since the gradient border texture is divided in two vertically, we need to map the UV to the expected part
 
 		float HalfPix = 0.5f / GB_TextureHeight;
 		float2 GBUV = float2(UV.x, UV.y * 0.5f - HalfPix);
@@ -1000,9 +896,6 @@ PixelShader =
 		float4 Sample = tex2D( Texture2, GBUV );
 		float4 ColorMask = float4(ToGamma(Sample.rgb),saturate(ceil(Sample.a*2)*0.5f));
 
-		// Some constants, defining them here probably isn't best practice, 
-		// but they only impact this function, and it seems excessive to try to 
-		// send any of these except potentially TexSize through the constant buffer.
 		const float FadeSpeed = 1.5f;
 		const float ContestedPulseSpeed = 2.5f;
 		const float MinFade = 0.2;
@@ -1011,20 +904,14 @@ PixelShader =
 		float3 EnemyColor = tex2D(Texture3, float2(0,0)).rgb;
 		float3 FriendlyColor = tex2D(Texture3, float2(1,0)).rgb;
 
-		// Calculate the pulsating effect, very simple sine function with some parameters.
 		float Opacity = lerp( MinFade, MaxFade, ( sin( vGlobalTime * FadeSpeed ) + 1 ) * 0.5);
 		float ContestedIntensity = lerp( 0.8f, 1.5f, ( sin( vGlobalTime * FadeSpeed*2 ) + 1 ) * 0.5);
 
-		// Mapped direction is whether the dominance is increasing or decreasing, where 1 is increasing, -1 is decreasing, and 0 is neither.
-		// ColorMask.a will be in 0-1 space, where 0-0.49999... will be neither. values of 0.5 - 1.0 will be mapped to -1 and 1. 
-		// We do a bit of math magic to transpose it to the desired values.
-		// Control of the region is the same, but with the red channel instead of the alpha
 		float ContestedBy = round(Sample.a) * ( Sample.a * 4.f - 3.f );
 		float Control = round(ColorMask.r) * ( ColorMask.r * 4.f - 3.f );
 		float3 OverlayColor = abs(Control)*lerp(EnemyColor, FriendlyColor, (Control + 1)/2);
 		
-		/* This part is taken from the gradient_border_apply function */ 
-		/* It calculates the actual border gradient, and we use it for the alpha*/
+ 
 		float4 GBDist =  gradient_border_multisample_alpha(tex2D( Texture1, GBUV ), Texture1, GBUV );
 		float Alpha = GBDist.a;
 	
@@ -1057,48 +944,19 @@ PixelShader =
 			OverlayColor = lerp(OverlayColor, ContestedColor,saturate(MaxGradient * ContestedIntensity));
 			OuterFade = saturate(OuterFade * 2);
 		}
- 		/* ------------------------------------------------------------ */
 
-		// Finally, we apply it to the input color by interpolating our resulting color, 
-		// using our numerous alphas as the t value. Most of them are either 1 or 0, 
-		// which essentially filters out the effect for regions that shouldn't be affected by it
 		Color = lerp( Color, OverlayColor, Opacity * OuterFade);
 	}
 
-	// Taken out from pdxmap.lua so other shaders can have access to it
 	void calculate_map_tex_index( float4 IDs, out float4 IndexU, out float4 IndexV, out float vAllSame )
 	{
 		IDs *= 255.0f;
-		vAllSame = saturate( IDs.z - 98.0f ); // we've added 100 to first if all IDs are same
+		vAllSame = saturate( IDs.z - 98.0f );
 		IDs.z -= vAllSame * 100.0f;
 
 		IndexV = trunc( ( IDs + 0.5f ) / MAP_NUM_TILES );
 		IndexU = trunc( IDs - ( IndexV * MAP_NUM_TILES ) + 0.5f );
 	}
-
-	/*float calculate_water_or_land( float4 IDs )
-	{
-		IDs *= 255.0f;
-		float vAllSame = saturate( IDs.z - 98.0f ); // we've added 100 to first if all IDs are same
-		IDs.z -= vAllSame * 100.0f;
-		IDs.x = Levels( IDs.x, 64.0f, 255.0f );
-		IDs.y = Levels( IDs.y, 64.0f, 255.0f );
-		IDs.z = Levels( IDs.z, 64.0f, 255.0f );
-		IDs.w = Levels( IDs.w, 64.0f, 255.0f );
-		return ( IDs.x + IDs.y + IDs.z + IDs.w ) * 0.25f;
-	}*/
-
-	/*float calculate_water_or_land_mutilsample( in sampler2D TerrainId, in float2 vUV )
-	{
-		float vOffsetX = -0.5f / MAP_SIZE_X;
-		float vOffsetY = -0.5f / MAP_SIZE_Y;
-		float vValue = calculate_water_or_land( tex2D( TerrainId, vUV ) );
-		vValue += calculate_water_or_land( tex2D( TerrainId, vUV + float2( -vOffsetX, 0 ) ) );
-		vValue += calculate_water_or_land( tex2D( TerrainId, vUV + float2(  vOffsetX, 0 ) ) );
-		vValue += calculate_water_or_land( tex2D( TerrainId, vUV + float2( 0, -vOffsetY ) ) );
-		vValue += calculate_water_or_land( tex2D( TerrainId, vUV + float2( 0,  vOffsetY ) ) );
-		return saturate( vValue / 5 );
-	}*/
 
 	float mipmapLevel( float2 uv )
 	{
@@ -1161,7 +1019,6 @@ PixelShader =
 		float3 noiseNormal4 = normalize( ( tex2D( NoiseSampler, uv4 + time4 ).rbg - 0.5f ) * float3( 1, 4, 1 ) );
 
 		float3 normalNoise = lerp( noiseNormal1 + noiseNormal2, noiseNormal3 + noiseNormal4, saturate( vCamPos.y / 500.0f ) );
-		//normalNoise = noiseNormal4;
 		return normalize( normalNoise );
 	}
 
@@ -1222,7 +1079,6 @@ PixelShader =
 
 		normal = float3( B.x, 1.0f, B.y );
 
-		// because sometimes, normalize() crashes the compiler(and with sometimes, I mean always)
 		float vMultiplier = 1.0f / sqrt( normal.x * normal.x + normal.y * normal.y + normal.z * normal.z );
 		normal *= vMultiplier;
 	}

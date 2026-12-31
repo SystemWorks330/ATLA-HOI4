@@ -1,11 +1,10 @@
 guiTypes = {
 
-	# ARMY LEADERS WINDOW
 	containerWindowType = {
 		name = "armyleaderwindow"
-		position = { x=-225 y=-295 }
+		position = { x = 544 y = 110 }
 		size = { width=550 height=590 }
-		orientation = center
+		orientation = upper_left
 		moveable = yes
 		fade_time = 500
 		fade_type = linear
@@ -13,7 +12,7 @@ guiTypes = {
 
 		positionType = {
 			name = "pos_roster_overview_orientation_top_left"
-			position = { x = 540 y = 80 }
+			position = { x = 544 y = 110 }
 		}
 
 		background = {
@@ -24,7 +23,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "header_text"
 			position = { x = 20 y = 9 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 0 y = 0}
 			text = "CHOOSE_LEADER"
@@ -48,13 +47,9 @@ guiTypes = {
 			name = "leader_view_search"
 			position = { x = 201 y = 44 }
 			size = {x=267 y=20}
-			#textureFile = ""
 			font = "hoi_20b"
 			borderSize = {x = 0 y = 0}
 			text = UNIT_LEADER_SEARCH
-			#maxWidth = 300
-			#maxHeight = 20
-			#format = left
 		}
 			
 		ButtonType = {
@@ -185,7 +180,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "show_assigned_text"
 			position = { x = 325 y = 10 }
-			textureFile = ""
+			
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
 			text = "SHOW_ACTIVE"
@@ -204,7 +199,6 @@ guiTypes = {
 		}
 	}
 	
-	# ARMY LEADER ENTRY
 	containerWindowType = {
 		name = "armyleaderentry"
 		size = { width=510 height=98 }
@@ -231,6 +225,20 @@ guiTypes = {
 			alwaystransparent = yes			
 		}
 		
+		iconType = {
+			name = "army_hq_icon"
+			position = { x = 56 y = 5 }
+			spriteType = "GFX_hq_badge_bg"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "leader_enroute"
+			position = { x = 56 y = 5 }
+			quadTextureSprite = "GFX_leader_en_route"
+			alwaystransparent = yes
+		}
+
 		iconType = {
 			name = "skill_tooltip_icon"
 			position = {x=0 y=6}
@@ -526,17 +534,16 @@ guiTypes = {
 	}
 
 
-	# NAVAL LEADERS WINDOW
 	containerWindowType = {
 		name = "navyleaderwindow"
-		position = { x=-225 y=-225 }
+		position = { x = 544 y = 110 }
 		size = { width=550 height=590 }
-		orientation = center
+		orientation = upper_left
 		moveable = yes
 
 		positionType = {
 			name = "pos_roster_overview_orientation_top_left"
-			position = { x = 540 y = 80 }
+			position = { x = 544 y = 110 }
 		}
 
 		background = {
@@ -547,7 +554,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "header_text"
 			position = { x = 20 y = 9 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 0 y = 0}
 			text = "CHOOSE_LEADER"
@@ -571,13 +578,9 @@ guiTypes = {
 			name = "leader_view_search"
 			position = { x = 201 y = 44 }
 			size = {x=267 y=20}
-			#textureFile = ""
 			font = "hoi_20b"
 			borderSize = {x = 0 y = 0}
 			text = "UNIT_LEADER_SEARCH"
-			#maxWidth = 300
-			#maxHeight = 20
-			#format = left
 		}
 			
 		ButtonType = {
@@ -690,6 +693,15 @@ guiTypes = {
 		}
 		
 		buttonType = {
+			name = "show_ship_captains_button"
+			position = { x = -535 y = -31 }
+			quadTextureSprite = "GFX_button_261x34"
+			buttonFont = "hoi_18mbs"
+			Orientation = "LOWER_RIGHT"
+			buttonText = "UNIT_LEADER_NEW_LEADER_CAPTAIN"
+		}
+
+		buttonType = {
 			name = "close_button"
 			position = { x = -38 y = 4 }
 			quadTextureSprite ="GFX_closebutton"
@@ -703,7 +715,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "show_assigned_text"
 			position = { x = 380 y = 10 }
-			textureFile = ""
+			
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
 			text = "SHOW_ACTIVE"
@@ -721,7 +733,6 @@ guiTypes = {
 		}
 	}
 	
-	# NAVAL LEADER ENTRY
 	containerWindowType = {
 		name = "navyleaderentry"
 		size = { width=510 height=98 }
@@ -1030,7 +1041,6 @@ guiTypes = {
 			
 	}
 
-	# OPERATIVE LEADERS WINDOW
 	containerWindowType = {
 		name = "operativeleaderwindow"
 		position = { x=-225 y=-225 }
@@ -1048,7 +1058,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "header_text"
 			position = { x = 20 y = 9 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 0 y = 0}
 			text = "CHOOSE_LEADER"
@@ -1072,13 +1082,9 @@ guiTypes = {
 			name = "leader_view_search"
 			position = { x = 200 y = 42 }
 			size = {x=120 y=20}
-			#textureFile = ""
 			font = "hoi_20b"
 			borderSize = {x = 0 y = 0}
 			text = "UNIT_LEADER_SEARCH"
-			#maxWidth = 300
-			#maxHeight = 20
-			#format = left
 		}
 
 		ButtonType = {
@@ -1145,7 +1151,6 @@ guiTypes = {
 
 	}
 	
-	# OPERATIVE LEADER ENTRY
 	containerWindowType = {
 		name = "operativeleaderentry"
 		size = { width=510 height=98 }
@@ -1163,7 +1168,6 @@ guiTypes = {
 			position = { x=53 y=0 }
 		}
 
-		### reveal in code as bg for mission or operation icon overlay
 		iconType = {
 			name = "portrait_overlay_bg"
 			position = { x=100 y=67 }
@@ -1299,9 +1303,9 @@ guiTypes = {
 	
 	containerWindowType = {
 		name = "divisioncommanderwindow"
-		position = { x=-225 y=-295 }
+		position = { x = 544 y = 110 }
 		size = { width=550 height=590 }
-		orientation = center
+		orientation = upper_left
 		moveable = yes
 		fade_time = 500
 		fade_type = linear
@@ -1309,7 +1313,7 @@ guiTypes = {
 
 		positionType = {
 			name = "pos_roster_overview_orientation_top_left"
-			position = { x = 540 y = 80 }
+			position = { x = 544 y = 110 }
 		}
 
 		background = {
@@ -1320,7 +1324,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "header_text"
 			position = { x = 20 y = 9 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 0 y = 0}
 			text = "CHOOSE_DIVISIONAL_LEADER"
@@ -1333,8 +1337,7 @@ guiTypes = {
 		editBoxType = {
 			name = "leader_view_search"
 			position = { x = 201 y = 44 }
-			size = {x=267 y=20}
-			#textureFile = ""
+			size = {x=120 y=20}
 			font = "hoi_20b"
 			borderSize = {x = 0 y = 0}
 			text = UNIT_LEADER_SEARCH
@@ -1344,7 +1347,6 @@ guiTypes = {
 			name = "sort_experience"
 			position = {x=14 y=39}
 			spriteType = "GFX_sort_up_down_button_83x29"
-			#buttonText = "DIVISION_COMMANDER_EXPERIENCE_SORT"
 			buttonFont = "hoi_16mbs"
 			clicksound = click_scroll
 			frame = 1
@@ -1370,7 +1372,7 @@ guiTypes = {
 		ButtonType = {
 			name = "sort_medals"
 			position = {x=334 y=39}
-			size = { x = 200 y = 28 } 
+			size = { x = 83 y = 28 } 
 			spriteType = "GFX_sort_up_down_button_83x29"
 			buttonText = "DIVISION_COMMANDER_MEDALS_SORT"
 			buttonFont = "hoi_16mbs"
@@ -1388,7 +1390,7 @@ guiTypes = {
 		ButtonType = {
 			name = "sort_total_exp"
 			position = {x=438 y=39}
-			size = { x = 200 y = 28 } 
+			size = { x = 100 y = 28 } 
 			spriteType = "GFX_sort_up_down_button_83x29"
 			buttonText = "DIVISION_COMMANDER_TOTAL_EXPERIENCE_SORT"
 			buttonFont = "hoi_16mbs"
@@ -1413,32 +1415,13 @@ guiTypes = {
 			gridBoxType = {
 				name = "leaders_grid"
 				position = { x = 13 y = 1 }
-				size = { width = 100%% height = 100%% }
+				size = { width = 510 height = 100%% }
 				slotsize = { width = 510 height = 98 }
 				max_slots_horizontal = 1
 				format = "UPPER_LEFT"
 			}
 		}
-		
-		#buttonType = {
-		#	name = "no_leader_button"
-		#	position = { x = -250 y = -32 }
-		#	quadTextureSprite ="GFX_button_221x34"
-		#	buttonFont = "hoi_18mbs"
-		#	Orientation = "LOWER_RIGHT"
-		#	buttonText = "UNASSIGN"
-		#	pdx_tooltip = "UNASSIGN"
-		#}
-		
-		#buttonType = {
-		#	name = "new_leader_button"
-		#	position = { x = -535 y = -32 }
-		#	quadTextureSprite = "GFX_button_261x34"
-		#	buttonFont = "hoi_18mbs"
-		#	Orientation = "LOWER_RIGHT"
-		#	buttonText = "UNIT_LEADER_NEW_LEADER"
-		#}
-		
+
 		buttonType = {
 			name = "close_button"
 			position = { x = -38 y = 4 }
@@ -1451,7 +1434,6 @@ guiTypes = {
 		}
 	}
 	
-	# FIELD OFFICER ENTRY
 	containerWindowType = {
 		name = "divisionleaderentry"
 		size = { width=510 height=98 }
@@ -1479,6 +1461,13 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 		
+		buttonType = {
+			name = "ship_icon_button"
+			spriteType = "GFX_navy_icon_submarine"
+			position = { x=2 y=15 }
+			alwaystransparent = yes
+		}
+		
 		gridBoxType = {
 			name = "traits_grid"
 			position = { x = 154 y = 57 }
@@ -1501,7 +1490,6 @@ guiTypes = {
 			quadTextureSprite ="GFX_trait_unknown"
 			clicksound = click_default		
 			frame = 1
-			#alwaystransparent = yes
 		}
 		
 		buttonType = {
@@ -1574,13 +1562,13 @@ guiTypes = {
 		
 		dropDownBoxType = {
 			name = "medal_dropdown" 
-			position = { x = 394 y = 6 } 
-			size = { width = 340 height = 94 }
-			clipping = yes
+			position = { x = 339 y = 8 } 
+			size = { width = 48 height = 48 }
+			clipping = no
 			
 			expandButton = {
 				name = "expand_button"
-				position = { x = -55 y = 2 }  
+				position = { x = 0 y = 0 }  
 				spriteType = "GFX_add_medal_button"
 				clicksound = click_default
 				pdx_tooltip = "GRANT_CITATION"
@@ -1588,8 +1576,8 @@ guiTypes = {
 
 			expandedWindow = {
 				name = "expanded_window"
-				position = { x=0 y= -300 }
-				show_position = { x = -400 y = 86 }
+				position = { x = -339 y = -2002 }
+				show_position = { x = -339 y = 84 }
 				show_animation_type = decelerated   
 				hide_animation_type = accelerated 
 				animation_time = 0 
@@ -1619,12 +1607,11 @@ guiTypes = {
 		
 	}
 
-# ARMY LEADERS WINDOW
 	containerWindowType = {
 		name = "factioncommanderwindow"
-		position = { x=-225 y=-295 }
+		position = { x = 544 y = 110 }
 		size = { width=550 height=590 }
-		orientation = center
+		orientation = upper_left
 		moveable = yes
 		fade_time = 500
 		fade_type = linear
@@ -1632,7 +1619,7 @@ guiTypes = {
 
 		positionType = {
 			name = "pos_roster_overview_orientation_top_left"
-			position = { x = 540 y = 80 }
+			position = { x = 544 y = 110 }
 		}
 
 		background = {
@@ -1643,7 +1630,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "header_text"
 			position = { x = 20 y = 9 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 0 y = 0}
 			text = "CHOOSE_LEADER"
@@ -1716,13 +1703,9 @@ guiTypes = {
 			name = "leader_view_search"
 			position = { x = 201 y = 44 }
 			size = {x=267 y=20}
-			#textureFile = ""
 			font = "hoi_20b"
 			borderSize = {x = 0 y = 0}
 			text = UNIT_LEADER_SEARCH
-			#maxWidth = 300
-			#maxHeight = 20
-			#format = left
 		}
 	
 		ButtonType = {
@@ -1852,6 +1835,172 @@ guiTypes = {
 			maxHeight = 30
 			fixedsize = yes
 			format = left
+		}
+	}
+
+
+containerWindowType = {
+		name = "capturedarmyleaderwindow"
+		position = { x = 544 y = 110 }
+		size = { width=550 height=590 }
+		orientation = upper_left
+		moveable = yes
+		fade_time = 500
+		fade_type = linear
+		click_to_front = yes
+		clipping = no
+
+		positionType = {
+			name = "pos_roster_overview_orientation_top_left"
+			position = { x = 544 y = 110 }
+		}
+
+		background = {
+			name = "Background"
+			spriteType ="GFX_leader_selection_bg"
+		}
+
+		instantTextboxType = {
+			name = "header_text"
+			position = { x = 20 y = 9 }
+			
+			font = "hoi_20bs"
+			borderSize = {x = 0 y = 0}
+			text = "CAPTURED_GENERALS"
+			maxWidth = 340
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}	
+
+		ButtonType = {
+			name = "sort_name"
+			position = {x=95 y=39}
+			spriteType = "GFX_sort_up_down_button_83x29"
+			buttonText = UNIT_LEADER_NAME_SORT
+			buttonFont = "hoi_16mbs"
+			clicksound = click_scroll
+			frame = 1
+		}
+		
+		editBoxType = {
+			name = "leader_view_search"
+			position = { x = 201 y = 44 }
+			size = {x=267 y=20}
+			font = "hoi_20b"
+			borderSize = {x = 0 y = 0}
+			text = UNIT_LEADER_SEARCH
+		}
+			
+		ButtonType = {
+			name = "sort_skills"
+			position = {x=16 y=39}
+			spriteType = "GFX_sort_skill"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_scroll
+			frame = 1
+		}
+		ButtonType = {
+			name = "sort_capacity"
+			position = {x=440 y=39}
+			spriteType = "GFX_sort_up_down_button_83x29"
+			buttonText = UNIT_LEADER_CAPACITY_SORT
+			buttonFont = "hoi_16mbs"
+			clicksound = click_scroll
+			frame = 1
+		}
+		
+		ButtonType = {
+			name = "sort_attack_skill"
+			position = {x=323 y=39}
+			spriteType = "GFX_sort_attack_trait"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_scroll
+			frame = 1
+		}
+		
+		ButtonType = {
+			name = "sort_defense_skill"
+			position = {x=349 y=39}
+			spriteType = "GFX_sort_defense_trait"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_scroll
+			frame = 1
+		}
+		
+		ButtonType = {
+			name = "sort_planning_skill"
+			position = {x=375 y=39}
+			spriteType = "GFX_sort_planning_trait"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_scroll
+			frame = 1
+		}
+		
+		ButtonType = {
+			name = "sort_supply_skill"
+			position = {x=401 y=39}
+			spriteType = "GFX_sort_supply_trait"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_scroll
+			frame = 1
+		}
+
+		containerWindowType = {
+			name = "leaders"
+			position = { x = 0 y = 103 }
+			size = { width = 100%% height = 509 }
+			verticalScrollbar = "right_vertical_slider"
+			margin = { bottom = 22 }
+			scroll_wheel_factor = 98
+			smooth_scrolling = yes
+			
+			background = {
+				name = "Background"		
+				spriteType ="GFX_tiled_window2_1b_border"
+			}
+			
+			gridBoxType = {
+				name = "leaders_grid"
+				position = { x = 13 y = 7 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 510 height = 98 }
+				max_slots_horizontal = 1
+				format = "UPPER_LEFT"
+			}
+		}
+		
+		buttonType = {
+			name = "close_button"
+			position = { x = -38 y = 4 }
+			quadTextureSprite ="GFX_closebutton"
+			buttonFont = "Main_14_black"
+			shortcut = "ESCAPE"
+			Orientation = "UPPER_RIGHT"
+			clicksound = click_close
+			pdx_tooltip = "CLOSE"
+		}
+
+		buttonType = {
+			name = "our_leaders_tab"
+			position = { x = -263 y = 72 }
+			quadTextureSprite = "GFX_tab_large"
+			text = "CAPTURED_GENERALS_OURS"
+			buttonFont = "hoi_20b"
+			frame = 1
+			clicksound = click_default
+			Orientation = center_up
+		}
+
+		buttonType = {
+			name = "their_leaders_tab"
+			position = { x = -9 y = 72 }
+			quadTextureSprite = "GFX_tab_large"
+			text = "CAPTURED_GENERALS_THEIRS"
+			buttonFont = "hoi_20b"
+			frame = 2
+			clicksound = click_default
+			Orientation = center_up
 		}
 	}
 }

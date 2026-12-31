@@ -60,7 +60,7 @@ equipments = {
 			}
 			fixed_ship_secondaries_slot = {
 				required = no
-				allowed_module_categories = { ship_secondaries ship_dp_secondaries}
+				allowed_module_categories = { ship_secondaries }
 			}
 			fixed_ship_armor_slot = {
 				required = no
@@ -78,7 +78,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -132,7 +132,6 @@ equipments = {
 
 		fuel_consumption = 87
 
-		# (Describes combat behaviour - hidden stat)
 		offensive_weapons = no
 
 		build_cost_ic = 2094
@@ -144,9 +143,7 @@ equipments = {
 		manpower = 4500
 
 		naval_dominance_factor = 300
-		naval_weather_penalty_factor = 1 #this value gets -1 before its used so 1.5 will increase the effects of weather penalties by 0.5. this is base value is required for MIO stat modifiers
-		#MIO stat modifers will factory by the unmodified stat value so here a 0.5 mio stat modifier would make this ships naval_weather_penalty_factor stat 1.5.
-		# change this from 1 at your own risk
+		naval_weather_penalty_factor = 1
 	}
 
 	ship_hull_carrier_1 = {
@@ -193,7 +190,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -202,7 +199,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -217,8 +214,6 @@ equipments = {
 		naval_range = 4000
 		reliability = 0.75
 		max_strength = 325
-
-
 
 		build_cost_ic = 2600
 		resources = {
@@ -256,7 +251,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -265,7 +260,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -274,7 +269,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -300,7 +295,6 @@ equipments = {
 		manpower = 5500
 	}
 
-	#MODERN CARRIER
 	ship_hull_carrier_modern = {
 		abbreviation = "hacm"
 		year = 1948
@@ -317,7 +311,7 @@ equipments = {
 			fixed_ship_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					carrier_ship_nuclear_engine
+					
 					carrier_ship_engine
 				}
 			}
@@ -335,7 +329,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -344,7 +338,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -353,7 +347,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -379,7 +373,6 @@ equipments = {
 		manpower = 6500
 	}
 	
-	#MEGA CARRIER - ICE CARRIER - HABAKKUK
 	ship_hull_mega_carrier = {
 		abbreviation = "hamc"
 		year = 1944
@@ -390,12 +383,12 @@ equipments = {
 		module_slots = {
 			fixed_ship_deck_slot_1 = {
 				required = yes
-				allowed_module_categories = { big_ship_deck_space }
+				allowed_module_categories = {  }
 				gfx = ship_deck_space_slot
 			}
 			fixed_ship_deck_slot_2 = {
 				required = no
-				allowed_module_categories = { big_ship_deck_space ship_ice_carrier_armor}
+				allowed_module_categories = {  }
 				gfx = ship_deck_space_slot
 			}
 			fixed_ship_anti_air_slot = inherit
@@ -407,35 +400,29 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_anti_air
-					big_ship_deck_space
-					ship_ice_carrier_armor
+					
+					
 				}
 			}
 			mid_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
-					big_ship_deck_space
-					ship_ice_carrier_armor
+
 				}
 			}
 			mid_2_custom_slot = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
-					big_ship_deck_space
-					ship_ice_carrier_armor
+
 				}
 			}
 			rear_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
-					big_ship_deck_space
-					ship_ice_carrier_armor
+
 				}
 			}
 		}
@@ -483,7 +470,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -549,7 +536,6 @@ equipments = {
 		manpower = 1000
 	}
 
-	#ESCORT CARRIER
 	ship_hull_escort_carrier = {
 		abbreviation = "hacve"
 		year = 1936
@@ -559,12 +545,12 @@ equipments = {
 		module_slots = {
 			fixed_ship_deck_slot_1 = {
 				required = yes
-				allowed_module_categories = { ship_escort_deck_space }
+				allowed_module_categories = {  }
 				gfx = ship_deck_space_slot
 			}
 			fixed_ship_deck_slot_2 = {
 				required = no
-				allowed_module_categories = { ship_escort_deck_space ship_carrier_armor}
+				allowed_module_categories = {  ship_carrier_armor}
 				gfx = ship_deck_space_slot
 			}
 			fixed_ship_anti_air_slot = inherit
@@ -576,7 +562,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_anti_air
-					ship_escort_deck_space
+					
 					ship_carrier_armor
 				}
 			}
@@ -584,8 +570,8 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
-					ship_escort_deck_space
+					
+					
 					ship_carrier_armor
 				}
 			}
@@ -608,7 +594,6 @@ equipments = {
 
 		fuel_consumption = 87
 
-		# (Describes combat behaviour - hidden stat)
 		offensive_weapons = no
 
 		build_cost_ic = 1500
@@ -620,12 +605,9 @@ equipments = {
 		manpower = 2500
 
 		naval_dominance_factor = 175
-		naval_weather_penalty_factor = 1 #this value gets -1 before its used so 1.5 will increase the effects of weather penalties by 0.5. this is base value is required for MIO stat modifiers
-		#MIO stat modifers will factory by the unmodified stat value so here a 0.5 mio stat modifier would make this ships naval_weather_penalty_factor stat 1.5.
-		# change this from 1 at your own risk				
+		naval_weather_penalty_factor = 1
 	}
 
-###Prescripted designs for people without MtG
 
 	carrier_1 = {
 		year = 1922
@@ -657,7 +639,7 @@ equipments = {
 			}
 			fixed_ship_secondaries_slot = {
 				required = no
-				allowed_module_categories = { ship_secondaries ship_dp_secondaries}
+				allowed_module_categories = { ship_secondaries }
 			}
 			fixed_ship_armor_slot = {
 				required = no
@@ -670,7 +652,7 @@ equipments = {
 					ship_deck_space
 					ship_carrier_armor
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_anti_air
 				}
 			}
@@ -703,17 +685,15 @@ equipments = {
 
 		naval_range = 3000
 
-		max_strength = 250§
+		max_strength = 250
 
 
 		fuel_consumption = 87
 
-		# (Describes combat behaviour - hidden stat)
 		offensive_weapons = no
 
 		build_cost_ic = 3750
 		resources = {
-			#oil = 1
 			steel = 3
 			chromium = 1
 		}
@@ -752,7 +732,7 @@ equipments = {
 			}
 			fixed_ship_secondaries_slot = {
 				required = no
-				allowed_module_categories = { ship_secondaries ship_dp_secondaries }
+				allowed_module_categories = { ship_secondaries  }
 			}
 			fixed_ship_armor_slot = {
 				required = no
@@ -765,7 +745,7 @@ equipments = {
 					ship_deck_space
 					ship_carrier_armor
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_anti_air
 				}
 			}
@@ -799,11 +779,8 @@ equipments = {
 
 		max_strength = 325
 
-
-
 		build_cost_ic = 4500
 		resources = {
-			#oil = 1
 			steel = 4
 			chromium = 1
 		}
@@ -846,11 +823,8 @@ equipments = {
 
 		max_strength = 350
 
-
-
 		build_cost_ic = 5250
 		resources = {
-			#oil = 2
 			steel = 4
 			chromium = 2
 		}
@@ -893,11 +867,8 @@ equipments = {
 
 		max_strength = 400
 
-
-
 		build_cost_ic = 6000
 		resources = {
-			#oil = 2
 			steel = 5
 			chromium = 2
 		}
@@ -942,7 +913,7 @@ equipments = {
 			}
 			fixed_ship_secondaries_slot = {
 				required = no
-				allowed_module_categories = { ship_secondaries ship_dp_secondaries}
+				allowed_module_categories = { ship_secondaries }
 			}
 			fixed_ship_armor_slot = {
 				required = no
@@ -960,7 +931,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -969,7 +940,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -978,7 +949,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
+					
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -1021,7 +992,6 @@ equipments = {
 
 		build_cost_ic = 6500
 		resources = {
-			#oil = 2
 			steel = 5
 			chromium = 2
 		}
@@ -1044,12 +1014,12 @@ equipments = {
 		module_slots = {
 			fixed_ship_deck_slot_1 = {
 				required = yes
-				allowed_module_categories = { big_ship_deck_space }
+				allowed_module_categories = {  }
 				gfx = ship_deck_space_slot
 			}
 			fixed_ship_deck_slot_2 = {
 				required = no
-				allowed_module_categories = { big_ship_deck_space }
+				allowed_module_categories = {  }
 				gfx = ship_deck_space_slot
 			}
 			fixed_ship_anti_air_slot = {
@@ -1066,7 +1036,7 @@ equipments = {
 			}
 			fixed_ship_secondaries_slot = {
 				required = no
-				allowed_module_categories = { ship_secondaries ship_dp_secondaries}
+				allowed_module_categories = { ship_secondaries }
 			}
 			fixed_ship_armor_slot = {
 				required = no
@@ -1076,35 +1046,29 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_anti_air
-					big_ship_deck_space
-					ship_ice_carrier_armor
+					
+					
 				}
 			}
 			mid_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
-					big_ship_deck_space
-					ship_ice_carrier_armor
+
 				}
 			}
 			mid_2_custom_slot = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
-					big_ship_deck_space
-					ship_ice_carrier_armor
+
 				}
 			}
 			rear_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
-					big_ship_deck_space
-					ship_ice_carrier_armor
+
 				}
 			}
 		}
@@ -1145,12 +1109,12 @@ equipments = {
 		module_slots = {
 			fixed_ship_deck_slot_1 = {
 				required = yes
-				allowed_module_categories = { ship_escort_deck_space }
+				allowed_module_categories = {  }
 				gfx = ship_deck_space_slot
 			}
 			fixed_ship_deck_slot_2 = {
 				required = no
-				allowed_module_categories = { ship_escort_deck_space ship_carrier_armor}
+				allowed_module_categories = {  ship_carrier_armor}
 				gfx = ship_deck_space_slot
 			}
 			fixed_ship_anti_air_slot = {
@@ -1167,7 +1131,7 @@ equipments = {
 			}
 			fixed_ship_secondaries_slot = {
 				required = no
-				allowed_module_categories = { ship_secondaries ship_dp_secondaries}
+				allowed_module_categories = { ship_secondaries }
 			}
 			fixed_ship_armor_slot = {
 				required = no
@@ -1177,7 +1141,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_anti_air
-					ship_escort_deck_space
+					
 					ship_carrier_armor
 				}
 			}
@@ -1185,8 +1149,8 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
-					ship_dp_secondaries
-					ship_escort_deck_space
+					
+					
 					ship_carrier_armor
 				}
 			}
@@ -1215,7 +1179,6 @@ equipments = {
 
 		fuel_consumption = 87
 
-		# (Describes combat behaviour - hidden stat)
 		offensive_weapons = no
 
 		build_cost_ic = 1500
@@ -1227,9 +1190,7 @@ equipments = {
 		manpower = 2500
 
 		naval_dominance_factor = 2.4
-		naval_weather_penalty_factor = 1 #this value gets -1 before its used so 1.5 will increase the effects of weather penalties by 0.5. this is base value is required for MIO stat modifiers
-		#MIO stat modifers will factory by the unmodified stat value so here a 0.5 mio stat modifier would make this ships naval_weather_penalty_factor stat 1.5.
-		# change this from 1 at your own risk				
+		naval_weather_penalty_factor = 1
 	}
 
 }

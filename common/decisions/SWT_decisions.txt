@@ -1,0 +1,29 @@
+
+SWT_tribe_union = {
+
+	SWT_capital_development = {
+
+		icon = buildup
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 85
+			}
+		}
+
+		visible = {
+			tag = SWT
+		}
+		
+		available = {
+			hidden_trigger = {
+				has_start_date < 13.1.1
+			}
+		}
+
+		complete_effect = {
+			SWT_recalc_unity_icon_frames = yes
+		}
+	}
+
+}

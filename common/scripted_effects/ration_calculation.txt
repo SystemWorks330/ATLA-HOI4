@@ -1,11 +1,7 @@
 
 
 ration_calculation = {
-	#### rations
 
-
-
-	#### daily consumption
 	set_variable = {food_available_before_rationing = 0}
 	set_variable = { daily_ration_need = 0 }
 
@@ -97,27 +93,16 @@ ration_calculation = {
 	divide_variable = { working_priority_percentage = average_need }
 	divide_variable = { occupied_priority_percentage = average_need }
 
-
-	################## end daily consumption
-
-
-
-
-	#### daily addition
-
 	set_variable = { ration_daily = 0 }
 
-	# base gain
 	set_variable = { modifier_gain = modifier@daily_ration_gain }
 	divide_variable = { modifier_gain = 1000 }
 	add_to_variable = { ration_daily = modifier_gain }
 
-	# base gain
 	set_variable = { resource_gain = food_available_before_rationing }
 	divide_variable = { resource_gain = 2000 }
 	add_to_variable = { ration_daily = resource_gain }
 
-	# factor
 	set_variable = { ration_factor_calc = 1 }
 	add_to_variable = { ration_factor_calc = modifier@ration_factor }
 	clamp_variable = { 
@@ -131,7 +116,6 @@ ration_calculation = {
 	multiply_variable = { daily_ration_need_in_food = 2000 }
 	round_variable = daily_ration_need_in_food
 
-	################## end daily addition
 
 	set_variable = { soldier_get_k = ration_variable }
 	add_to_variable = { soldier_get_k = ration_daily }
@@ -319,9 +303,6 @@ ration_calculation = {
 	set_variable = { occupied_demand = occupied_demand_k }
 	multiply_variable = { occupied_demand = 1000 }
 
-
-
-
 	set_variable = { ration_balance = ration_daily }
 	subtract_from_variable = { ration_balance = daily_ration_need }
 	set_variable = { ration_balance_int = ration_balance }
@@ -333,8 +314,6 @@ ration_calculation = {
 	}
 
 	add_to_variable = { ration_variable = ration_balance }
-
-
 
 	set_variable = { ration_max = 0 }
 	add_to_variable = { ration_max = owned_controlled_states }
@@ -370,7 +349,6 @@ ration_calculation = {
 
 
 ratio_effects_and_interface = {
-	### effects
 
 	set_variable = { ration_penalty = daily_ration_need }
 	subtract_from_variable = { ration_penalty = ration_daily }
@@ -460,7 +438,7 @@ ratio_effects_and_interface = {
 
 	set_variable = { ratio_buff_expected_storage = daily_ration_need }
 	multiply_variable = { ratio_buff_expected_storage = 365 }
-	multiply_variable = { ratio_buff_expected_storage = 2 }   ### 2 years
+	multiply_variable = { ratio_buff_expected_storage = 2 }
 
 	set_variable = { ration_buff = ration_variable }
 	divide_variable = { ration_buff = ratio_buff_expected_storage }
@@ -493,9 +471,6 @@ ratio_effects_and_interface = {
 		}
 		add_dynamic_modifier = { modifier = burgerking }
 	}
-
-
-	##### interface
 
 	set_variable = { ration_h = ration_variable }
 	multiply_variable = { ration_h = 1000 }

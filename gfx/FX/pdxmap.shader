@@ -176,8 +176,6 @@ VertexStruct VS_OUTPUT_TERRAIN
 	float4 vScreenCoord		: TEXCOORD4;
 };
 
-
-
 VertexShader =
 {
 	MainCode VertexShader
@@ -188,17 +186,17 @@ VertexShader =
 			
 			float2 pos = VertexIn.position.xy * QuadOffset_Scale_IsDetail.z + QuadOffset_Scale_IsDetail.xy;
 		
-			float vSatPosZ = saturate( VertexIn.position.z ); // VertexIn.position.z can have a value [0-4], if != 0 then we shall displace vertex
-			float vUseAltHeight = vSatPosZ * vSnap[ int( VertexIn.position.z - 1.0f ) ]; // the snap values are set to either 0 or 1 before each draw call to enable/disable snapping due to LOD
+			float vSatPosZ = saturate( VertexIn.position.z );
+			float vUseAltHeight = vSatPosZ * vSnap[ int( VertexIn.position.z - 1.0f ) ];
 		
 			pos += vUseAltHeight 
-				* float2( 1.0f - VertexIn.position.w, VertexIn.position.w ) // VertexIn.position.w determines offset direction
-				* QuadOffset_Scale_IsDetail.z; // and of course we need to scale it to the same LOD
+				* float2( 1.0f - VertexIn.position.w, VertexIn.position.w )
+				* QuadOffset_Scale_IsDetail.z;
 		
 			VertexOut.uv = float2( ( pos.x + 0.5f ) / MAP_SIZE_X,  ( pos.y + 0.5f ) / MAP_SIZE_Y );
 			VertexOut.uv2.x = ( pos.x + 0.5f ) / MAP_SIZE_X;
 			VertexOut.uv2.y = ( pos.y + 0.5f - MAP_SIZE_Y ) / -MAP_SIZE_Y;	
-			VertexOut.uv2.xy *= float2( MAP_POW2_X, MAP_POW2_Y ); //POW2
+			VertexOut.uv2.xy *= float2( MAP_POW2_X, MAP_POW2_Y );
 		
 			float vHeight = VertexIn.height.x * ( 1.0f - vUseAltHeight ) + VertexIn.height.y * vUseAltHeight;
 			vHeight *= 0.01f;
@@ -208,7 +206,6 @@ VertexShader =
 			
 			VertexOut.vShadowProj = mul( ShadowMapTextureMatrix, float4( VertexOut.prepos, 1.0f ) );
 			
-			// Output the screen-space texture coordinates
 			VertexOut.vScreenCoord.x = ( VertexOut.position.x * 0.5 + VertexOut.position.w * 0.5 );
 			VertexOut.vScreenCoord.y = ( VertexOut.position.w * 0.5 - VertexOut.position.y * 0.5 );
 		#ifdef PDX_OPENGL
@@ -228,8 +225,6 @@ PixelShader =
 	[[		
 		float4 main( VS_OUTPUT_TERRAIN Input ) : PDX_COLOR
 		{
-			//return float4( 0, 1.0f, 0, 1.0f );
-			//clip( Input.prepos.y + TERRAIN_WATER_CLIP_HEIGHT - WATER_HEIGHT );
 		
 			float2 vOffsets = float2( -0.5f / MAP_SIZE_X, -0.5f / MAP_SIZE_Y );
 			
@@ -287,8 +282,7 @@ PixelShader =
 			}
 			
 		#ifndef NO_SHADER_TEXTURE_LOD
-			terrain_normal =  terrain_normalRaw.rbg - 0.5f; //UnpackRRxGNormal(terrain_normalRaw).rgb;
-			//return float4(terrain_normal.rgb, 1.0f);
+			terrain_normal =  terrain_normalRaw.rbg - 0.5f;
 			#ifdef LOW_END_GFX
 				float vSpec = 0.0f;
 			#else
@@ -302,7 +296,6 @@ PixelShader =
 		#ifndef NO_SHADER_TEXTURE_LOD
 		 	terrain_normal = normalize( terrain_normal );
 			
-			//Calculate terrain normal
 			normal = RotateVectorByVector( normal, terrain_normal );
 			normal = normalize(normal);
 		#endif
@@ -320,11 +313,9 @@ PixelShader =
 			diffuse.rgb = ApplySnow( diffuse.rgb, Input.prepos, normal, vMudSnow, SnowTexture, CityLightsAndSnowNoise, vGlossiness, vSnowAlpha );
 			diffuse.rgb = GetMudColor( diffuse.rgb, vMudSnow, Input.prepos, normal, vGlossiness, vSpec, MudDiffuseGloss, MudNormalSpec, TerrainColor.rgb, CityLightsAndSnowNoise );
 							
-			// Gradient Borders
 			float vBloomAlpha = 0.0f;
 			gradient_border_apply( diffuse.rgb, normal, Input.uv2, GradientBorderChannel1, GradientBorderChannel2, 1.0f, vGBCamDistOverride_GBOutlineCutoff.zw, vGBCamDistOverride_GBOutlineCutoff.xy, vBloomAlpha );
 					
-			// Secondary color mask
 			secondary_color_mask( diffuse.rgb, normal, Input.uv2, ProvinceSecondaryColorMap, vBloomAlpha );
 
 			LightingProperties lightingProperties;
@@ -340,7 +331,7 @@ PixelShader =
 				float SpecRemapped = vSpec * vSpec * 0.4;
 			#endif // NO_SHADER_TEXTURE_LOD			
 
-			float MetalnessRemapped = 0.0;// - (1.0 - vProperties.b) * (1.0 - vProperties.b);
+			float MetalnessRemapped = 0.0;
 			lightingProperties._Diffuse = MetalnessToDiffuse(MetalnessRemapped, diffuse.rgb);
 			lightingProperties._Glossiness = vGlossiness;
 			lightingProperties._SpecularColor = MetalnessToSpec(MetalnessRemapped, diffuse.rgb, SpecRemapped);
@@ -366,10 +357,8 @@ PixelShader =
 			
 		#ifdef PDX_IMPROVED_BLINN_PHONG
 			float3 vEyeDir = normalize( Input.prepos - vCamPos.xyz );
-			//float3 reflection = reflect( vEyeDir, lightingProperties._Normal );
-			//float MipmapIndex = GetEnvmapMipLevel(lightingProperties._Glossiness); 
 			
-			float3 reflectiveColor = FAKE_CUBEMAP_COLOR; //texCUBElod( EnvironmentMap, float4(reflection, MipmapIndex) ).rgb * CubemapIntensity;
+			float3 reflectiveColor = FAKE_CUBEMAP_COLOR;
 			specularLight += reflectiveColor * FresnelGlossy(lightingProperties._SpecularColor, -vEyeDir, lightingProperties._Normal, lightingProperties._Glossiness);
 		#endif
 			
@@ -413,18 +402,13 @@ PixelShader =
 			float3 normal = normalize( tex2D( HeightNormal,Input.uv2 ).rbg - 0.5f );
 			float3 diffuse = tex2D( TerrainDiffuse, Input.uv2 * float2(( MAP_SIZE_X / 32.0f ), ( MAP_SIZE_Y / 32.0f ) ) ).rgb;
 
-			// TOMASZ: SnowTexture texture slot here was some kind of normalmap that is obsolete 
-			//         and makes no visual effect, so I've removed it.
-			//float3 offset = tex2D( SnowTexture, Input.uv2 * float2(( MAP_SIZE_X / 32.0f ), ( MAP_SIZE_Y / 32.0f ) ) ).rgb;
-			//offset -= vec3(0.5);
 			
-			float3 waterColorTint = tex2D( TerrainColorTint, Input.uv2 /*+ offset.xy * WATER_RIPPLE_EFFECT*/ ).rgb;		
+			float3 waterColorTint = tex2D( TerrainColorTint, Input.uv2  ).rgb;		
 			waterColorTint *= WATER_COLOR_LIGHTNESS;
 			
-			float vMin = 5.3f; //5.3f; Depthfog ish for bottom
-			float vMax = 13.0f; //30.0f; 
+			float vMin = 5.3f;
+			float vMax = 13.0f;
 
-			//float vWaterAlpha = saturate( Input.prepos.y * Input.prepos.y * Input.prepos.y * WATER_HEIGHT_RECP_SQUARED * WATER_HEIGHT_RECP  );
 			float vWaterAlpha = saturate(( Input.prepos.y - vMin ) / ( vMax - vMin ) );
 		
 			float vGlossiness = MAP_SPECULAR_WIDTH;
@@ -458,7 +442,6 @@ PixelShader =
 	[[
 		float4 main( VS_OUTPUT_TERRAIN Input ) : PDX_COLOR
 		{	
-			// Grab the shadow term
 			float fShadowTerm = CalculateShadow( Input.vShadowProj, ShadowMap);
 			
 			float FogColorFactor = 0.0;

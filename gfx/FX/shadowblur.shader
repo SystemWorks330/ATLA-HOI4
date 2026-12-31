@@ -59,7 +59,6 @@ PixelShader =
 	[[
 		float4 main( VS_OUTPUT In ) : PDX_COLOR
 		{
-			// Accumulated color
 			float fAccum = 0.0f;
 		
 			float vOffset[3];
@@ -87,7 +86,6 @@ PixelShader =
 	[[
 		float4 main( VS_OUTPUT In ) : PDX_COLOR
 		{
-			// Accumulated color
 			float fAccum = 0.0f;
 		
 			float vOffset[3];

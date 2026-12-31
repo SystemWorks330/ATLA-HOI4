@@ -1,4 +1,26 @@
 objectTypes = {
+	pdxmesh = {
+		name = "ENG_artillery_mesh"
+		file = "gfx/models/buildings/ENG_artillery.mesh"
+		animation = { id = "idle" type = "ENG_artillery_idle_animation" }
+		animation = { id = "move" type = "ENG_artillery_moving_animation" }
+		animation = { id = "attack" type = "ENG_artillery_attack_animation" }
+	}
+	pdxmesh = {
+		name = "ENG_anti_tank_mesh"
+		file = "gfx/models/buildings/ENG_anti_tank.mesh"
+		animation = { id = "idle" type = "ENG_anti_tank_idle_animation" }
+		animation = { id = "move" type = "ENG_anti_tank_moving_animation" }
+		animation = { id = "attack" type = "ENG_anti_tank_attack_animation" }
+	}
+	pdxmesh = {
+		name = "JAP_anti_tank_type_97_mesh"
+		file = "gfx/models/buildings/JAP_anti_tank_type_97.mesh"
+		animation = { id = "idle" type = "JAP_anti_tank_type_97_idle_animation" }
+		animation = { id = "move" type = "JAP_anti_tank_type_97_moving_animation" }
+		animation = { id = "attack" type = "JAP_anti_tank_type_97_attack_animation" }
+	}
+
 
 #### Cities ########################################################
 	pdxmesh = {
@@ -21,10 +43,7 @@ objectTypes = {
 		file = "gfx/models/buildings/asia_city_04.mesh"
 		scale = 0.63
 	}
-	
 
-	### French city
-	
 	pdxmesh = {
 		name = "french_city_4_01"
 		file = "gfx/models/buildings/asia_city_01.mesh"
@@ -46,7 +65,6 @@ objectTypes = {
 		scale = 0.63
 	}
 		
-		### asian city
 	
 	pdxmesh = {
 		name = "asia_city_01"
@@ -69,7 +87,6 @@ objectTypes = {
 		scale = 0.63
 	}
 	
-	### unciv city
 	
 	pdxmesh = {
 		name = "unciv_city_01"
@@ -91,9 +108,6 @@ objectTypes = {
 		file = "gfx/models/buildings/asia_city_04.mesh"
 		scale = 0.63
 	}
-	
-	
-
 
 #### buildings ########################################################
 	
@@ -564,10 +578,6 @@ objectTypes = {
 		scale = 1.9
 	}
 	
-#	pdxmesh = {
-#		name = "building_radar_station"
-#		file = "gfx/models/buildings/radar.mesh"
-#	}
 
 	pdxmesh = {
 		name = "building_industrial_complex"
@@ -581,7 +591,6 @@ objectTypes = {
 #### Dams ########################################################
 
 
-#Generic dam
 	pdxmesh = {
 		name = "generic_dam_mesh"
 		file = "gfx/models/buildings/dams/generic_dam.mesh"
@@ -607,9 +616,6 @@ objectTypes = {
 		}
 	}
 
-
-
-#Generic dam DESTROYED
 	pdxmesh = {
 		name = "generic_dam_destroyed_mesh"
 		file = "gfx/models/buildings/dams/generic_dam_destroyed.mesh"
@@ -635,11 +641,8 @@ objectTypes = {
 		}
 	}
 
-
-
 #### Mountain dams ########################################################
 
-#Generic mountain dam
 	pdxmesh = {
 		name = "generic_mountain_dam_mesh"
 		file = "gfx/models/buildings/dams/generic_mountain_dam.mesh"
@@ -656,9 +659,6 @@ objectTypes = {
 		}
 	}
 
-
-
-#Generic mountain dam DESTROYED
 	pdxmesh = {
 		name = "generic_mountain_dam_destroyed_mesh"
 		file = "gfx/models/buildings/dams/generic_mountain_dam_destroyed.mesh"
@@ -678,7 +678,6 @@ objectTypes = {
 
 #### Canal locks ########################################################
 
-#Kiel canal
 	pdxmesh = {
 		name = "canal_kiel_mesh"
 		file = "gfx/models/buildings/canal_locks/canal_kiel.mesh"
@@ -696,7 +695,6 @@ objectTypes = {
 		}
 	}
 
-#Panama canal
 	pdxmesh = {
 		name = "canal_panama_mesh"
 		file = "gfx/models/buildings/canal_locks/canal_panama.mesh"

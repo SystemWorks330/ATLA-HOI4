@@ -29,7 +29,6 @@
 leader_traits = {
 
 	###################################	
-	###########	country leaders
 	##################################
 
 	firelord = {
@@ -92,7 +91,6 @@ leader_traits = {
 	}
 	pirate_king = {
 		random = no
-		#stability_weekly = -0.01
 		naval_hit_chance = 0.5
 		naval_morale = 10
 	}
@@ -159,24 +157,18 @@ leader_traits = {
 		army_intel_to_others = -100
 	}
 
-
-
 	##############################################
-	###### spirits
 	##############################################
 
 	loose_confederation_trait = {
 		random = no
 		sprite = 1
-		#hidden_modifier = {
 		minister_of_personnel_cost_factor = -0.4
 		minister_of_finance_cost_factor = -0.4
 		minister_of_culture_cost_factor = -0.4
 		minister_of_justice_cost_factor = -0.4
 		minister_of_works_cost_factor = -0.4
 		minister_of_rites_cost_factor = -0.4
-		#}
-		#ministry_advisor_cost = -0.25
 		ai_will_do = {
 			factor = 1
 		}
@@ -184,15 +176,12 @@ leader_traits = {
 	united_confederation_trait = {
 		random = no
 		sprite = 1
-		#hidden_modifier = {
 		minister_of_personnel_cost_factor = -0.3
 		minister_of_finance_cost_factor = -0.3
 		minister_of_culture_cost_factor = -0.3
 		minister_of_justice_cost_factor = -0.3
 		minister_of_works_cost_factor = -0.3
 		minister_of_rites_cost_factor = -0.4
-		#}
-		#ministry_advisor_cost = -0.25
 		ai_will_do = {
 			factor = 1
 		}
@@ -200,15 +189,12 @@ leader_traits = {
 	loose_federation_trait = {
 		random = no
 		sprite = 1
-		#hidden_modifier = {
 		minister_of_personnel_cost_factor = -0.2
 		minister_of_finance_cost_factor = -0.2
 		minister_of_culture_cost_factor = -0.2
 		minister_of_justice_cost_factor = -0.2
 		minister_of_works_cost_factor = -0.2
 		minister_of_rites_cost_factor = -0.2
-		#}
-		#ministry_advisor_cost = -0.25
 		ai_will_do = {
 			factor = 1
 		}
@@ -216,15 +202,12 @@ leader_traits = {
 	united_federation_trait = {
 		random = no
 		sprite = 1
-		#hidden_modifier = 1
 		minister_of_personnel_cost_factor = -0.1
 		minister_of_finance_cost_factor = -0.1
 		minister_of_culture_cost_factor = -0.1
 		minister_of_justice_cost_factor = -0.1
 		minister_of_works_cost_factor = -0.1
 		minister_of_rites_cost_factor = -0.1
-		#}
-		#ministry_advisor_cost = -0.25
 		ai_will_do = {
 			factor = 1
 		}
@@ -256,10 +239,7 @@ leader_traits = {
 		}
 	}
 
-
-
 	#####################################################
-	##############	ministers
 	#####################################################
 
 	generic_minister = {
@@ -282,15 +262,12 @@ leader_traits = {
 	prime_minister = {
 		random = no
 		sprite = 1
-		#hidden_modifier = {
 		minister_of_personnel_cost_factor = -0.25
 		minister_of_finance_cost_factor = -0.25
 		minister_of_culture_cost_factor = -0.25
 		minister_of_justice_cost_factor = -0.25
 		minister_of_works_cost_factor = -0.25
 		minister_of_rites_cost_factor = -0.25
-		#}
-		#ministry_advisor_cost = -0.25
 		civil_leader_cost_factor = -0.25
 		political_power_cost = @adv1
 		ai_will_do = {
@@ -304,15 +281,12 @@ leader_traits = {
 	administrator = {
 		random = no
 		sprite = 1
-		#hidden_modifier = {
 		academia_cost_factor = -0.25
 		army_cost_factor = -0.25
 		navy_cost_factor = -0.25
 		law_enforcement_cost_factor = -0.25
 		martial_art_cost_factor = -0.25
 		clergy_cost_factor = -0.25
-		#}
-		#institution_cost = -0.25
 		political_power_cost = @adv1
 		ai_will_do = {
 			factor = 1
@@ -325,15 +299,12 @@ leader_traits = {
 	lawgiver = {
 		random = no
 		sprite = 1
-		#hidden_modifier = {
 		mobilization_laws_cost_factor = -0.25
 		bender_laws_cost_factor = -0.25
 		trade_laws_cost_factor = -0.25
 		economy_cost_factor = -0.25
 		family_support_cost_factor = -0.25
 		education_laws_cost_factor = -0.25
-		#}
-		#law_change_cost = -0.25
 		political_power_cost = @adv1
 		ai_will_do = {
 			factor = 1
@@ -436,7 +407,6 @@ leader_traits = {
 		sprite = 6
 		production_factory_start_efficiency_factor = 0.1
 		currency_amount = 0.05
-		#weekly_workless_people = -0.01
 		political_power_cost = @adv1
 		ai_will_do = {
 			factor = 1
@@ -1003,7 +973,6 @@ leader_traits = {
 		random = no
 		sprite = 20
 		war_support_factor = 0.1
-		#monthly_war_weariness = -2
 		justify_war_goal_time = -0.25
 		fire_culture_drift = 0.01
 		political_power_cost = @adv1
@@ -1067,7 +1036,7 @@ leader_traits = {
 		breakthrough_factor = 0.05
 		offensive_war_stability_factor = 0.05
 		weekly_war_weariness = 0.04
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1079,7 +1048,7 @@ leader_traits = {
 		breakthrough_factor = 0.1
 		offensive_war_stability_factor = 0.1
 		weekly_war_weariness = 0.02
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1091,7 +1060,7 @@ leader_traits = {
 		breakthrough_factor = 0.15
 		offensive_war_stability_factor = 0.15
 		weekly_war_weariness = 0.01
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1101,7 +1070,7 @@ leader_traits = {
 		sprite = 9
 		army_attack_factor = 0.05
 		org_loss_when_moving = -0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1111,7 +1080,7 @@ leader_traits = {
 		sprite = 9
 		army_attack_factor = 0.1
 		org_loss_when_moving = -0.2
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1121,7 +1090,7 @@ leader_traits = {
 		sprite = 9
 		army_attack_factor = 0.15
 		org_loss_when_moving = -0.3
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1132,7 +1101,7 @@ leader_traits = {
 		army_core_attack_factor = 0.04
 		army_core_defence_factor = 0.04
 		defensive_war_stability_factor = 0.04
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1143,7 +1112,7 @@ leader_traits = {
 		army_core_attack_factor = 0.08
 		army_core_defence_factor = 0.08
 		defensive_war_stability_factor = 0.08
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1154,7 +1123,7 @@ leader_traits = {
 		army_core_attack_factor = 0.12
 		army_core_defence_factor = 0.12
 		defensive_war_stability_factor = 0.12
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1164,7 +1133,7 @@ leader_traits = {
 		sprite = 11
 		army_core_defence_factor = 0.04
 		defensive_war_stability_factor = 0.04
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1174,7 +1143,7 @@ leader_traits = {
 		sprite = 11
 		army_core_defence_factor = 0.08
 		defensive_war_stability_factor = 0.08
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1184,7 +1153,7 @@ leader_traits = {
 		sprite = 11
 		army_core_defence_factor = 0.12
 		defensive_war_stability_factor = 0.12
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1195,7 +1164,7 @@ leader_traits = {
 		river_crossing_factor = -0.4
 		planning_speed = 0.1
 		shore_bombardment_bonus = 0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1206,7 +1175,7 @@ leader_traits = {
 		river_crossing_factor = -0.08
 		planning_speed = 0.2
 		shore_bombardment_bonus = 0.2
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1217,7 +1186,7 @@ leader_traits = {
 		river_crossing_factor = -0.12
 		planning_speed = 0.3
 		shore_bombardment_bonus = 0.3
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1228,7 +1197,7 @@ leader_traits = {
 		command_power_gain = 0.25
 		max_planning = 0.1
 		recon_factor = 0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1239,7 +1208,7 @@ leader_traits = {
 		command_power_gain = 0.5
 		max_planning = 0.2
 		recon_factor = 0.2
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1250,7 +1219,7 @@ leader_traits = {
 		command_power_gain = 0.75
 		max_planning = 0.4
 		recon_factor = 0.4
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1261,7 +1230,7 @@ leader_traits = {
 		resistance_growth_on_our_occupied_states = 0.2
 		resistance_damage_to_garrison_on_our_occupied_states = 0.2
 		boost_resistance_factor = 0.2
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1272,7 +1241,7 @@ leader_traits = {
 		resistance_growth_on_our_occupied_states = 0.3
 		resistance_damage_to_garrison_on_our_occupied_states = 0.3
 		boost_resistance_factor = 0.3
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1283,7 +1252,7 @@ leader_traits = {
 		resistance_growth_on_our_occupied_states = 0.4
 		resistance_damage_to_garrison_on_our_occupied_states = 0.4
 		boost_resistance_factor = 0.4
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1295,7 +1264,7 @@ leader_traits = {
 		army_org_regain = -0.1
 		army_morale_factor = -0.1
 		weekly_war_weariness = -0.03
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1307,7 +1276,7 @@ leader_traits = {
 		army_org_regain = -0.05
 		army_morale_factor = -0.05
 		weekly_war_weariness = -0.04
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1316,7 +1285,7 @@ leader_traits = {
 		random = no
 		sprite = 7
 		weekly_war_weariness = -0.05
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1327,7 +1296,7 @@ leader_traits = {
 		supply_consumption_factor = -0.1
 		no_supply_grace = 48
 		land_reinforce_rate = 0.01
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1338,7 +1307,7 @@ leader_traits = {
 		supply_consumption_factor = -0.15
 		no_supply_grace = 96
 		land_reinforce_rate = 0.02
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1349,7 +1318,7 @@ leader_traits = {
 		supply_consumption_factor = -0.2
 		no_supply_grace = 134
 		land_reinforce_rate = 0.03
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1361,7 +1330,7 @@ leader_traits = {
 		org_loss_when_moving = -0.1
 		army_speed_factor = 0.05
 		transport_capacity = -0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1373,7 +1342,7 @@ leader_traits = {
 		org_loss_when_moving = -0.15
 		army_speed_factor = 0.1
 		transport_capacity = -0.15
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1385,7 +1354,7 @@ leader_traits = {
 		org_loss_when_moving = -0.2
 		army_speed_factor = 0.15
 		transport_capacity = -0.25
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1397,7 +1366,7 @@ leader_traits = {
 		no_supply_grace = 60
 		pocket_penalty = -0.1
 		equipment_capture_factor = 0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1409,7 +1378,7 @@ leader_traits = {
 		no_supply_grace = 80
 		pocket_penalty = -0.2
 		equipment_capture_factor = 0.2
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1421,7 +1390,7 @@ leader_traits = {
 		no_supply_grace = 100
 		pocket_penalty = -0.3
 		equipment_capture_factor = 0.3
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1431,7 +1400,7 @@ leader_traits = {
 		sprite = 23
 		winter_attrition_factor = -0.15
 		supply_consumption_factor = -0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1441,7 +1410,7 @@ leader_traits = {
 		sprite = 23
 		winter_attrition_factor = -0.3
 		supply_consumption_factor = -0.1
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1451,7 +1420,7 @@ leader_traits = {
 		sprite = 23
 		winter_attrition_factor = -0.45
 		supply_consumption_factor = -0.1
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1461,7 +1430,7 @@ leader_traits = {
 		sprite = 24
 		heat_attrition_factor = -0.1
 		supply_consumption_factor = -0.1
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1471,7 +1440,7 @@ leader_traits = {
 		sprite = 24
 		heat_attrition_factor = -0.2
 		supply_consumption_factor = -0.1
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1481,7 +1450,7 @@ leader_traits = {
 		sprite = 24
 		heat_attrition_factor = -0.3
 		supply_consumption_factor = -0.1
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1491,7 +1460,7 @@ leader_traits = {
 		sprite = 25
 		terrain_penalty_reduction = 0.1
 		heat_attrition_factor = -0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1501,7 +1470,7 @@ leader_traits = {
 		sprite = 25
 		terrain_penalty_reduction = 0.2
 		heat_attrition_factor = -0.15
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1511,7 +1480,7 @@ leader_traits = {
 		sprite = 25
 		terrain_penalty_reduction = 0.3
 		heat_attrition_factor = -0.2
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1522,7 +1491,7 @@ leader_traits = {
 		invasion_preparation = -0.1
 		amphibious_invasion = 0.1
 		amphibious_invasion_defence = 0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1533,7 +1502,7 @@ leader_traits = {
 		invasion_preparation = -0.2
 		amphibious_invasion = 0.2
 		amphibious_invasion_defence = 0.2
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1544,7 +1513,7 @@ leader_traits = {
 		invasion_preparation = -0.3
 		amphibious_invasion = 0.3
 		amphibious_invasion_defence = 0.3
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1567,7 +1536,7 @@ leader_traits = {
 			}
 		}
 		custom_modifier_tooltip = smithing_guildmaster_ttp
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1590,7 +1559,7 @@ leader_traits = {
 			}
 		}
 		custom_modifier_tooltip = smithing_guildmaster_ttp
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1613,7 +1582,7 @@ leader_traits = {
 			}
 		}
 		custom_modifier_tooltip = smithing_guildmaster_ttp
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1632,7 +1601,7 @@ leader_traits = {
 			}
 		}
 		custom_modifier_tooltip = swordsmen_guildmaster_ttp
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1651,7 +1620,7 @@ leader_traits = {
 			}
 		}
 		custom_modifier_tooltip = swordsmen_guildmaster_ttp
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1670,7 +1639,7 @@ leader_traits = {
 			}
 		}
 		custom_modifier_tooltip = swordsmen_guildmaster_ttp
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1684,7 +1653,7 @@ leader_traits = {
 				build_cost_ic = -0.1
 			}
 		}
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1698,7 +1667,7 @@ leader_traits = {
 				build_cost_ic = -0.2
 			}
 		}
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1712,7 +1681,7 @@ leader_traits = {
 				build_cost_ic = -0.3
 			}
 		}
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1726,7 +1695,7 @@ leader_traits = {
 				build_cost_ic = -0.1
 			}
 		}
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1740,7 +1709,7 @@ leader_traits = {
 				build_cost_ic = -0.2
 			}
 		}
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1754,7 +1723,7 @@ leader_traits = {
 				build_cost_ic = -0.3
 			}
 		}
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1764,7 +1733,7 @@ leader_traits = {
 		sprite = 4
 		pocket_penalty = -0.1
 		max_dig_in = 10
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1774,7 +1743,7 @@ leader_traits = {
 		sprite = 4
 		pocket_penalty = -0.2
 		max_dig_in = 20
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1784,7 +1753,7 @@ leader_traits = {
 		sprite = 4
 		pocket_penalty = -0.3
 		max_dig_in = 30
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1794,7 +1763,7 @@ leader_traits = {
 		sprite = 17
 		recon_factor = 0.1
 		intel_from_combat_factor = 0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1804,7 +1773,7 @@ leader_traits = {
 		sprite = 17
 		recon_factor = 0.2
 		intel_from_combat_factor = 0.2
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1814,7 +1783,7 @@ leader_traits = {
 		sprite = 17
 		recon_factor = 0.3
 		intel_from_combat_factor = 0.3
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1880,7 +1849,7 @@ leader_traits = {
 			}
 		}
 		fortification_damage = 0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1895,7 +1864,7 @@ leader_traits = {
 			}
 		}
 		fortification_damage = 0.2
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1910,7 +1879,7 @@ leader_traits = {
 			}
 		}
 		fortification_damage = 0.3
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1935,7 +1904,7 @@ leader_traits = {
 		ships_at_battle_start = 0.05
 		naval_critical_score_chance_factor = 0.05
 		critical_receive_chance = 0.05
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1947,7 +1916,7 @@ leader_traits = {
 		ships_at_battle_start = 0.1
 		naval_critical_score_chance_factor = 0.1
 		critical_receive_chance = 0.1
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1959,7 +1928,7 @@ leader_traits = {
 		ships_at_battle_start = 0.15
 		naval_critical_score_chance_factor = 0.15
 		critical_receive_chance = 0.15
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1971,7 +1940,7 @@ leader_traits = {
 		spotting_chance = 0.1
 		naval_torpedo_cooldown_factor = -0.1
 		naval_torpedo_hit_chance_factor = 0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1983,7 +1952,7 @@ leader_traits = {
 		spotting_chance = 0.2
 		naval_torpedo_cooldown_factor = -0.2
 		naval_torpedo_hit_chance_factor = 0.2
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1995,7 +1964,7 @@ leader_traits = {
 		spotting_chance = 0.3
 		naval_torpedo_cooldown_factor = -0.3
 		naval_torpedo_hit_chance_factor = 0.3
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -2007,7 +1976,7 @@ leader_traits = {
 		convoy_escort_efficiency = 0.1
 		screening_efficiency = 0.1
 		convoy_retreat_speed = 0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -2019,7 +1988,7 @@ leader_traits = {
 		convoy_escort_efficiency = 0.2
 		screening_efficiency = 0.2
 		convoy_retreat_speed = 0.2
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -2031,7 +2000,7 @@ leader_traits = {
 		convoy_escort_efficiency = 0.3
 		screening_efficiency = 0.3
 		convoy_retreat_speed = 0.3
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -2043,7 +2012,7 @@ leader_traits = {
 		naval_coordination = 0.1
 		navy_fuel_consumption_factor = -0.1
 		naval_speed_factor = 0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -2055,7 +2024,7 @@ leader_traits = {
 		naval_coordination = 0.2
 		navy_fuel_consumption_factor = -0.2
 		naval_speed_factor = 0.2
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -2067,7 +2036,7 @@ leader_traits = {
 		naval_coordination = 0.3
 		navy_fuel_consumption_factor = -0.3
 		naval_speed_factor = 0.3
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -2079,7 +2048,7 @@ leader_traits = {
 		critical_receive_chance = -0.1
 		naval_critical_effect_factor = -0.05
 		naval_retreat_chance = 0.1
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -2091,7 +2060,7 @@ leader_traits = {
 		critical_receive_chance = -0.2
 		naval_critical_effect_factor = -0.1
 		naval_retreat_chance = 0.2
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -2103,7 +2072,7 @@ leader_traits = {
 		critical_receive_chance = -0.3
 		naval_critical_effect_factor = -0.15
 		naval_retreat_chance = 0.3
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -2113,7 +2082,7 @@ leader_traits = {
 		sprite = 5
 		naval_morale_factor = 0.05
 		experience_gain_navy = 0.05
-		#command_cap = @tier1
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -2123,7 +2092,7 @@ leader_traits = {
 		sprite = 5
 		naval_morale_factor = 0.1
 		experience_gain_navy = 0.1
-		#command_cap = @tier2
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -2133,7 +2102,7 @@ leader_traits = {
 		sprite = 5
 		naval_morale_factor = 0.15
 		experience_gain_navy = 0.15
-		#command_cap = @tier3
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -2291,7 +2260,6 @@ leader_traits = {
 		}
 	}
 	###################################################
-	############	designers
 	###################################################
 	fir_dragon_armor = {
 		random = no
@@ -2341,7 +2309,6 @@ leader_traits = {
 			factor = 1
 		}
 	}
-	### KYI
 	ragged_kimonos = {
 		random = no
 		income = @expenses10
@@ -2632,7 +2599,6 @@ leader_traits = {
 		}
 	}
 	#########################################################
-	#####		institutions
 	#########################################################
 	land_school_of_aggression = {
 		random = no
@@ -2789,7 +2755,7 @@ leader_traits = {
 			factor = 1
 		}
 	}
-	custumary_law = {
+	customary_law = {
 		random = no
 		compliance_growth = -0.1
 		weekly_occupation_war_weariness = -0.2
@@ -2851,7 +2817,7 @@ leader_traits = {
 	}
 	southern_fist = {
 		random = no
-		modifier_army_sub_unit_firebender_breakthrough_factor = 0.05
+		breakthrough_factor = 0.05
 		modifier_army_sub_unit_firebender_speed_factor = 0.05
 		political_power_cost = @inst1
 		ai_will_do = {
@@ -2931,7 +2897,6 @@ leader_traits = {
 	officer_academia = {
 		random = no
 		army_leader_start_level = 1
-		#max_commander_army_size = 10 ### doesnt work, only officer scope
 		promote_cost_factor = -0.25
 		custom_modifier_tooltip = unlock_academy_scholarships_spirit_tt
 		political_power_cost = @inst1

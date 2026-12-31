@@ -1,9 +1,5 @@
 guiTypes = {
 	
-	#positionType = {
-	#	name = "MapmodesInterface_marker_offset"
-	#	position = { x=41 y=0 }
-	#}
 
 	containerWindowType =  {
 		name = "MapmodesInterface_Ingame"
@@ -18,7 +14,7 @@ guiTypes = {
 			
 			buttonType = {
 				name = "toggle_button"
-				quadTextureSprite = "GFX_sort_button_83x29" ## Orig: 60x29
+				quadTextureSprite = "GFX_sort_button_83x29"
 				position = { x=0 y=0  }
 				buttonFont = "hoi_16mbs"
 			}
@@ -78,7 +74,6 @@ guiTypes = {
 			oversound = ui_menu_over
 		}
 		
-		# All Map Modes button
 		buttonType = {
 			name = "mapmodes_all"
 			position = { x=564 y=11 }
@@ -90,17 +85,15 @@ guiTypes = {
 			{
 				x = -310
 				y = 0
-				relative = yes #It is default set to yes ( to the gui object )
+				relative = yes
 			}	
 		}
 		
-		### Mapmode 3 button layout w/o LaR/DLC - selected in code
 		
 		containerWindowType = {
 			name = "3_button_mapmode"
 			size = { width = 50 height = 153 }
 		
-			## 1st BUTTON (BIG)
 					
 			iconType = {
 				name = "mapmode_button_1_bg"
@@ -108,34 +101,30 @@ guiTypes = {
 				alwaysTransparent = no
 				position = { x=560 y=38 }
 			}
-		
-
 
 			buttonType = {
 				name = "mapmode_button_1"
 				position = { x=564 y=48 }	
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_big"
-				#shortcut = "q"
 				clicksound = ui_mapmode_strategic_land
 				shortcut = "F1"
 				pdx_tooltip_anchor =
 				{
 					x = -158
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 			buttonType = {
 				name = "mapmode_button_1_s"
 				position = { x=564 y=48 }	
 				quadTextureSprite ="GFX_mapmode_buttons_selected_big"
-				#shortcut = "q"
 				shortcut = "F1"
 				pdx_tooltip_anchor =
 				{
 					x = -158
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			iconType = {
@@ -161,10 +150,7 @@ guiTypes = {
 				Orientation = "UPPER_LEFT"
 				hide = yes
 			}			
-		
-			# 2nd BUTTON (BIG)
-		
-		
+
 			iconType = {
 				name = "mapmode_button_2_bg"
 				quadTextureSprite = "GFX_mapmode_button_bg"
@@ -176,31 +162,28 @@ guiTypes = {
 				name = "mapmode_button_2"
 				position = { x=564 y=95 }	
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_big"
-				#shortcut = "w"
 				clicksound = ui_mapmode_strategic_navy
 				shortcut = "F2"
 				pdx_tooltip_anchor =
 				{
 					x = -207
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_2_s"
 				position = { x=564 y=95 }	
 				quadTextureSprite ="GFX_mapmode_buttons_selected_big"
-				#shortcut = "w"
 				shortcut = "F2"
 				pdx_tooltip_anchor =
 				{
 					x = -207
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 		
-			# 3rd BUTTON (BIG)
 		
 			iconType = {
 				name = "mapmode_button_3_bg"
@@ -213,31 +196,28 @@ guiTypes = {
 				name = "mapmode_button_3"
 				position = { x=564 y=143 }	
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_big"
-				#shortcut = "e"
 				clicksound = ui_mapmode_strategic_air
 				shortcut = "F3"
 				pdx_tooltip_anchor =
 				{
 					x = -190
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_3_s"
 				position = { x=564 y=143 }	
 				quadTextureSprite ="GFX_mapmode_buttons_selected_big"
-				#shortcut = "e"
 				shortcut = "F3"
 				pdx_tooltip_anchor =
 				{
 					x = -190
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 
-			# 4th BUTTON (BIG) # will probably be hidden by code but needs to exist for safety
 
 			iconType = {
 				name = "mapmode_button_4_bg"
@@ -250,27 +230,23 @@ guiTypes = {
 				name = "mapmode_button_4"
 				position = { x=564 y=153 }	
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_big"
-				#shortcut = "e"
 				clicksound = ui_mapmode_operatives
-				#shortcut = "F3"
 				pdx_tooltip_anchor =
 				{
 					x = -190
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_4_s"
 				position = { x=564 y=153 }	
 				quadTextureSprite ="GFX_mapmode_buttons_selected_big"
-				#shortcut = "e"
-				#shortcut = "F3"
 				pdx_tooltip_anchor =
 				{
 					x = -190
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 
@@ -281,7 +257,6 @@ guiTypes = {
 				position = { x=606 y=153 }
 			}
 
-			# 4th BUTTON (SMALL)
 			iconType = {
 				name = "mapmode_button_5_s_bg"
 				quadTextureSprite = "GFX_mapmode_button_depressed"
@@ -293,33 +268,27 @@ guiTypes = {
 				name = "mapmode_button_5"
 				position = { x=608 y=42 }	
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "r"
 				clicksound = ui_mapmode_supply
 				shortcut = "F4"
 				pdx_tooltip_anchor =
 				{
 					x = -198
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_5_s"
 				position = { x=608 y=42 }	
 				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
-				#shortcut = "r"
 				shortcut = "F4"
 				pdx_tooltip_anchor =
 				{
 					x = -198
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
-
-
-			
-			# 5th BUTTON (SMALL)
 
 			iconType = {
 				name = "mapmode_button_6_s_bg"
@@ -332,33 +301,27 @@ guiTypes = {
 				name = "mapmode_button_6"
 				position = { x=608 y=63 }
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "t"
 				clicksound = ui_mapmode_terrain
 				shortcut = "F5"
 				pdx_tooltip_anchor =
 				{
 					x = -153
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_6_s"
 				position = { x=608 y=63 }
 				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
-				#shortcut = "t"
 				shortcut = "F5"
 				pdx_tooltip_anchor =
 				{
 					x = -153
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
-
-			
-
-			# 6th BUTTON (SMALL)
 
 			iconType = {
 				name = "mapmode_button_7_s_bg"
@@ -371,27 +334,25 @@ guiTypes = {
 				name = "mapmode_button_7"
 				position = { x=608 y=86 }
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "y"
 				clicksound = ui_mapmode_resistance
 				shortcut = "F6"
 				pdx_tooltip_anchor =
 				{
 					x = -184
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_7_s"
 				position = { x=608 y=86 }
 				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
-				#shortcut = "y"
 				shortcut = "F6"
 				pdx_tooltip_anchor =
 				{
 					x = -184
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 
@@ -406,31 +367,28 @@ guiTypes = {
 				name = "mapmode_button_8"
 				position = { x=608 y=107 }
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "y"
 				clicksound = ui_mapmode_compliance
 				shortcut = "F7"
 				pdx_tooltip_anchor =
 				{
 					x = -184
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_8_s"
 				position = { x=608 y=107 }
 				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
-				#shortcut = "y"
 				shortcut = "F7"
 				pdx_tooltip_anchor =
 				{
 					x = -184
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}		
 
-			# 7th BUTTON (SMALL)
 			iconType = {
 				name = "mapmode_button_9_s_bg"
 				quadTextureSprite = "GFX_mapmode_button_depressed"
@@ -442,14 +400,13 @@ guiTypes = {
 				name = "mapmode_button_9"
 				position = { x=608 y=129 }
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "s"
 				clicksound = ui_mapmode_resource
 				shortcut = "F8"
 				pdx_tooltip_anchor =
 				{
 					x = -174
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
@@ -461,11 +418,10 @@ guiTypes = {
 				{
 					x = -174
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 			
-			# 8th BUTTON (SMALL)
 			
 			iconType = {
 				name = "mapmode_button_10_s_bg"
@@ -478,31 +434,28 @@ guiTypes = {
 				name = "mapmode_button_10"
 				position = { x=608 y=151 }
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "y"
 				clicksound = ui_mapmode_infrastructure
 				shortcut = "F9"
 				pdx_tooltip_anchor =
 				{
 					x = -186
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}				
 			}
 			buttonType = {
 				name = "mapmode_button_10_s"
 				position = { x=608 y=151 }
 				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
-				#shortcut = "y"
 				shortcut = "F9"
 				pdx_tooltip_anchor =
 				{
 					x = -186
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 
-			# 9th BUTTON (SMALL)
 			iconType = {
 				name = "mapmode_button_11_s_bg"
 				quadTextureSprite = "GFX_mapmode_button_depressed"
@@ -514,38 +467,33 @@ guiTypes = {
 				name = "mapmode_button_11"
 				position = { x=608 y=173 }
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "y"
 				clicksound = ui_mapmode_factions
 				shortcut = "F10"
 				pdx_tooltip_anchor =
 				{
 					x = -168
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_11_s"
 				position = { x=608 y=173 }
 				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
-				#shortcut = "y"
 				shortcut = "F10"
 				pdx_tooltip_anchor =
 				{
 					x = -168
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 		}
 
-		### Mapmode 4 button layout LaR/DLC - selected in code
-		# note that all buttons are duplicated so if more added they need to be in both layouts
 		containerWindowType = {
 			name = "4_button_mapmode"
 			size = { width = 50 height = 153 }			
 
-			## 1st BUTTON (BIG)
 					
 			iconType = {
 				name = "mapmode_button_1_bg"
@@ -553,34 +501,30 @@ guiTypes = {
 				alwaysTransparent = no
 				position = { x=560 y=38 }
 			}
-		
-
 
 			buttonType = {
 				name = "mapmode_button_1"
 				position = { x=564 y=48 }	
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_big"
-				#shortcut = "q"
 				clicksound = ui_mapmode_strategic_land
 				shortcut = "F1"
 				pdx_tooltip_anchor =
 				{
 					x = -158
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 			buttonType = {
 				name = "mapmode_button_1_s"
 				position = { x=564 y=48 }	
 				quadTextureSprite ="GFX_mapmode_buttons_selected_big"
-				#shortcut = "q"
 				shortcut = "F1"
 				pdx_tooltip_anchor =
 				{
 					x = -158
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			iconType = {
@@ -606,10 +550,7 @@ guiTypes = {
 				Orientation = "UPPER_LEFT"
 				hide = yes
 			}			
-		
-			# 2nd BUTTON (BIG)
-		
-		
+
 			iconType = {
 				name = "mapmode_button_2_bg"
 				quadTextureSprite = "GFX_mapmode_button_bg"
@@ -621,31 +562,28 @@ guiTypes = {
 				name = "mapmode_button_2"
 				position = { x=564 y=95 }	
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_big"
-				#shortcut = "w"
 				clicksound = ui_mapmode_strategic_navy
 				shortcut = "F2"
 				pdx_tooltip_anchor =
 				{
 					x = -207
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_2_s"
 				position = { x=564 y=95 }	
 				quadTextureSprite ="GFX_mapmode_buttons_selected_big"
-				#shortcut = "w"
 				shortcut = "F2"
 				pdx_tooltip_anchor =
 				{
 					x = -207
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 		
-			# 3rd BUTTON (BIG)
 		
 			iconType = {
 				name = "mapmode_button_3_bg"
@@ -658,31 +596,28 @@ guiTypes = {
 				name = "mapmode_button_3"
 				position = { x=564 y=143 }	
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_big"
-				#shortcut = "e"
 				clicksound = ui_mapmode_strategic_air
 				shortcut = "F3"
 				pdx_tooltip_anchor =
 				{
 					x = -190
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_3_s"
 				position = { x=564 y=143 }	
 				quadTextureSprite ="GFX_mapmode_buttons_selected_big"
-				#shortcut = "e"
 				shortcut = "F3"
 				pdx_tooltip_anchor =
 				{
 					x = -190
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 
-			# 4th BUTTON (BIG) # will probably be hidden by code but needs to exist for safety
 
 			iconType = {
 				name = "mapmode_button_4_bg"
@@ -696,14 +631,12 @@ guiTypes = {
 				name = "mapmode_button_4"
 				position = { x=564 y=153 }	
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_big"
-				#shortcut = "e"
 				clicksound = ui_mapmode_operatives
-				#shortcut = "F3"
 				pdx_tooltip_anchor =
 				{
 					x = -190
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}		
 				hide = yes	
 			}
@@ -711,13 +644,11 @@ guiTypes = {
 				name = "mapmode_button_4_s"
 				position = { x=564 y=153 }	
 				quadTextureSprite ="GFX_mapmode_buttons_selected_big"
-				#shortcut = "e"
-				#shortcut = "F3"
 				pdx_tooltip_anchor =
 				{
 					x = -190
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 				hide = yes
 			}
@@ -730,9 +661,6 @@ guiTypes = {
 				hide = yes
 			}
 
-			# 4th BUTTON (SMALL)
-
-
 			iconType = {
 				name = "mapmode_button_5_s_bg"
 				quadTextureSprite = "GFX_mapmode_button_depressed"
@@ -744,7 +672,6 @@ guiTypes = {
 				name = "mapmode_button_5"
 				position = { x=608 y=42 }	
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "r"
 				clicksound = ui_mapmode_supply
 				oversound = ui_menu_over
 				shortcut = "F4"
@@ -752,32 +679,22 @@ guiTypes = {
 				{
 					x = -198
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
-
-
 
 			buttonType = {
 				name = "mapmode_button_5_s"
 				position = { x=608 y=42 }	
 				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
-				#shortcut = "r"
 				shortcut = "F4"
 				pdx_tooltip_anchor =
 				{
 					x = -198
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
-
-
-
-			
-			# 5th BUTTON (SMALL)
-
-
 
 			iconType = {
 				name = "mapmode_button_6_s_bg"
@@ -790,7 +707,6 @@ guiTypes = {
 				name = "mapmode_button_6"
 				position = { x=608 y=63 }
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "t"
 				clicksound = ui_mapmode_terrain
 				oversound = ui_menu_over
 				shortcut = "F5"
@@ -798,26 +714,21 @@ guiTypes = {
 				{
 					x = -153
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_6_s"
 				position = { x=608 y=63 }
 				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
-				#shortcut = "t"
 				shortcut = "F5"
 				pdx_tooltip_anchor =
 				{
 					x = -153
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
-
-			
-
-			# 6th BUTTON (SMALL)
 
 			iconType = {
 				name = "mapmode_button_7_s_bg"
@@ -830,7 +741,6 @@ guiTypes = {
 				name = "mapmode_button_7"
 				position = { x=608 y=86 }
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "y"
 				clicksound = ui_mapmode_resistance
 				oversound = ui_menu_over
 				shortcut = "F6"
@@ -838,20 +748,19 @@ guiTypes = {
 				{
 					x = -184
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_7_s"
 				position = { x=608 y=86 }
 				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
-				#shortcut = "y"
 				shortcut = "F6"
 				pdx_tooltip_anchor =
 				{
 					x = -184
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 
@@ -866,7 +775,6 @@ guiTypes = {
 				name = "mapmode_button_8"
 				position = { x=608 y=107 }
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "y"
 				clicksound = ui_mapmode_compliance
 				oversound = ui_menu_over
 				shortcut = "F7"
@@ -874,24 +782,22 @@ guiTypes = {
 				{
 					x = -184
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_8_s"
 				position = { x=608 y=107 }
 				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
-				#shortcut = "y"
 				shortcut = "F7"
 				pdx_tooltip_anchor =
 				{
 					x = -184
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}		
 
-			# 7th BUTTON (SMALL)
 			iconType = {
 				name = "mapmode_button_9_s_bg"
 				quadTextureSprite = "GFX_mapmode_button_depressed"
@@ -903,7 +809,6 @@ guiTypes = {
 				name = "mapmode_button_9"
 				position = { x=608 y=129 }
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "s"
 				clicksound = ui_mapmode_resource
 				oversound = ui_menu_over
 				shortcut = "F8"
@@ -911,7 +816,7 @@ guiTypes = {
 				{
 					x = -174
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
@@ -923,11 +828,10 @@ guiTypes = {
 				{
 					x = -174
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 			
-			# 8th BUTTON (SMALL)
 			
 			iconType = {
 				name = "mapmode_button_10_s_bg"
@@ -940,7 +844,6 @@ guiTypes = {
 				name = "mapmode_button_10"
 				position = { x=608 y=151 }
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "y"
 				clicksound = ui_mapmode_infrastructure
 				oversound = ui_menu_over
 				shortcut = "F9"
@@ -948,24 +851,22 @@ guiTypes = {
 				{
 					x = -186
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}				
 			}
 			buttonType = {
 				name = "mapmode_button_10_s"
 				position = { x=608 y=151 }
 				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
-				#shortcut = "y"
 				shortcut = "F9"
 				pdx_tooltip_anchor =
 				{
 					x = -186
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 
-			# 9th BUTTON (SMALL)
 			iconType = {
 				name = "mapmode_button_11_s_bg"
 				quadTextureSprite = "GFX_mapmode_button_depressed"
@@ -977,7 +878,6 @@ guiTypes = {
 				name = "mapmode_button_11"
 				position = { x=608 y=173 }
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
-				#shortcut = "y"
 				clicksound = ui_mapmode_factions
 				oversound = ui_menu_over
 				shortcut = "F10"
@@ -985,20 +885,19 @@ guiTypes = {
 				{
 					x = -168
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}			
 			}
 			buttonType = {
 				name = "mapmode_button_11_s"
 				position = { x=608 y=173 }
 				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
-				#shortcut = "y"
 				shortcut = "F10"
 				pdx_tooltip_anchor =
 				{
 					x = -168
 					y = 0
-					relative = yes #It is default set to yes ( to the gui object )
+					relative = yes
 				}	
 			}
 		}
@@ -1022,7 +921,7 @@ guiTypes = {
 			{
 				x = -284
 				y = 0
-				relative = yes #It is default set to yes ( to the gui object )
+				relative = yes
 			}			
 		}		
 
@@ -1046,7 +945,7 @@ guiTypes = {
 			{
 				x = -305
 				y = 0
-				relative = yes #It is default set to yes ( to the gui object )
+				relative = yes
 			}			
 		}	
 
@@ -1069,7 +968,7 @@ guiTypes = {
 			{
 				x = -235
 				y = 0
-				relative = yes #It is default set to yes ( to the gui object )
+				relative = yes
 			}			
 		}
 		
@@ -1091,7 +990,7 @@ guiTypes = {
 			{
 				x = -366
 				y = 0
-				relative = yes #It is default set to yes ( to the gui object )
+				relative = yes
 			}
 		}
 
@@ -1113,7 +1012,7 @@ guiTypes = {
 			{
 				x = -249
 				y = 0
-				relative = yes #It is default set to yes ( to the gui object )
+				relative = yes
 			}
 		}	
 
@@ -1135,7 +1034,7 @@ guiTypes = {
 			{
 				x = -249
 				y = 0
-				relative = yes #It is default set to yes ( to the gui object )
+				relative = yes
 			}
 		}	
 	}
@@ -1191,7 +1090,7 @@ guiTypes = {
 			{
 				x = -220
 				y = 0
-				relative = yes #It is default set to yes ( to the gui object )
+				relative = yes
 			}
 		}	
 
@@ -1268,12 +1167,11 @@ guiTypes = {
 			{
 				x = -300
 				y = 0
-				relative = yes #It is default set to yes ( to the gui object )
+				relative = yes
 			}
 		}
 	}
 
-	# A window with the list of all possible map modes that is attached to the "WindowWithMapModeSlots".
 	containerWindowType =  {
 		name = "WindowWithAllMapModes"
 		position = { x=-255 y=-300 }	
@@ -1296,7 +1194,6 @@ guiTypes = {
 		}
 	}
 
-	# A window with the list of all possible map modes that is attached to the main map-modes window.
 	containerWindowType =  {
 		name = "WindowWithAllMapModes_Standalone"
 		position = { x=-255 y=-300 }	

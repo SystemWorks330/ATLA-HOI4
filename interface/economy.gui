@@ -87,8 +87,6 @@ guiTypes = {
 			pdx_tooltip_delayed = "animal_info_delayed"
 		}
 
-
-
 		iconType ={
 			name ="mountain_icon"
 			spriteType = "GFX_resource_deposites"
@@ -181,7 +179,7 @@ guiTypes = {
 				position = { x=-14 y=-16 }
 				spriteType ="GFX_resources_econ_bg"
 				alwaystransparent = yes
-			}							
+			}			
 
 			containerWindowType = {
 				name = "resources"
@@ -200,7 +198,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "oil_value"
 					position = { x = -19 y = 5 }
-					textureFile = ""
+					
 					font = "hoi_18mbs"
 					borderSize = {x = 0 y = 0}
 					text = "oil_value"
@@ -223,7 +221,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "chromium_value"
 					position = { x = 51 y = 5 }
-					textureFile = ""
+					
 					font = "hoi_18mbs"
 					borderSize = {x = 0 y = 0}
 					text = "chromium_value"
@@ -246,7 +244,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "tungsten_value"
 					position = { x = 111 y = 5 }
-					textureFile = ""
+					
 					font = "hoi_18mbs"
 					borderSize = {x = 0 y = 0}
 					text = "tungsten_value"
@@ -269,7 +267,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "aluminium_value"
 					position = { x = 175 y = 5 }
-					textureFile = ""
+					
 					font = "hoi_18mbs"
 					borderSize = {x = 0 y = 0}
 					text = "aluminium_value"
@@ -292,7 +290,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "stone_value"
 					position = { x = 239 y = 5 }
-					textureFile = ""
+					
 					font = "hoi_18mbs"
 					borderSize = {x = 0 y = 0}
 					text = "stone_value"
@@ -315,7 +313,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "rubber_value"
 					position = { x = 301 y = 5 }
-					textureFile = ""
+					
 					font = "hoi_18mbs"
 					borderSize = {x = 0 y = 0}
 					text = "rubber_value"
@@ -338,7 +336,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "iron_value"
 					position = { x = 371 y = 5 }
-					textureFile = ""
+					
 					font = "hoi_18mbs"
 					borderSize = {x = 0 y = 0}
 					text = "iron_value"
@@ -361,7 +359,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "steel_value"
 					position = { x = 426 y = 5 }
-					textureFile = ""
+					
 					font = "hoi_18mbs"
 					borderSize = {x = 0 y = 0}
 					text = "steel_value"
@@ -507,93 +505,6 @@ guiTypes = {
 			}
 
 		}
-
-
-#		containerWindowType = {
-#			name = "deposit_constructions"
-#			position = { x = 416 y = 28 }
-#			size = { width = 122 height = 184 }
-#			verticalScrollbar = "right_vertical_slider"
-#			margin = { top = 5 }  
-#			smooth_scrolling = yes 
-#			scroll_wheel_factor = 20
-#
-#			background = {
-#				name = "Background"
-#				quadTextureSprite ="GFX_tiled_plain_bg_small"
-#			}
-#
-#			iconType = {
-#				name = "resource_constructions"
-#				position = { x = 5 y = 0 }
-#				quadTextureSprite = "GFX_resource_constructions"
-#				pdx_tooltip = "resource_building_tooltip"
-#				pdx_tooltip_delayed = "resource_building_tooltip_delayed"
-#			}
-#
-#
-#			buttonType = {
-#				name ="farm_construction"
-#				spriteType = "GFX_buildings_strip"
-#				frame = 3
-#				position = { x = 8 y = 40 }
-#				Orientation = "UPPER_LEFT"
-#				clicksound = click_default
-#				pdx_tooltip = "farm_extended"
-#				pdx_tooltip_delayed = "construction_extended_ttp"
-#			}
-#			buttonType = {
-#				name ="ranch_construction"
-#				spriteType = "GFX_buildings_strip"
-#				frame = 6
-#				position = { x = 52 y = 40 }
-#				Orientation = "UPPER_LEFT"
-#				clicksound = click_default
-#				pdx_tooltip = "ranch_extended"
-#				pdx_tooltip_delayed = "construction_extended_ttp"
-#			}
-#			buttonType = {
-#				name ="fishing_stand_construction"
-#				spriteType = "GFX_buildings_strip"
-#				frame = 11
-#				position = { x = 8 y = 84 }
-#				Orientation = "UPPER_LEFT"
-#				clicksound = click_default
-#				pdx_tooltip = "fishing_stand_extended"
-#				pdx_tooltip_delayed = "construction_extended_ttp"
-#			}
-#			buttonType = {
-#				name ="lumber_mill_construction"
-#				spriteType = "GFX_buildings_strip"
-#				frame = 4
-#				position = { x = 52 y = 84 }
-#				Orientation = "UPPER_LEFT"
-#				clicksound = click_default
-#				pdx_tooltip = "lumber_mill_extended"
-#				pdx_tooltip_delayed = "construction_extended_ttp"
-#			}
-#			buttonType = {
-#				name ="quarry_construction"
-#				spriteType = "GFX_buildings_strip"
-#				frame = 5
-#				position = { x = 8 y = 128 }
-#				Orientation = "UPPER_LEFT"
-#				clicksound = click_default
-#				pdx_tooltip = "quarry_extended"
-#				pdx_tooltip_delayed = "construction_extended_ttp"
-#			}
-#			buttonType = {
-#				name ="mine_construction"
-#				spriteType = "GFX_buildings_strip"
-#				frame = 7
-#				position = { x = 52 y = 128 }
-#				Orientation = "UPPER_LEFT"
-#				clicksound = click_default
-#				pdx_tooltip = "mine_extended"
-#				pdx_tooltip_delayed = "construction_extended_ttp"
-#			}
-#			
-#		}
 
 		containerWindowType = {
 			name = "population_window"
@@ -866,46 +777,6 @@ guiTypes = {
 				pdx_tooltip = "workers_tooltip"
 			}
 
-
-#			containerWindowType = {
-#				name = "workless_container"
-#				position = {x=0 y=0}
-#				size = { width=236 height=296 }
-#
-#				iconType ={
-#					name ="workless_icon"
-#					spriteType = "GFX_workless"
-#					position = { x= 36 y = 50 }
-#					Orientation = "UPPER_LEFT"
-#					scale = 1
-#					pdx_tooltip = "workless"
-#					pdx_tooltip_delayed = "workless_tooltip_delayed"
-#				}
-#				instantTextboxType = {
-#					name = "workless_title"
-#					position = {x = 0 y = 92}
-#					font = "hoi_18mbs"
-#					text = "workless_title"
-#					maxWidth = 120
-#					maxHeight = 20
-#					format = center
-#					pdx_tooltip = "workless"
-#					pdx_tooltip_delayed = "workless_tooltip_delayed"
-#				}
-#				instantTextboxType = {
-#					name = "workless_count"
-#					position = {x = 0 y = 112}
-#					font = "hoi_18mbs"
-#					text = "workless_count"
-#					maxWidth = 120
-#					maxHeight = 20
-#					format = center
-#					pdx_tooltip = "workless"
-#					pdx_tooltip_delayed = "workless_tooltip_delayed"
-#				}
-#
-#			}
-	
 			containerWindowType = {
 				name = "self_sufficient_container"
 				position = {x=0 y=0}
@@ -1053,95 +924,7 @@ guiTypes = {
 
 			}
 
-#			containerWindowType = {
-#				name = "deposit_slider_container"
-#				position = {x=156 y=200}
-#				size = { width=236 height=296 }
-#
-#				iconType ={
-#					name ="deposit_percent_bg"
-#					spriteType = "GFX_slider_202"
-#					position = { x= 0 y = 10 }
-#					scale = 0.75
-#					Orientation = "UPPER_LEFT"
-#					pdx_tooltip = "deposit_percent_tooltip"
-#					pdx_tooltip_delayed = "deposit_percent_tooltip_delayed"
-#				}
-#
-#				iconType ={
-#					name ="treasury_icon"
-#					spriteType = "GFX_resource_constructions"
-#					position = { x= 24 y = 8 }
-#					scale = 0.70
-#					Orientation = "UPPER_LEFT"
-#					alwaystransparent = yes
-#				}
-#
-#				iconType ={
-#					name ="buy_civ_icon"
-#					spriteType = "GFX_factory_constructions"
-#					position = { x= 104 y = 10 }
-#					scale = 0.70
-#					Orientation = "UPPER_LEFT"
-#					alwaystransparent = yes
-#				}
-#
-#				buttonType = {
-#					name ="increase_resource_buildings_priority_button"
-#					spriteType = "GFX_scroll_left"
-#					position = { x= 4 y = 16 }
-#					Orientation = "UPPER_LEFT"
-#					pdx_tooltip = "decrease_factory_percentage"
-#				}
-#				buttonType = {
-#					name ="increase_production_buildings_priority_button"
-#					spriteType = "GFX_scroll_right"
-#					position = { x= 130 y = 16 }
-#					Orientation = "UPPER_LEFT"
-#					pdx_tooltip = "increase_factory_percentage"
-#				}
-#
-#				instantTextboxType = {
-#					name = "deposit_title"
-#					position = {x = 20 y = 14}
-#					font = "hoi_16mbs"
-#					text = "deposit_title"
-#					maxWidth = 120
-#					maxHeight = 20
-#					format = center
-#					alwaystransparent = yes
-#				}
-#
-#			}
-
 		}
-
-#		containerWindowType = {
-#			name = "deposit_container"
-#			position = {x=300 y=306 }
-#			size = { width=236 height=296 }
-#
-#			iconType ={
-#				name ="deposit_icon"
-#				spriteType = "GFX_special_project_icon"
-#				position = { x= 14 y = -6 }
-#				Orientation = "UPPER_LEFT"
-#				pdx_tooltip = "deposit_construction"
-#				pdx_tooltip_delayed = "deposit_construction_ttp"
-#			}
-#	
-#			buttonType = {
-#				name ="cancel_deposit_construction"
-#				spriteType = "GFX_closebutton_small"
-#				position = { x = 60 y = 0 }
-#				Orientation = "UPPER_LEFT"
-#				clicksound = click_default
-#				pdx_tooltip = "cancel_deposit_construction"
-#				pdx_tooltip_delayed = "cancel_deposit_construction_ttp"
-#			}
-#		}
-
-
 
 		containerWindowType = {
 			name = "stat_bar"
@@ -1337,7 +1120,6 @@ guiTypes = {
 		background = {
 			name = "Background"
 			quadTextureSprite ="GFX_tiled_window_2b_border"
-			#hide = yes
 		}
 
 		
@@ -1362,7 +1144,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "location"
 			position = { x = 40 y = 8 }
-			textureFile = ""
+			
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
 			text = "[THIS.GetName]"
@@ -1396,7 +1178,7 @@ guiTypes = {
 		instantTextboxType ={
 			name ="population"
 			position = { x = 40 y = 34 }
-			textureFile = ""
+			
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
 			text = "[?THIS.state_population|*Y0]"
@@ -1407,10 +1189,6 @@ guiTypes = {
 		}
 
 	}
-
-
-
-
 
 	containerWindowType = {
 		name = "auto_construction_ui_window"
@@ -1425,32 +1203,6 @@ guiTypes = {
 			pdx_tooltip = "toggle_stateview"
 			pdx_tooltip_delayed = "toggle_stateview_delayed"
 		}
-
-#		containerWindowType = {
-#			name = "header"
-#			position = {x=482 y=76}
-#			size = { width=236 height=296 }
-#
-#			buttonType ={
-#				name ="toggle_core"
-#				spriteType = "GFX_toggle_core"
-#				frame = 2
-#				position = { x= 0 y = 0 }
-#				Orientation = "UPPER_LEFT"
-#				pdx_tooltip = "toggle_core"
-#				pdx_tooltip_delayed = "toggle_core_delayed"
-#			}
-#			buttonType ={
-#				name ="toggle_all"
-#				spriteType = "GFX_toggle_core"
-#				frame = 1
-#				position = { x= 0 y = 0 }
-#				Orientation = "UPPER_LEFT"
-#				pdx_tooltip = "toggle_all"
-#				pdx_tooltip_delayed = "toggle_core_delayed"
-#			}
-#
-#		}
 
 	}
 
@@ -1472,32 +1224,6 @@ guiTypes = {
 			position = {x=0 y=0}
 			size = { width=400 height=400 }
 
-			#iconType = {
-			#	name = "infra_icon"
-			#	spriteType = "GFX_buildings_strip"
-			#	frame = 1
-			#	position = { x = -141 y = 55 }
-			#	Orientation = "UPPER_LEFT"
-			#	pdx_tooltip = "infrastructure_extended"
-			#	pdx_tooltip_delayed = "infrastructure_extended_ttp"
-			#}
-			#buttonType = {
-			#	name = "increase_infra"
-			#	spriteType = "GFX_increase_infra"
-			#	position = { x = -87 y = 82 }
-			#	Orientation = "UPPER_LEFT"
-			#	pdx_tooltip = "increase_infra"
-			#	pdx_tooltip_delayed = "increase_infra_delayed"
-			#}
-			#iconType = {
-			#	name = "settlement_icon"
-			#	spriteType = "GFX_buildings_strip"
-			#	frame = 2
-			#	position = { x = -141 y = 107 }
-			#	Orientation = "UPPER_LEFT"
-			#	pdx_tooltip = "settlement_extended"
-			#	pdx_tooltip_delayed = "settlement_extended_ttp"
-			#}
 			buttonType = {
 				name = "send_settlers"
 				spriteType = "GFX_send_settlers"
@@ -1517,7 +1243,7 @@ guiTypes = {
 			instantTextboxType = {
 				name = "state_tiles_title"
 				position = { x = 0 y = -36 }
-				textureFile = ""
+				
 				font = "hoi_16mbs"
 				borderSize = {x = 0 y = 0}
 				text = "state_tiles"
@@ -1553,7 +1279,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "field"
 					position = { x = 38 y = 8 }
-					textureFile = ""
+					
 					font = "cg_16b"
 					borderSize = {x = 0 y = 0}
 					text = "field_var"
@@ -1592,7 +1318,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "forest"
 					position = { x = 134 y = 8 }
-					textureFile = ""
+					
 					font = "cg_16b"
 					borderSize = {x = 0 y = 0}
 					text = "forest_var"
@@ -1631,7 +1357,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "animal"
 					position = { x = 230 y = 8 }
-					textureFile = ""
+					
 					font = "cg_16b"
 					borderSize = {x = 0 y = 0}
 					text = "animal_var"
@@ -1670,7 +1396,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "mountain"
 					position = { x = 38 y = 46 }
-					textureFile = ""
+					
 					font = "cg_16b"
 					borderSize = {x = 0 y = 0}
 					text = "mountain_var"
@@ -1709,7 +1435,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "stonefield"
 					position = { x = 134 y = 46 }
-					textureFile = ""
+					
 					font = "cg_16b"
 					borderSize = {x = 0 y = 0}
 					text = "stonefield_var"
@@ -1749,7 +1475,7 @@ guiTypes = {
 				instantTextboxType = {
 					name = "water"
 					position = { x = 230 y = 46 }
-					textureFile = ""
+					
 					font = "cg_16b"
 					borderSize = {x = 0 y = 0}
 					text = "water_var"
@@ -1771,7 +1497,7 @@ guiTypes = {
 			instantTextboxType = {
 				name = "resources_title"
 				position = { x = 0 y = 46 }
-				textureFile = ""
+				
 				font = "hoi_16mbs"
 				borderSize = {x = 0 y = 0}
 				text = "resources_title"
@@ -1780,14 +1506,6 @@ guiTypes = {
 				format = center	
 			}
 
-			#buttonType = {
-			#	name = "open_construction"
-			#	spriteType = "GFX_construction_capacity"
-			#	position = { x = 195 y = -30 }
-			#	Orientation = "UPPER_LEFT"
-			#	pdx_tooltip = "open_construction_info"
-			#	pdx_tooltip_delayed = "open_construction_info_delayed"
-			#}
 
 		}
 
@@ -1803,7 +1521,6 @@ guiTypes = {
 			spriteType = "GFX_building_status_overlay"
 			frame  = 1
 			position = { x = -20 y = -62 }
-			#scale = 0.7
 			pdx_tooltip = "construction_bar_info"
 		}
 		iconType = {
@@ -1840,17 +1557,15 @@ guiTypes = {
 			spriteType = "GFX_buildings_strip"
 			frame = 26
 			position = { x = 14 y = -50 }
-			#scale = 0.8
 			Orientation = "UPPER_LEFT"
 			pdx_tooltip = "carpentry_extended"
 		}
 
-		buttonType = {
-			name ="cancel_construction"
+		iconType = {
+			name ="cancel_construction_icon"
 			spriteType = "GFX_cancel_conversion_button"
 			position = { x = 44 y = -20 }
 			Orientation = "UPPER_LEFT"
-			clicksound = click_default
 			pdx_tooltip = "cancel_construction"
 		}
 	}
@@ -1868,8 +1583,8 @@ guiTypes = {
 		instantTextboxType = {
 			name = "resource_title"
 			position = { x = 23 y = 16 }
-			textureFile = ""
-			font = "hoi_32mbs"
+			
+			font = "hoi_30"
 			borderSize = {x = 0 y = 0}
 			text = "resource_title"
 			maxWidth = 180
@@ -2027,8 +1742,8 @@ guiTypes = {
 		instantTextboxType = {
 			name = "factory_title"
 			position = { x = 23 y = 16 }
-			textureFile = ""
-			font = "hoi_32mbs"
+			
+			font = "hoi_30"
 			borderSize = {x = 0 y = 0}
 			text = "factory_title"
 			maxWidth = 180
@@ -2187,8 +1902,8 @@ guiTypes = {
 		instantTextboxType = {
 			name = "misc_title"
 			position = { x = 23 y = 16 }
-			textureFile = ""
-			font = "hoi_32mbs"
+			
+			font = "hoi_30"
 			borderSize = {x = 0 y = 0}
 			text = "misc_title"
 			maxWidth = 180

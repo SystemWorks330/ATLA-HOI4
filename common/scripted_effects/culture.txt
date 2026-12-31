@@ -132,8 +132,8 @@ culture_pie_chart_recalc = {
 		clear_array = pie_chart
 		resize_array = {
 			array = pie_chart
-			value = 1 # 1 is value for neutrality frame, so we don't have to make a loop for it
-			size = 100 # 100 pieces, each percent is one piece
+			value = 1
+			size = 100
 		}
 
 		set_temp_variable = { fire_culture_pop = fire_pop }
@@ -188,8 +188,8 @@ state_culture_pie_chart_recalc = {
 	clear_array = pie_chart
 	resize_array = {
 		array = pie_chart
-		value = 1 # 1 is value for neutrality frame, so we don't have to make a loop for it
-		size = 100 # 100 pieces, each percent is one piece
+		value = 1
+		size = 100
 	}
 
 	set_temp_variable = { fire_culture_pop = fire_pop }
@@ -293,10 +293,15 @@ culture_growth_calculation = {
 		set_variable = { nonbender_pop_new = nonbender_pop }
 	
 		set_temp_variable = { fire_reduction = THIS:modifier@monthly_fire_culture_in_state }
+		add_to_temp_variable = { fire_reduction = CONTROLLER:modifier@monthly_fire_culture_in_state }
 		set_temp_variable = { earth_reduction = THIS:modifier@monthly_earth_culture_in_state }
+		add_to_temp_variable = { earth_reduction = CONTROLLER:modifier@monthly_earth_culture_in_state }
 		set_temp_variable = { water_reduction = THIS:modifier@monthly_water_culture_in_state }
+		add_to_temp_variable = { water_reduction = CONTROLLER:modifier@monthly_water_culture_in_state }
 		set_temp_variable = { air_reduction = THIS:modifier@monthly_air_culture_in_state }
+		add_to_temp_variable = { air_reduction = CONTROLLER:modifier@monthly_air_culture_in_state }
 		set_temp_variable = { nonbender_reduction = THIS:modifier@monthly_pluralist_culture_in_state }
+		add_to_temp_variable = { nonbender_reduction = CONTROLLER:modifier@monthly_pluralist_culture_in_state }
 	
 		divide_temp_variable = { fire_reduction = 4 }
 		divide_temp_variable = { earth_reduction = 4 }
@@ -305,30 +310,35 @@ culture_growth_calculation = {
 		divide_temp_variable = { nonbender_reduction = 4 }
 	
 		set_temp_variable = { fire_pop_exp = THIS:modifier@monthly_fire_culture_in_state }
+		add_to_temp_variable = { fire_pop_exp = CONTROLLER:modifier@monthly_fire_culture_in_state }
 		subtract_from_temp_variable = { fire_pop_exp = earth_reduction }
 		subtract_from_temp_variable = { fire_pop_exp = water_reduction }
 		subtract_from_temp_variable = { fire_pop_exp = air_reduction }
 		subtract_from_temp_variable = { fire_pop_exp = nonbender_reduction }
 	
 		set_temp_variable = { earth_pop_exp = THIS:modifier@monthly_earth_culture_in_state }
+		add_to_temp_variable = { earth_pop_exp = CONTROLLER:modifier@monthly_earth_culture_in_state }
 		subtract_from_temp_variable = { earth_pop_exp = fire_reduction }
 		subtract_from_temp_variable = { earth_pop_exp = water_reduction }
 		subtract_from_temp_variable = { earth_pop_exp = air_reduction }
 		subtract_from_temp_variable = { earth_pop_exp = nonbender_reduction }
 	
 		set_temp_variable = { water_pop_exp = THIS:modifier@monthly_water_culture_in_state }
+		add_to_temp_variable = { water_pop_exp = CONTROLLER:modifier@monthly_water_culture_in_state }
 		subtract_from_temp_variable = { water_pop_exp = earth_reduction }
 		subtract_from_temp_variable = { water_pop_exp = fire_reduction }
 		subtract_from_temp_variable = { water_pop_exp = air_reduction }
 		subtract_from_temp_variable = { water_pop_exp = nonbender_reduction }
 	
 		set_temp_variable = { air_pop_exp = THIS:modifier@monthly_air_culture_in_state }
+		add_to_temp_variable = { air_pop_exp = CONTROLLER:modifier@monthly_air_culture_in_state }
 		subtract_from_temp_variable = { air_pop_exp = earth_reduction }
 		subtract_from_temp_variable = { air_pop_exp = water_reduction }
 		subtract_from_temp_variable = { air_pop_exp = fire_reduction }
 		subtract_from_temp_variable = { air_pop_exp = nonbender_reduction }
 	
 		set_temp_variable = { nonbender_pop_exp = THIS:modifier@monthly_pluralist_culture_in_state }
+		add_to_temp_variable = { nonbender_pop_exp = CONTROLLER:modifier@monthly_pluralist_culture_in_state }
 		subtract_from_temp_variable = { nonbender_pop_exp = earth_reduction }
 		subtract_from_temp_variable = { nonbender_pop_exp = water_reduction }
 		subtract_from_temp_variable = { nonbender_pop_exp = air_reduction }
@@ -572,7 +582,7 @@ culture_one_time_change_state = {
 	set_variable = { air_pop_new = air_pop }
 	set_variable = { nonbender_pop_new = nonbender_pop }
 
-	set_temp_variable = { fire_reduction = one_time_fire_add }    #### temp vars define change in state
+	set_temp_variable = { fire_reduction = one_time_fire_add }
 	set_temp_variable = { earth_reduction = one_time_earth_add }
 	set_temp_variable = { water_reduction = one_time_water_add }
 	set_temp_variable = { air_reduction = one_time_air_add }
@@ -806,9 +816,7 @@ culture_setup_calculation = {
 		set_temp_variable_to_random = culture_5
 		add_to_variable = { nonbender_pop = culture_5 }
 		multiply_variable = { nonbender_pop = cultural_offset_5 }
-		
 
-		
 		set_temp_variable = { total_pop = nonbender_pop }
 		add_to_temp_variable = { total_pop = fire_pop }
 		add_to_temp_variable = { total_pop = earth_pop }
@@ -1069,31 +1077,31 @@ add_boosting_effect = {
 		limit = {
 			controller = { has_government = fire_culture }
 		}
-		add_dynamic_modifier = { modifier = boost_fire }
+		add_dynamic_modifier = { modifier = boost_fire days = 30 }
 	}
 	if = {
 		limit = {
 			controller = { has_government = water_culture }
 		}
-		add_dynamic_modifier = { modifier = boost_water }
+		add_dynamic_modifier = { modifier = boost_water days = 30 }
 	}
 	if = {
 		limit = {
 			controller = { has_government = earth_culture }
 		}
-		add_dynamic_modifier = { modifier = boost_earth }
+		add_dynamic_modifier = { modifier = boost_earth days = 30 }
 	}
 	if = {
 		limit = {
 			controller = { has_government = air_culture }
 		}
-		add_dynamic_modifier = { modifier = boost_air }
+		add_dynamic_modifier = { modifier = boost_air days = 30 }
 	}
 	if = {
 		limit = {
 			controller = { has_government = pluralist_culture }
 		}
-		add_dynamic_modifier = { modifier = boost_pluralist }
+		add_dynamic_modifier = { modifier = boost_pluralist days = 30 }
 	}
 }
 

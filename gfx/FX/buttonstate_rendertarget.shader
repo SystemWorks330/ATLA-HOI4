@@ -38,7 +38,6 @@ VertexShader =
 			Out.vTexCoord = v.vTexCoord;
 			Out.vTexCoord += Offset;
 #ifdef PDX_OPENGL
-			//Flip texture coordinates so map is not upside down
 			Out.vTexCoord.y = 1 - Out.vTexCoord.y;
 #endif
 		

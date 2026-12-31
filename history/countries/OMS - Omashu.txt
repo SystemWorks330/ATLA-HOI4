@@ -1,6 +1,6 @@
 capital = 205
 
-OOB = "OMS_12"
+oob = "OMS_12"
 if = {
 	limit = { has_dlc = "Man the Guns" }
 	set_naval_oob = "OMS_12_naval_mtg"
@@ -49,11 +49,8 @@ if = {
 
 }
 
-#set_research_slots = 2
 
 set_convoys = 84
- 
-
 
 set_politics = {
 	ruling_party = earth_culture
@@ -92,7 +89,6 @@ if = {
 	create_equipment_variant = {
 		name = "Combat Class"
 		type = junk_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = ship_archers_1
 			fixed_ship_armor_slot = light_hull_reinforcement_1
@@ -105,7 +101,6 @@ if = {
 	create_equipment_variant = {
 		name = "Trading Class"
 		type = barque_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = ship_archers_1
 			fixed_ship_armor_slot = light_hull_reinforcement_1
@@ -117,7 +112,6 @@ if = {
 	create_equipment_variant = {
 		name = "Raider Class"
 		type = galley_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = boarding_crew_1
 			fixed_ship_armor_slot = light_hull_reinforcement_1
@@ -127,17 +121,12 @@ if = {
 
 }
 
-#
-
-
-
 recruit_character = OMS_iuri
 recruit_character = OMS_bumi
 recruit_character = EAR_cabagge_merchant
+recruit_character = OMS_generic
 
-
-
-12.1.1 = {
+0012.1.1 = {
 	country_event = {
 		id = omashu.2
 		days = 24837
@@ -156,22 +145,15 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #       ###   #### 
 
 
-52.5.16 = {
+0052.5.16 = {
 	country_event = {
 		id = omashu.2
 		days = 10227
 	}
-	OOB = "OMS_52"
+	oob = "OMS_52"
 
-	#add_to_war = {
-	#	targeted_alliance = EAR
-	#	enemy = FIR
-	#}
 	retire_character = OMS_iuri
 }
-
-
-
 
  ## #####  ##  ###  #####       #  ##    #
 #     #   #  # #  #   #        ## #  #  #
@@ -179,15 +161,11 @@ permanent_spirits_and_modifiers = yes
   #   #   #  # #  #   #         # #  # #  #
 ##    #   #  # #  #   #         #  ##   ##
 
+0106.2.4 ={
+
+	oob = "OMS_106"
 
 
-106.2.4 ={
-
-	OOB = "OMS_106"
-
-set_technology = {
-
-}
 OMS_bumi = {
 	set_portraits = {
 		civilian = {
@@ -200,17 +178,13 @@ if = {
 	limit = {
 		NOT = { has_dlc = "Man the Guns" }
 	}
-	set_technology = {
-		
-	}
+	
 }
 if = {
 	limit = {
 		has_dlc = "Man the Guns"
 	}
-	set_technology = {
-		
-	}
+	
 
 }
 }
@@ -221,14 +195,9 @@ if = {
   #   #   #  # #  #   #         #   #   #
 ##    #   #  # #  #   #         #   #   #
 
-
-
-
-111.10.30 ={
+0111.10.30 ={
 	
-	OOB = "OMS_111"
+	oob = "OMS_106"
 
 }
 
-# Different Ideology Leaders
-recruit_character = OMS_generic

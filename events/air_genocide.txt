@@ -1,426 +1,5 @@
 add_namespace = air_gen
-#### dai li suggestion
-country_event = {
-	id = air_gen.1
-	title = air_gen.1.t
-	desc = air_gen.1.d
-	picture = GFX_report_event_dai_li_proposal
-	is_triggered_only = yes
-	fire_only_once = yes
-	option = { #Yes
-		name = air_gen.1.a
 
-		trigger = {
-			OR = {		
-				check_variable = { mtth:get_missions < mtth:get_mission_cap }
-				has_country_flag = {
-					flag = dai_li_category_active
-					value < 2
-				}
-			}
-		}
-
-		unlock_decision_category_tooltip = EAR_dai_li_category
-		set_country_flag = {
-			flag = dai_li_category_active
-			value = 1
-		}
-
-		custom_effect_tooltip = air_genocide_decisions
-		add_to_variable = { 
-			var = dai_li_influence
-			value = 10
-			tooltip = dai_li_influence
-		}
-		set_country_flag = genocide_active
-		set_variable = {
-			genocide_preparation = 4
-		}
-		ai_chance = {
-			base = 0
-			modifier = {
-				add = 100
-				has_game_rule = {
-					rule = GENOCIDE_AI_BEHAVIOR
-					option = EARTHKINGDOM_AIR_GENOCIDE
-				}
-			}
-			modifier = {
-				factor = 0
-				has_game_rule = {
-					rule = GENOCIDE_AI_BEHAVIOR
-					option = NO_AIR_GENOCIDE
-				}
-			}
-		}
-	}
-	option = { # No
-		name = air_gen.1.b
-		custom_effect_tooltip = dai_li_regulation_decisions
-		set_country_flag = regulate_the_dai_li
-		ai_chance = {
-			base = 100
-			modifier = {
-				factor = 0
-				is_historical_focus_on = yes
-			}
-		}
-	}
-}
-
-##### earth beginns operation
-country_event = {
-	id = air_gen.2
-	title = air_gen.2.t
-	desc = air_gen.2.d
-	picture = GFX_report_event_dai_li_proposal
-	is_triggered_only = yes
-	fire_only_once = yes
-	immediate = {
-		hidden_effect = {
-			if = {
-				limit = {
-					has_country_flag = duplicate_units
-				}
-				clr_country_flag = duplicate_units
-				multiply_variable = {
-					EAR.genocide_preparation = 2
-				}
-			}
-		}
-	}
-	option = {
-		name = air_gen.2.a
-
-		custom_effect_tooltip = ear_genocide_description
-		hidden_effect = {
-			GIF = {
-				transfer_state = 297
-				
-				add_manpower = 4000
-				if = {
-					limit = {
-						NOT = {
-							has_template = "Dai Li Agents"
-						}
-					}
-					division_template = {
-						name = "Dai Li Agents"
-						regiments = {
-							earthbender = {
-								x = 0
-								y = 0
-							}
-							earthbender = {
-								x = 0
-								y = 1
-							}
-						}
-						is_locked = yes
-					}
-				}
-				if = {
-					limit = {
-						FIR = {
-							AND = {
-								has_country_flag = south_extra_construction
-								has_country_flag = east_extra_construction
-								has_country_flag = north_extra_construction
-								has_country_flag = west_extra_construction
-							}
-						}
-					}
-					add_timed_idea = {
-						idea = transportation_buff
-						days = 100
-					}
-				}
-				#West
-				WAT = {
-					if = {
-						limit = {
-							has_global_flag = WAT_occupied
-						}
-						every_owned_state = {
-							limit = {
-								is_capital = no
-							}
-							transfer_state_to = GIF
-						}
-						else = {
-							every_owned_state = {
-								limit = {
-									or = {
-										state = 123
-										state = 148
-										state = 216
-										state = 232
-									}
-								}
-								transfer_state_to = GIF
-							}
-						}
-					}
-				}
-				if = {
-					limit = {
-						FIR = {
-							has_country_flag = north_extra_construction
-						}
-					}
-					405 = {
-						set_victory_points = {
-							province = 6065
-							value = 10
-						}
-					}
-				}
-				123 = {
-					set_variable = {
-						sent_troops = EAR.genocide_preparation
-					}
-					dai_li_agents = yes
-				}
-				#East
-				EAT = {
-					if = {
-						limit = {
-							has_global_flag = EAT_occupied
-						}
-						every_owned_state = {
-							limit = {
-								is_capital = no
-							}
-							transfer_state_to = GIF
-						}	
-					}
-					else = {
-						every_owned_state = {
-							limit = {
-								OR = {
-									state = 240
-									state = 247
-									state = 421
-									state = 373
-								}
-							}
-							transfer_state_to = GIF
-						}
-					}
-				}
-				if = {
-					limit = {
-						FIR = {
-							has_country_flag = east_extra_construction
-						}
-					}
-					447 = {
-						set_victory_points = {
-							province = 9201
-							value = 10
-						}
-						set_victory_points = {
-							province = 4096
-							value = 10
-						}
-					}
-				}
-				421 = {
-					set_variable = {
-						sent_troops = EAR.genocide_preparation
-					}
-					dai_li_agents = yes
-				}
-				#North
-				NAT = {
-					if = {
-						limit = {
-							has_global_flag = NAT_occupied
-						}
-						every_owned_state = {
-							limit = {
-								is_capital = no
-							}
-							transfer_state_to = GIF
-						}
-						else = {
-							every_owned_state = {
-								limit = {
-									or = {
-										state = 172
-										state = 405
-									}
-								}
-								transfer_state_to = GIF
-							}
-						}
-					}
-				}
-				if = {
-					limit = {
-						FIR = {
-							has_country_flag = north_extra_construction
-						}
-					}
-					405 = {
-						set_victory_points = {
-							province = 6065
-							value = 10
-						}
-					}
-				}
-				172 = {
-					set_variable = {
-						sent_troops = EAR.genocide_preparation
-					}
-					dai_li_agents = yes
-				}
-				#South
-				SAT = {
-					if = {
-						limit = {
-							has_global_flag = SAT_occupied
-						}
-						every_owned_state = {
-							limit = {
-								is_capital = no
-							}
-							transfer_state_to = GIF
-						}
-						else = {
-							every_owned_state = {
-								limit = {
-									or = {
-										state = 236
-										state = 412
-										state = 296
-									}
-								}
-								transfer_state_to = GIF
-							}
-						}	
-					}
-				}
-				if = {
-					limit = {
-						FIR = {
-							has_country_flag = south_extra_construction
-						}
-					}
-					236 = {
-						add_building_construction = {
-							type = naval_base
-							level = 4
-							instant_build = yes
-							province = 9654
-						}
-						set_victory_points = {
-							province = 9654
-							value = 10
-						}
-					}
-				}
-				412 = {
-					set_variable = {
-						sent_troops = EAR.genocide_preparation
-					}
-					dai_li_agents = yes
-				}
-				declare_war_on = {
-					target = EAT
-					type = annex_everything
-				}
-				declare_war_on = {
-					target = WAT
-					type = annex_everything
-				}
-				declare_war_on = {
-					target = NAT
-					type = annex_everything
-				}
-				declare_war_on = {
-					target = SAT
-					type = annex_everything
-				}
-			}
-			EAT = {
-				country_event = {
-					id = eastern.1
-					days = 1
-				}
-				set_major = yes
-			}
-			WAT = {
-				country_event = {
-					id = western.1
-					days = 1
-				}
-				set_major = yes
-			}
-			NAT = {
-				country_event = {
-					id = northern.1
-					days = 1
-				}
-				set_major = yes
-			}
-			SAT = {
-				country_event = {
-					id = southern.1
-					days = 1
-				}
-				set_major = yes
-			}
-			EAR = {
-				activate_mission = EAR_eastern_temple_attack
-				activate_mission = EAR_western_temple_attack
-				activate_mission = EAR_northern_temple_attack
-				activate_mission = EAR_southern_temple_attack
-				remove_decision = gather_dai_li_units
-				#remove_decision = replicate_firenation_uniforms
-				remove_decision = send_royal_guards_as_support
-				remove_decision = northern_operation_base
-				remove_decision = eastern_operation_base
-				remove_decision = southern_operation_base
-				remove_decision = western_operation_base
-			}
-			if = {
-				limit = {
-					FIR = { has_country_flag = hired_dai_li }
-				}
-				FIR = {
-					activate_mission = FIR_eastern_temple_attack
-					activate_mission = FIR_western_temple_attack
-					activate_mission = FIR_northern_temple_attack
-					activate_mission = FIR_southern_temple_attack
-				}
-			}
-		}
-		ai_chance = {
-			base = 100
-		}
-	}
-	option = {
-		name = air_gen.2.b
-		trigger = {
-			NOT = {
-				FIR = {
-					has_country_flag = hired_dai_li
-				}
-			}
-		}
-		custom_effect_tooltip = ear_cold_feet_description
-		ai_chance = {
-			base = 0
-			modifier = {
-				add = 50
-				is_historical_focus_on = no
-			}
-		}
-	}
-}
-
-#West temple situation
 country_event = {
 	id = air_gen.3
 	title = {
@@ -460,6 +39,7 @@ country_event = {
 	fire_only_once = yes
 	immediate = {
 		hidden_effect = {
+			FIR = { atla_record_temple_extinction = yes }
 			WAT = {
 				set_politics = {
 					ruling_party = air_culture
@@ -471,7 +51,7 @@ country_event = {
 				}
 				set_cosmetic_tag = WAT_exterminated
 				clr_country_flag = air_council_active
-				white_peace = GIF
+				atla_temple_peace = yes
 				leave_faction = yes
 				every_character = {
 					limit = {
@@ -510,7 +90,7 @@ country_event = {
 						}
 					}
 				}
-				give_military_access = GIF
+				atla_temple_access = yes
 				delete_unit = {
 					disband = no
 				}
@@ -525,28 +105,18 @@ country_event = {
 			}
 		}
 		ai_chance = {
-			factor = 100
+			base = 100
 		}
-		GIF = {
-			add_named_threat = {
-				threat = 10
-				name = FIR_air_nomad_genocide
-			}
-		}
+		atla_temple_threat = yes
 	}
 	option = {
 		name = air_gen.3.a_fir
 		trigger = {
 			TAG = FIR
 		}
-		GIF = {
-			add_named_threat = {
-				threat = 10
-				name = FIR_air_nomad_genocide
-			}
-		}
+		atla_temple_threat = yes
 		ai_chance = {
-			factor = 100
+			base = 100
 		}
 	}
 	option = {
@@ -569,7 +139,6 @@ country_event = {
 	}
 }
 
-#South temple situation
 country_event = {
 	id = air_gen.4
 	title = {
@@ -609,6 +178,7 @@ country_event = {
 	fire_only_once = yes
 	immediate = {
 		hidden_effect = {
+			FIR = { atla_record_temple_extinction = yes }
 			SAT = {
 				set_politics = {
 					ruling_party = air_culture
@@ -619,7 +189,7 @@ country_event = {
 					popularity = -0.35
 				}
 				set_cosmetic_tag = SAT_exterminated
-				white_peace = GIF
+				atla_temple_peace = yes
 				clr_country_flag = air_council_active
 				every_character = {
 					limit = {
@@ -658,7 +228,7 @@ country_event = {
 						}
 					}
 				}
-				give_military_access = GIF
+				atla_temple_access = yes
 				delete_unit = {
 					disband = no
 				}
@@ -703,62 +273,21 @@ country_event = {
 	}
 	option = {
 		name = air_gen.4.a
-		trigger = {
-			NOT = {
-				TAG = FIR
-				has_equipment = {
-					firebender_equipment > 199
-				}
-			}
-		}
+		trigger = { NOT = { tag = FIR } }
 		ai_chance = {
-			factor = 100
+			base = 100
 		}
-		GIF = {
-			add_named_threat = {
-				threat = 10
-				name = FIR_air_nomad_genocide
-			}
-		}
+		atla_temple_threat = yes
 	}
-	option = {
-		name = air_gen.4.b
-		trigger = {
-			NOT = {
-				TAG = FIR
-			}
-			has_equipment = {
-				firebender_equipment > 199
-			}
-		}
-		ai_chance = {
-			factor = 100
-		}
-		add_equipment_to_stockpile = {
-			type = firebender_equipment
-			amount = -200
-			producer = ROOT
-		}
-		GIF = {
-			add_named_threat = {
-				threat = 10
-				name = FIR_air_nomad_genocide
-			}
-		}
-	}
+	
 	option = {
 		name = air_gen.4.a_fir
 		trigger = {
 			TAG = FIR
 		}
-		GIF = {
-			add_named_threat = {
-				threat = 10
-				name = FIR_air_nomad_genocide
-			}
-		}
+		atla_temple_threat = yes
 		ai_chance = {
-			factor = 100
+			base = 100
 		}
 	}
 	option = {
@@ -782,7 +311,6 @@ country_event = {
 	}
 }
 
-#North temple situation
 country_event = {
 	id = air_gen.5
 	title = {
@@ -822,6 +350,7 @@ country_event = {
 	fire_only_once = yes
 	immediate = {
 		hidden_effect = {
+			FIR = { atla_record_temple_extinction = yes }
 			NAT = {
 				set_politics = {
 					ruling_party = air_culture
@@ -832,7 +361,7 @@ country_event = {
 					popularity = -0.35
 				}
 				set_cosmetic_tag = NAT_exterminated
-				white_peace = GIF
+				atla_temple_peace = yes
 				clr_country_flag = air_council_active
 				leave_faction = yes
 				every_character = {
@@ -872,7 +401,7 @@ country_event = {
 						}
 					}
 				}
-				give_military_access = GIF
+				atla_temple_access = yes
 				delete_unit = {
 					disband = no
 				}
@@ -887,28 +416,18 @@ country_event = {
 			}
 		}
 		ai_chance = {
-			factor = 100
+			base = 100
 		}
-		GIF = {
-			add_named_threat = {
-				threat = 10
-				name = FIR_air_nomad_genocide
-			}
-		}
+		atla_temple_threat = yes
 	}
 	option = {
 		name = air_gen.5.a_fir
 		trigger = {
 			TAG = FIR
 		}
-		GIF = {
-			add_named_threat = {
-				threat = 10
-				name = FIR_air_nomad_genocide
-			}
-		}
+		atla_temple_threat = yes
 		ai_chance = {
-			factor = 100
+			base = 100
 		}
 	}
 	option = {
@@ -931,7 +450,6 @@ country_event = {
 	}
 }
 
-#East temple situation
 country_event = {
 	id = air_gen.6
 	title = {
@@ -971,6 +489,7 @@ country_event = {
 	fire_only_once = yes
 	immediate = {
 		hidden_effect = {
+			FIR = { atla_record_temple_extinction = yes }
 			EAT = {
 				set_politics = {
 					ruling_party = air_culture
@@ -981,7 +500,7 @@ country_event = {
 					popularity = -0.35
 				}
 				set_cosmetic_tag = EAT_exterminated
-				white_peace = GIF
+				atla_temple_peace = yes
 				clr_country_flag = air_council_active
 				leave_faction = yes
 				every_character = {
@@ -1021,7 +540,7 @@ country_event = {
 						}
 					}
 				}
-				give_military_access = GIF
+				atla_temple_access = yes
 				delete_unit = {
 					disband = no
 				}
@@ -1036,14 +555,9 @@ country_event = {
 			}
 		}
 		ai_chance = {
-			factor = 100
+			base = 100
 		}
-		GIF = {
-			add_named_threat = {
-				threat = 10
-				name = FIR_air_nomad_genocide
-			}
-		}
+		atla_temple_threat = yes
 	}
 	option = {
 		name = air_gen.6.a_fir
@@ -1051,14 +565,9 @@ country_event = {
 			TAG = FIR
 		}
 		ai_chance = {
-			factor = 100
+			base = 100
 		}
-		GIF = {
-			add_named_threat = {
-				threat = 10
-				name = FIR_air_nomad_genocide
-			}
-		}
+		atla_temple_threat = yes
 	}
 	option = {
 		name = air_gen.6.b_fir
@@ -1080,14 +589,14 @@ country_event = {
 	}
 }
 
-### fire genocide decision
-country_event = { # Yes
+country_event = {
 	id = air_gen.7
 	title = air_gen.7.t
 	desc = air_gen.7.d
-	picture = GFX_report_event_air_genocide
+	picture = GFX_report_event_volcano
 	trigger = {
 		tag = FIR
+		has_country_leader = { character = FIR_sozin ruling_only = yes }
 		date > 12.1.20
 		has_start_date < 13.1.1
 		NOT = {
@@ -1097,7 +606,6 @@ country_event = { # Yes
 			}
 		}
 	}
-	#is_triggered_only = yes
 	fire_only_once = yes
 	immediate = {
 		hidden_effect = {
@@ -1108,7 +616,8 @@ country_event = { # Yes
 		name = air_gen.7.a
 
 		trigger = {
-			OR = {		
+			OR = {
+				is_ai = yes
 				check_variable = { mtth:get_missions < mtth:get_mission_cap }
 				has_country_flag = genocide_active
 			}
@@ -1118,52 +627,46 @@ country_event = { # Yes
 
 		ai_chance = {
 			base = 100
-			modifier = {
-				factor = 0
-				has_game_rule = {
-					rule = GENOCIDE_AI_BEHAVIOR
-					option = NO_AIR_GENOCIDE
-				}
-			}
-			modifier = {
-				factor = 0
-				has_game_rule = {
-					rule = GENOCIDE_AI_BEHAVIOR
-					option = EARTHKINGDOM_AIR_GENOCIDE
-				}
-			}
 		}
 	}
-	option = { # No
+	option = { 
 		name = air_gen.7.b
-
-		activate_decision = regret_letting_roku_die
-
+		country_event = { id = air_gen.11 days = 1 }
 		ai_chance = {
 			base = 0
-			modifier = {
-				add = 100
-				is_historical_focus_on = no
-			}
-			modifier = {
-				add = 100
-				has_game_rule = {
-					rule = GENOCIDE_AI_BEHAVIOR
-					option = NO_AIR_GENOCIDE
-				}
-			}
-			modifier = {
-				add = 100
-				has_game_rule = {
-					rule = GENOCIDE_AI_BEHAVIOR
-					option = EARTHKINGDOM_AIR_GENOCIDE
-				}
-			}
 		}
+
 	}
 }
 
-##### fire beginns operation
+country_event = {
+	id = air_gen.11
+	title = air_gen.11.t
+	desc = air_gen.11.d
+	picture = GFX_report_event_the_third_option
+ 
+	is_triggered_only = yes
+	fire_only_once = yes
+ 
+	immediate = {
+		hidden_effect = {
+			set_country_flag = fire_no_genocide
+		}
+	}
+ 
+	option = { 
+		name = air_gen.11.a
+		activate_decision = regret_letting_roku_die
+		ai_chance = { base = 100 }
+	}
+ 
+	option = { 
+		name = air_gen.11.b
+		set_country_flag = war_clans_deliberate
+		ai_chance = { base = 0 }
+	}
+}
+
 country_event = {
 	id = air_gen.8
 	title = air_gen.8.t
@@ -1171,337 +674,48 @@ country_event = {
 	picture = GFX_report_event_fire_operation
 	is_triggered_only = yes
 	fire_only_once = yes
-	immediate = {
-		hidden_effect = {
-			if = {
-				limit = {
-					has_country_flag = duplicate_units
-				}
-				clr_country_flag = duplicate_units
-				multiply_variable = {
-					FIR.genocide_preparation = 2
-				}
-			}
+	trigger = {
+		NOT = {
+			has_country_flag = atla_air_invasion_committed
+			has_global_flag = air_nomad_genocide
 		}
+	}
+	immediate = {
+		hidden_effect = { atla_prepare_air_invasion = yes }
 	}
 	option = {
 		name = air_gen.8.a
-		custom_effect_tooltip = fir_genocide_description
-		hidden_effect = {
-			#add_country_leader_trait = secret_genocide_plan
-			GIF = {
-				transfer_state = 297
-
-				add_dynamic_modifier = {
-					modifier = great_comet
-					days = 100
-				}
-				
-				add_manpower = 4000
-				division_template = {
-					name = "Fire Commando"
-					regiments = {
-						firebender = {
-							x = 0
-							y = 0
-						}
-						firebender = {
-							x = 0
-							y = 1
-						}
-					}
-					is_locked = yes
-				}
-				if = {
-					limit = {
-						FIR = {
-							AND = {
-								has_country_flag = south_extra_construction
-								has_country_flag = east_extra_construction
-								has_country_flag = north_extra_construction
-								has_country_flag = west_extra_construction
-							}
-						}
-					}
-					add_timed_idea = {
-						idea = transportation_buff
-						days = 100
-					}
-				}
-				#West
-				WAT = {
-					if = {
-						limit = {
-							has_global_flag = WAT_occupied
-						}
-						every_owned_state = {
-							limit = {
-								is_capital = no
-							}
-							transfer_state_to = GIF
-						}
-						else = {
-							every_owned_state = {
-								limit = {
-									or = {
-										state = 123
-										state = 148
-										state = 216
-										state = 232
-									}
-								}
-								transfer_state_to = GIF
-							}
-						}
-					}
-				}
-				# if = {
-				# 	limit = {
-				# 		FIR = {
-				# 			has_country_flag = north_extra_construction
-				# 		}
-				# 	}
-				# 	405 = {
-				# 		set_victory_points = {
-				# 			province = 6065
-				# 			value = 10
-				# 		}
-				# 	}
-				# }
-				112 = {
-					set_variable = {
-						sent_troops = FIR.genocide_preparation
-					}
-					fire_commando = yes
-				}
-				#East
-				EAT = {
-					if = {
-						limit = {
-							has_global_flag = EAT_occupied
-						}
-						every_owned_state = {
-							limit = {
-								is_capital = no
-							}
-							transfer_state_to = GIF
-						}	
-					}
-					else = {
-						every_owned_state = {
-							limit = {
-								OR = {
-									state = 240
-									state = 247
-									state = 421
-									state = 373
-								}
-							}
-							transfer_state_to = GIF
-						}
-					}
-				}
-				# if = {
-				# 	limit = {
-				# 		FIR = {
-				# 			has_country_flag = east_extra_construction
-				# 		}
-				# 	}
-				# 	447 = {
-				# 		set_victory_points = {
-				# 			province = 9201
-				# 			value = 10
-				# 		}
-				# 		set_victory_points = {
-				# 			province = 4096
-				# 			value = 10
-				# 		}
-				# 	}
-				# }
-				240 = {
-					set_variable = {
-						sent_troops = FIR.genocide_preparation
-					}
-					fire_commando = yes
-				}
-				#North
-				NAT = {
-					if = {
-						limit = {
-							has_global_flag = NAT_occupied
-						}
-						every_owned_state = {
-							limit = {
-								is_capital = no
-							}
-							transfer_state_to = GIF
-						}
-						else = {
-							every_owned_state = {
-								limit = {
-									or = {
-										state = 172
-										state = 405
-									}
-								}
-								transfer_state_to = GIF
-							}
-						}
-					}
-				}
-				# if = {
-				# 	limit = {
-				# 		FIR = {
-				# 			has_country_flag = north_extra_construction
-				# 		}
-				# 	}
-				# 	405 = {
-				# 		set_victory_points = {
-				# 			province = 6065
-				# 			value = 10
-				# 		}
-				# 	}
-				# }
-				172 = {
-					set_variable = {
-						sent_troops = FIR.genocide_preparation
-					}
-					fire_commando = yes
-				}
-				#South
-				SAT = {
-					if = {
-						limit = {
-							has_global_flag = SAT_occupied
-						}
-						every_owned_state = {
-							limit = {
-								is_capital = no
-							}
-							transfer_state_to = GIF
-						}
-						else = {
-							every_owned_state = {
-								limit = {
-									or = {
-										state = 236
-										state = 412
-										state = 296
-									}
-								}
-								transfer_state_to = GIF
-							}
-						}	
-					}
-				}
-				# if = {
-				# 	limit = {
-				# 		FIR = {
-				# 			has_country_flag = south_extra_construction
-				# 		}
-				# 	}
-				# 	236 = {
-				# 		add_building_construction = {
-				# 			type = naval_base
-				# 			level = 4
-				# 			instant_build = yes
-				# 			province = 9654
-				# 		}
-				# 		set_victory_points = {
-				# 			province = 9654
-				# 			value = 10
-				# 		}
-				# 	}
-				# }
-				412 = {
-					set_variable = {
-						sent_troops = FIR.genocide_preparation
-					}
-					fire_commando = yes
-				}
-				#attac
-				declare_war_on = {
-					target = EAT
-					type = annex_everything
-				}
-				declare_war_on = {
-					target = WAT
-					type = annex_everything
-				}
-				declare_war_on = {
-					target = NAT
-					type = annex_everything
-				}
-				declare_war_on = {
-					target = SAT
-					type = annex_everything
-				}
-			}
-			EAT = {
-				country_event = {
-					id = eastern.1
-					days = 1
-				}
-				set_major = yes
-			}
-			WAT = {
-				country_event = {
-					id = western.1
-					days = 1
-				}
-				set_major = yes
-			}
-			NAT = {
-				country_event = {
-					id = northern.1
-					days = 1
-				}
-				set_major = yes
-			}
-			SAT = {
-				country_event = {
-					id = southern.1
-					days = 1
-				}
-				set_major = yes
-			}
-			FIR = {
-				activate_mission = FIR_eastern_temple_attack
-				activate_mission = FIR_western_temple_attack
-				activate_mission = FIR_northern_temple_attack
-				activate_mission = FIR_southern_temple_attack
-				remove_decision = gather_firebender_units
-				remove_decision = FIR_send_royal_guards_as_support
-				#remove_decision = northern_operation_base
-				#remove_decision = eastern_operation_base
-				#remove_decision = southern_operation_base
-				#remove_decision = western_operation_base
+		custom_effect_tooltip = atla_delegate_temple_tt
+		hidden_effect = { atla_launch_air_invasion = yes }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = air_gen.8.c
+		trigger = {
+			is_ai = no
+			NOT = {
+				has_template = "Comet Expedition"
+				has_war_with = NAT
+				has_war_with = EAT
+				has_war_with = WAT
+				has_war_with = SAT
 			}
 		}
-		ai_chance = {
-			base = 100
-		}
+		custom_effect_tooltip = atla_lead_temple_tt
+		hidden_effect = { set_country_flag = atla_personal_air_command atla_launch_air_invasion = yes }
+		ai_chance = { base = 0 }
 	}
 	option = {
 		name = air_gen.8.b
 		custom_effect_tooltip = fir_cold_feet_description
-
-		add_ideas = FIR_guiding_wind_opposition
-
-		ai_chance = {
-			base = 0
-			modifier = {
-				add = 10
-				is_historical_focus_on = no
-			}
-		}
+		hidden_effect = { add_ideas = FIR_guiding_wind_opposition }
+		ai_chance = { base = 0 }
 	}
 }
 country_event = {
 	id = air_gen.9
 	title = air_gen.9.t
 	desc = air_gen.9.d
-	#picture = 
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
@@ -1521,5 +735,17 @@ country_event = {
 			}
 			add_country_leader_trait = icon_of_resistance
 		}	
+	}
+}
+
+add_namespace = atla_command
+country_event = {
+	id = atla_command.1
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { tag = FIR has_country_flag = atla_personal_air_command }
+	immediate = {
+		delete_unit_template_and_units = { division_template = "Comet Expedition" disband = no }
+		clr_country_flag = atla_personal_air_command
 	}
 }

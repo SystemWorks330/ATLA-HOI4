@@ -41,11 +41,11 @@ factory_output_calc = {
 	set_variable = { steelworks_output = 10 }
 	add_to_variable = { steelworks_output = modifier@steelworks_output }
 
-	set_variable = { smithy_output = 1 } # max 3 + 1 base (calculation on_weekly)
+	set_variable = { smithy_output = 1 }
 	set_variable = { smithy_output_2 = 2 }
 	add_to_variable = { smithy_output = modifier@smithy_output }
 	add_to_variable = { smithy_output_2 = modifier@smithy_output_2 }
-	set_variable = { factory_output = 8 } # max 12 (0 base)
+	set_variable = { factory_output = 8 }
 	add_to_variable = { factory_output = modifier@factory_output }
 	set_variable = { consumer_good_factory_output = 4 }
 	add_to_variable = { consumer_good_factory_output = modifier@consumer_good_factory_output }
@@ -145,7 +145,6 @@ throughput_variable_calc = {
 }
 
 reset_var_to_zero = {
-	###view employed
 
 	set_variable = { employed_total_output = 0 }
 
@@ -257,7 +256,6 @@ worker_counting_states = {
 	add_to_variable = { missing_workers_factor = mtth:missing_workers_resource_modifier }
 
 
-	###view farm
 	set_variable = { farm_employed = modifier@farmer_k }
 	multiply_variable = { farm_employed = mtth:farmer_factor }
 	set_variable = { farm_employed_real = farm_employed }
@@ -267,7 +265,6 @@ worker_counting_states = {
 	add_to_variable = { ROOT.employment_real_k = farm_employed_real }
 	add_to_variable = { ROOT.resource_employed = farm_employed_real }
 	
-	###view mill
 	set_variable = { mill_employed = modifier@miller_k }
 	multiply_variable = { mill_employed = mtth:miller_factor }
 	set_variable = { mill_employed_real = mill_employed }
@@ -277,7 +274,6 @@ worker_counting_states = {
 	add_to_variable = { ROOT.employment_real_k = mill_employed_real }
 	add_to_variable = { ROOT.production_employed = mill_employed_real }
 	
-	###view fishing_stand
 	set_variable = { fishing_stand_employed = modifier@fisher_k }
 	multiply_variable = { fishing_stand_employed = mtth:fisher_factor }
 	set_variable = { fishing_stand_employed_real = fishing_stand_employed }
@@ -287,7 +283,6 @@ worker_counting_states = {
 	add_to_variable = { ROOT.employment_real_k = fishing_stand_employed_real }
 	add_to_variable = { ROOT.resource_employed = fishing_stand_employed_real }
 	
-	###view ranch
 	set_variable = { ranch_employed = modifier@rancher_k }
 	multiply_variable = { ranch_employed = mtth:rancher_factor }
 	set_variable = { ranch_employed_real = ranch_employed }
@@ -297,7 +292,6 @@ worker_counting_states = {
 	add_to_variable = { ROOT.employment_real_k = ranch_employed_real }
 	add_to_variable = { ROOT.resource_employed = ranch_employed_real }
 	
-	###view lumber_mill
 	set_variable = { lumber_mill_employed = modifier@lumberjack_k }
 	multiply_variable = { lumber_mill_employed = mtth:lumberjack_factor }
 	set_variable = { lumber_mill_employed_real = lumber_mill_employed }
@@ -307,7 +301,6 @@ worker_counting_states = {
 	add_to_variable = { ROOT.employment_real_k = lumber_mill_employed_real }
 	add_to_variable = { ROOT.resource_employed = lumber_mill_employed_real }
 	
-	###view mine
 	set_variable = { mine_employed = modifier@miner_k }
 	multiply_variable = { mine_employed = mtth:miner_factor }
 	set_variable = { mine_employed_real = mine_employed }
@@ -317,7 +310,6 @@ worker_counting_states = {
 	add_to_variable = { ROOT.employment_real_k = mine_employed_real }
 	add_to_variable = { ROOT.resource_employed = mine_employed_real }
 	
-	###view weaving
 	set_variable = { weaving_employed = modifier@weaver_k }
 	multiply_variable = { weaving_employed = mtth:weaver_factor }
 	set_variable = { weaving_employed_real = weaving_employed }
@@ -327,7 +319,6 @@ worker_counting_states = {
 	add_to_variable = { ROOT.employment_real_k = weaving_employed_real }
 	add_to_variable = { ROOT.production_employed = weaving_employed_real }
 	
-	###view smithy
 	set_variable = { smithy_employed = modifier@smith_k }
 	multiply_variable = { smithy_employed = mtth:smith_factor }
 	set_variable = { smithy_employed_real = smithy_employed }
@@ -337,7 +328,6 @@ worker_counting_states = {
 	add_to_variable = { ROOT.employment_real_k = smithy_employed_real }
 	add_to_variable = { ROOT.production_employed = smithy_employed_real }
 	
-	###view factory
 	set_variable = { factory_employed = modifier@industrial_worker_k }
 	multiply_variable = { factory_employed = mtth:industrial_worker_factor }
 	set_variable = { factory_employed_real = factory_employed }
@@ -347,7 +337,6 @@ worker_counting_states = {
 	add_to_variable = { ROOT.employment_real_k = factory_employed_real }
 	add_to_variable = { ROOT.production_employed = factory_employed_real }
 	
-	###view shopkeeper
 	set_variable = { shopkeeper_employed = modifier@shopkeeper_k }
 	multiply_variable = { shopkeeper_employed = mtth:shopkeeper_factor }
 	set_variable = { shopkeeper_employed_real = shopkeeper_employed }
@@ -357,7 +346,6 @@ worker_counting_states = {
 	add_to_variable = { ROOT.employment_real_k = shopkeeper_employed_real }
 	add_to_variable = { ROOT.production_employed = shopkeeper_employed_real }
 	
-	###view harbour
 	set_variable = { harbour_employed = modifier@harbour_worker_k }
 	multiply_variable = { harbour_employed = mtth:harbour_worker_factor }
 	set_variable = { harbour_employed_real = harbour_employed }
@@ -367,7 +355,6 @@ worker_counting_states = {
 	add_to_variable = { ROOT.employment_real_k = harbour_employed_real }
 	add_to_variable = { ROOT.production_employed = harbour_employed_real }
 	
-	###view craftsman
 	set_variable = { craftsman_employed = modifier@craftsman_k }
 	multiply_variable = { craftsman_employed = mtth:craftsman_factor }
 	set_variable = { craftsman_employed_real = craftsman_employed }
@@ -419,7 +406,6 @@ count_buildings_in_states = {
 @fishing_stand_cost = 3500
 
 deposit_calculations = {
-	### resource deposit construction
 
 	set_variable = { farm_cost = @farm_cost }
 	set_variable = { ranch_cost = @ranch_cost }
@@ -428,7 +414,6 @@ deposit_calculations = {
 	set_variable = { mine_cost = @mine_cost }
 	set_variable = { fishing_stand_cost = @fishing_stand_cost }
 	
-	### farm
 	if = {
 		limit = {
 			check_variable = { farm_construction_que > 0 }
@@ -442,7 +427,7 @@ deposit_calculations = {
 		add_to_temp_variable = { farm_c_factor = controller:modifier@production_speed_buildings_factor }
 		add_to_temp_variable = { farm_c_factor = controller:modifier@production_speed_farm_factor }
 		multiply_temp_variable = { farm_weekly_construction = farm_c_factor }
-		multiply_temp_variable = { farm_weekly_construction = 7 }   #### weekly calc
+		multiply_temp_variable = { farm_weekly_construction = 7 }
 
 		add_to_variable = { farm_in_construction = farm_weekly_construction }
 
@@ -468,7 +453,7 @@ deposit_calculations = {
 		add_to_temp_variable = { farm_c_factor = controller:modifier@production_speed_buildings_factor }
 		add_to_temp_variable = { farm_c_factor = controller:modifier@production_speed_farm_factor }
 		multiply_temp_variable = { farm_weekly_construction = farm_c_factor }
-		multiply_temp_variable = { farm_weekly_construction = 7 }   #### weekly calc
+		multiply_temp_variable = { farm_weekly_construction = 7 }
 
 		add_to_variable = { farm_in_construction = farm_weekly_construction }
 
@@ -494,7 +479,6 @@ deposit_calculations = {
 		subtract_from_variable = { farm_in_construction = farm_cost }
 	}
 
-	### ranch
 	if = {
 		limit = {
 			check_variable = { ranch_construction_que > 0 }
@@ -508,7 +492,7 @@ deposit_calculations = {
 		add_to_temp_variable = { ranch_c_factor = controller:modifier@production_speed_buildings_factor }
 		add_to_temp_variable = { ranch_c_factor = controller:modifier@production_speed_ranch_factor }
 		multiply_temp_variable = { ranch_weekly_construction = ranch_c_factor }
-		multiply_temp_variable = { ranch_weekly_construction = 7 }   #### weekly calc
+		multiply_temp_variable = { ranch_weekly_construction = 7 }
 
 		add_to_variable = { ranch_in_construction = ranch_weekly_construction }
 
@@ -534,7 +518,7 @@ deposit_calculations = {
 		add_to_temp_variable = { ranch_c_factor = controller:modifier@production_speed_buildings_factor }
 		add_to_temp_variable = { ranch_c_factor = controller:modifier@production_speed_ranch_factor }
 		multiply_temp_variable = { ranch_weekly_construction = ranch_c_factor }
-		multiply_temp_variable = { ranch_weekly_construction = 7 }   #### weekly calc
+		multiply_temp_variable = { ranch_weekly_construction = 7 }
 
 		add_to_variable = { ranch_in_construction = ranch_weekly_construction }
 
@@ -561,7 +545,6 @@ deposit_calculations = {
 	}
 
 
-	### lumber_mill
 	if = {
 		limit = {
 			check_variable = { lumber_mill_construction_que > 0 }
@@ -575,7 +558,7 @@ deposit_calculations = {
 		add_to_temp_variable = { lumber_mill_c_factor = controller:modifier@production_speed_buildings_factor }
 		add_to_temp_variable = { lumber_mill_c_factor = controller:modifier@production_speed_lumber_mill_factor }
 		multiply_temp_variable = { lumber_mill_weekly_construction = lumber_mill_c_factor }
-		multiply_temp_variable = { lumber_mill_weekly_construction = 7 }   #### weekly calc
+		multiply_temp_variable = { lumber_mill_weekly_construction = 7 }
 
 		add_to_variable = { lumber_mill_in_construction = lumber_mill_weekly_construction }
 
@@ -601,7 +584,7 @@ deposit_calculations = {
 		add_to_temp_variable = { lumber_mill_c_factor = controller:modifier@production_speed_buildings_factor }
 		add_to_temp_variable = { lumber_mill_c_factor = controller:modifier@production_speed_lumber_mill_factor }
 		multiply_temp_variable = { lumber_mill_weekly_construction = lumber_mill_c_factor }
-		multiply_temp_variable = { lumber_mill_weekly_construction = 7 }   #### weekly calc
+		multiply_temp_variable = { lumber_mill_weekly_construction = 7 }
 
 		add_to_variable = { lumber_mill_in_construction = lumber_mill_weekly_construction }
 
@@ -627,7 +610,6 @@ deposit_calculations = {
 		subtract_from_variable = { lumber_mill_in_construction = lumber_mill_cost }
 	}
 
-	### quarry
 	if = {
 		limit = {
 			check_variable = { quarry_construction_que > 0 }
@@ -641,7 +623,7 @@ deposit_calculations = {
 		add_to_temp_variable = { quarry_c_factor = controller:modifier@production_speed_buildings_factor }
 		add_to_temp_variable = { quarry_c_factor = controller:modifier@production_speed_quarry_factor }
 		multiply_temp_variable = { quarry_weekly_construction = quarry_c_factor }
-		multiply_temp_variable = { quarry_weekly_construction = 7 }   #### weekly calc
+		multiply_temp_variable = { quarry_weekly_construction = 7 }
 
 		add_to_variable = { quarry_in_construction = quarry_weekly_construction }
 
@@ -667,7 +649,7 @@ deposit_calculations = {
 		add_to_temp_variable = { quarry_c_factor = controller:modifier@production_speed_buildings_factor }
 		add_to_temp_variable = { quarry_c_factor = controller:modifier@production_speed_quarry_factor }
 		multiply_temp_variable = { quarry_weekly_construction = quarry_c_factor }
-		multiply_temp_variable = { quarry_weekly_construction = 7 }   #### weekly calc
+		multiply_temp_variable = { quarry_weekly_construction = 7 }
 
 		add_to_variable = { quarry_in_construction = quarry_weekly_construction }
 
@@ -693,7 +675,6 @@ deposit_calculations = {
 		subtract_from_variable = { quarry_in_construction = quarry_cost }
 	}
 
-	### mine
 	if = {
 		limit = {
 			check_variable = { mine_construction_que > 0 }
@@ -707,7 +688,7 @@ deposit_calculations = {
 		add_to_temp_variable = { mine_c_factor = controller:modifier@production_speed_buildings_factor }
 		add_to_temp_variable = { mine_c_factor = controller:modifier@production_speed_mine_factor }
 		multiply_temp_variable = { mine_weekly_construction = mine_c_factor }
-		multiply_temp_variable = { mine_weekly_construction = 7 }   #### weekly calc
+		multiply_temp_variable = { mine_weekly_construction = 7 }
 
 		add_to_variable = { mine_in_construction = mine_weekly_construction }
 
@@ -733,7 +714,7 @@ deposit_calculations = {
 		add_to_temp_variable = { mine_c_factor = controller:modifier@production_speed_buildings_factor }
 		add_to_temp_variable = { mine_c_factor = controller:modifier@production_speed_mine_factor }
 		multiply_temp_variable = { mine_weekly_construction = mine_c_factor }
-		multiply_temp_variable = { mine_weekly_construction = 7 }   #### weekly calc
+		multiply_temp_variable = { mine_weekly_construction = 7 }
 
 		add_to_variable = { mine_in_construction = mine_weekly_construction }
 
@@ -760,7 +741,6 @@ deposit_calculations = {
 	}
 
 
-	### fishing_stand
 	if = {
 		limit = {
 			check_variable = { fishing_stand_construction_que > 0 }
@@ -774,7 +754,7 @@ deposit_calculations = {
 		add_to_temp_variable = { fishing_stand_c_factor = controller:modifier@production_speed_buildings_factor }
 		add_to_temp_variable = { fishing_stand_c_factor = controller:modifier@production_speed_fishing_stand_factor }
 		multiply_temp_variable = { fishing_stand_weekly_construction = fishing_stand_c_factor }
-		multiply_temp_variable = { fishing_stand_weekly_construction = 7 }   #### weekly calc
+		multiply_temp_variable = { fishing_stand_weekly_construction = 7 }
 
 		add_to_variable = { fishing_stand_in_construction = fishing_stand_weekly_construction }
 
@@ -800,7 +780,7 @@ deposit_calculations = {
 		add_to_temp_variable = { fishing_stand_c_factor = controller:modifier@production_speed_buildings_factor }
 		add_to_temp_variable = { fishing_stand_c_factor = controller:modifier@production_speed_fishing_stand_factor }
 		multiply_temp_variable = { fishing_stand_weekly_construction = fishing_stand_c_factor }
-		multiply_temp_variable = { fishing_stand_weekly_construction = 7 }   #### weekly calc
+		multiply_temp_variable = { fishing_stand_weekly_construction = 7 }
 
 		add_to_variable = { fishing_stand_in_construction = fishing_stand_weekly_construction }
 
@@ -922,7 +902,6 @@ national_wealth_calc = {
 
 
 prices_and_demand = {
-	### resource demand per 1000 population
 
 	set_variable = { steel_need = 0.02 }
 	multiply_variable = { steel_need = mtth:steel_demand }
@@ -1168,7 +1147,6 @@ prices_and_demand = {
 
 
 employment_calculation_country = {
-	###view workers
 	
 	set_variable = { working_percentage = 0.55 }
 	add_to_variable = { working_percentage = modifier@working_percentage }
@@ -1184,7 +1162,6 @@ employment_calculation_country = {
 	add_to_variable = { deployed_manpower_k = deployed_airforce_manpower_k }
 
 	set_variable = { reservist_manpower_k = manpower_k }
-	#subtract_from_variable = { reservist_manpower_k = deployed_manpower_k }
 
 	set_variable = { deployed_percentage = deployed_manpower_k }
 	divide_variable = { deployed_percentage = max_population_k }
@@ -1206,7 +1183,6 @@ employment_calculation_country = {
 	set_variable = { epmployed_percentage = temp_epmployed_percentage }
 
 
-	###view selfsufficient
 	set_temp_variable = { self_employed_temp = working_population_k }
 	subtract_from_temp_variable = { self_employed_temp = employment_real_k }
 	set_variable = { self_employed_k = self_employed_temp }
@@ -1231,28 +1207,11 @@ employment_calculation_country = {
 
 
 factory_calculations = {
-	#### civil capacity
 
 	set_variable = { acquired_civil_capacities = civ_factory_payments }
 	clamp_variable = { var = acquired_civil_capacities min = 0 }
 	set_variable = { factories_bought_price = 0.02 }
 	multiply_variable = { factories_bought_price = mtth:civilian_cost_factor }
-
-#	set_variable = { building_income_ratio = building_count }
-#	set_variable = { building_divider = state_income }
-#	multiply_variable = { building_divider = 10 }
-#	clamp_variable = { var = building_divider  min = 1 }
-#	divide_variable = { building_income_ratio = building_divider }
-#	subtract_from_variable = { building_income_ratio = 1 }
-#	clamp_variable = { var = building_income_ratio  min = -0.9  max = 1 }
-#	set_variable = { building_income_factor = 1 }
-#	add_to_variable = { building_income_factor = building_income_ratio }
-#
-#	multiply_variable = { factories_bought_price = building_income_factor }
-#
-#	clamp_variable = { var = factories_bought_price  min = 0.005 }
-#
-#	divide_variable = { acquired_civil_capacities = factories_bought_price }
 
 	set_variable = { ic_factor = 1 }
 	add_to_variable = { ic_factor = modifier@civilian_capacity_factor }
@@ -1273,9 +1232,6 @@ factory_calculations = {
 
 	set_variable = { ic = acquired_civil_capacities }
 
-
-	#### military capacity
-
 	set_temp_variable = { smithies_temp = smithy_count }
 	set_temp_variable = { smithies_already_have_1_output_temp = smithy_output }
 	subtract_from_temp_variable = { smithies_already_have_1_output_temp = 1 }
@@ -1292,11 +1248,7 @@ factory_calculations = {
 
 	round_variable = factory_duplicator
 
-
-	#### naval capacity 
-
 	set_temp_variable = { dockyards_temp = dockyard_count }
-	#multiply_temp_variable = { dockyards_temp = 2 }
 	set_variable = { dockyard_duplicator = dockyards_temp }
 
 	add_to_variable = { dockyard_duplicator = fishing_stand_dockyards }
@@ -1306,9 +1258,6 @@ factory_calculations = {
 	multiply_variable = { dockyard_duplicator = navy_ic_factor }
 
 	round_variable = dockyard_duplicator
-
-
-	### military to civil factor
 
 	set_temp_variable = { smithies_total_output = smithy_count }
 	multiply_temp_variable = { smithies_total_output = smithy_output }
@@ -1369,7 +1318,6 @@ factory_calculations = {
 		min = 0
 	}
 
-	##### used to update dynamic modfier donations without the need to trade or changing civs by other means
 
 	add_offsite_building = { type = industrial_complex level = 1 }
 	add_offsite_building = { type = industrial_complex level = -1 }
@@ -1377,7 +1325,6 @@ factory_calculations = {
 
 taxation_state_calc = {
 
-	##### prosperity 
 
 	set_variable = { var_local_tax = mtth:local_tax }
 	set_variable = { var_local_tax_reduction = mtth:local_tax_reduction }
@@ -1392,9 +1339,6 @@ taxation_state_calc = {
 	multiply_variable = { var_local_goods_expected_positive = -1 }
 	set_variable = { var_local_prosperity_growth = mtth:local_prosperity_growth }
 
-
-	#### target
-	
 	set_variable = { prosp_weekly_bad_influence = var_local_goods_bought_positive }
 	add_to_variable = { prosp_weekly_bad_influence = tax_reduction_positive }
 	subtract_from_variable = { prosp_weekly_bad_influence = var_local_inflation_steal }
@@ -1420,7 +1364,6 @@ taxation_state_calc = {
 		min = 0.001
 	}
 
-	#### cap
 
 	set_variable = { local_prosperity_cap_base = var_local_goods_expected_positive }
 	set_variable = { local_prosperity_cap = var_local_goods_expected_positive }
@@ -1442,7 +1385,6 @@ taxation_state_calc = {
 		min = 0.001
 	}
 
-	#### growth
 
 	set_variable = { local_prosperity_ratio = THIS.local_prosperity }
 	divide_variable = { local_prosperity_ratio = THIS.local_prosperity_cap }
@@ -1492,14 +1434,8 @@ taxation_state_calc = {
 		max = THIS.local_prosperity_cap
 	}
 
-
-	#### tax and inflation
-
 	add_to_variable = { ROOT.taxation_var = var_local_tax }
 	subtract_from_variable = { ROOT.inflation_money = var_local_inflation_steal }
-
-
-	#### peoples initiative 
 
 	set_variable = { var_local_investment = mtth:local_investment }
 	add_to_variable = { ROOT.weekly_peoples_investment_ic = var_local_investment }
@@ -1559,11 +1495,6 @@ taxation_state_calc = {
 		}
 		add_dynamic_modifier = { modifier = trade_hub }
 	}
-
-
-
-
-	#### urbanisation
 
 	set_variable = { urbanisation_cap = mtth:local_urbanisation_cap }
 
@@ -1701,20 +1632,20 @@ trade_calculation = {
 
 wages_and_taxes = {
 	set_variable = { army_wages = deployed_army_manpower_k }
-	multiply_variable = { army_wages = 0.1 }  ### 0.1 money per soldier
+	multiply_variable = { army_wages = 0.1 }
 	multiply_variable = { army_wages = mtth:army_wages_factor }
 	set_variable = { navy_wages = deployed_navy_manpower_k }
-	multiply_variable = { navy_wages = 0.15 }  ### 0.15 money per sailor
+	multiply_variable = { navy_wages = 0.15 }
 	multiply_variable = { navy_wages = mtth:navy_wages_factor }
 	set_variable = { air_wages = deployed_airforce_manpower_k }
-	multiply_variable = { air_wages = 0.5 }  ### 0.5 money per pilot
+	multiply_variable = { air_wages = 0.5 }
 	multiply_variable = { air_wages = mtth:air_wages_factor }
 	set_variable = { reservist_wages = reservist_manpower_k }
-	multiply_variable = { reservist_wages = 0.01 }  ### 0.01 money per reservist
+	multiply_variable = { reservist_wages = 0.01 }
 	multiply_variable = { reservist_wages = mtth:reservist_wages_factor }
 	set_variable = { officer_wages = army_leaders^num }
 	add_to_variable = { officer_wages = navy_leaders^num }
-	multiply_variable = { officer_wages = 0.005 }  ### 5 money per officer
+	multiply_variable = { officer_wages = 0.005 }
 	multiply_variable = { officer_wages = mtth:officer_wages_factor }
 
 	set_variable = { military_wages = army_wages }
@@ -1771,11 +1702,9 @@ wages_and_taxes = {
 	set_variable = { tax_balance = state_income }
 	subtract_from_variable = { tax_balance = state_expenses }
 	 
-	set_variable = { civ_factory_payments = tax_balance } #
+	set_variable = { civ_factory_payments = tax_balance }
 	multiply_variable = { civ_factory_payments = civ_buy_factor }
 	clamp_variable = { var = civ_factory_payments  min = 0 }
-
-	recalc_civ_buy_clamp = yes
 
 	subtract_from_variable = { tax_balance = civ_factory_payments }
 }
@@ -1873,9 +1802,6 @@ building_upkeep_calc = {
 		max = local_plank_clamp
 	}
 
-
-	##### upkeep costs for standart resources
-
 	set_variable = { local_plank_upkeep_cost = local_upkeep_cost }
 	set_variable = { local_brick_upkeep_cost = local_upkeep_cost }
 	set_variable = { local_steel_beam_upkeep_cost = local_upkeep_cost }
@@ -1887,9 +1813,6 @@ building_upkeep_calc = {
 	set_variable = { primary_upkeep_cost = local_plank_upkeep_cost }
 	set_variable = { secondary_upkeep_cost = local_brick_upkeep_cost }
 	set_variable = { tertiary_upkeep_cost = local_steel_beam_upkeep_cost }
-
-
-	#### upkeep cost for modifier unlocked resources
 
 	set_variable = { animal_construction_factor = modifier@animal_product_upkeep_factor }
 	clamp_variable = {
@@ -1910,11 +1833,6 @@ building_upkeep_calc = {
 
 	multiply_variable = { local_plank_upkeep_cost = local_plank_factor_2 }
 	multiply_variable = { local_animal_product_upkeep_cost = animal_construction_factor }
-
-
-	#### end special resource
-
-
 
 	set_variable = { construction_material = 0 }
 	set_variable = { plank_factor = first_construction_resource }
@@ -1990,11 +1908,6 @@ resource_storage_calculation = {
 	add_to_variable = { grain_produced_total = mtth:crop_cost }
 	add_to_variable = { grain_produced_total = grain_use }
 
-
-
-
-	##### animal products 
-
 	set_variable = { animal_products_produced_total = resource_produced@chromium }
 	add_to_variable = { animal_products_produced_total = animal_products_demand }
 	add_to_variable = { animal_products_produced_total = mtth:leather_cost }
@@ -2021,7 +1934,6 @@ resource_storage_calculation = {
 		add_to_variable = { animal_products_variable = resource@chromium }
 	}
 
-	### capacity
 
 	set_variable = { animal_products_max = 100 }
 	set_temp_variable = { animal_products_storage = modifier@max_animal_products_building_k }
@@ -2037,10 +1949,6 @@ resource_storage_calculation = {
 	set_variable = { animal_products_ratio_percent = animal_products_variable }
 	divide_variable = { animal_products_ratio_percent = animal_products_max }
 	multiply_variable = { animal_products_ratio_percent = 100 }
-
-
-
-	##### textile
 
 	set_variable = { textile_produced_total = resource_produced@tungsten }
 	add_to_variable = { textile_produced_total = textile_demand }
@@ -2067,7 +1975,6 @@ resource_storage_calculation = {
 		add_to_variable = { textile_variable = resource@tungsten }
 	}
 
-	### capacity
 
 	set_variable = { textile_max = 100 }
 	set_temp_variable = { textile_storage = modifier@max_textile_building_k }
@@ -2083,10 +1990,6 @@ resource_storage_calculation = {
 	set_variable = { textile_ratio_percent = textile_variable }
 	divide_variable = { textile_ratio_percent = textile_max }
 	multiply_variable = { textile_ratio_percent = 100 }
-
-
-
-	##### wood
 
 	set_variable = { wood_produced_total = resource_produced@aluminium }
 	add_to_variable = { wood_produced_total = wood_demand }
@@ -2113,7 +2016,6 @@ resource_storage_calculation = {
 		add_to_variable = { wood_variable = resource@aluminium }
 	}
 
-	### capacity
 
 	set_variable = { wood_max = 100 }
 	set_temp_variable = { wood_storage = modifier@max_wood_building_k }
@@ -2129,10 +2031,6 @@ resource_storage_calculation = {
 	set_variable = { wood_ratio_percent = wood_variable }
 	divide_variable = { wood_ratio_percent = wood_max }
 	multiply_variable = { wood_ratio_percent = 100 }
-
-
-
-	##### minerals
 
 	set_variable = { minerals_produced_total = resource_produced@stone }
 	add_to_variable = { minerals_produced_total = minerals_demand }
@@ -2159,7 +2057,6 @@ resource_storage_calculation = {
 		add_to_variable = { minerals_variable = resource@stone }
 	}
 
-	### capacity
 
 	set_variable = { minerals_max = 100 }
 	set_temp_variable = { minerals_storage = modifier@max_stone_building_k }
@@ -2176,15 +2073,8 @@ resource_storage_calculation = {
 	divide_variable = { minerals_ratio_percent = minerals_max }
 	multiply_variable = { minerals_ratio_percent = 100 }
 
-
-
-	##### fossile fuels / fuel
-
 	set_variable = { fossile_fuels_produced_total = resource_produced@rubber }
 	add_to_variable = { fossile_fuels_produced_total = fossile_fuels_demand }
-
-
-	##### iron
 
 	set_variable = { iron_produced_total = resource_produced@iron }
 	add_to_variable = { iron_produced_total = iron_demand }
@@ -2211,7 +2101,6 @@ resource_storage_calculation = {
 		add_to_variable = { iron_variable = resource@iron }
 	}
 
-	### capacity
 
 	set_variable = { iron_max = 100 }
 	set_temp_variable = { iron_storage = modifier@max_iron_building_k }
@@ -2227,10 +2116,6 @@ resource_storage_calculation = {
 	set_variable = { iron_ratio_percent = iron_variable }
 	divide_variable = { iron_ratio_percent = iron_max }
 	multiply_variable = { iron_ratio_percent = 100 }
-
-
-
-	##### steel
 
 	set_variable = { steel_produced_total = resource_produced@steel }
 	add_to_variable = { steel_produced_total = steel_demand }
@@ -2257,7 +2142,6 @@ resource_storage_calculation = {
 		add_to_variable = { steel_variable = resource@steel }
 	}
 
-	### capacity
 
 	set_variable = { steel_max = 100 }
 	set_temp_variable = { steel_storage = modifier@max_steel_building_k }
@@ -2273,10 +2157,6 @@ resource_storage_calculation = {
 	set_variable = { steel_ratio_percent = steel_variable }
 	divide_variable = { steel_ratio_percent = steel_max }
 	multiply_variable = { steel_ratio_percent = 100 }
-
-
-
-	##### consumer_goods
 
 	set_variable = { consumer_goods_produced_total = resource_produced@consumer_goods_resource }
 	add_to_variable = { consumer_goods_produced_total = consumer_goods_demand }
@@ -2302,7 +2182,6 @@ resource_storage_calculation = {
 		add_to_variable = { consumer_goods_variable = resource@consumer_goods_resource }
 	}
 
-	### capacity
 
 	set_variable = { consumer_goods_max = 100 }
 	set_temp_variable = { consumer_goods_storage = modifier@max_consumer_goods_building_k }
@@ -2318,10 +2197,6 @@ resource_storage_calculation = {
 	set_variable = { consumer_goods_ratio_percent = consumer_goods_variable }
 	divide_variable = { consumer_goods_ratio_percent = consumer_goods_max }
 	multiply_variable = { consumer_goods_ratio_percent = 100 }
-
-
-
-	##### luxury_goods
 
 	set_variable = { luxury_goods_produced_total = resource_produced@luxury_goods_resource }
 	add_to_variable = { luxury_goods_produced_total = luxury_goods_demand }
@@ -2347,7 +2222,6 @@ resource_storage_calculation = {
 		add_to_variable = { luxury_goods_variable = resource@luxury_goods_resource }
 	}
 
-	### capacity
 
 	set_variable = { luxury_goods_max = 100 }
 	set_temp_variable = { luxury_goods_storage = modifier@max_luxury_goods_building_k }
@@ -2363,10 +2237,6 @@ resource_storage_calculation = {
 	set_variable = { luxury_goods_ratio_percent = luxury_goods_variable }
 	divide_variable = { luxury_goods_ratio_percent = luxury_goods_max }
 	multiply_variable = { luxury_goods_ratio_percent = 100 }
-
-
-
-	##### planks
 
 	set_variable = { planks_produced_total = resource_produced@planks_resource }
 	add_to_variable = { planks_produced_total = planks_demand }
@@ -2393,7 +2263,6 @@ resource_storage_calculation = {
 		add_to_variable = { planks_variable = resource@planks_resource }
 	}
 
-	### capacity
 
 	set_variable = { planks_max = 100 }
 	set_temp_variable = { planks_storage = modifier@max_planks_building_k }
@@ -2409,10 +2278,6 @@ resource_storage_calculation = {
 	set_variable = { planks_ratio_percent = planks_variable }
 	divide_variable = { planks_ratio_percent = planks_max }
 	multiply_variable = { planks_ratio_percent = 100 }
-
-
-
-	##### bricks
 
 	set_variable = { bricks_produced_total = resource_produced@bricks_resource }
 	add_to_variable = { bricks_produced_total = bricks_demand }
@@ -2439,7 +2304,6 @@ resource_storage_calculation = {
 		add_to_variable = { bricks_variable = resource@bricks_resource }
 	}
 
-	### capacity
 
 	set_variable = { bricks_max = 100 }
 	set_temp_variable = { bricks_storage = modifier@max_bricks_building_k }
@@ -2455,10 +2319,6 @@ resource_storage_calculation = {
 	set_variable = { bricks_ratio_percent = bricks_variable }
 	divide_variable = { bricks_ratio_percent = bricks_max }
 	multiply_variable = { bricks_ratio_percent = 100 }
-
-
-
-	##### steel_beams
 
 	set_variable = { steel_beams_produced_total = resource_produced@steel_beams_resource }
 	add_to_variable = { steel_beams_produced_total = steel_beams_demand }
@@ -2485,7 +2345,6 @@ resource_storage_calculation = {
 		add_to_variable = { steel_beams_variable = resource@steel_beams_resource }
 	}
 
-	### capacity
 
 	set_variable = { steel_beams_max = 100 }
 	set_temp_variable = { steel_beams_storage = modifier@max_steel_beams_building_k }
@@ -2502,92 +2361,34 @@ resource_storage_calculation = {
 	divide_variable = { steel_beams_ratio_percent = steel_beams_max }
 	multiply_variable = { steel_beams_ratio_percent = 100 }
 
-
-
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 resource_state_calc = {
-
-
-	### local resource factor
 
 	set_variable = { local_resource_factor = 1 }
 	add_to_variable = { local_resource_factor = modifier@local_resources }
 	clamp_variable = { var = local_resource_factor  min = 0 }
 
-
-	### harvesting factor
-
 	set_variable = { harvest = 1 }
 	add_to_variable = { harvest = modifier@harvesting_factor }
 	add_to_variable = { harvest = controller:modifier@harvesting_factor }
-
-
-	### animals factor
 
 	set_variable = { animal_available = animal }
 	add_to_variable = { animal_available = modifier@breeding }
 	clamp_variable = { var = animal_available  min = 0}
 
-
-	### field factor
-
 	set_variable = { field_available = field }
 	add_to_variable = { field_available = modifier@fertilizer }
 	clamp_variable = { var = field_available  min = 0}
-
-
-	### water factor
 
 	set_variable = { water_available = water }
 	add_to_variable = { water_available = modifier@waters }
 	clamp_variable = { var = water_available  min = 0 }
 
-	### forest factor
 
 	set_variable = { wood_available = forest }
 	add_to_variable = { wood_available = modifier@reforestation }
 	clamp_variable = { var = wood_available  min = 0}
-
-
-
-
-
-
-	######## farm grain
 
 	set_variable = { farm_grain_gain = non_damaged_building_level@farm }
 	multiply_variable = { farm_grain_gain = controller:farm_output }
@@ -2596,9 +2397,6 @@ resource_state_calc = {
 	multiply_variable = { farm_grain_gain = local_resource_factor }
 	multiply_variable = { farm_grain_gain = controller:grain_throughput }
 
-
-	######  farm food
-
 	set_variable = { farm_food_gain = non_damaged_building_level@farm }
 	multiply_variable = { farm_food_gain = controller:farm_output_2 }
 	multiply_variable = { farm_food_gain = field_available }
@@ -2606,17 +2404,11 @@ resource_state_calc = {
 	multiply_variable = { farm_food_gain = local_resource_factor }
 	multiply_variable = { farm_food_gain = controller:food_throughput }
 
-
-	######  ranch leather
-
 	set_variable = { ranch_leather_gain = non_damaged_building_level@ranch }
 	multiply_variable = { ranch_leather_gain = controller:ranch_output }
 	multiply_variable = { ranch_leather_gain = animal_available }
 	multiply_variable = { ranch_leather_gain = local_resource_factor }
 	multiply_variable = { ranch_leather_gain = controller:animal_products_throughput }
-
-
-	######  fishing food leather
 
 	set_variable = { fishing_stand_food_gain = non_damaged_building_level@fishing_stand }
 	multiply_variable = { fishing_stand_food_gain = controller:fishing_stand_output }
@@ -2624,26 +2416,17 @@ resource_state_calc = {
 	multiply_variable = { fishing_stand_food_gain = local_resource_factor }
 	multiply_variable = { fishing_stand_food_gain = controller:food_throughput }
 
-
-	######  lumber mill wood
-
 	set_variable = { lumber_mill_wood_gain = non_damaged_building_level@lumber_mill }
 	multiply_variable = { lumber_mill_wood_gain = controller:lumber_mill_output }
 	multiply_variable = { lumber_mill_wood_gain = wood_available }
 	multiply_variable = { lumber_mill_wood_gain = local_resource_factor }
 	multiply_variable = { lumber_mill_wood_gain = controller:wood_throughput }
 
-
-	######  quarry stone
-
 	set_variable = { quarry_stone_gain = non_damaged_building_level@quarry }
 	multiply_variable = { quarry_stone_gain = controller:quarry_output }
 	multiply_variable = { quarry_stone_gain = stonefield }
 	multiply_variable = { quarry_stone_gain = local_resource_factor }
 	multiply_variable = { quarry_stone_gain = controller:minerals_throughput }
-
-
-	######  crop weaving textile
 
 	set_variable = { crop_weaving_textile_gain = non_damaged_building_level@crop_weaving }
 	multiply_variable = { crop_weaving_textile_gain = controller:crop_weaving_output }
@@ -2672,9 +2455,6 @@ resource_state_calc = {
 	multiply_variable = { crop_weaving_textile_gain = local_resource_factor }
 	multiply_variable = { crop_weaving_textile_gain = controller:textile_throughput }
 
-
-	##### animal weaving textile
-
 	set_variable = { animal_weaving_textile_gain = non_damaged_building_level@animal_weaving }
 	multiply_variable = { animal_weaving_textile_gain = controller:animal_weaving_output }
 	if = {
@@ -2702,9 +2482,6 @@ resource_state_calc = {
 	multiply_variable = { animal_weaving_textile_gain = local_resource_factor }
 	multiply_variable = { animal_weaving_textile_gain = controller:textile_throughput }
 
-
-	#### mine iron
-
 	set_variable = { mine_iron_gain = non_damaged_building_level@mine }
 	if = {
 		limit = {
@@ -2721,9 +2498,6 @@ resource_state_calc = {
 	multiply_variable = { mine_iron_gain = local_resource_factor }
 	multiply_variable = { mine_iron_gain = controller:iron_throughput }
 
-
-	#### mine coal
-	
 	set_variable = { mine_coal_gain = non_damaged_building_level@mine }
 	if = {
 		limit = {
@@ -2739,9 +2513,6 @@ resource_state_calc = {
 	multiply_variable = { mine_coal_gain = mountain }
 	multiply_variable = { mine_coal_gain = local_resource_factor }
 	multiply_variable = { mine_coal_gain = controller:fossile_fuels_throughput }
-
-	
-	####  mill food gain
 
 	set_variable = { mill_food_gain = non_damaged_building_level@mill }
 
@@ -2773,9 +2544,6 @@ resource_state_calc = {
 	}
 	multiply_variable = { mill_food_gain = local_resource_factor }
 	multiply_variable = { mill_food_gain = controller:food_throughput }
-
-
-	#### steelworks steel
 
 	set_variable = { steelworks_steel_gain = non_damaged_building_level@steelworks }
 	multiply_variable = { steelworks_steel_gain = controller:steelworks_output }
@@ -2839,9 +2607,6 @@ resource_state_calc = {
 	multiply_variable = { steelworks_steel_gain = local_resource_factor }
 	multiply_variable = { steelworks_steel_gain = controller:steel_throughput }
 
-
-	### shop consumer goods
-
 	set_variable = { shop_consumer_goods_gain = non_damaged_building_level@consumer_good_factory }
 	if = {
 		limit = {
@@ -2904,9 +2669,6 @@ resource_state_calc = {
 	multiply_variable = { shop_consumer_goods_gain = local_resource_factor }
 	multiply_variable = { shop_consumer_goods_gain = controller:consumer_goods_throughput }
 
-
-	##### luxury store goods
-
 	set_variable = { luxury_store_luxury_goods_gain = 0 }
 	add_to_variable = { luxury_store_luxury_goods_gain = non_damaged_building_level@luxury_good_factory }
 	if = {
@@ -2967,11 +2729,8 @@ resource_state_calc = {
 		var = luxury_store_luxury_goods_gain
 		min = 0
 	}
-	multiply_variable = { localuxury_store_luxury_goods_gainl_resource = local_resource_factor }
+	multiply_variable = { luxury_store_luxury_goods_gain = local_resource_factor }
 	multiply_variable = { luxury_store_luxury_goods_gain = controller:luxury_goods_throughput }
-
-
-	### carpentry plank
 
 	set_variable = { carpentry_plank_gain = non_damaged_building_level@carpentry }
 	multiply_variable = { carpentry_plank_gain = controller:carpentry_output }
@@ -3000,9 +2759,6 @@ resource_state_calc = {
 	multiply_variable = { carpentry_plank_gain = local_resource_factor }
 	multiply_variable = { carpentry_plank_gain = controller:planks_throughput }
 
-
-	#### masonry bricks
-
 	set_variable = { masonry_brick_gain = non_damaged_building_level@masonry }
 	multiply_variable = { masonry_brick_gain = controller:masonry_output }
 	if = {
@@ -3029,9 +2785,6 @@ resource_state_calc = {
 	}
 	multiply_variable = { masonry_brick_gain = local_resource_factor }
 	multiply_variable = { masonry_brick_gain = controller:bricks_throughput }
-
-
-	#### steel beam factory
 
 	set_variable = { steel_beam_factory_steel_beam_gain = non_damaged_building_level@steel_beam_factory }
 	multiply_variable = { steel_beam_factory_steel_beam_gain =  controller:steel_beam_factory_output }

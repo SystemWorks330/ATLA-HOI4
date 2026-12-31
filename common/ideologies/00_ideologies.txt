@@ -1,33 +1,3 @@
-#      air_culture        190 140 0
-#      earth_culture      0 90 0
-#      fire_culture     158 0 0
-#      water_culture       10 55 140
-#	   pluralist_culture     150 110 90
-
-#	monarchy = {
-#
-#	}
-#
-#	tyranny = {
-#
-#	}
-#
-#	aristrocracy = {
-#
-#	}
-#
-#	oligarchy = {
-#
-#	}
-#
-#	polity = {
-#
-#	}
-#
-#	democracy = {
-#
-#	}
-
 
 ideologies = {
 
@@ -57,7 +27,7 @@ ideologies = {
 		
 		color = { 158 0 0 }
 		
-		war_impact_on_world_tension = 0.75			#evil!
+		war_impact_on_world_tension = 0.75
 		faction_impact_on_world_tension = 0.5
 		
 		rules = {
@@ -76,13 +46,9 @@ ideologies = {
 			justify_war_goal_when_in_major_war_time = -0.50
 			hidden_modifier = { join_faction_tension = -0.1 }
 
-			#civilian_intel_to_others = 15.0
-			#army_intel_to_others = 2.5
-			#navy_intel_to_others = 25.0
-			#airforce_intel_to_others = 5.0
 		}
 
-		ai_fascist = yes # uses the fascist AI behaviour
+		ai_fascist = yes
 	}
 
 ####################### Earth Culture #####################
@@ -121,10 +87,10 @@ ideologies = {
 		
 		color = { 0 90 0 }
 		
-		war_impact_on_world_tension = 0.75		#Commie less threatening
+		war_impact_on_world_tension = 0.75
 		faction_impact_on_world_tension = 0.5
 		
-		ai_communist = yes # uses the commie AI behaviour
+		ai_communist = yes
 		
 		rules = {
 			can_force_government = no
@@ -143,10 +109,6 @@ ideologies = {
 			puppet_cost_factor = -0.3
 			hidden_modifier = { join_faction_tension = -0.1 }
 
-			#civilian_intel_to_others = 5.0
-			#army_intel_to_others = 10.0
-			#navy_intel_to_others = 15.0
-			#airforce_intel_to_others = 10.0
 		}
 		
 		faction_modifiers = {
@@ -183,10 +145,10 @@ ideologies = {
 			"FACTION_NAME_NONALIGNED_5"
 		}
 		
-		color = { 10 55 140 } #17 37 195 / 38 151 173
+		color = { 10 55 140 }
 		
 		
-		war_impact_on_world_tension = 0.25		#no major danger
+		war_impact_on_world_tension = 0.25
 		faction_impact_on_world_tension = 0.1
 		
 		rules = {
@@ -200,18 +162,12 @@ ideologies = {
 		modifiers = {
 			water_culture_drift = 0.05
 
-			#increased_influence_factor = 0.3 #30% easier to influence
-			#generate_wargoal_tension = 0.5
 			join_faction_tension = 0.4
 			lend_lease_tension = 0.4
 			send_volunteers_tension = 0.4
 			guarantee_tension = 0.4
 			drift_defence_factor = -0.3	
 
-			#civilian_intel_to_others = 2.5
-			#army_intel_to_others = 20.0
-			#navy_intel_to_others = 5.0
-			#airforce_intel_to_others = 10.0
 		}
 		
 		faction_modifiers = {
@@ -220,7 +176,7 @@ ideologies = {
 		can_be_boosted = no
 		can_collaborate = yes
 
-		ai_neutral = yes # 
+		ai_neutral = yes
 	}
 
 ######################## Air Culture ####################
@@ -281,16 +237,12 @@ ideologies = {
 			guarantee_tension = 0.25
 			annex_cost_factor = 0.5
 
-			#civilian_intel_to_others = 10.0
-			#army_intel_to_others = 50.0
-			#navy_intel_to_others = 50.0
-			#airforce_intel_to_others = 2.5
 		}
 		
 		faction_modifiers = {
-			faction_trade_opinion_factor = 0.50 #plus 50% trade opinion
+			faction_trade_opinion_factor = 0.50
 		}
-		ai_democratic = yes # uses the democratic AI behaviour
+		ai_democratic = yes
 	}
 
 ##################### Pluralistic ##################
@@ -347,7 +299,7 @@ ideologies = {
 		
 		can_host_government_in_exile = yes
 		
-		war_impact_on_world_tension = 0.5		# no major danger, remember this this the 40s!
+		war_impact_on_world_tension = 0.5
 		faction_impact_on_world_tension = 0.1
 		
 		modifiers = {
@@ -360,10 +312,6 @@ ideologies = {
 			guarantee_tension = 0.25
 			annex_cost_factor = 0.5
 
-			#civilian_intel_to_others = 15.0
-			#army_intel_to_others = 10.0
-			#navy_intel_to_others = 10.0
-			#airforce_intel_to_others = 10
 		}
 
 	}

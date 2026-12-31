@@ -1,0 +1,52 @@
+atla_fir_declare_earth_war = {
+			declare_war_on = {
+				target = EAR
+				type = annex_everything
+			}
+			every_country = {
+				limit = {
+					is_in_faction_with = EAR
+				}
+				add_to_war = {
+					targeted_alliance = EAR
+					enemy = FIR
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = northern_attack_planned
+				}
+				add_timed_idea = { 
+					idea = FIR_northern_plan
+					days = 1500
+				}
+				set_country_flag = invade_yu_dao
+			}
+			if = {
+				limit = {
+					has_country_flag = central_attack_planned
+				}
+				add_timed_idea = { 
+					idea = FIR_central_plan
+					days = 1500
+				}
+				set_country_flag = invade_colony
+			}
+			if = {
+				limit = {
+					has_country_flag = southern_attack_planned
+				}
+				add_timed_idea = { 
+					idea = FIR_southern_plan
+					days = 1500
+				}
+			}
+			add_named_threat = { 
+				threat = 20
+				name = FIR_attack_EAR
+			}
+			hidden_effect = {
+				news_event = { id = news.7 days = 7 }
+			}
+		
+}

@@ -11,11 +11,17 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
+		iconType = {
+			name = "vocal_chong"
+			spriteType = "GFX_atla_vocal_chong"
+			position = { x = 23 y = 68 }
+			alwaystransparent = yes
+		}
+
 		instantTextboxType = {
 			name = "track_name"
 			position = { x = 72 y = 20 }
 			font = "hoi_20b"
-			text = "Roger Pontare - Nar vindarna viskar mitt namn"
 			maxWidth = 450
 			maxHeight = 25
 			format = center
@@ -35,7 +41,7 @@ guiTypes = {
 			name = "track_duration"
 			position = { x = 420 y = 30 }
 			font = "hoi_18b"
-			text = "02:58"
+			text = "00:00"
 			maxWidth = 50
 			maxHeight = 25
 			format = center
@@ -44,9 +50,9 @@ guiTypes = {
 		buttonType = {
 			name = "prev_button"
 			position = { x = 220 y = 20 }
-			quadTextureSprite ="GFX_musicplayer_previous_button"
+			quadTextureSprite = "GFX_musicplayer_previous_button"
 			buttonFont = "Main_14_black"
-			Orientation = "LOWER_LEFT"
+			orientation = "LOWER_LEFT"
 			clicksound = click_close
 			pdx_tooltip = "MUSICPLAYER_PREV"
 		}
@@ -54,18 +60,18 @@ guiTypes = {
 		buttonType = {
 			name = "play_button"
 			position = { x = 263 y = 20 }
-			quadTextureSprite ="GFX_musicplayer_play_pause_button"
+			quadTextureSprite = "GFX_musicplayer_play_pause_button"
 			buttonFont = "Main_14_black"
-			Orientation = "LOWER_LEFT"
+			orientation = "LOWER_LEFT"
 			clicksound = click_close
 		}
 
 		buttonType = {
 			name = "next_button"
 			position = { x = 336 y = 20 }
-			quadTextureSprite ="GFX_musicplayer_next_button"
+			quadTextureSprite = "GFX_musicplayer_next_button"
 			buttonFont = "Main_14_black"
-			Orientation = "LOWER_LEFT"
+			orientation = "LOWER_LEFT"
 			clicksound = click_close
 			pdx_tooltip = "MUSICPLAYER_NEXT"
 		}
@@ -74,10 +80,10 @@ guiTypes = {
 			name = "volume_slider"
 			position = { x = 100 y = 45}
 			size = { width = 75 height = 18 }
-			tileSize = { width = 12 height = 12}
-			maxValue =100
-			minValue =0
-			stepSize =1
+			tileSize = { width = 12 height = 12 }
+			maxValue = 100
+			minValue = 0
+			stepSize = 1
 			startValue = 50
 			horizontal = yes
 			orientation = lower_left
@@ -85,9 +91,9 @@ guiTypes = {
 			setTrackFrameOnChange = yes
 
 			slider = {
-				name = "Slider"	
+				name = "Slider"
 				quadTextureSprite = "GFX_scroll_drager"
-				position = { x=0 y = 1 }
+				position = { x = 0 y = 1 }
 				pdx_tooltip = "MUSICPLAYER_ADJUST_VOL"
 			}
 
@@ -103,9 +109,9 @@ guiTypes = {
 		buttonType = {
 			name = "shuffle_button"
 			position = { x = 425 y = 20 }
-			quadTextureSprite ="GFX_toggle_shuffle_buttons"
+			quadTextureSprite = "GFX_toggle_shuffle_buttons"
 			buttonFont = "Main_14_black"
-			Orientation = "LOWER_LEFT"
+			orientation = "LOWER_LEFT"
 			clicksound = click_close
 		}
 	}

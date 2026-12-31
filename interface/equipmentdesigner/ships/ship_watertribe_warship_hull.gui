@@ -1,0 +1,383 @@
+guiTypes = {
+	containerWindowType = {
+		name = "equipment_designer_watertribe_warship_hull"
+		position = { x = 0 y = 0 }
+		size = { width = 512 height = 260 }
+		background = {
+			name = "Background"
+			spriteType = "GFX_tiled_window_transparent"
+		}
+
+		iconType = {
+			name = "equipment_image"
+			spriteType = "GFX_SD_tv_water_warship"
+			position = { x = 4 y = 0 }
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "module_slots"
+			position = { x = 0 y = 0 }
+			size = { width = 100% height = 100% }
+			containerWindowType = {
+				name = "fixed_ship_sails_slot"
+				position = { x = 0 y = 0 }
+				size = { width = 100% height = 100% }
+				containerWindowType = {
+					name = "sails"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_galley_main_sail"
+						position = { x = 88 y = 22 }
+						scale = 0.88
+						alwaystransparent = yes
+					}
+				}
+			}
+
+			containerWindowType = {
+				name = "fixed_ship_storage_slot"
+				position = { x = 0 y = 0 }
+				size = { width = 100% height = 100% }
+				containerWindowType = {
+					name = "storage_room"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_storage_2"
+						position = { x = 40 y = 125 }
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = {
+					name = "supplies"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_cutter_supplies"
+						position = { x = 145 y = 175 } scale = 0.8
+						alwaystransparent = yes
+					}
+				}
+			}
+
+			containerWindowType = {
+				name = "fixed_ship_mast_slot"
+				position = { x = 0 y = 0 }
+				size = { width = 100% height = 100% }
+				containerWindowType = {
+					name = "crows_nest"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_lookout"
+						position = { x = 80 y = 22 }
+						alwaystransparent = yes
+					}
+				}
+			}
+
+			containerWindowType = {
+				name = "fixed_ship_crew_slot"
+				position = { x = 0 y = 0 }
+				size = { width = 100% height = 100% }
+				containerWindowType = {
+					name = "ship_archers"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_archers"
+						position = { x = 390 y = 25 }
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = {
+					name = "ship_waterbender_crew"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_waterbender"
+						position = { x = 390 y = 25 }
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = { name = "fixed_ship_crew_slot" position = { x = 0 y = 0 } size = { width = 100% height = 100% } }
+				containerWindowType = {
+					name = "ship_boarding@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_ship_boarding" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+				containerWindowType = {
+					name = "maintenance_crew@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_maintenance_crew" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+			}
+
+			containerWindowType = {
+				name = "fixed_ship_artillery_slot"
+				position = { x = 0 y = 0 }
+				size = { width = 100% height = 100% }
+				containerWindowType = {
+					name = "ship_catapult"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_catapult"
+						position = { x = 318 y = 159 }
+						scale = 0.92
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = {
+					name = "ship_ballista"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_ballista"
+						position = { x = 314 y = 143 }
+						alwaystransparent = yes
+					}
+				}
+			}
+
+			containerWindowType = {
+				name = "deck_1_custom_slot"
+				position = { x = 0 y = 0 }
+				size = { width = 100% height = 100% }
+				containerWindowType = {
+					name = "ship_catapult"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_catapult"
+						position = { x = 264 y = 160 }
+						scale = 0.92
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = {
+					name = "ship_ballista"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_ballista"
+						position = { x = 260 y = 144 }
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = {
+					name = "ship_waterbender_crew"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_waterbender"
+						position = { x = 338 y = 25 }
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = {
+					name = "ship_archers"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_archers"
+						position = { x = 338 y = 25 }
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = { name = "deck_1_custom_slot" position = { x = 0 y = 0 } size = { width = 100% height = 100% } }
+				containerWindowType = {
+					name = "mine_layer@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_ship_mine_warfare" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+				containerWindowType = {
+					name = "ship_boarding@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_ship_boarding" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+			}
+
+			containerWindowType = {
+				name = "deck_2_custom_slot"
+				position = { x = 0 y = 0 }
+				size = { width = 100% height = 100% }
+				containerWindowType = {
+					name = "ship_catapult"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_catapult"
+						position = { x = 372 y = 158 }
+						scale = 0.92
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = {
+					name = "ship_ballista"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_ballista"
+						position = { x = 368 y = 142 }
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = {
+					name = "ship_archers"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_archers"
+						position = { x = 293 y = 25 }
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = {
+					name = "ship_waterbender_crew"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_waterbender"
+						position = { x = 293 y = 25 }
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = { name = "deck_2_custom_slot" position = { x = 0 y = 0 } size = { width = 100% height = 100% } }
+				containerWindowType = {
+					name = "mine_layer@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_ship_mine_warfare" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+				containerWindowType = {
+					name = "ship_boarding@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_ship_boarding" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+			}
+			containerWindowType = {
+				name = "fixed_ship_armor_slot"
+				position = { x = 0 y = 0 }
+				size = { width = 100% height = 100% }
+				containerWindowType = { name = "fixed_ship_armor_slot" position = { x = 0 y = 0 } size = { width = 100% height = 100% } }
+				containerWindowType = {
+					name = "heavy_hull_reinforcement@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_heavy_hull_reinforcement" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+			}
+
+			containerWindowType = {
+				name = "aftercastle_custom_slot"
+				position = { x = 0 y = 0 }
+				size = { width = 100% height = 100% }
+				containerWindowType = {
+					name = "ship_archers"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_archers"
+						position = { x = 28 y = 22 }
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = {
+					name = "ship_waterbender_crew"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_waterbender"
+						position = { x = 28 y = 22 }
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = { name = "aftercastle_custom_slot" position = { x = 0 y = 0 } size = { width = 100% height = 100% } }
+				containerWindowType = {
+					name = "maintenance_crew@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_maintenance_crew" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+				containerWindowType = {
+					name = "ship_boarding@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_ship_boarding" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+				containerWindowType = {
+					name = "supplies@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_supplies" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+			}
+
+			containerWindowType = {
+				name = "forecastle_custom_slot"
+				position = { x = 0 y = 0 }
+				size = { width = 100% height = 100% }
+				containerWindowType = {
+					name = "ship_waterbender_crew"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 100% }
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_SM_waterbender"
+						position = { x = 443 y = 25 }
+						alwaystransparent = yes
+					}
+				}
+				containerWindowType = { name = "forecastle_custom_slot" position = { x = 0 y = 0 } size = { width = 100% height = 100% } }
+				containerWindowType = {
+					name = "supplies@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_supplies" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+				containerWindowType = {
+					name = "maintenance_crew@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_maintenance_crew" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+				containerWindowType = {
+					name = "ship_boarding@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_ship_boarding" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+			}
+
+			containerWindowType = {
+				name = "mast_custom_slot"
+				position = { x = 0 y = 0 }
+				size = { width = 100% height = 100% }
+				containerWindowType = { name = "mast_custom_slot" position = { x = 0 y = 0 } size = { width = 100% height = 100% } }
+				containerWindowType = {
+					name = "sails@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_sails" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+				containerWindowType = {
+					name = "crows_nest@highlight"
+					position = { x = 435 y = 100 } size = { width = 76 height = 46 }
+					iconType = { name = "highlight" spriteType = "GFX_EMI_bridge" position = { x = 0 y = 0 } alwaystransparent = yes }
+				}
+			}
+		}
+	}
+}

@@ -9,7 +9,7 @@
 
 capital = 230
 
-OOB = "WUL_12"
+oob = "WUL_12"
 if = {
 	limit = { has_dlc = "Man the Guns" }
 	set_naval_oob = "WUL_12_naval_mtg"
@@ -51,14 +51,9 @@ if = {
 
 }
 
-#set_research_slots = 2
 set_convoys = 10
 set_stability = 0.55 
 set_war_support = 0.6
- 
-
-
-
 
 set_politics = {
 	ruling_party = earth_culture
@@ -85,8 +80,8 @@ add_ideas = {
 }
 
 recruit_character = WUL_tycho
+recruit_character = WUL_generic
 
-#set_cosmetic_tag = WUL_puppet
 
 if = {
 	limit = { has_dlc = "Man the Guns" }
@@ -94,7 +89,6 @@ if = {
 	create_equipment_variant = {
 		name = "Trading Class"
 		type = barque_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = ship_archers_1
 			fixed_ship_armor_slot = light_hull_reinforcement_1
@@ -106,7 +100,6 @@ if = {
 	create_equipment_variant = {
 		name = "Raider Class"
 		type = galley_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = boarding_crew_1
 			fixed_ship_armor_slot = light_hull_reinforcement_1
@@ -129,11 +122,10 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #       ###   #### 
 
 
-52.5.16 ={
+0052.5.16 ={
 
-	OOB = "empty"
+	oob = "empty"
 	set_naval_oob = "empty"
-	#set_cosmetic_tag = WUL_puppet
 
 	set_popularities = {
 		water_culture = 0
@@ -145,21 +137,13 @@ permanent_spirits_and_modifiers = yes
 
 }
 
-
-
-
  ## #####  ##  ###  #####       #  ##    #
 #     #   #  # #  #   #        ## #  #  #
  #    #   #### ###    #       # # #  # #  #
   #   #   #  # #  #   #         # #  # #  #
 ##    #   #  # #  #   #         #  ##   ##
 
-
-
-106.2.4 ={
-
-	#set_cosmetic_tag = WUL_puppet
-
+0106.2.4 ={
 
 	set_popularities = {
 		water_culture = 0
@@ -178,14 +162,8 @@ permanent_spirits_and_modifiers = yes
   #   #   #  # #  #   #         #   #   #
 ##    #   #  # #  #   #         #   #   #
 
+0111.10.30 ={
 
-
-
-111.10.30 ={
-
-	#set_cosmetic_tag = WUL_puppet
 
 }
 
-# Different Ideology Leaders
-recruit_character = WUL_generic

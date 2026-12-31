@@ -1,0 +1,141 @@
+atla_aang_lifetime = {
+	has_global_flag = avatar_born_air
+	check_variable = { global.avatar = token:SAT_aang }
+	NOT = {
+		has_global_flag = avatar_cycle_broken
+		has_global_flag = avatar_misu
+	}
+}
+
+atla_avatar_unrevealed = {
+	atla_aang_lifetime = yes
+	NOT = { has_global_flag = monks_revealed_aang }
+	atla_aang_early_journey = yes
+}
+
+atla_aang_contactable = {
+	atla_avatar_unrevealed = no
+	atla_aang_lifetime = yes
+	atla_aang_hidden_in_ice = no
+	has_variable = global.avatar_location
+	NOT = {
+		has_global_flag = avatar_captured
+		has_global_flag = avatar_en_route
+		has_global_flag = avatar_on_ship
+	}
+}
+
+atla_aang_early_journey = {
+	has_start_date < 13.1.1
+	NOT = {
+		OR = {
+			has_global_flag = atla_aang_returned
+			is_in_array = { array = global.avatar_team value = token:SWT_katara }
+			is_in_array = { array = global.avatar_team value = token:SWT_sokka }
+			is_in_array = { array = global.avatar_team value = token:SAT_momo }
+		}
+	}
+}
+
+atla_aang_open_to_diplomacy = {
+	atla_aang_host_decisions = yes
+	check_variable = { mtth:avatar_opinion < 100 }
+}
+
+atla_can_sway_aang = {
+	atla_aang_open_to_diplomacy = yes
+	NOT = { has_variable = atla_aang_sway_days }
+}
+
+atla_can_gift_aang = {
+	atla_aang_open_to_diplomacy = yes
+	NOT = { has_variable = atla_aang_gift_days }
+	check_variable = { var = money_variable value = 15 compare = greater_than_or_equals }
+}
+
+atla_aang_can_expand_party = {
+	atla_avatar_unrevealed = no
+	atla_aang_rejects_leader = no
+	atla_hosts_aang = yes
+	atla_aang_lifetime = yes
+	check_variable = { global.avatar_team^num > 0 }
+	check_variable = { global.avatar_team^num < 7 }
+}
+
+atla_can_invite_bumi = {
+	atla_aang_can_expand_party = yes
+	atla_aang_early_journey = yes
+	check_variable = { var = mtth:avatar_opinion value = 25 compare = greater_than_or_equals }
+	NOT = { is_in_array = { array = global.avatar_team value = token:ATLA_bumi } }
+}
+
+atla_can_invite_kuzon = {
+	atla_aang_can_expand_party = yes
+	atla_aang_early_journey = yes
+	check_variable = { var = mtth:avatar_opinion value = 25 compare = greater_than_or_equals }
+	NOT = { is_in_array = { array = global.avatar_team value = token:ATLA_kuzon } }
+}
+
+atla_can_invite_pasang = {
+	atla_aang_can_expand_party = yes
+	atla_aang_early_journey = yes
+	check_variable = { var = mtth:avatar_opinion value = 60 compare = greater_than_or_equals }
+	NOT = { is_in_array = { array = global.avatar_team value = token:ATLA_pasang } }
+}
+
+atla_can_invite_tashi = {
+	atla_aang_can_expand_party = yes
+	atla_aang_early_journey = yes
+	check_variable = { var = mtth:avatar_opinion value = 60 compare = greater_than_or_equals }
+	NOT = { is_in_array = { array = global.avatar_team value = token:ATLA_tashi } }
+}
+
+atla_can_invite_katara = {
+	atla_aang_can_expand_party = yes
+	NOT = { atla_aang_early_journey = yes }
+	check_variable = { var = mtth:avatar_opinion value = 25 compare = greater_than_or_equals }
+	NOT = { is_in_array = { array = global.avatar_team value = token:SWT_katara } }
+}
+
+atla_can_invite_sokka = {
+	atla_aang_can_expand_party = yes
+	NOT = { atla_aang_early_journey = yes }
+	check_variable = { var = mtth:avatar_opinion value = 25 compare = greater_than_or_equals }
+	NOT = { is_in_array = { array = global.avatar_team value = token:SWT_sokka } }
+}
+
+atla_can_invite_toph = {
+	atla_aang_can_expand_party = yes
+	NOT = { atla_aang_early_journey = yes }
+	check_variable = { var = mtth:avatar_opinion value = 60 compare = greater_than_or_equals }
+	NOT = { is_in_array = { array = global.avatar_team value = token:ATLA_toph } }
+}
+
+atla_can_invite_zuko = {
+	atla_aang_can_expand_party = yes
+	NOT = { atla_aang_early_journey = yes }
+	check_variable = { var = mtth:avatar_opinion value = 60 compare = greater_than_or_equals }
+	NOT = { is_in_array = { array = global.avatar_team value = token:ATLA_zuko } }
+}
+
+atla_group_lesson_ready = {
+	atla_aang_early_journey = no
+	check_variable = { mtth:atla_group_teachers = 4 }
+}
+
+atla_journal_open = {
+	check_variable = { show_avatar = 1 }
+	NOT = { has_global_flag = avatar_cycle_broken }
+}
+
+atla_journal_overview = {
+	OR = {
+		NOT = { has_variable = atla_journal_page }
+		NOT = {
+			OR = {
+				check_variable = { atla_journal_page = 1 }
+				check_variable = { atla_journal_page = 3 }
+			}
+		}
+	}
+}

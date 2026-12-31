@@ -1,0 +1,126 @@
+defined_text = {
+	name = AtlaCourtRole
+	text = {
+		trigger = { atla_hostile_to_avatar = yes }
+		localization_key = ATLA_TEMPLE_HOSTILE
+	}
+	text = {
+		trigger = { atla_aang_rejects_leader = yes }
+		localization_key = ATLA_ROLE_REJECTED
+	}
+	text = {
+		trigger = { atla_aang_has_bid = yes atla_hosts_aang = yes }
+		localization_key = ATLA_ROLE_DEFEND
+	}
+	text = {
+		trigger = { atla_aang_has_bid = yes }
+		localization_key = ATLA_ROLE_BID
+	}
+	text = {
+		trigger = { atla_hosts_aang = yes }
+		localization_key = ATLA_ROLE_HOST
+	}
+	text = {
+		trigger = { OR = { has_variable = atla_aang_sway_days has_variable = atla_aang_gift_days } }
+		localization_key = ATLA_ROLE_DIPLOMACY
+	}
+	text = { localization_key = ATLA_ROLE_IDLE }
+}
+
+defined_text = {
+	name = AtlaVisitStatus
+	text = {
+		trigger = { atla_avatar_unrevealed = yes }
+		localization_key = ATLA_VISIT_SECRET
+	}
+	text = {
+		trigger = { atla_hostile_to_avatar = yes }
+		localization_key = ATLA_TEMPLE_HOSTILE_STATUS
+	}
+	text = {
+		trigger = { has_variable = global.atla_training_destination }
+		localization_key = ATLA_VISIT_PERMISSION
+	}
+	text = {
+		trigger = { atla_aang_rejects_leader = yes }
+		localization_key = ATLA_RELATIONS_REJECTED
+	}
+	text = {
+		trigger = { atla_aang_contactable = no }
+		localization_key = ATLA_NO_CONTACT
+	}
+	text = {
+		trigger = { has_variable = global.atla_aang_hunt_days }
+		localization_key = ATLA_HUNT_ACTIVE
+	}
+	text = {
+		trigger = { atla_aang_has_bid = yes }
+		localization_key = ATLA_BID_SENT
+	}
+	text = {
+		trigger = { has_variable = global.atla_aang_vote_days }
+		localization_key = ATLA_VISIT_CONTEST
+	}
+	text = {
+		trigger = { has_variable = global.atla_aang_stay_days }
+		localization_key = ATLA_VISIT_LOCK
+	}
+	text = {
+		trigger = { atla_hosts_aang = yes }
+		localization_key = ATLA_VISIT_HOST
+	}
+	text = {
+		trigger = { atla_aang_trusts_host = no }
+		localization_key = ATLA_VISIT_OPINION
+	}
+	text = {
+		trigger = { atla_aang_can_receive = no }
+		localization_key = ATLA_VISIT_CAPITAL
+	}
+	text = { localization_key = ATLA_VISIT_READY }
+}
+
+defined_text = {
+	name = AtlaTrainingElement
+	text = {
+		trigger = { var:global.atla_training_destination = { atla_host_element_water = yes } }
+		localization_key = ATLA_STUDY_WATER
+	}
+	text = {
+		trigger = { var:global.atla_training_destination = { atla_host_element_earth = yes } }
+		localization_key = ATLA_STUDY_EARTH
+	}
+	text = { localization_key = ATLA_STUDY_FIRE }
+}
+
+defined_text = {
+	name = AtlaVisitButton
+	text = {
+		trigger = { atla_aang_has_bid = yes }
+		localization_key = ATLA_BID_PLACED
+	}
+	text = {
+		trigger = { atla_hosts_aang = yes }
+		localization_key = ATLA_BID_STAY
+	}
+	text = { localization_key = ATLA_BID_INVITE }
+}
+
+
+defined_text = {
+	name = AtlaInsultCost
+	text = {
+		trigger = { has_variable = atla_aang_insult_days }
+		localization_key = ATLA_INSULT_WAIT
+	}
+	text = { localization_key = ATLA_INSULT_EXCHANGE }
+}
+
+defined_text = {
+	name = AtlaHuntCost
+	text = {
+		trigger = { has_variable = global.atla_aang_hunt_wait }
+		localization_key = ATLA_HUNT_WAIT
+	}
+	text = { localization_key = ATLA_HUNT_PRICE }
+}

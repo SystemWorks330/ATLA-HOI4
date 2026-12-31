@@ -54,7 +54,6 @@ VertexShader =
 		
 			vPos = mul( ViewProjectionMatrix, vPos );
 			
-			// move z value slightly closer to camera to avoid intersections with terrain
 			float vNewZ = dot( vDistortedPos, float4( GetMatrixData( ViewProjectionMatrix, 2, 0 ), GetMatrixData( ViewProjectionMatrix, 2, 1 ), GetMatrixData( ViewProjectionMatrix, 2, 2 ), GetMatrixData( ViewProjectionMatrix, 2, 3 ) ) );
 			
 			Out.vPosition = float4( vPos.xy, vNewZ, vPos.w );
@@ -75,7 +74,7 @@ PixelShader =
 		float4 main( VS_OUTPUT v ) : PDX_COLOR
 		{
 			float4 vSample = tex2D( DiffuseTexture, v.vTexCoord );
-			vSample.a *= Transp_OffsetX.x;// * vFade;	
+			vSample.a *= Transp_OffsetX.x;
 			vSample.rgb *= 1.0f - ( DayNightFactor( CalcGlobeNormal( v.vPrepos.xz ) ) * 0.35f );
 			return vSample;
 		}

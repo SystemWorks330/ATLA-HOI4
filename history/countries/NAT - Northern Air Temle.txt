@@ -1,11 +1,8 @@
 capital = 316
 
-OOB = "NAT_12"
+oob = "NAT_12"
 
 AIR_generic_starting_tech = yes
-
-
-#set_research_slots = 2
 
 set_convoys = 100
 
@@ -71,8 +68,6 @@ every_character = {
 recruit_character = NAT_extinct_nation
 recruit_character = NAT_mechanist
 
-
-
 AIR_choose_council_members = yes
 
 set_variable = { council_name_1:harmony = 3 }
@@ -89,9 +84,6 @@ set_variable = { AIR_council_politics = 125 }
 
 AIR_recalc_council_support = yes
 
-
-
-
 bender_conscription_effect = yes
 factory_output_calc = yes
 throughput_variable_calc = yes
@@ -105,14 +97,13 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #       ###   #### 
 
 
-52.5.16 ={
+0052.5.16 ={
 	set_politics = {
 		ruling_party = air_culture
 		elections_allowed = no
 	}
-	OOB = "empty"
+	oob = "empty"
 	clr_country_flag = air_council_active
-	#set_cosmetic_tag = NAT_exterminated
 	retire_character = NAT_northern_monk
 	country_lock_all_division_template = yes
 	add_popularity = {
@@ -130,22 +121,13 @@ permanent_spirits_and_modifiers = yes
 
 }
 
-
-
-
-
-106.2.4 = {
-	# set_rule = {
-	# 	can_join_factions = yes
-	# }
+0106.2.4 = {
 	country_lock_all_division_template = no
-	OOB = "NAT_106"
+	oob = "NAT_106"
 	remove_ideas = no_ruler
 	remove_ideas = NAT_bison_polo
-	#set_cosmetic_tag = NAT_mechanist
 	add_political_power = 650
 
-	#set_research_slots = 4
 
 	clr_country_flag = air_nation
 	clr_country_flag = AIR_special_forces

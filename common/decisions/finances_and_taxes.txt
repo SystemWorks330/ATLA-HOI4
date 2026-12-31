@@ -59,8 +59,6 @@ taxation_category = {
 		}
 	}
 
-
-	
 	research_investment_very_low = {
 
 		icon = research_boost
@@ -171,9 +169,6 @@ taxation_category = {
 		}
         days_remove = -1
 
-		#research_bonus = {
-		#	society_reforms = 0.05
-		#}
 		
         modifier = {
         	weekly_war_weariness = -0.01
@@ -1613,8 +1608,6 @@ taxation_category = {
 		}
 	}
 
-
-
 	###   ###  #   # #   #  ###    #####  ###  #   # ####  ###  
 	#  # #   # ##  # #   # #         #   #   #  # #  #    #     
 	###  #   # # # # #   #  ##       #   #####   #   ###   ##   
@@ -1669,14 +1662,16 @@ taxation_category = {
 
 	print_money_for_deficit = {
 
-		icon = inflation
+		icon = atla_mint_coins
 
 		visible = {
 			
 		}
 		available = {
 			check_variable = {
-				tax_balance <= 0
+				var = tax_balance
+				value = 0
+				compare = less_than_or_equals
 				tooltip = income_deficit_check
 			}
 		}
@@ -1705,7 +1700,7 @@ taxation_category = {
 
 	send_tax_collectors = {
 
-		icon = inflation
+		icon = atla_tax_collectors
 
 		visible = {
 			
@@ -1765,8 +1760,6 @@ taxation_category = {
 			nobility_opinion = -10
 		}
 
-		
-
 		complete_effect = {
 			hidden_effect = { scoped_sound_effect  = "gain_gold" }
 		}
@@ -1803,8 +1796,6 @@ taxation_category = {
 		}
 	}
 
-
-
 	enact_consumption_tax = {
 
 		icon = consumption_tax
@@ -1824,8 +1815,6 @@ taxation_category = {
 			nobility_opinion = -4
 			peasant_opinion = -6
 		}
-
-		
 
 		complete_effect = {
 			hidden_effect = { scoped_sound_effect  = "gain_gold" }

@@ -52,7 +52,6 @@ float4 texCUBElod( samplerCube tex, float4 UV_Lod )
 
 #endif // PIXEL_SHADER
 
-//#define tex2Dproj shadow2DProj
 #define sampler2DShadow sampler2D
 #define tex2Dproj(samp,uv_proj) tex2Dlod0(samp, (uv_proj).xy / (uv_proj).w)
 
@@ -116,7 +115,6 @@ mat3 mul( mat3 X, mat3 Y )
 #define fmod( X, Y ) mod( X, Y )
 
 #define GetMatrixData( Matrix, row, col ) ( Matrix [ col ] [ row ] )
-//This define exist since OpenGL textures sometimes need to be flipped
 #define FIX_FLIPPED_UV( X ) ( -X )
 
 float3x3 CastTo3x3( in float4x4 M )
@@ -126,7 +124,7 @@ float3x3 CastTo3x3( in float4x4 M )
 
 float atan2(float y, float x)
 {
-	return atan(x, y); // Should x/y be flipped like this? Google thinks it should...
+	return atan(x, y);
 }
 
 float round(float x)

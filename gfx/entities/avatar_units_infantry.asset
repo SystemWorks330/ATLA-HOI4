@@ -4,12 +4,10 @@
 #####															#####
 #####						Default enities						#####
 #####															#####
-#####			Every other unit clones from this				#####
 #####															#####
 #####################################################################
 
 
-#### generic spearmen
 entity = {
 	name = "template_spearmen_entity"
 	pdxmesh = "melee_infantry_generic_01"
@@ -28,15 +26,10 @@ entity = {
 	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
 	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
 	
-	#attach = { 
-	#	Right_hand_node = "spear_1_entity"
-	#	Left_hand_node = "shield_1_entity"
-	#}
 
 	scale = 0.4
 }
 
-#### generic spearmen without shield
 
 entity = {
 	name = "template_spearmen_entity_2"
@@ -56,14 +49,10 @@ entity = {
 	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
 	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
 	
-	#attach = { 
-	#	Right_hand_node = "spear_1_entity" 
-	#}
 
 	scale = 0.4
 }
 
-#### generic spearmen with banner
 entity = {
 	name = "spearmen_entity_3"
 	pdxmesh = "melee_infantry_banner"
@@ -89,7 +78,6 @@ entity = {
 	scale = 0.4
 }
 
-#### generic swordsmen
 
 entity = {
 	name = "template_swordsmen_entity"
@@ -319,12 +307,9 @@ entity = {
 	scale = 0.4
 }
 
-
-
-############### generic infantry
 entity = {
 	clone = "template_spearmen_entity"
-	name = "infantry_entity"
+	name = "atla_infantry_entity"
 	pdxmesh = "melee_infantry_generic_01"
 
 	attach = { 
@@ -420,7 +405,6 @@ entity = {
 	scale = 0.4
 }
 
-############### water culture
 entity = {
 	clone = "template_spearmen_entity"
 	name = "watertribes_gfx_spearmen_entity"
@@ -490,7 +474,6 @@ entity = {
 
 	default_state = "idle"
 	state = { name = "attack"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 
-		#event = { time = 1.1 node="Right_hand_node" particle = "firebender_01_particle"  keep_particle = no } 
 	}
 	state = { name = "defend"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 }
 	state = { name = "support_attack"	animation = "attack_01" 	animation_blend_time = 0.3 animation_speed = 1.0 }
@@ -511,7 +494,6 @@ entity = {
 
 	default_state = "idle"
 	state = { name = "attack"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 
-		#event = { time = 1.1 node="Right_hand_node" particle = "firebender_01_particle"  keep_particle = no } 
 	}
 	state = { name = "defend"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 }
 	state = { name = "support_attack"	animation = "attack_01" 	animation_blend_time = 0.3 animation_speed = 1.0 }
@@ -532,7 +514,6 @@ entity = {
 
 	default_state = "idle"
 	state = { name = "attack"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 
-		#event = { time = 1.1 node="Right_hand_node" particle = "firebender_01_particle"  keep_particle = no } 
 	}
 	state = { name = "defend"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 }
 	state = { name = "support_attack"	animation = "attack_01" 	animation_blend_time = 0.3 animation_speed = 1.0 }
@@ -547,8 +528,23 @@ entity = {
 	scale = 0.4
 }
 
+entity = {
+	name = "SWA_swamp_monster_entity"
+	pdxmesh = "SWA_swamp_monster_mesh"
 
-############### earth culture
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "retreat" animation = "retreat" animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "attack" animation = "attack_01" animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "defend" animation = "attack_01" animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "support_attack" animation = "attack_01" animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "death" animation = "death" animation_blend_time = 0.15 animation_speed = 1.0 looping = no }
+
+	scale = 0.4
+}
+
+
 entity = {
 	clone = "template_swordsmen_entity"
 	name = "KYI_swordsmen_entity"
@@ -861,7 +857,6 @@ entity = {
 
 	default_state = "idle"
 	state = { name = "attack"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 
-		#event = { time = 1.1 node="Right_hand_node" particle = "firebender_01_particle"  keep_particle = no } 
 	}
 	state = { name = "defend"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 }
 	state = { name = "support_attack"	animation = "attack_01" 	animation_blend_time = 0.3 animation_speed = 1.0 }
@@ -882,7 +877,6 @@ entity = {
 
 	default_state = "idle"
 	state = { name = "attack"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 
-		#event = { time = 1.1 node="Right_hand_node" particle = "firebender_01_particle"  keep_particle = no } 
 	}
 	state = { name = "defend"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 }
 	state = { name = "support_attack"	animation = "attack_01" 	animation_blend_time = 0.3 animation_speed = 1.0 }
@@ -903,7 +897,6 @@ entity = {
 
 	default_state = "idle"
 	state = { name = "attack"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 
-		#event = { time = 1.1 node="Right_hand_node" particle = "firebender_01_particle"  keep_particle = no } 
 	}
 	state = { name = "defend"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 }
 	state = { name = "support_attack"	animation = "attack_01" 	animation_blend_time = 0.3 animation_speed = 1.0 }
@@ -917,9 +910,6 @@ entity = {
 	
 	scale = 0.4
 }
-
-
-############### firenation
 
 entity = {
 	clone = "template_spearmen_entity"
@@ -1060,7 +1050,6 @@ entity = {
 	name = "FIR_archers_entity"
 	pdxmesh = "FIR_archer"
 
-	#attach = { 	name = "Archer"	root = "archers_entity" }
 	attach = { 	name = "Bow"	Left_hand_node = "bow_entity" }
 
 	scale = 0.4
@@ -1175,16 +1164,12 @@ entity = {
 	scale = 0.4
 }
 
-
-#### air culture male
-
 entity = {
 	name = "airbender_entity"
 	pdxmesh = "airbender_mesh"
 
 	default_state = "idle"
 	state = { name = "attack"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 
-		#event = { time = 1.1 node="Right_hand_node" particle = "firebender_01_particle"  keep_particle = no } 
 	}
 	state = { name = "defend"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 }
 	state = { name = "support_attack"	animation = "attack_01" 	animation_blend_time = 0.3 animation_speed = 1.0 }
@@ -1199,9 +1184,6 @@ entity = {
 	scale = 0.4
 }
 
-
-
-############### sand culture
 entity = {
 	clone = "template_spearmen_entity"
 	name = "desert_gfx_spearmen_entity"
@@ -1220,7 +1202,6 @@ entity = {
 
 	default_state = "idle"
 	state = { name = "attack"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 
-		#event = { time = 1.1 node="Right_hand_node" particle = "firebender_01_particle"  keep_particle = no } 
 	}
 	state = { name = "defend"			animation = "attack_01" 			animation_blend_time = 0.3  animation_speed = 1.0 }
 	state = { name = "support_attack"	animation = "attack_01" 	animation_blend_time = 0.3 animation_speed = 1.0 }
@@ -1234,3 +1215,5 @@ entity = {
 	
 	scale = 0.4
 }
+
+entity = { clone = "NWT_waterbender_entity" name = "waterbender_entity" }

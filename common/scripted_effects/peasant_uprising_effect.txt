@@ -458,7 +458,6 @@ tech_and_template = {
 		}
 		division_template = {
 			name = "Angry Peasants"
-			#is_locked = yes
 			priority = 0
 			regiments = {
 				peasant_unit = { x = 0 y = 0 }
@@ -484,8 +483,8 @@ tech_and_template = {
 			}
 			division_template = {
 				name = "Angry Nobles"
-				#is_locked = yes
 				priority = 0
+				override_model = airbender_entity
 				regiments = {
 					airbender = { x = 0 y = 0 }
 					airbender = { x = 0 y = 1 }
@@ -511,8 +510,8 @@ tech_and_template = {
 			}
 			division_template = {
 				name = "Angry Nobles"
-				#is_locked = yes
 				priority = 0
+				override_model = earthbender_entity
 				regiments = {
 					earthbender = { x = 0 y = 0 }
 					earthbender = { x = 0 y = 1 }
@@ -538,8 +537,8 @@ tech_and_template = {
 			}
 			division_template = {
 				name = "Angry Nobles"
-				#is_locked = yes
 				priority = 0
+				override_model = waterbender_entity
 				regiments = {
 					waterbender = { x = 0 y = 0 }
 					waterbender = { x = 0 y = 1 }
@@ -565,8 +564,8 @@ tech_and_template = {
 			}
 			division_template = {
 				name = "Angry Nobles"
-				#is_locked = yes
 				priority = 0
+				override_model = firebender_entity
 				regiments = {
 					firebender = { x = 0 y = 0 }
 					firebender = { x = 0 y = 1 }
@@ -647,7 +646,6 @@ peasant_victory_without_tag_switch = {
 
 
 calculate_revolt_risk_var = {
-	##### revolt risk base
 
 	set_variable = { peasant_revolt_risk_var = modifier@peasant_opinion }
 	multiply_variable = { peasant_revolt_risk_var = -0.01 }
@@ -661,14 +659,12 @@ calculate_revolt_risk_var = {
 	add_to_variable = { peasant_revolt_risk_variable = labourers_revolt_risk_var }
 	multiply_variable = { peasant_revolt_risk_variable = 100 }
 
-	##### authority factor
 
 	set_variable = { authority_revolt_factor = current_authority }
 	multiply_variable = { authority_revolt_factor = 0.01 }
 
 	multiply_variable = { peasant_revolt_risk_variable = authority_revolt_factor }
 
-	### literacy factor
 
 	set_variable = { literacy_revolt_factor = 50 }
 	add_to_variable = { literacy_revolt_factor = literacy_variable }
@@ -676,7 +672,6 @@ calculate_revolt_risk_var = {
 
 	multiply_variable = { peasant_revolt_risk_variable = literacy_revolt_factor }
 
-	### stability factor
 
 	set_variable = { stability_revolt_factor = 1 }
 	subtract_from_variable = { stability_revolt_factor = var:stability@ROOT }
@@ -689,7 +684,6 @@ calculate_revolt_risk_var = {
 	
 	multiply_variable = { peasant_revolt_risk_variable = stability_revolt_factor }
 
-	### modifier factor
 
 	set_variable = { revolt_factor_modifier = 1 }
 	add_to_variable = { revolt_factor_modifier = modifier@revolt_risk }

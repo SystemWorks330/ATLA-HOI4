@@ -1,0 +1,92 @@
+###########################
+###########################
+
+add_namespace = western
+
+country_event = {
+	id = western.1
+	title = western.1.t
+	desc = western.1.d
+	picture = GFX_report_event_west_temple
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	immediate = {
+		set_country_flag = meetings_disrupted
+	}
+
+	option = {
+		name = western.1.a
+		ai_chance = { 
+			base = 99
+		}
+	}
+
+	option = {
+		name = western.1.b
+		ai_chance = { 
+			base = 1
+		}
+	}
+}
+country_event = {
+	id = western.2
+	title = western.2.t
+	desc = western.2.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = western.2.a
+
+		FIR = {
+			add_country_leader_trait = known_mass_murderer
+			add_named_threat = {
+				name = fire_nations_genocide_attempt
+				threat = 40
+			}
+			
+		}
+		ROOT = {
+			add_to_variable = {
+				name = ROOT.knowledge_variable
+				value = 500
+			}
+			add_country_leader_trait = icon_of_resistance
+			set_rule = {
+				desc = airbenders_wish_to_fight_against_aggressors
+				can_send_volunteers = yes
+			}
+		}
+	}	
+}
+country_event = {
+	id = western.3
+	title = western.3.t
+	desc = western.3.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = western.3.a
+		EAR = {
+			add_country_leader_trait = known_mass_murderer
+			add_named_threat = {
+				name = Ba_Sing_Se_genocide_attempt
+				threat = 40
+			}
+			
+		}
+		ROOT = {
+			add_to_variable = {
+				name = ROOT.knowledge_variable
+				value = 200
+			}
+			add_country_leader_trait = icon_of_resistance
+			set_rule = {
+				desc = airbenders_wish_to_fight_against_aggressors
+				can_send_volunteers = yes
+			}
+		}
+	}
+}

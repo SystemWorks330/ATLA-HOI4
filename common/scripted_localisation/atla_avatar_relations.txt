@@ -1,0 +1,166 @@
+defined_text = {
+	name = AtlaPartyStatus
+	text = {
+		trigger = { atla_aang_rejects_leader = yes }
+		localization_key = ATLA_RELATIONS_REJECTED
+	}
+	text = {
+		trigger = { NOT = { atla_aang_contactable = yes } }
+		localization_key = ATLA_NO_CONTACT
+	}
+	text = {
+		trigger = { NOT = { atla_hosts_aang = yes } }
+		localization_key = ATLA_PARTY_AWAY
+	}
+	text = {
+		trigger = { check_variable = { global.avatar_team^num > 6 } }
+		localization_key = ATLA_PARTY_FULL
+	}
+	text = { localization_key = ATLA_PARTY_CHOOSE }
+}
+
+defined_text = {
+	name = AtlaAangTier
+	text = {
+		trigger = { atla_hostile_to_avatar = yes }
+		localization_key = ATLA_TEMPLE_HOSTILE
+	}
+	text = {
+		trigger = { atla_aang_rejects_leader = yes }
+		localization_key = ATLA_TIER_SHUNNED
+	}
+	text = {
+		trigger = { NOT = { check_variable = { mtth:avatar_opinion < 60 } } }
+		localization_key = ATLA_TIER_TRUST
+	}
+	text = {
+		trigger = { NOT = { check_variable = { mtth:avatar_opinion < 25 } } }
+		localization_key = ATLA_TIER_FRIENDLY
+	}
+	text = {
+		trigger = { NOT = { check_variable = { mtth:avatar_opinion < 0 } } }
+		localization_key = ATLA_TIER_NEUTRAL
+	}
+	text = { localization_key = ATLA_TIER_WARY }
+}
+
+defined_text = {
+	name = AtlaRecruitBumi
+	text = {
+		trigger = { is_in_array = { array = global.avatar_team value = token:ATLA_bumi } }
+		localization_key = ATLA_WITH_AANG
+	}
+	text = {
+		trigger = { atla_can_invite_bumi = yes }
+		localization_key = ATLA_INVITE
+	}
+	text = { localization_key = ATLA_ACTION_AWAY }
+}
+
+defined_text = {
+	name = AtlaRecruitKuzon
+	text = {
+		trigger = { is_in_array = { array = global.avatar_team value = token:ATLA_kuzon } }
+		localization_key = ATLA_WITH_AANG
+	}
+	text = {
+		trigger = { atla_can_invite_kuzon = yes }
+		localization_key = ATLA_INVITE
+	}
+	text = { localization_key = ATLA_ACTION_AWAY }
+}
+
+defined_text = {
+	name = AtlaRecruitPasang
+	text = {
+		trigger = { is_in_array = { array = global.avatar_team value = token:ATLA_pasang } }
+		localization_key = ATLA_WITH_AANG
+	}
+	text = {
+		trigger = { atla_can_invite_pasang = yes }
+		localization_key = ATLA_INVITE
+	}
+	text = { localization_key = ATLA_ACTION_AWAY }
+}
+
+defined_text = {
+	name = AtlaRecruitTashi
+	text = {
+		trigger = { is_in_array = { array = global.avatar_team value = token:ATLA_tashi } }
+		localization_key = ATLA_WITH_AANG
+	}
+	text = {
+		trigger = { atla_can_invite_tashi = yes }
+		localization_key = ATLA_INVITE
+	}
+	text = { localization_key = ATLA_ACTION_AWAY }
+}
+
+defined_text = {
+	name = AtlaRecruitKatara
+	text = {
+		trigger = { is_in_array = { array = global.avatar_team value = token:SWT_katara } }
+		localization_key = ATLA_WITH_AANG
+	}
+	text = {
+		trigger = { atla_can_invite_katara = yes }
+		localization_key = ATLA_INVITE
+	}
+	text = { localization_key = ATLA_ACTION_AWAY }
+}
+
+defined_text = {
+	name = AtlaRecruitSokka
+	text = {
+		trigger = { is_in_array = { array = global.avatar_team value = token:SWT_sokka } }
+		localization_key = ATLA_WITH_AANG
+	}
+	text = {
+		trigger = { atla_can_invite_sokka = yes }
+		localization_key = ATLA_INVITE
+	}
+	text = { localization_key = ATLA_ACTION_AWAY }
+}
+
+defined_text = {
+	name = AtlaRecruitToph
+	text = {
+		trigger = { is_in_array = { array = global.avatar_team value = token:ATLA_toph } }
+		localization_key = ATLA_WITH_AANG
+	}
+	text = {
+		trigger = { atla_can_invite_toph = yes }
+		localization_key = ATLA_INVITE
+	}
+	text = { localization_key = ATLA_ACTION_AWAY }
+}
+
+defined_text = {
+	name = AtlaRecruitZuko
+	text = {
+		trigger = { is_in_array = { array = global.avatar_team value = token:ATLA_zuko } }
+		localization_key = ATLA_WITH_AANG
+	}
+	text = {
+		trigger = { atla_can_invite_zuko = yes }
+		localization_key = ATLA_INVITE
+	}
+	text = { localization_key = ATLA_ACTION_AWAY }
+}
+
+defined_text = {
+	name = AtlaGroupLesson
+	text = {
+		trigger = { atla_aang_contactable = no }
+		localization_key = ATLA_LESSON_PAUSED
+	}
+	text = {
+		trigger = { check_variable = { var = global.avatar_state value = 100 compare = greater_than_or_equals } }
+		localization_key = ATLA_LESSON_MASTERED
+	}
+	text = {
+		trigger = { atla_group_lesson_ready = yes }
+		localization_key = ATLA_LESSON_ACTIVE
+	}
+	text = { localization_key = ATLA_LESSON_PROGRESS }
+}

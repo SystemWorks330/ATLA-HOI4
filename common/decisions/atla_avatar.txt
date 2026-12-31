@@ -1,0 +1,145 @@
+atla_hosting_avatar = {
+
+	atla_host_audience = {
+		icon = gyatso_and_aang
+		visible = {
+			atla_aang_host_decisions = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ATLA_REQ_HOST_AUDIENCE
+				atla_can_sway_aang = yes
+			}
+		}
+		cost = 25
+		days_re_enable = 30
+		complete_effect = {
+			custom_effect_tooltip = ATLA_AUDIENCE_TT
+			hidden_effect = { atla_sway_aang = yes }
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 has_political_power < 75 }
+			modifier = { factor = 0 NOT = { check_variable = { mtth:avatar_opinion < 90 } } }
+		}
+	}
+
+	atla_host_gift = {
+		icon = trade_icon
+		visible = {
+			atla_aang_host_decisions = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ATLA_REQ_HOST_GIFT
+				atla_can_gift_aang = yes
+			}
+		}
+		custom_cost_trigger = { check_variable = { var = money_variable value = 15 compare = greater_than_or_equals } }
+		custom_cost_text = ATLA_FRUIT_PRICE
+		days_re_enable = 60
+		complete_effect = {
+			custom_effect_tooltip = ATLA_FRUIT_TT
+			hidden_effect = { atla_gift_aang = yes }
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 check_variable = { money_variable < 60 } }
+			modifier = { factor = 0 NOT = { check_variable = { mtth:avatar_opinion < 75 } } }
+		}
+	}
+
+	atla_local_lesson = {
+		icon = research_boost
+		visible = {
+			atla_aang_host_decisions = yes
+			atla_local_lesson_available = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ATLA_REQ_LOCAL_LESSON
+				atla_can_train_aang = yes
+			}
+		}
+		cost = 20
+		complete_effect = {
+			custom_effect_tooltip = ATLA_ELEMENT_LESSON_TT
+			hidden_effect = { atla_teach_element = yes }
+		}
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 0 has_political_power < 65 }
+			modifier = { factor = 0 atla_aang_has_required_mastery = yes }
+		}
+	}
+
+	atla_meditate = {
+		icon = spare_the_nomads
+		visible = {
+			atla_aang_host_decisions = yes
+			check_variable = { global.avatar_spirituality < 100 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ATLA_REQ_MEDITATE
+				atla_can_meditate = yes
+			}
+		}
+		cost = 15
+		complete_effect = {
+			custom_effect_tooltip = ATLA_MEDITATE_TT
+			hidden_effect = { atla_teach_meditation = yes }
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 has_political_power < 65 }
+			modifier = { factor = 0 NOT = { check_variable = { global.avatar_spirituality < 35 } } }
+		}
+	}
+
+	atla_practice_state = {
+		icon = GFX_ability_atla_avatar_state
+		visible = {
+			atla_aang_host_decisions = yes
+			check_variable = { global.avatar_state < 100 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ATLA_REQ_PRACTICE_STATE
+				atla_can_practice_state = yes
+			}
+		}
+		cost = 25
+		complete_effect = {
+			custom_effect_tooltip = ATLA_PRACTICE_TT
+			hidden_effect = { atla_teach_control = yes }
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 has_political_power < 80 }
+			modifier = { factor = 0 NOT = { check_variable = { global.avatar_state < 50 } } }
+		}
+	}
+
+	atla_offer_command = {
+		icon = general
+		visible = {
+			atla_aang_host_decisions = yes
+			atla_aang_appointed = no
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ATLA_REQ_OFFER_COMMAND
+				atla_can_appoint_aang = yes
+			}
+		}
+		cost = 0
+		complete_effect = {
+			custom_effect_tooltip = ATLA_APPOINT_DECISION_TT
+			hidden_effect = { atla_appoint_aang = yes }
+		}
+		ai_will_do = {
+			base = 3
+		}
+	}
+}

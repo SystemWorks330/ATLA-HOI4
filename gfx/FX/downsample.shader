@@ -32,8 +32,6 @@ VertexStruct VS_OUTPUT_DOWNSAMPLE
 	float2 uv				: TEXCOORD0;
 };
 
-
-
 VertexShader =
 {
 	MainCode VertexShader
@@ -62,7 +60,6 @@ PixelShader =
 		float4 main( VS_OUTPUT_DOWNSAMPLE Input ) : PDX_COLOR
 		{
 			float4 vColor = tex2Dlod0( MainScene, Input.uv );
-			//float vMax = saturate( max( max( vColor.r, vColor.g ), vColor.b ) - BrightThreshold );
 			float vMax = max(0, max( max( vColor.r, vColor.g ), vColor.b ) - BrightThreshold );
 			vMax /= (0.5 + vMax);
 			vMax += vColor.a * EmissiveBloomStrength;

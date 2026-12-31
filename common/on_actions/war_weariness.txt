@@ -16,22 +16,18 @@ on_actions = {
 			set_variable = { war_weariness_peanalty_half = mtth:war_weariness_peanalty }
 			divide_variable = { war_weariness_peanalty_half = 2 }
 
-			# factor
 			set_variable = { war_exhaustion_factor_calc = 1 }
 			add_to_variable = { war_exhaustion_factor_calc = modifier@war_weariness_factor }
 			clamp_variable = { 
 				var = war_exhaustion_factor_calc 
 				min = 0 
-				#max = 0
 			}
 
-			# negative factor
 			set_variable = { war_exhaustion_negative_factor_calc = 1 }
 			subtract_from_variable = { war_exhaustion_negative_factor_calc = modifier@war_weariness_factor }
 			clamp_variable = { 
 				var = war_exhaustion_negative_factor_calc 
 				min = 0 
-				#max = 0
 			}
 			
 			set_variable = { war_exhaustion_variable = war_exhaustion_variable }
@@ -56,7 +52,6 @@ on_actions = {
 	on_weekly = {
 		effect = {
 
-			#### weekly addition
 
 			set_variable = { war_exhaustion_weekly = 0 }
 			add_to_variable = { war_exhaustion_weekly = modifier@weekly_war_weariness }
@@ -76,11 +71,6 @@ on_actions = {
 
 			add_to_variable = { weekly_accumulated_exhaustion = war_exhaustion_weekly }
 			clamp_variable = { var = weekly_accumulated_exhaustion min = 0 max = 100 }
-
-			################## end weekly addition
-
-
-			################## casualties
 
 			set_variable = { weariness_casualties = casualties }
 			subtract_from_variable = { weariness_casualties = already_accounted_casualties }
@@ -107,9 +97,6 @@ on_actions = {
 			add_to_variable = { casualty_accumulated_exhaustion = weariness_casualties }
 			clamp_variable = { var = casualty_accumulated_exhaustion min = 0 max = 100 }
 
-			################## end casualties
-
-
 			#### occupation ###
 
 			set_variable = { occupation_war_exhaustion = 0 }
@@ -119,7 +106,7 @@ on_actions = {
 			subtract_from_temp_variable = { occupied_states_variable = num_core_states }
 			multiply_temp_variable = { 
 				occupied_states_variable = 0.005 
-			}	### severeness modifier
+			}
 
 			add_to_variable = { occupation_war_exhaustion = occupied_states_variable }
 
@@ -138,12 +125,6 @@ on_actions = {
 
 			add_to_variable = { occupation_accumulated_exhaustion = occupation_war_exhaustion }
 			clamp_variable = { var = occupation_accumulated_exhaustion min = 0 max = 100 }
-
-			################## end occupation
-
-			
-
-			################## add up
 
 			set_variable = { war_exhaustion_variable = 0 }
 

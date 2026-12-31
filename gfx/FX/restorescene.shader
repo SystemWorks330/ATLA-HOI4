@@ -60,8 +60,6 @@ VertexStruct VS_OUTPUT_BLOOM
 	float2 uv				: TEXCOORD0;
 };
 
-
-
 VertexShader =
 {
 	MainCode VertexShader
@@ -108,7 +106,7 @@ PixelShader =
 			return color;
 		}
 		
-		static const float2 LevelValue = float2( 0.04f, 0.8f );    // First: DARKNESS 0.0 Normal, the higher the darker   Second: Brightness, Lower = brighter
+		static const float2 LevelValue = float2( 0.04f, 0.8f );
 		float4 RestoreScene( float3 inColor )
 		{
 		#ifdef COLOR_LUT
@@ -128,10 +126,7 @@ PixelShader =
 		#endif
 		}
 		
-		// Exposure *******************************************************
 		#define ADJUSTED_EXPOSURE
-		//#define AUTO_KEY_ADJUSTED_EXPOSURE
-		//#define FIXED_EXPOSURE
 		float3 Exposure(float3 inColor)
 		{
 		#ifdef ADJUSTED_EXPOSURE
@@ -151,7 +146,6 @@ PixelShader =
 		#endif
 		}
 		
-		// Tonemapping *****************************************************
 		float3 Uncharted2Tonemap(float3 x)
 		{
 			float A = 0.22;
@@ -164,9 +158,6 @@ PixelShader =
 			return ((x*(A*x+C*B)+D*E)/(x*(A*x+B)+D*F))-E/F;
 		}
 		
-		//#define REINHARD
-		//#define REINHARD_MODIFIED
-		//#define FILMIC
 		#define UNCHARTED
 		float3 ToneMap(float3 inColor)
 		{
@@ -181,7 +172,6 @@ PixelShader =
 			float LDRLuminance = (Luminance * (1.0 + (Luminance / LumWhite2))) / (1.0 + Luminance);
 		
 			float vScale = LDRLuminance / Luminance;
-			//return LDRLuminance.xxx;
 			return pow(inColor * vScale, vec3(1.0 / 2.2);
 		#endif
 		
@@ -209,7 +199,7 @@ PixelShader =
 			
 		#ifdef BLOOM
 			float3 bloom = tex2Dlod0( RestoreBloom, Input.uv * BloomToScreenScale ).rgb;
-			color = bloom.rgb + color; // todo * bloomscale?
+			color = bloom.rgb + color;
 		#endif
 		
 		#ifdef HDR
@@ -217,8 +207,6 @@ PixelShader =
 			color = ToneMap(color);
 		#endif
 		
-			//return float4( Input.uvv, 1.0);
-			//return float4(tex2D( MainScene, Input.uv ).rgb, 1);
 			
 			return RestoreScene( saturate(color) );
 		}

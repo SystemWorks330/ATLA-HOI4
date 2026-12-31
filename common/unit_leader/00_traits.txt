@@ -1,64 +1,7 @@
-# leader_traits contain a list of UnitLeaderTrait with the following structure:
-# trait_key = {
-# 	type = all # or either of field_marshal, corps_commander, navy
-#	trait_type = basic_trait # or either of status_trait, personality_trait, assignable_trait, basic_terrain_trait, assignable_terrain_trait, exile
-#	attack_skill = 0 # integer
-#	defense_skill = 0 # integer
-#	logistics_skill = 0 # integer
-#	planning_skill = 0 # integer
-#	maneuvering_skill = 0 # integer
-#	coordination_skill = 0 # integer
-#	attack_skill_factor = 0.0 # decimal
-#	defense_skill_factor = 0.0 # decimal
-#	logistics_skill_factor = 0.0 # decimal
-#	planning_skill_factor = 0.0 # decimal
-#	maneuvering_skill_factor = 0.0 # decimal
-#	coordination_skill_factor = 0.0 # decimal
-#	show_in_combat = yes # boolean
-#	override_effect_tooltip = "" # loc key
-#	custom_effect_tooltip = "" # loc key
-#	custom_prerequisite_tooltip = "" # loc key
-#	custom_gain_xp_trigger_tooltip = "" # loc key
-#	mutually_exclusive = other_trait # trait key
-#	parent = { # Can be added multiple times
-#	    traits = {XXX YYY ZZZ}  # A list of other traits that
-#       num_parents_needed = 1 # The number of the above traits that must be true
-#   }
-#   any_parent = { XXX YYY ZZZ } # shorthand for parent when num_parents_needed are defaulted to 1
-#   all_parents = { XXX YYY ZZZ } # shorthand for parent when num_parents_needed are the same as the number of parents
-#	gui_row = 0 # integer, starts at 0, unset or -1 means the trait does not appear in unlockable trait tree.
-#	gui_column = 0 # integer, starts at 0, unset or -1 means auto
-#	allowed = trigger # scope is a unit leader
-#	prerequisites = trigger # scope is an unit leader
-#	gain_xp = trigger # scope is a combatant
-#	gain_xp_leader = trigger # scope is a unit leader. ROOT is country you are from and FROM is any target nationality for agents
-#	gain_xp_on_spotting = 0 # integer
-#	modifier = { } # list of modifiers
-#	non_shared_modifier = {} #
-#	corps_commander_modifier = {} #
-#	field_marshal_modifier = {} #
-#	sub_unit_modifiers = { # list of sub unit def
-#		# e.g.
-#		submarine {
-#			units = {} # list of adjusters
-#			# list of modifiers e.g.
-#			naval_visibility = -0.1
-#		}
-#	}
-#	trait_xp_factor = {} # list of trait_key/decimal
-#	on_add = effect # scope is an unit leader
-#	on_remove = effect # scope is an unit leader
-#	daily_effect = effect # scope is an unit leader
-#	cost = 1000 # integer
-#	ai_will_do = {} # weight
-#	new_commander_weight = {} # weight
-#	enable_ability = ability_key
-#}
 
 leader_traits = {
 	
 ##################################
-# Field Marshal traits.
 ##################################
 
 	skilled_staffer = { 
@@ -189,7 +132,6 @@ leader_traits = {
 	}
 
 ##################################
-# Corps Commander traits.
 ##################################
 
 	offensive_infantry = { 
@@ -455,7 +397,7 @@ leader_traits = {
 
 		corps_commander_modifier = {
 			max_commander_army_size = -4
-			amphibious_invasion = 0.3 # 30% faster invasions
+			amphibious_invasion = 0.3
 			invasion_preparation = -0.3
 		}
 		
@@ -491,16 +433,13 @@ leader_traits = {
 		gui_row = 11
 	}
 
-	
-	
 ##################################
-# Corps Commander assignable traits.
 ##################################
 
 	powerful_attack = { 
 		type = corps_commander
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 
@@ -604,7 +543,7 @@ leader_traits = {
 	entrenchment = { 
 		type = corps_commander
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 500
 		corps_commander_modifier = {
@@ -657,7 +596,7 @@ leader_traits = {
 	battlefield_observer = { 
 		type =  corps_commander
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		corps_commander_modifier = {
@@ -727,7 +666,7 @@ leader_traits = {
 	thorough_planner = { 
 		type =  corps_commander
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		corps_commander_modifier = {
@@ -750,7 +689,7 @@ leader_traits = {
 	fast_planner = { 
 		type = corps_commander
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		corps_commander_modifier = {
@@ -847,7 +786,7 @@ leader_traits = {
 	endurance_general = { 
  		type = corps_commander
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		corps_commander_modifier = {
@@ -855,7 +794,6 @@ leader_traits = {
 		}
 		modifier = {
 			out_of_supply_factor = -0.25
-			#army_org_factor = 0.15
 		}
 		
 		ai_will_do = {
@@ -918,7 +856,7 @@ leader_traits = {
 	naval_liason = { 
 		type = corps_commander
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		modifier = {
@@ -1017,13 +955,12 @@ leader_traits = {
 
 
 ##################################
-# Field Marshal traits.
 ##################################
 
 	aggressive_assaulter = { 
 		type = field_marshal
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		corps_commander_modifier = {
@@ -1093,7 +1030,7 @@ leader_traits = {
 	resolute_defender = { 
 		type = field_marshal
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		corps_commander_modifier = {
@@ -1164,7 +1101,7 @@ leader_traits = {
 	strategical_genius = { 
 		type = field_marshal
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 
@@ -1328,7 +1265,6 @@ leader_traits = {
 	}
 
 ###################################
-# terrain traits.
 ##################################
 
 	winter_specialist = { 
@@ -1362,7 +1298,7 @@ leader_traits = {
 		type = corps_commander
 
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		field_marshal_modifier = {
 			max_army_group_size = -1
@@ -1478,7 +1414,7 @@ leader_traits = {
  		type = corps_commander
 		
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		field_marshal_modifier = {
 			max_army_group_size = -1
@@ -1597,7 +1533,7 @@ leader_traits = {
 		type = corps_commander
 		
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		field_marshal_modifier = {
 			max_army_group_size = -1
@@ -1661,7 +1597,7 @@ leader_traits = {
 		type = corps_commander
 		
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		field_marshal_modifier = {
 			max_army_group_size = -1
@@ -1731,7 +1667,7 @@ leader_traits = {
 		type = corps_commander
 		
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		field_marshal_modifier = {
 			max_army_group_size = -1
@@ -1792,7 +1728,7 @@ leader_traits = {
 		type = corps_commander
 		
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		field_marshal_modifier = {
 			max_army_group_size = -1
@@ -1892,7 +1828,7 @@ leader_traits = {
 		type = corps_commander
 		
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		field_marshal_modifier = {
 			max_army_group_size = -1
@@ -1951,7 +1887,7 @@ leader_traits = {
 		type = corps_commander
 		
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		field_marshal_modifier = {
 			max_army_group_size = -1
@@ -1985,7 +1921,7 @@ leader_traits = {
 	adaptable = { 
 		type = corps_commander
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		modifier = {
@@ -2007,13 +1943,12 @@ leader_traits = {
 	}
 
 ##################################
-# Naval traits.
 ##################################
 	
 	fleet_admiral = { 
 		type = navy
 		gain_xp = {
-			capital_ship > 0.0 # at least 1 capital ship
+			capital_ship > 0.0
 		}
 		cost = 500
 		modifier = {
@@ -2033,12 +1968,6 @@ leader_traits = {
 		type = navy
 		gain_xp = {
 			screen_ship > 0.5
-			#ROOT = {
-			#	has_navy_size = {
-			#		size > 10
-			#		type = screen_ship
-			#	}
-			#}
 		}
 		cost = 500
 		modifier = {
@@ -2075,7 +2004,7 @@ leader_traits = {
 
 	trait_spotter = { 
 		type = navy
-		gain_xp = { # This trigger is not needed as it gets xp from spotting (not by combat)
+		gain_xp = {
 			always = no 
 		}
 		gain_xp_on_spotting = 10
@@ -2094,7 +2023,6 @@ leader_traits = {
 	
 
 ##################################
-# naval assignable traits
 ##################################
 
 	artillery_expert = { 
@@ -2846,7 +2774,6 @@ leader_traits = {
 	
 
 ##################################
-# navy terrain trait
 ##################################
 	arctic_water_specialist = {
 		type = navy
@@ -2869,7 +2796,7 @@ leader_traits = {
 	trait_arctic_water_expert = { 
 		type = navy
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		modifier = {
@@ -2918,7 +2845,7 @@ leader_traits = {
 	trait_inshore_fighter_expert = { 
 		type = navy
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		modifier = {
@@ -2968,7 +2895,7 @@ leader_traits = {
 	river_fighter_expert = { 
 		type = navy
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		modifier = {
@@ -3013,7 +2940,7 @@ leader_traits = {
 	trait_green_water_expert = { 
 		type = navy
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		modifier = {
@@ -3058,7 +2985,7 @@ leader_traits = {
 	trait_blue_water_expert = { 
 		type = navy
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		modifier = {
@@ -3103,7 +3030,7 @@ leader_traits = {
 	trait_black_water_expert = { 
 		type = navy
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		cost = 1000
 		modifier = {
@@ -3126,7 +3053,7 @@ leader_traits = {
 	explorer = {
 		type = navy
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		
 		cost = 1000
@@ -3199,7 +3126,6 @@ leader_traits = {
 	}
 
 ##################################
-# status traits
 ##################################
 
 	generic = { 
@@ -3212,7 +3138,6 @@ leader_traits = {
 	}
 
 
-	### trait to mark generic advisors with a flag
 	not_a_real_officer = { 
 		type = all
 		trait_type = personality_trait
@@ -3402,14 +3327,13 @@ leader_traits = {
 
 
 	##################################
-	# Special trait for exiled leaders
 	##################################
 
 	exiled_leader = {
 		type = land
 		trait_type = exile
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
 		
 		modifier = {
@@ -3428,7 +3352,6 @@ leader_traits = {
 	}
 
 ##################################
-# operative traits
 ##################################
 
 	operative_commando = {
@@ -3476,8 +3399,6 @@ leader_traits = {
 		type = operative
 		trait_type = personality_trait
 
-		#new_commander_weight = {
-		#}
 
 		modifier = { 
 			operation_infiltrate_outcome = 0.25
@@ -3516,8 +3437,6 @@ leader_traits = {
 		type = operative
 		trait_type = basic_trait
 
-		#new_commander_weight = {
-		#}
 
 		cost = 400
 		gain_xp_leader = {
@@ -3536,8 +3455,6 @@ leader_traits = {
 		type = operative
 		trait_type = basic_trait
 
-		#new_commander_weight = {
-		#}
 
 		cost = 400
 		gain_xp_leader = {
@@ -3546,7 +3463,6 @@ leader_traits = {
 		}
 
 		modifier = {
-			# something good
 		}
 	}
 
@@ -3555,11 +3471,10 @@ leader_traits = {
 		trait_type = personality_trait
 
 		new_commander_weight = {
-			factor = 0 # only from events
+			factor = 0
 		}
 
 		modifier = {
-			# something good
 		}
 	}
 
@@ -3567,8 +3482,6 @@ leader_traits = {
 		type = operative
 		trait_type = personality_trait
 
-		#new_commander_weight = {
-		#}
 
 		modifier = {
 			enemy_operative_intel_extraction_rate = -0.5
@@ -3594,8 +3507,6 @@ leader_traits = {
 		type = operative
 		trait_type = basic_trait
 
-		#new_commander_weight = {
-		#}
 
 		cost = 400
 		gain_xp_leader = {
@@ -3633,7 +3544,6 @@ leader_traits = {
 	operative_escape_artist = {
 		type = operative
 		trait_type = basic_trait
-		#gained through script when successfully executing an escape operation
 		modifier = {
 			operation_rescue_operative_risk = -0.1
 			operation_rescue_operative_cost = -0.1

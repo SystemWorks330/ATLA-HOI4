@@ -9,7 +9,7 @@
 
 capital = 417
 
-OOB = "FIR_12"
+oob = "FIR_12"
 if = {
 	limit = { has_dlc = "Man the Guns" }
 	set_naval_oob = "FIR_12_naval_mtg"
@@ -29,12 +29,14 @@ set_variable = { legitimacy_var = 120 }
 set_variable = { logistic_spirit_var = 25 }
 set_variable = { quality_spirit_var = 50 }
 set_variable = { unit_leader_spirit_var = 15 }
+set_variable = { naval_coordination_spirit_var = 25 }
+set_variable = { naval_quality_spirit_var = 10 }
+set_variable = { naval_discipline_spirit_var = 15 }
 
 
 FIR_starting_tech_12 = yes
 
 
-#set_research_slots = 3
 set_convoys = 260
 set_stability = 0.9 
 set_war_support = 0.9
@@ -146,8 +148,6 @@ if = {
 	create_equipment_variant = {
 		name = "Patrol Class"
 		type = galley_hull_1
-		#name_group = GER_CA_HISTORICAL
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = ship_archers_1
 		}
@@ -156,8 +156,6 @@ if = {
 	create_equipment_variant = {
 		name = "Raider Class"
 		type = firenation_frigate_hull_1
-		#name_group = GER_CA_HISTORICAL
-		#parent_version = 0
 		modules = {
 			fixed_ship_engine_slot = steam_engine_1
 			fixed_ship_armor_slot = light_armor_plates_1
@@ -170,8 +168,6 @@ if = {
 	create_equipment_variant = {
 		name = "Explorer Class"
 		type = firenation_cruiser_hull_1
-		#name_group = GER_CA_HISTORICAL
-		#parent_version = 0
 		modules = {
 			fixed_ship_engine_slot = steam_engine_1
 			fixed_ship_storage_slot = storage_room_1
@@ -184,8 +180,6 @@ if = {
 	create_equipment_variant = {
 		name = "Destroyer Class"
 		type = firenation_cruiser_hull_1
-		#name_group = GER_CA_HISTORICAL
-		#parent_version = 0
 		modules = {
 			fixed_ship_engine_slot = steam_engine_1
 			fixed_ship_armor_slot = light_armor_plates_1
@@ -198,8 +192,6 @@ if = {
 	create_equipment_variant = {
 		name = "Capital Class"
 		type = firenation_cruiser_hull_1
-		#name_group = GER_CA_HISTORICAL
-		#parent_version = 0
 		modules = {
 			fixed_ship_engine_slot = steam_engine_1
 			fixed_ship_armor_slot = medium_armor_plates_1
@@ -211,8 +203,19 @@ if = {
 		}
 	}
 
-}
+	create_equipment_variant = {
+		name = "Invasion Class"
+		type = firenation_frigate_hull_1
+		modules = {
+			fixed_ship_engine_slot = steam_engine_1
+			fixed_ship_armor_slot = light_armor_plates_1
+			fixed_ship_crew_slot = ship_firebender_crew_1
+			fixed_ship_bridge_slot = lookout_1
+			fixed_ship_artillery_slot = ship_catapult_1
+		}
+	}
 
+}
 
 bender_conscription_effect = yes
 factory_output_calc = yes
@@ -226,18 +229,11 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #       ###   #### 
 
 
-52.5.16 ={
+0052.5.16 ={
 
-	#### army, tech and equipment
-	
-
-	OOB = "FIR_52"
+	oob = "FIR_52"
 	FIR_starting_tech_52 = yes
 	set_convoys = 682
-
-
-
-	####################### decisions and event stuff
 
 	set_political_power = 200
 
@@ -258,7 +254,6 @@ permanent_spirits_and_modifiers = yes
 
 	add_ideas = {
 
-		### laws
 
 		extensive_conscription
 		fire_volunteers
@@ -266,9 +261,6 @@ permanent_spirits_and_modifiers = yes
 		war_economy_law
 		family_support_3
 		indoctrination
-
-
-		### national spirit
 
 		fire_supremacy_idea
 		FIR_propaganda_2
@@ -288,8 +280,6 @@ permanent_spirits_and_modifiers = yes
 	set_variable = { logistic_spirit_var = 50 }
 	set_variable = { quality_spirit_var = 64 }
 	set_variable = { unit_leader_spirit_var = 30 }
-
-
 
 	set_politics = {
 		ruling_party = fire_culture
@@ -313,8 +303,6 @@ permanent_spirits_and_modifiers = yes
 
 
 	set_variable = { victory_condition = token:fire_imperialism_spirit }
-	
-
 
 	set_variable = { azulon_x = 90 }
 
@@ -371,19 +359,15 @@ permanent_spirits_and_modifiers = yes
 
 }
 
-
-
  ## #####  ##  ###  #####       #  ##    #
 #     #   #  # #  #   #        ## #  #  #
  #    #   #### ###    #       # # #  # #  #
   #   #   #  # #  #   #         # #  # #  #
 ##    #   #  # #  #   #         #  ##   ##
 
-
-
-106.2.4 ={
+0106.2.4 ={
 	
-	OOB = "FIR_106"
+	oob = "FIR_106"
 
 	set_variable = { logistic_spirit_var = 80 }
 	set_variable = { quality_spirit_var = 70 }
@@ -452,7 +436,7 @@ permanent_spirits_and_modifiers = yes
 		set_character_flag = literate
 
 		add_field_marshal_role = {
-			traits = { 
+			traits = { white_lotus_trait firebender_prodigy_trait 
 				prince
 				calm
 				skilled_staffer 
@@ -541,11 +525,6 @@ permanent_spirits_and_modifiers = yes
 	}
 	set_variable = { FIR.azula_birth_event = 97 }
 
-
-
-
-	###### irohs siege
-
 	activate_mission = ba_sing_se_conquest_expectations
 	activate_decision = encircle_ba_sing_se
 	activate_decision = breach_the_outer_wall
@@ -560,8 +539,6 @@ permanent_spirits_and_modifiers = yes
 	FIR_iroh = {
 		set_character_flag = away_from_home
 	}
-
-
 
 	if = {
 		limit = { has_dlc = "Man the Guns" }
@@ -583,14 +560,10 @@ permanent_spirits_and_modifiers = yes
 		name = "Steel Armor with Backpack"
 		type = heavy_armor_equipment_6
 		upgrades = {
-			armor_backpack_upgrade = 7
 		}
-		#obsolete = yes
 	}
 
 }
-
-
 
  ## #####  ##  ###  #####       #   #   #
 #     #   #  # #  #   #        ##  ##  ##
@@ -598,12 +571,9 @@ permanent_spirits_and_modifiers = yes
   #   #   #  # #  #   #         #   #   #
 ##    #   #  # #  #   #         #   #   #
 
-
-
-
-111.10.30 ={
+0111.10.30 ={
 	
-	OOB = "FIR_111"
+	oob = "FIR_111"
 	
 	FIR_starting_tech_111 = yes
 
@@ -650,22 +620,10 @@ permanent_spirits_and_modifiers = yes
 
 }
 
-
-
-
-
-
 #############################################
 #############################################
-#				HISTORY SETUP				#
 #############################################
 #############################################
-
-
-##############################################   year 12 after rokus death
-
-
-##############################################   year 52 after rokus death
 
 if = {
 	limit = {
@@ -673,7 +631,6 @@ if = {
 		has_start_date < 53.01.01
 	}
 
-	###### war declaration
 
 	FIR = {
 		declare_war_on = {
@@ -692,12 +649,10 @@ if = {
 	}
 
 
-	###### diplomatic relations
 	FIR = {
 		fire_puppets_52 = yes
 	}
 
-	###### alliances
 	FIR = {
 		fire_faction_52 = yes
 	}
@@ -705,7 +660,6 @@ if = {
 
 }
 
-##############################################   year 106 after rokus death
 
 if = {
 	limit = {
@@ -713,7 +667,6 @@ if = {
 		has_start_date < 107.01.01
 	}
 
-	###### war declaration
 
 	FIR = {
 		declare_war_on = {
@@ -732,26 +685,22 @@ if = {
 	}
 
 
-	###### diplomatic relations
 	FIR = {
 		fire_puppets_52 = yes
 		fire_puppets_106 = yes
 	}
 
-	###### alliances
 	FIR = {
 		fire_faction_106 = yes
 	}
 }
 
-##############################################   year 111 after rokus death
 
 if = {
 	limit = {
 		has_start_date > 107.01.01
 	}
 
-	###### war declaration
 
 	FIR = {
 		declare_war_on = {
@@ -770,14 +719,12 @@ if = {
 	}
 
 
-	###### diplomatic relations
 	FIR = {
 		fire_puppets_52 = yes
 		fire_puppets_106 = yes
 		fire_puppets_111 = yes
 	}
 
-	###### alliances
 	FIR = {
 		fire_faction_111 = yes
 	}

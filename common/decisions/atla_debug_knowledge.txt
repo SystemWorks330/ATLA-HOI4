@@ -1,0 +1,45 @@
+generic_debug_view = {
+	atla_debug_add_knowledge = {
+		icon = atla_debug_knowledge_icon
+		visible = {
+			is_debug = yes
+			is_ai = no
+		}
+		available = {
+			check_variable = { knowledge_variable < modifier@knowledge_cap }
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		complete_effect = {
+			custom_effect_tooltip = atla_debug_add_knowledge_tt
+			hidden_effect = {
+				add_to_variable = { knowledge_variable = 100 }
+				set_variable = { knowledge_cap = modifier@knowledge_cap }
+				clamp_variable = { var = knowledge_variable min = 0 max = knowledge_cap }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_debug_max_literacy = {
+		icon = atla_debug_knowledge_icon
+		visible = {
+			is_debug = yes
+			is_ai = no
+		}
+		available = {
+			check_variable = { literacy_variable < 100 }
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		complete_effect = {
+			custom_effect_tooltip = atla_debug_max_literacy_tt
+			hidden_effect = {
+				set_variable = { literacy_variable = 100 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

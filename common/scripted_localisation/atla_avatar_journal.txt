@@ -1,0 +1,72 @@
+defined_text = {
+	name = AtlaJournalLocation
+	text = {
+		trigger = { atla_aang_hidden_in_ice = yes }
+		localization_key = ATLA_JOURNAL_ICE
+	}
+	text = {
+		trigger = { NOT = { has_global_flag = avatar_born_air } }
+		localization_key = AVATAR_ICEBERG
+	}
+	text = {
+		trigger = { has_global_flag = avatar_on_ship }
+		localization_key = AVATAR_ON_BOAT
+	}
+	text = {
+		trigger = { has_global_flag = avatar_captured }
+		localization_key = AVATAR_PRISON
+	}
+	text = {
+		trigger = { has_global_flag = avatar_en_route }
+		localization_key = ATLA_JOURNAL_EN_ROUTE
+	}
+	text = {
+		trigger = { has_variable = global.avatar_location }
+		localization_key = AVATAR_LOCATION_NAME
+	}
+	text = { localization_key = AVATAR_ICEBERG }
+}
+
+defined_text = {
+	name = AtlaJournalName
+	text = {
+		trigger = { atla_avatar_unrevealed = yes }
+		localization_key = ATLA_JOURNAL_UNKNOWN_NAME
+	}
+	text = {
+		trigger = { has_global_flag = avatar_misu }
+		localization_key = AVATAR_MISU_TOOLTIP
+	}
+	text = {
+		trigger = { has_global_flag = avatar_born_air }
+		localization_key = AVATAR_NAME
+	}
+	text = { localization_key = AVATAR_ICEBERG }
+}
+
+defined_text = {
+	name = AtlaJournalAge
+	text = {
+		trigger = { has_global_flag = avatar_born_air }
+		localization_key = AVATAR_AGE_TEXT
+	}
+	text = { localization_key = ATLA_JOURNAL_EMPTY }
+}
+
+defined_text = {
+	name = AtlaJournalSubject
+	text = {
+		trigger = { atla_avatar_unrevealed = yes }
+		localization_key = ATLA_JOURNAL_SUBJECT
+	}
+	text = { localization_key = SAT_aang }
+}
+
+defined_text = {
+	name = AtlaJournalReference
+	text = {
+		trigger = { atla_avatar_unrevealed = yes }
+		localization_key = ATLA_JOURNAL_REFERENCE
+	}
+	text = { localization_key = SAT_aang }
+}

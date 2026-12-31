@@ -1,0 +1,44 @@
+atla_roll_bending_specialty = {
+	if = {
+		limit = {
+			OR = { is_army_leader = yes is_navy_leader = yes }
+			FROM = { OR = { atla_host_element_water = yes atla_host_element_fire = yes } }
+			NOT = { has_character_flag = atla_specialty_rolled }
+			ROOT = {
+				has_trait = generic
+				NOT = {
+					has_trait = avatar_trait
+					has_trait = air_prodigy_trait
+					has_trait = waterbender_prodigy_trait
+					has_trait = firebender_prodigy_trait
+					has_trait = white_lotus_trait
+					has_trait = blue_firebender_trait
+					has_trait = bloodbender_trait
+					has_trait = naval_bloodbender_trait
+					has_trait = combustion_bender_trait
+					has_trait = naval_combustion_bender_trait
+				}
+			}
+		}
+		set_character_flag = atla_specialty_rolled
+		random = {
+			chance = 2
+			if = {
+				limit = { FROM = { atla_host_element_water = yes } }
+				if = {
+					limit = { is_navy_leader = yes }
+					ROOT = { add_unit_leader_trait = naval_bloodbender_trait }
+				}
+				else = { ROOT = { add_unit_leader_trait = bloodbender_trait } }
+			}
+			else_if = {
+				limit = { FROM = { atla_host_element_fire = yes } }
+				if = {
+					limit = { is_navy_leader = yes }
+					ROOT = { add_unit_leader_trait = naval_combustion_bender_trait }
+				}
+				else = { ROOT = { add_unit_leader_trait = combustion_bender_trait } }
+			}
+		}
+	}
+}

@@ -1,0 +1,41 @@
+FIR_conquest_category = {
+	atla_fir_one_year_buildup = {
+		icon = military_buildup
+		allowed = { always = no }
+		selectable_mission = no
+		fire_only_once = yes
+		days_mission_timeout = 365
+		is_good = no
+
+		available = {
+			num_of_military_factories > 149
+			num_of_naval_factories > 29
+			check_variable = { lumber_mill_count > 39 }
+			check_variable = { quarry_count > 29 }
+			check_variable = { mine_count > 49 }
+			check_variable = { farm_count > 39 }
+			check_variable = { fishing_stand_count > 19 }
+			check_variable = { steelworks_count > 19 }
+			check_variable = { carpentry_count > 24 }
+			check_variable = { masonry_count > 24 }
+			check_variable = { steel_beam_factory_count > 14 }
+		}
+
+		complete_effect = {
+			set_country_flag = atla_one_year_buildup_success
+			add_to_variable = {
+				var = unit_quality_variable
+				value = 0.03
+				tooltip = unit_quality_add_tooltip
+			}
+			hidden_effect = {
+				clamp_variable = { var = unit_quality_variable min = -0.5 max = 0.5 }
+			}
+			add_stability = 0.05
+		}
+		timeout_effect = {
+			set_country_flag = atla_one_year_buildup_failed
+			add_stability = -0.25
+		}
+	}
+}

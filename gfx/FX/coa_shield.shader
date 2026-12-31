@@ -79,9 +79,6 @@ float4	Color3						;
 float2	Over_Alpha					;
 };
 
-
-
-
 VertexShader =
 {
 	MainCode GeneralVertexShader
@@ -144,7 +141,6 @@ PixelShader =
 		{
 			float2 vEmb = v.vTexCoord2.xy;
 			vEmb.x = clamp(v.vTexCoord2.x, EmblemCoords.x / EmblemCoords.y, (EmblemCoords.x + 1) / EmblemCoords.y );
-			//vEmb.y = clamp(v.vTexCoord2.y, EmblemCoords.z / EmblemCoords.w, (EmblemCoords.z + 1) / EmblemCoords.w );
 			
 			float4 OutColor = tex2D( BaseTexture, v.vTexCoord0.xy );
 			float4 EmblemColor = tex2D( EmblemTexture, vEmb );
@@ -166,7 +162,6 @@ PixelShader =
 		{
 			float2 vEmb = v.vTexCoord2.xy;
 			vEmb.x = clamp(v.vTexCoord2.x, EmblemCoords.x / EmblemCoords.y, (EmblemCoords.x + 1) / EmblemCoords.y );
-			//vEmb.y = clamp(v.vTexCoord2.y, EmblemCoords.z / EmblemCoords.w, (EmblemCoords.z + 1) / EmblemCoords.w );
 			
 			float4 OutColor = tex2D( BaseTexture, v.vTexCoord0.xy );
 			float4 EmblemColor = tex2D( EmblemTexture, vEmb );

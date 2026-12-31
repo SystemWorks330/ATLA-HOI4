@@ -9,9 +9,7 @@ guiTypes = {
 		animation_time = 300	
 		size = { width=550 height=100%% }
 		verticalScrollbar = "right_vertical_slider"
-		#horizontalScrollbar = "bottom_horizontal_slider"
 		
-		#hide_sound = menu_close_window
 		show_sound = menu_open_window
 		
 		background = {
@@ -361,7 +359,6 @@ guiTypes = {
 				gridboxtype = {
 					name = "relations_grid"
 					position = { x = 10 y = 10 }
-					#padding = { bottom = 8 }
 					size = { width = 255 height = 100%% }
 					slotsize = { width = 200 height = 50 }
 					max_slots_horizontal = 1
@@ -386,6 +383,25 @@ guiTypes = {
 					spriteType = "GFX_win_header_short"
 				}
 				
+				instantTextBoxType = {
+					name = "actions_title"
+					position = { x = 12 y = 9 }
+					font = "hoi_18mbs"
+					text = "DIPLOMACY_ACTIONS_HEADER"
+					maxWidth = 240
+					maxHeight = 30
+				}
+
+				buttonType = {
+					name = "edit_auto_response"
+					position = { x = 170 y = 7 }
+					quadTextureSprite ="GFX_faction_edit_rule_button"
+					buttonText = "EDIT"
+					font = "hoi_16mbs"
+					clicksound = click_default
+					scale = 1
+				}
+
 				gridboxtype = {
 					name = "actions_grid"
 					position = { x = 10 y = 32 }
@@ -476,11 +492,6 @@ guiTypes = {
 					spriteType ="GFX_tiled_plain_bg"
 				}
 
-#				iconType = {
-#					name = "diplo_details_header"
-#					quadTextureSprite ="GFX_diplo_details_header"
-#					position = { x = 13 y = 1 }
-#				}
 				
 				gridboxtype = {
 					name = "trade_grid"
@@ -765,7 +776,7 @@ guiTypes = {
 			instantTextboxType = {
 				name = "player_name"
 				position = { x = 35 y = 4 }
-				textureFile = ""
+				
 				font = "hoi_18mbs"
 				borderSize = {x = 0 y = 0}
 				text = "Player"
@@ -776,12 +787,10 @@ guiTypes = {
 			}
 		}
 
-	
-		
 		instantTextboxType = {
 			name = "diplomacy_title"
 			position = { x = 45 y = 8 }
-			textureFile = ""
+			
 			font = "hoi_36header"
 			borderSize = {x = 0 y = 0}
 			text = "DIPLOMACY_DIPLOMACY"
@@ -925,7 +934,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name"
 			position = { x = 24 y = 5 }
-			textureFile = ""
+			
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			maxWidth = 180
@@ -950,7 +959,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name"
 			position = { x = 8 y = 4 }
-			textureFile = ""
+			
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "Maus"
@@ -964,7 +973,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "cost"
 			position = { x = 125 y = 5 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = ""
@@ -978,6 +987,13 @@ guiTypes = {
 			position = { x = 204 y = 4 }
 			spriteType ="GFX_accept_decline_icon"
 		}
+		iconType = {
+			name = "response_icon"
+			position = { x = 200 y = 2 }
+			spriteType ="GFX_generic_3_state_checkbox"
+			alwaystransparent = yes
+		}
+
 	}
 	
 	containerWindowType = {
@@ -1130,7 +1146,6 @@ guiTypes = {
 		}
 	}
 	
-	#DEFAULT, FOR NEW ONES OR ONES THAT JUST NEED TO CHANGE BACKGROUND
 	containerWindowType = {
 		name = "standard_diplomacy_controller"
 		position = { x = -263 y = -157}	
@@ -1173,7 +1188,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "diplo_reply"
 			position = { x = 117 y = 200 }
-			textureFile = ""
+			
 			font = "hoi_24header"
 			borderSize = {x = 0 y = 0}
 			text = "REPLYTEXT"	
@@ -1257,7 +1272,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "diplo_reply"
 			position = { x = 117 y = 310 }
-			textureFile = ""
+			
 			font = "hoi_24header"
 			borderSize = {x = 0 y = 0}
 			text = "REPLYTEXT"	
@@ -1325,11 +1340,6 @@ guiTypes = {
 
 			}
 
-#			iconType = {
-#				name = "wargoal_headers_bg"
-#				quadTextureSprite ="GFX_diplo_action_declarewar_top"
-#				position = { x = 3 y = 8 }
-#			}
 			
 			instantTextboxType = {
 				name = "title"
@@ -1349,7 +1359,6 @@ guiTypes = {
 				maxWidth = 300
 				maxHeight = 300
 				format = center					
-#				vertical_alignment = center	
 			}
 			
 			containerWindowType = {
@@ -1441,15 +1450,8 @@ guiTypes = {
 				maxHeight = 20
 				format = center
 				orientation = "Upper_LEFT"
-#				vertical_alignment = center
 			}
 
-#			iconType = {
-#				name = "diplo_action_bottom"
-#				quadTextureSprite ="GFX_diplo_action_bottom"
-#				position = { x = 2 y = -70 }
-#				Orientation = "LOWER_LEFT"					
-#			}
 			
 			checkBoxType = {
 				name = "call_allies_checkbox"
@@ -1783,27 +1785,6 @@ guiTypes = {
 				spriteType ="GFX_diplo_action_justify_wargoals_bg"
 			}
 
-#			iconType = {
-#				name = "Background"
-#				spriteType ="GFX_diplo_action_justify_wargoals_top_bg"
-#				position = { x = 13 y = 11 }
-#				alwaystransparent = yes
-#			}					
-
-
-#			iconType = {
-#				name = "wargoal_text_bg"
-#				quadTextureSprite ="GFX_category_header"
-#				position = { x = 8 y = 113 }
-#				alwaystransparent = yes
-#			}
-				
-#			iconType = {
-#				name = "generate_wargoal_header"
-#				quadTextureSprite ="GFX_header2"
-#				position = { x = 1 y = 15 }
-#			}
-					
 			instantTextboxType = {
 				name = "title"
 				position = { x = 0 y = 29 }
@@ -1996,7 +1977,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "diplo_reply"
 				position = { x = 117 y = 200 }
-				textureFile = ""
+				
 				font = "hoi_24header"
 				borderSize = {x = 0 y = 0}
 				text = "REPLYTEXT"	
@@ -2176,7 +2157,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "diplo_reply"
 				position = { x = 107 y = 320 }
-				textureFile = ""
+				
 				font = "hoi_24header"
 				borderSize = {x = 0 y = 0}
 				text = "REPLYTEXT"	
@@ -2290,7 +2271,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "diplo_reply"
 				position = { x=110 y=505 }
-				textureFile = ""
+				
 				font = "hoi_24header"
 				borderSize = {x = 0 y = 0}
 				text = "REPLY_NOT_NEEDED"	
@@ -2321,7 +2302,6 @@ guiTypes = {
 				size = {width=100%% height=312}
 				margin = { top = 15 bottom = 15 right = 0 left = 0 }					
 				verticalScrollbar = "right_vertical_slider"
-				#orientation = center_up
 
 				background = {
 					name = "Background"
@@ -2394,7 +2374,6 @@ guiTypes = {
 				maxWidth = 100
 				maxHeight = 20
 				format = left
-#				Orientation = "LOWER_LEFT"
 			}
 			
 			iconType = {
@@ -2488,7 +2467,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "diplo_reply"
 				position = { x=110 y=505 }
-				textureFile = ""
+				
 				font = "hoi_24header"
 				borderSize = {x = 0 y = 0}
 				text = "REPLYTEXT"	
@@ -2519,7 +2498,6 @@ guiTypes = {
 				size = {width=100%% height=312}
 				margin = { top = 15 bottom = 15 right = 0 left = 0 }					
 				verticalScrollbar = "right_vertical_slider"
-				#orientation = center_up
 
 				background = {
 					name = "Background"
@@ -2592,7 +2570,6 @@ guiTypes = {
 				maxWidth = 100
 				maxHeight = 20
 				format = left
-#				Orientation = "LOWER_LEFT"
 			}
 			
 			iconType = {
@@ -2703,11 +2680,6 @@ guiTypes = {
 				spriteType ="GFX_diplo_action_invite_to_faction_bg"
 			}
 
-#			iconType = {
-#				name = "add_wargoal_header"
-#				quadTextureSprite ="GFX_header2"
-#				position = { x = 1 y = 15 }
-#			}
 			
 			instantTextboxType = {
 				name = "title"
@@ -2752,7 +2724,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "faction_name_status"
 				position = { x = 117 y = 139 }
-				textureFile = ""
+				
 				font = "hoi_18mbs"
 				borderSize = {x = 0 y = 0}
 				text = "FACTION_NAME_IS_AVALIABLE"	
@@ -2764,7 +2736,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "diplo_reply"
 				position = { x = 117 y = 220 }
-				textureFile = ""
+				
 				font = "hoi_24header"
 				borderSize = {x = 0 y = 0}
 				text = "REPLYTEXT"	
@@ -2868,7 +2840,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "diplo_reply"
 				position = { x = 117 y = 261 }
-				textureFile = ""
+				
 				font = "hoi_24header"
 				borderSize = {x = 0 y = 0}
 				text = "REPLYTEXT"	
@@ -2982,7 +2954,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "diplo_reply"
 				position = { x = 117 y = 261 }
-				textureFile = ""
+				
 				font = "hoi_24header"
 				borderSize = {x = 0 y = 0}
 				text = "REPLYTEXT"	
@@ -3025,22 +2997,21 @@ guiTypes = {
 		
 		containerWindowType = {
 			name = "send_volunteers"
-			position = { x = -263 y = -306}	
+			position = { x = -263 y = -306}
 			size = { width = 527 height = 612 }
 			moveable = yes
 			click_to_front = yes
-			orientation= center				
+			orientation= center
 
 			background = {
-				name = "Background"		
+				name = "Background"
 				spriteType ="GFX_diplo_action_volunteers_bg"
 			}
-			
+
 			instantTextboxType = {
 				name = "title"
-				position = { x = 0 y = 29 }
+				position = { x = -3 y = 29 }
 				font = "hoi_24header"
-				text = "Maus"
 				maxWidth = 530
 				maxHeight = 20
 				format = center
@@ -3052,16 +3023,15 @@ guiTypes = {
 				quadTextureSprite = "GFX_building_status_overlay"
 				frame = 1
 			}
-			
+
 			instantTextboxType = {
 				name = "time_text"
 				position = { x = 110 y = 93 }
 				font = "hoi_18mbs"
-				text = "Maus"
 				maxWidth = 100
-				maxHeight = 50		
+				maxHeight = 50
 			}
-			
+
 			buttonType = {
 				name = "checkbox_ask_for_air"
 				position = { x = 333 y = 88 }
@@ -3069,56 +3039,55 @@ guiTypes = {
 				clicksound = click_checkbox
 				frame = 1
 			}
-			
+
 			instantTextboxType = {
 				name = "ask_for_air_volunteers"
 				position = { x = 370 y = 93 }
 				font = "hoi_18mbs"
 				text = "AIR_VOLUNTEERS"
 				maxWidth = 150
-				maxHeight = 50		
+				maxHeight = 50
 			}
-			
+
 			containerWindowType = {
 				name = "groups"
-				position = { x = 0 y = 121 }	
-				size = { width = 100%% height = -280 }
-				margin = { top = 13 left = 13 bottom = 15 right = 25}
+				position = { x = 0 y = 121 }
+				size = { width = 100%% height = -275 }
+				margin = { top = 13 left = 13 bottom = 13 }
 				verticalScrollbar = "right_vertical_slider"
-		
+				scroll_wheel_factor = 38
+				smooth_scrolling = yes
+
 				background = {
 					name = "Background"
 					spriteType ="GFX_tiled_window_1b_border"
 				}
-				
+
 				instantTextboxType = {
 					name = "empty"
-					position = { x = 20 y = 30 }
+					position = { x = 15 y = 30 }
 					font = "hoi_18mbs"
-					text = "Maus"
 					maxWidth = 470
-					maxHeight = 300
-					format = center	
+					maxHeight = 200
+					format = center
 				}
 				gridboxtype = {
 					name = "group_grid"
-					position = { x = 3 y = 5}
-					size = { width = 100%% height = 95%% }
-					slotsize = { width = 200 height = 36 }
+					size = { width = 100%% height = 100%% }
+					slotsize = { width = 489 height = 38 }
 					max_slots_horizontal = 1
 					format = "UPPER_LEFT"
 				}
 			}
-			
+
 			instantTextboxType = {
 				name = "description"
 				position = { x = 28 y = -270 }
 				font = "hoi_18mbs"
-				text = "Maus"
 				maxWidth = 470
 				maxHeight = 300
-				format = center	
-				Orientation = "LOWER_LEFT"					
+				format = center
+				Orientation = "LOWER_LEFT"
 			}
 
 			buttonType = {
@@ -3131,7 +3100,7 @@ guiTypes = {
 				clicksound = click_send
 				shortcut = "RETURN"
 			}
-			
+
 			buttonType = {
 				name = "cancel_button"
 				position = { x = 70 y = -60 }
@@ -3145,68 +3114,50 @@ guiTypes = {
 		}
 		
 		containerWindowType = {
-			name = "send_expeditionary_force"
-			position = { x = -263 y = -306}	
-			size = { width = 527 height = 612 }
+			name = "recall_volunteers"
+			position = { x = -263 y = -306}
+			size = { width = 527 height = 315 }
 			moveable = yes
 			click_to_front = yes
-			orientation= center				
+			orientation= center
 
 			background = {
-				name = "Background"		
-				spriteType ="GFX_diplo_action_expeditionary_force_bg"
+				name = "Background"
+				spriteType ="GFX_generic_diplo_action_bg"
 			}
-			
+
 			instantTextboxType = {
 				name = "title"
-				position = { x = 0 y = 29 }
+				position = { x = -3 y = 29 }
 				font = "hoi_24header"
-				text = "Maus"
 				maxWidth = 530
 				maxHeight = 20
 				format = center
 			}
-			
-			containerWindowType = {
-				name = "groups"
-				position = { x = 0 y = 80 }	
-				size = { width = 100%% height = -285 }
-				margin = { top = 13 left = 13 bottom = 15 right = 25}
-				verticalScrollbar = "right_vertical_slider"
-		
-				background = {
-					name = "Background"
-					spriteType ="GFX_tiled_window_1b_border"
-				}
-				
-				instantTextboxType = {
-					name = "empty"
-					position = { x = 20 y = 30 }
-					font = "hoi_18mbs"
-					text = "Maus"
-					maxWidth = 470
-					maxHeight = 300
-					format = center	
-				}
-				gridboxtype = {
-					name = "group_grid"
-					position = { x = 3 y = 5}
-					size = { width = 100%% height = 95%% }
-					slotsize = { width = 200 height = 36 }
-					max_slots_horizontal = 1
-					format = "UPPER_LEFT"
-				}
+
+			iconType = {
+				name = "time_icon"
+				position = { x = 210 y = 250 }
+				quadTextureSprite = "GFX_building_status_overlay"
+				frame = 1
 			}
-			
+
+			instantTextboxType = {
+				name = "time_text"
+				position = { x = 250 y = 263 }
+				font = "hoi_18mbs"
+				maxWidth = 100
+				maxHeight = 50
+			}
+
 			instantTextboxType = {
 				name = "description"
-				position = { x = 28 y = -270 }
+				position = { x = 28 y = -230 }
 				font = "hoi_18mbs"
-				text = "Maus"
 				maxWidth = 470
-				maxHeight = 300
-				format = center	
-				Orientation = "LOWER_LEFT"					
+				maxHeight = 170
+				format = center
+				Orientation = "LOWER_LEFT"
 			}
 
 			buttonType = {
@@ -3219,7 +3170,93 @@ guiTypes = {
 				clicksound = click_send
 				shortcut = "RETURN"
 			}
-			
+
+			buttonType = {
+				name = "cancel_button"
+				position = { x = 70 y = -60 }
+				shortcut = "ESCAPE"
+				quadTextureSprite ="GFX_button_123x34"
+				buttonFont = "hoi_16mbs"
+				Orientation = "LOWER_LEFT"
+				buttonText = "BACK"
+				clicksound = click_close
+			}
+		}
+
+		containerWindowType = {
+			name = "send_expeditionary_force"
+			position = { x = -263 y = -306}
+			size = { width = 527 height = 612 }
+			moveable = yes
+			click_to_front = yes
+			orientation= center
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_diplo_action_expeditionary_force_bg"
+			}
+
+			instantTextboxType = {
+				name = "title"
+				position = { x = -3 y = 29 }
+				font = "hoi_24header"
+				maxWidth = 530
+				maxHeight = 20
+				format = center
+			}
+
+			containerWindowType = {
+				name = "groups"
+				position = { x = 0 y = 80 }
+				size = { width = 100%% height = -280 }
+				margin = { top = 13 left = 13 bottom = 13 }
+				verticalScrollbar = "right_vertical_slider"
+				scroll_wheel_factor = 38
+				smooth_scrolling = yes
+
+				background = {
+					name = "Background"
+					spriteType ="GFX_tiled_window_1b_border"
+				}
+
+				instantTextboxType = {
+					name = "empty"
+					position = { x = 15 y = 30 }
+					font = "hoi_18mbs"
+					maxWidth = 470
+					maxHeight = 200
+					format = center
+				}
+				gridboxtype = {
+					name = "group_grid"
+					size = { width = 100%% height = 100%% }
+					slotsize = { width = 489 height = 38 }
+					max_slots_horizontal = 1
+					format = "UPPER_LEFT"
+				}
+			}
+
+			instantTextboxType = {
+				name = "description"
+				position = { x = 28 y = -270 }
+				font = "hoi_18mbs"
+				maxWidth = 470
+				maxHeight = 300
+				format = center
+				Orientation = "LOWER_LEFT"
+			}
+
+			buttonType = {
+				name = "send_button"
+				position = { x = 350 y = -60  }
+				quadTextureSprite ="GFX_button_123x34"
+				buttonFont = "hoi_16mbs"
+				Orientation = "LOWER_LEFT"
+				buttonText = "DIPLOMACY_SEND"
+				clicksound = click_send
+				shortcut = "RETURN"
+			}
+
 			buttonType = {
 				name = "cancel_button"
 				position = { x = 70 y = -60 }
@@ -3271,9 +3308,7 @@ guiTypes = {
 				position = { x = 0 y = 0 }	
 				size = { width = 450 height = -240 }
 				verticalScrollbar = "right_vertical_slider"
-		
 
-		
 				iconType ={
 					name ="slider_bg"
 					spriteType = "GFX_slider_bg"
@@ -3585,7 +3620,7 @@ guiTypes = {
 			instantTextboxType = {
 				name = "active_licenses_title"
 				position = { x = -430 y = 88 }
-				textureFile = ""
+				
 				font = "hoi_20b"
 				borderSize = {x = 0 y = 0}
 				text = "DIPLOMACY_SHOW_ACTIVE_LICENSES"
@@ -3614,7 +3649,7 @@ guiTypes = {
 			instantTextboxType = {
 				name = "available_licenses_title"
 				position = { x = -430 y = 115 }
-				textureFile = ""
+				
 				font = "hoi_20b"
 				borderSize = {x = 0 y = 0}
 				text = "DIPLOMACY_SHOW_AVAILABLE_LICENSES"
@@ -3694,7 +3729,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "diplo_reply"
 				position = { x = 90 y = 559 }
-				textureFile = ""
+				
 				font = "hoi_24header"
 				borderSize = {x = 0 y = 0}
 				text = "REPLYTEXT"	
@@ -3710,9 +3745,7 @@ guiTypes = {
 				position = { x = 403 y = 562 }
 				spriteType ="GFX_accept_decline_icon"
 			}
-			
 
-			
 			buttonType = {
 				name = "send_button"
 				position = { x = 310 y = -35 }
@@ -3739,7 +3772,6 @@ guiTypes = {
 		}
 	}
 	
-	#don't delete, it's used for stretching ideas' scrollable area
 	containerWindowType = {
 		name = "diplomacy_idea_category_entry_dummy"
 		size = { width = 255 height = 1 }
@@ -3875,13 +3907,13 @@ guiTypes = {
 		name = "diplomacy_wargoal_entry"
 		size = { width = 101 height = 29 }
 		clipping = no
-			
+
 		background = {
 			name = "Background"
 			spriteType = "GFX_sort_button_202x29_button"
 			clicksound = click_default
 		}
-		
+
 		instantTextboxType = {
 			name = "name"
 			position = { x = -5 y = 4 }
@@ -3890,6 +3922,12 @@ guiTypes = {
 			maxWidth = 200
 			maxHeight = 20
 			format = center
+		}
+
+		iconType = {
+			name = "recipient_flag"
+			quadTextureSprite ="GFX_flag_small"
+			position = { x= 160 y = 4 }
 		}
 	}
 
@@ -4073,12 +4111,12 @@ guiTypes = {
 		name = "diplomacy_lend_lease_entry"
 		size = {width=487 height=72}
 		clipping = no
-			
+
 		background = {
 			name = "Background"
 			spriteType = "GFX_lendlease_big_bg"
 		}
-		
+
 		iconType = {
 			name ="equipment_icon_default"
 			spriteType = "GFX_technology_medium"
@@ -4103,7 +4141,7 @@ guiTypes = {
 			alwaystransparent = yes
 			scale = 0.6
 		}
-		
+
 		instantTextboxType = {
 			name = "equipment_name"
 			position = {x=8 y=4}
@@ -4114,28 +4152,42 @@ guiTypes = {
 			format = center
 			alwaystransparent = yes
 		}
-		
+
+		iconType = {
+			name = "production_icon"
+			position = { x = 182 y = 7 }
+			quadTextureSprite = "GFX_balance_icon"
+			alwaystransparent = yes
+		}
+
 		buttonType = {
 			name = "number_button"
-			position = { x = 180 y = 7 }
+			position = { x = 211 y = 7 }
 			quadTextureSprite ="GFX_small_button_71x26"
 			buttonFont = "hoi_16mbs"
 			buttonText = "DIPLOMACY_LEND_LEASE_NUMBER"
 			Orientation = "UPPER_LEFT"
 		}
-		
+
 		buttonType = {
 			name = "percentage_button"
-			position = { x = 257 y = 7 }
+			position = { x = 279 y = 7 }
 			quadTextureSprite ="GFX_small_button_71x26"
 			buttonFont = "hoi_16mbs"
 			buttonText = "DIPLOMACY_LEND_LEASE_PERCENT"
 			Orientation = "UPPER_LEFT"
 		}
 
+		iconType = {
+			name = "stockpile_icon"
+			position = { x = 357 y = 7 }
+			quadTextureSprite = "GFX_in_stock_icon"
+			alwaystransparent = yes
+		}
+
 		buttonType = {
 			name = "once_button"
-			position = { x = 334 y = 7 }
+			position = { x = 380 y = 7 }
 			quadTextureSprite ="GFX_small_button_71x26"
 			buttonFont = "hoi_16mbs"
 			buttonText = "DIPLOMACY_LEND_LEASE_ONCE"
@@ -4149,7 +4201,7 @@ guiTypes = {
 			quadTextureSprite = "GFX_generic_text_bg_60"
 			alwaystransparent = yes
 		}
-		
+
 		editBoxType = {
 			name = "value_box"
 			position = {x=220 y=40}
@@ -4157,7 +4209,7 @@ guiTypes = {
 			size = {x=50 y=20}
 			only_numbers = yes
 		}
-		
+
 		buttonType = {
 			name = "increase_amount_button"
 			quadTextureSprite ="GFX_zoom_in"
@@ -4165,7 +4217,7 @@ guiTypes = {
 			scale = 0.9
 			clicksound = click_default
 		}
-		
+
 		buttonType = {
 			name = "decrease_amount_button"
 			quadTextureSprite ="GFX_zoom_out"
@@ -4173,7 +4225,14 @@ guiTypes = {
 			scale = 0.9
 			clicksound = click_default
 		}
-		
+
+		buttonType = {
+			name = "maximum_amount_button"
+			quadTextureSprite ="GFX_add_all_button_32x32"
+			position = { x = 302 y = 34 }
+			clicksound = click_default
+		}
+
 		instantTextboxType = {
 			name = "deal_description"
 			position = {x=307 y=39}
@@ -4184,7 +4243,7 @@ guiTypes = {
 			text = "desc"
 			alwaystransparent = yes
 		}
-		
+
 		instantTextboxType = {
 			name = "deal_state"
 			position = {x=250 y=10}
@@ -4195,7 +4254,7 @@ guiTypes = {
 			text = "DIPLOMACY_LEND_LEASE_CANCEL"
 			alwaystransparent = yes
 		}
-		
+
 		buttonType = {
 			name = "cancel_button"
 			position = { x=453 y=5 }
@@ -4209,13 +4268,14 @@ guiTypes = {
 		name = "diplomacy_lend_lease_equipment_entry"
 		size = {width=338 height=72}
 		clipping = no
-		
+
 		buttonType = {
 			name = "Background"
 			position = { x=0 y=0 }
 			quadTextureSprite = "GFX_lendlease_small_bg"
+			pdx_tooltip = "SHIFT_CLICK_TO_ADD_ALL"
 		}
-		
+
 		iconType = {
 			name ="equipment_icon_default"
 			spriteType = "GFX_technology_medium"
@@ -4233,14 +4293,14 @@ guiTypes = {
 			alwaystransparent = yes
 			scale = 0.6
 		}
-		
+
 		iconType = {
 			name = "carrier_fighter_icon"
 			position = { x = 146 y = 47 }
 			spriteType = "GFX_airwing_carrier_icon"
 			alwaystransparent = yes
 		}
-		
+
 		instantTextboxType = {
 			name = "name"
 			position = {x=8 y=4}
@@ -4249,15 +4309,16 @@ guiTypes = {
 			maxHeight = 32
 			fixedsize = yes
 			format = center
+			alwaystransparent = yes
 		}
-		
+
 		iconType = {
 			name = "in_pool_bg"
 			position = { x=177 y=30 }
 			quadTextureSprite = "GFX_generic_text_bg_60"
 			alwaystransparent = yes
-		}		
-		
+		}
+
 		instantTextboxType = {
 			name = "in_pool"
 			position = {x=177 y=33}
@@ -4268,14 +4329,14 @@ guiTypes = {
 			format = center
 			alwaystransparent = yes
 		}
-		
+
 		iconType = {
 			name = "producing_bg"
 			position = { x=240 y=30 }
 			quadTextureSprite = "GFX_generic_text_bg_88"
 			alwaystransparent = yes
-		}		
-		
+		}
+
 		instantTextboxType = {
 			name = "producing"
 			position = {x=243 y=36}
@@ -4303,21 +4364,20 @@ guiTypes = {
 			spriteType = "GFX_flag_small"
 
 		}
-		
+
 		iconType = {
 			name = "in_stock_icon"
 			position = { x=194 y=7 }
 			spriteType = "GFX_in_stock_icon"
 
 		}
-		
+
 		iconType = {
 			name = "balance_icon"
 			position = { x=269 y=7 }
 			spriteType = "GFX_balance_icon"
 
-		}			
-		
+		}
 	}
 	
 	containerWindowType = {
@@ -4384,7 +4444,6 @@ guiTypes = {
 			maxHeight = 32
 			format = center
 			text = "desc"
-#			alwaystransparent = yes
 		}
 		
 		instantTextboxType = {
@@ -4412,12 +4471,12 @@ guiTypes = {
 		name = "diplomacy_request_incoming_lend_lease_entry"
 		size = {width=487 height=72}
 		clipping = no
-			
+
 		background = {
 			name = "Background"
 			spriteType = "GFX_request_lendlease_big_bg"
 		}
-		
+
 		iconType = {
 			name ="equipment_icon_default"
 			spriteType = "GFX_technology_medium"
@@ -4433,7 +4492,14 @@ guiTypes = {
 			centerposition = yes
 			alwaystransparent = yes
 		}
-		
+
+		iconType = {
+			name = "acceptance"
+			position = { x=148 y=24 }
+			spriteType = "GFX_accept_decline_icon"
+			alwaystransparent = yes
+		}
+
 		instantTextboxType = {
 			name = "equipment_name"
 			position = {x=8 y=4}
@@ -4444,18 +4510,18 @@ guiTypes = {
 			format = center
 			alwaystransparent = yes
 		}
-		
+
 		instantTextboxType = {
 			name = "deal_state"
-			position = {x=250 y=10}
+			position = {x=215 y=10}
 			font = "hoi_18mbs"
-			maxWidth = 160
-			maxHeight = 32
+			maxWidth = 230
+			maxHeight = 50
 			format = center
 			text = "desc"
 			alwaystransparent = yes
 		}
-		
+
 		buttonType = {
 			name = "cancel_button"
 			position = { x=453 y=5 }
@@ -4471,13 +4537,13 @@ guiTypes = {
 		name = "diplomacy_incoming_lend_lease_equipment_entry"
 		size = {width=338 height=72}
 		clipping = no
-		
+
 		buttonType = {
 			name = "Background"
 			position = { x=0 y=0 }
 			quadTextureSprite = "GFX_lendlease_small_bg"
 		}
-		
+
 		iconType = {
 			name ="equipment_icon_default"
 			spriteType = "GFX_technology_medium"
@@ -4493,14 +4559,28 @@ guiTypes = {
 			centerposition = yes
 			alwaystransparent = yes
 		}
-		
+
 		iconType = {
 			name = "carrier_fighter_icon"
 			position = { x = 146 y = 47 }
 			spriteType = "GFX_airwing_carrier_icon"
 			alwaystransparent = yes
 		}
-		
+
+		iconType = {
+			name = "creator_tag"
+			position = { x=148 y=45 }
+			spriteType = "GFX_flag_small"
+
+		}
+
+		iconType = {
+			name = "acceptance"
+			position = { x=148 y=24 }
+			spriteType = "GFX_accept_decline_icon"
+			alwaystransparent = yes
+		}
+
 		instantTextboxType = {
 			name = "name"
 			position = {x=5 y=4}
@@ -4509,15 +4589,16 @@ guiTypes = {
 			maxHeight = 32
 			fixedsize = yes
 			format = center
+			alwaystransparent = yes
 		}
-		
+
 		iconType = {
 			name = "in_pool_bg"
 			position = { x=177 y=30 }
 			quadTextureSprite = "GFX_generic_text_bg_60"
 			alwaystransparent = yes
-		}		
-		
+		}
+
 		instantTextboxType = {
 			name = "in_pool"
 			position = {x=177 y=33}
@@ -4528,14 +4609,14 @@ guiTypes = {
 			format = center
 			alwaystransparent = yes
 		}
-		
+
 		iconType = {
 			name = "producing_bg"
 			position = { x=240 y=30 }
 			quadTextureSprite = "GFX_generic_text_bg_88"
 			alwaystransparent = yes
-		}		
-		
+		}
+
 		instantTextboxType = {
 			name = "producing"
 			position = {x=243 y=36}
@@ -4556,21 +4637,20 @@ guiTypes = {
 			format = center
 			alwaystransparent = yes
 		}
-		
+
 		iconType = {
 			name = "in_stock_icon"
 			position = { x=194 y=7 }
 			spriteType = "GFX_in_stock_icon"
-
+			alwaystransparent = yes
 		}
-		
+
 		iconType = {
 			name = "balance_icon"
 			position = { x=269 y=7 }
 			spriteType = "GFX_balance_icon"
-
-		}		
-		
+			alwaystransparent = yes
+		}
 	}
 
 	windowType = {
@@ -4779,52 +4859,114 @@ guiTypes = {
 	}
 	
 	containerWindowType = {
-		name = "diplomacy_expeditionary_group_entry"
-		size = { width = 200 height = 36 }
-		clipping = no
-			
-			
-		background = {
-			name = "Background"
-			spriteType = "GFX_volunteers_entry_bg"
+		name = "diplomacy_send_units_group_entry"
+		size = { width=489 height=38 }
+
+		buttonType = {
+			name = "background_button"
+			spriteType = "GFX_send_units_entry_bg"
 			clicksound = click_default
 		}
-		iconType ={
-			name ="color"
-			spriteType = "GFX_armyoverview_group_marker"
-			position = { x=384 y=10 }
-			alwaystransparent = yes
+
+		containerWindowType = {
+			name = "unassigned_divisions"
+
+			instantTextboxType = {
+				name = "description"
+				position = { x = 13 y = 9 }
+				font = "hoi_18mbs"
+				maxWidth = 470
+				maxHeight = 19
+				fixedsize = yes
+				alwaystransparent = yes
+			}
 		}
-		iconType ={
-			name ="exp_selection"
-			spriteType = "GFX_expeditionary_force_icon"
-			position = { x=442 y=-3 }
-			alwaystransparent = yes
-		}	
-		iconType ={
-			name ="selection"
-			spriteType = "GFX_volunteer_force_icon"
-			position = { x=442 y=-3 }
-			alwaystransparent = yes
-		}		
-		instantTextboxType = {
-			name = "count"
-			position = { x = 12 y = 9 }
-			font = "hoi_16mbs"
-			text = "1 division"
-			maxWidth = 116
-			maxHeight = 20
-			fixedsize = yes
-		}
-		
-		instantTextboxType = {
-			name = "commander"
-			position = { x = 165 y = 7 }
-			font = "hoi_18mbs"
-			text = NO_COMMANDER_FOR_GROUP
-			maxWidth = 200
-			maxHeight = 20
-			fixedsize = yes			
+
+		containerWindowType = {
+			name = "army"
+
+			iconType = {
+				name ="army_shield"
+				quadTextureSprite = "GFX_theatre_army_shield"
+				position = { x=5 y=4 }
+				alwaystransparent = yes
+			}
+			instantTextBoxType = {
+				name = "division_count"
+				position = { x=15 y=13 }
+				font = "hoi_18mbs"
+				maxWidth = 28
+				maxHeight = 23
+				fixedsize = yes
+				format = center
+				alwaystransparent = yes
+			}
+			instantTextBoxType = {
+				name = "division_count_wide"
+				position = { x=-5 y=15 }
+				font = "hoi_16mbs"
+				maxWidth = 45
+				maxHeight = 23
+				fixedsize = yes
+				format = right
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "leader_skill_bg"
+				spriteType = "GFX_land_battle_leader_skill_bg"
+				position = { x=43 y=2 }
+				scale = 0.7
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "leader_skill"
+				position = { x=40 y=5 }
+				font = "hoi_18mbs"
+				maxWidth = 30
+				maxHeight = 23
+				format = center
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "leader_icon"
+				position = { x=83 y=19 }
+				quadTextureSprite ="GFX_leader_unknown"
+				centerposition = yes
+				scale = 0.17
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "army_name"
+				position = { x = 106 y = 2 }
+				font = "hoi_16mbs"
+				maxWidth = 180
+				maxHeight = 17
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "leader_name"
+				position = { x = 106 y = 16 }
+				font = "hoi_18mbs"
+				maxWidth = 180
+				maxHeight = 19
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+
+			OverlappingElementsBoxType = {
+				name = "divisions_summary"
+				position = { x=284 y=5 }
+				size = { x=202 y=27 }
+				spacing = 0
+			}
+			positionType = {
+				name = "divisions_summary_max_item_count"
+				position = { x=11 y=0 }
+			}
 		}
 	}
 
@@ -4982,7 +5124,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name"
 			position = { x = 28 y = 6 }
-			textureFile = ""
+			
 			font = "hoi_18mbs"
 			borderSize = {x = 0 y = 0}
 			text = "Maus"
@@ -4996,7 +5138,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "general_name"
 			position = { x = 30 y = 22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 0 y = 0}
 			text = "Perkele-tankki"

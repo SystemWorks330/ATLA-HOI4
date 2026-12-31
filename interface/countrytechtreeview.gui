@@ -39,6 +39,233 @@ guiTypes = {
 		}
 
 		containerWindowType = {
+			name = "innovation_army_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 60
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "size_filler"
+				position = { x=0 y=0 }
+				size = { width = 2100 height = 100% }
+			}
+
+			containerWindowType = {
+				name = "techtree_stripes"
+				position = { x= 0 y= 0 }
+				size = {
+					width = 3000 height = 1275
+					min = { width = 100%% height = 100%% }
+				}
+				clipping = no
+			}
+
+			iconType = {
+				name ="power_bg"
+				spriteType = "GFX_power_bg"
+				position = { x=85 y=33 }
+			}
+			iconType = {
+				name ="substance_bg"
+				spriteType = "GFX_substance_bg"
+				position = { x=575 y=33 }
+			}
+			iconType = {
+				name ="change_bg"
+				spriteType = "GFX_change_bg"
+				position = { x=1050 y=33 }
+			}
+			iconType = {
+				name ="freedom_bg"
+				spriteType = "GFX_freedom_bg"
+				position = { x=1535 y=33 }
+			}
+
+			iconType = {
+				name ="positiv_jing_bg"
+				spriteType = "GFX_positiv_jing_bg"
+				position = { x=560 y=700 }
+			}	
+			iconType = {
+				name ="neutral_jing_bg"
+				spriteType = "GFX_neutral_jing_bg"
+				position = { x=930 y=700 }
+			}
+			iconType = {
+				name ="negativ_jing_bg"
+				spriteType = "GFX_negativ_jing_bg"
+				position = { x=1305 y=700 }
+			}
+
+			iconType = {
+				name ="positiv_jing_two_bg"
+				spriteType = "GFX_positiv_jing_two_bg"
+				position = { x=330 y=1410 }
+			}	
+			iconType = {
+				name ="neutral_jing_two_bg"
+				spriteType = "GFX_neutral_jing_two_bg"
+				position = { x=810 y=1410 }
+			}
+			iconType = {
+				name ="negativ_jing_two_bg"
+				spriteType = "GFX_negativ_jing_two_bg"
+				position = { x=1295 y=1410 }
+			}
+
+			instantTextBoxType = {
+				name = "power_title"
+				position = { x = 120 y = 35 }
+				
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "POWER_DOCTRINE_LABEL"
+				maxWidth = 400
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "substance_title"
+				position = { x = 600 y = 35 }
+				
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "SUBSTANCE_DOCTRINE_LABEL"
+				maxWidth = 400
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "change_title"
+				position = { x = 1080 y = 35 }
+				
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "CHANGE_DOCTRINE_LABEL"
+				maxWidth = 400
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "freedom_title"
+				position = { x = 1560 y = 35 }
+				
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "FREEDOM_DOCTRINE_LABEL"
+				maxWidth = 400
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
+
+			instantTextBoxType = {
+				name = "positiv_jing_title"
+				position = { x = 360 y = 435 }
+				
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "POSITIV_JING_LABEL"
+				maxWidth = 400
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "neutral_jing_title"
+				position = { x = 840 y = 435 }
+				
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "NEUTRAL_JING_LABEL"
+				maxWidth = 400
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "negativ_jing_title"
+				position = { x = 1320 y = 435 }
+				
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "NEGATIV_JING_LABEL"
+				maxWidth = 400
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
+
+			gridboxtype = {
+				name = "power_tree"
+				position = { x=80 y=130 }
+				size = { width = 478 height = 1350 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"				
+			}
+			gridboxtype = {
+				name = "substance_tree"
+				position = { x=80 y=130 }
+				size = { width = 478 height = 1350 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"				
+			}
+			gridboxtype = {
+				name = "change_tree"
+				position = { x=80 y=130 }
+				size = { width = 478 height = 1350 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"				
+			}
+			gridboxtype = {
+				name = "freedom_tree"
+				position = { x=80 y=130 }
+				size = { width = 478 height = 1350 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"				
+			}
+
+			containerWindowType = {
+				name = "techtree_xor_item1"
+				position = { x=295 y=1155 }
+				size = { width=60 height= 60 }
+
+				iconType = {
+					name = "power"
+					position = { x=0 y=0 }
+					spriteType = "GFX_techtree_xor_right"
+				}
+				iconType = {
+					name = "owo"
+					position = { x=960 y=0 }
+					spriteType = "GFX_techtree_xor_left"
+				}
+				iconType = {
+					name = "uwu"
+					position = { x=960 y=0 }
+					spriteType = "GFX_techtree_xor_right"
+				}
+				iconType = {
+					name = "reeee"
+					position = { x=1438 y=0 }
+					spriteType = "GFX_techtree_xor_left"
+				}
+			}
+		}
+
+		containerWindowType = {
 			name = "infantry_folder"
 			position = { x=0 y=47 }
 			size = { width = 100%% height = 100%% }
@@ -96,7 +323,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "infantry_subtitle_weapons"
 					position = { x = 1390 y = 80 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = { x = 0 y = 0}
 					text = "INFANTRY_TITLE_WEAPONS"
@@ -110,7 +337,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "infantry_subtitle_armor"
 					position = { x = 350 y = 80 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = { x = 0 y = 0}
 					text = "INFANTRY_ARMOR"
@@ -120,45 +347,8 @@ guiTypes = {
 					Orientation = "UPPER_LEFT"
 					pdx_tooltip = "armor_desc"
 				}
-
 			}
 
-			#containerWindowType = {
-			#	name = "feudalism"
-			#	position = { x=0 y=690 }
-			#	size = { width = 2250 height = 40 }
-			#	clipping = no
-			#
-			#	background = {
-			#		name = "Background"
-			#		quadTextureSprite ="GFX_tiled_research_bg2"
-			#	}			
-			#}
-
-			#containerWindowType = {
-			#	name = "protoindustrialization"
-			#	position = { x=0 y=1810 }
-			#	size = { width = 2250 height = 40 }
-			#	clipping = no
-			#
-			#	background = {
-			#		name = "Background"
-			#		quadTextureSprite ="GFX_tiled_research_bg2"
-			#	}			
-			#}
-
-			#containerWindowType = {
-			#	name = "industrialrevolution"
-			#	position = { x=0 y=2370 }
-			#	size = { width = 2250 height = 40 }
-			#	clipping = no
-			#
-			#	background = {
-			#		name = "Background"
-			#		quadTextureSprite ="GFX_tiled_research_bg2"
-			#	}			
-			#}
-		
 			gridboxtype = {
 				name = "basic_armor_tree"
 				position = { x = 400 y = 190 }
@@ -171,25 +361,6 @@ guiTypes = {
 				slotsize = { width = 70 height = 70 }
 				format = "UP"
 			}
-
-			#gridboxtype = {
-			#	name = "quarry_1_tree"
-			#	position = { x = 720 y = 660 }
-			#	slotsize = { width = 70 height = 70 }
-			#	format = "UP"
-			#}
-
-			#containerWindowType = {
-			#	name = "tiled_research_bg_2"
-			#	position = { x=1300 y=370 }
-			#	size = { width = 1320 height = 140 }
-			#	clipping = no
-			#
-			#	background = {
-			#		name = "Background"
-			#		quadTextureSprite ="GFX_tiled_research_bg"
-			#	}			
-			#}	
 
 		}
 
@@ -233,7 +404,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "artillery_subtitle_rocket"
 					position = { x = 260 y = 80 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "RANGED_SKIRMISHER_TITLE"
@@ -246,7 +417,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "infantry_subtitle_armor"
 					position = { x = 580 y = 80 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = { x = 0 y = 0}
 					text = "LIGHT_ARMOR"
@@ -260,7 +431,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "artillery_subtitle_anti_tank"
 					position = { x = 860 y = 160 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "RANGED_ARCHER_TITLE"
@@ -274,7 +445,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "artillery_subtitle_artillery"
 					position = { x = 1180 y = 440 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "BALLISTA_TITLE"
@@ -288,7 +459,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "artillery_subtitle_anti_air"
 					position = { x = 1660 y = 580 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "CATAPULT_TITLE"
@@ -372,14 +543,12 @@ guiTypes = {
 					name = "special_subtitles"
 					position = { x = 0 y = 50 }
 					size = { width = 200 height = 80% }				
-					#orientation = center_up
-					#origo = center_up
 			
 
 					instantTextBoxType = {
 						name = "warriors"
 						position = { x = 480 y = 30 }
-						textureFile = ""
+						
 						font = "hoi_33"
 						borderSize = {x = 0 y = 4}
 						text = "SPECIAL_WARRIORS"
@@ -442,14 +611,12 @@ guiTypes = {
 					name = "fire_subtitles"
 					position = { x = 0 y = 50 }
 					size = { width = 200 height = 80% }				
-					#orientation = center_up
-					#origo = center_up
 			
 
 					instantTextBoxType = {
 						name = "firebender"
 						position = { x = 500 y = 30 }
-						textureFile = ""
+						
 						font = "hoi_33"
 						borderSize = {x = 0 y = 4}
 						text = "FIREBENDER"
@@ -479,85 +646,7 @@ guiTypes = {
 				format = "UP"
 			}
 
-
 		}
-
-		#containerWindowType = {
-		#	name = "snw_special_forces_folder"
-		#	position = { x=0 y=47 }
-		#	size = { width = 100%% height = 100%% }
-		#	margin = { top = 13 left = 13 bottom = 24 right = 25}
-		#	drag_scroll = { left middle }
-		#	verticalScrollbar = "right_vertical_slider"
-		#	horizontalScrollbar = "bottom_horizontal_slider"
-		#	scroll_wheel_factor = 60
-#
-		#	background = {
-		#		name = "Background"
-		#		quadTextureSprite ="GFX_tiled_window_2b_border"
-		#	}
-#
-		#	containerWindowType = {
-		#		name = "techtree_stripes"
-		#		position = { x= 0 y= 0 }
-		#		size = { 
-		#			width = 1800 height = 1900
-		#			min = { width = 100%% height = 100%% }
-		#		}
-		#		clipping = no
-		#		background = {
-		#			name = "Background"
-		#			quadTextureSprite ="GFX_techtree_stripes"
-		#		}
-#
-		#		iconType = {
-		#			name ="sunwarrior_techtree_bg"
-		#			spriteType = "GFX_sunwarrior_techtree_bg"
-		#			position = { x=0 y=0 }
-		#			alwaystransparent = yes
-		#		}
-#
-		#		containerWindowType = {
-		#			name = "fire_subtitles"
-		#			position = { x = 0 y = 50 }
-		#			size = { width = 200 height = 80% }				
-		#			#orientation = center_up
-		#			#origo = center_up
-		#	
-#
-		#			instantTextBoxType = {
-		#				name = "firebender"
-		#				position = { x = 500 y = 30 }
-		#				textureFile = ""
-		#				font = "hoi_33"
-		#				borderSize = {x = 0 y = 4}
-		#				text = "FIREBENDER"
-		#				maxWidth = 290
-		#				maxHeight = 62
-		#				format = center
-		#				Orientation = "UPPER_LEFT"
-		#				pdx_tooltip = firebender_desc
-		#			}
-#
-		#		}
-		#			
-		#	}
-#
-		#	gridboxtype = {
-        #    	name = "sunbender_equipment_1_tree"
-        #    	position = { x = 640 y = 20 }
-        #    	slotsize = { width = 70 height = 70 }
-        #    	format = "UP"
-        #	}
-        #	gridboxtype = {
-        #    	name = "dragon_tech_1_tree"
-        #    	position = { x = 1040 y = 160 }
-        #    	slotsize = { width = 70 height = 70 }
-        #    	format = "UP"
-        #	}
-#
-#
-		#}
 		
 		containerWindowType = {
 			name = "air_special_forces_folder"
@@ -600,14 +689,12 @@ guiTypes = {
 					name = "air_subtitles"
 					position = { x = 0 y = 50 }
 					size = { width = 200 height = 80% }				
-					#orientation = center_up
-					#origo = center_up
 			
 
 					instantTextBoxType = {
 						name = "airbender"
 						position = { x = 400 y = 30 }
-						textureFile = ""
+						
 						font = "hoi_33"
 						borderSize = {x = 0 y = 4}
 						text = "AIRBENDER"
@@ -673,13 +760,11 @@ guiTypes = {
 					name = "water_subtitles"
 					position = { x = 0 y = 50 }
 					size = { width = 200 height = 200 }				
-					#orientation = center_up
-					#origo = center_up
 				
 					instantTextBoxType = {
 						name = "water_healer"
 						position = { x = 300 y = 30 }
-						textureFile = ""
+						
 						font = "hoi_33"
 						borderSize = {x = 0 y = 4}
 						text = "HEALER_TECH"
@@ -692,7 +777,7 @@ guiTypes = {
 					instantTextBoxType = {
 						name = "waterbender"
 						position = { x = 500 y = 30 }
-						textureFile = ""
+						
 						font = "hoi_33"
 						borderSize = {x = 0 y = 4}
 						text = "WATERBENDER"
@@ -756,14 +841,12 @@ guiTypes = {
 					name = "earth_subtitles"
 					position = { x = 0 y = 50 }
 					size = { width = 200 height = 80% }				
-					#orientation = center_up
-					#origo = center_up
 
 
 					instantTextBoxType = {
 						name = "earthbender"
 						position = { x = 400 y = 30 }
-						textureFile = ""
+						
 						font = "hoi_33"
 						borderSize = {x = 0 y = 4}
 						text = "EARTHBENDER"
@@ -843,7 +926,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "armour_subtitle_cavalry"
 					position = { x = 30 y = 80 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "ARMOUR_TITLE_CAVALRY"
@@ -857,7 +940,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "cavalry_light"
 					position = { x = 200 y = 80 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "TITLE_CAVALRY_LIGHT"
@@ -870,7 +953,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "cavalry_medium"
 					position = { x = 750 y = 80 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "TITLE_CAVALRY_MEDIUM"
@@ -883,7 +966,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "cavalry_heavy"
 					position = { x = 1320 y = 80 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "TITLE_CAVALRY_HEAVY"
@@ -959,7 +1042,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "support_title"
 					position = { x = 170 y = 80 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = { x = 0 y = 0}
 					text = "SUPPORT_TITLE"
@@ -1115,7 +1198,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_destroyer"
 					position = { x = 800 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Barques"
@@ -1129,7 +1212,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_cruiser"
 					position = { x = 1200 y = 150 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Junks"
@@ -1143,7 +1226,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_battlecruiser"
 					position = { x = 1625 y = 600 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Warships"
@@ -1157,7 +1240,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_battleship"
 					position = { x = 1150 y = 2050 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Engines and Armor"
@@ -1171,7 +1254,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_carrier"
 					position = { x = 1950 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Combat Crew"
@@ -1185,7 +1268,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_sub"
 					position = { x = 375 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Galleys"
@@ -1199,7 +1282,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_transport"
 					position = { x = 2750 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Naval Invasions"
@@ -1211,7 +1294,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_armaments"
 					position = { x = 2250 y = 175 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Ship Weaponry"
@@ -1223,7 +1306,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_damage_control"
 					position = { x = 1700 y = 175 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Navigation"
@@ -1235,7 +1318,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_fire_control"
 					position = { x = 2450 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Support Crew"
@@ -1248,7 +1331,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_mines"
 					position = { x = 2650 y = 150 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Mine Warfare"
@@ -1373,7 +1456,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_destroyer"
 					position = { x = 300 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "River Boats"
@@ -1387,7 +1470,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_cruiser"
 					position = { x = 600 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_FRIGATE"
@@ -1401,7 +1484,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_battlecruiser"
 					position = { x = 900 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_CRUISER"
@@ -1415,7 +1498,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_battleship"
 					position = { x = 2200 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Weaponry"
@@ -1429,7 +1512,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_carrier"
 					position = { x = 2600 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Support"
@@ -1443,7 +1526,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_sub"
 					position = { x = 1300 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Galleys"
@@ -1457,7 +1540,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_transport"
 					position = { x = 1600 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Boarding"
@@ -1527,12 +1610,6 @@ guiTypes = {
 				quadTextureSprite ="GFX_tiled_window_2b_border"
 			}
 
-#			containerWindowType = {
-#				name = "size_filler"
-#				position = { x=0 y=0 }
-#				size = { width = 1700 height = 1200 }
-#	
-#			}
 
 			iconType = {
 				name ="mtgnavaltechtree_bg"
@@ -1543,7 +1620,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_destroyer"
 					position = { x = 200 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_YACHT"
@@ -1557,7 +1634,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_cruiser"
 					position = { x = 800 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_FRIGATE"
@@ -1571,7 +1648,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_battlecruiser"
 					position = { x = 1200 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_CRUISER"
@@ -1585,7 +1662,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_battleship"
 					position = { x = 1675 y = 1110 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_BATTLESHIP"
@@ -1599,7 +1676,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_carrier"
 					position = { x = 1700 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_GALLEY"
@@ -1613,7 +1690,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_sub"
 					position = { x = 2610 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_HEAVY_WEAPONS"
@@ -1627,7 +1704,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_transport"
 					position = { x = 2100 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_BOARDING"
@@ -1639,7 +1716,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_armaments"
 					position = { x = 2350 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_LIGHT_WEAPONS"
@@ -1651,7 +1728,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_damage_control"
 					position = { x = 2915 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_SUPPORT"
@@ -1663,7 +1740,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_fire_control"
 					position = { x = 975 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_LIGHT_ENGINES"
@@ -1676,7 +1753,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_mines"
 					position = { x = 450 y = 900 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = ""
@@ -1774,12 +1851,10 @@ guiTypes = {
 				position = { x=0 y=0 }
 			}
 
-				
-			
 				instantTextBoxType = {
 					name = "naval_subtitle_destroyer"
 					position = { x = 350 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_DESTROYERS"
@@ -1793,7 +1868,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_cruiser"
 					position = { x = 550 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_CRUISERS"
@@ -1807,7 +1882,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_battlecruiser"
 					position = { x = 700 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_BATTLECRUISERS"
@@ -1821,7 +1896,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_battleship"
 					position = { x = 950 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_BATTLESHIPS"
@@ -1835,7 +1910,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_carrier"
 					position = { x = 1150 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_CARRIERS"
@@ -1849,7 +1924,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_sub"
 					position = { x = 150 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_SUBMARINES"
@@ -1863,7 +1938,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_transport"
 					position = { x = 1350 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_TRANSPORTS"
@@ -1943,7 +2018,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_destroyer"
 					position = { x = 800 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_RAFT"
@@ -1957,7 +2032,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_cruiser"
 					position = { x = 1175 y = 150 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "NAVAL_TITLE_CUTTER"
@@ -1971,7 +2046,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_battlecruiser"
 					position = { x = 1625 y = 600 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Warships"
@@ -1985,7 +2060,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_battleship"
 					position = { x = 300 y = 2000 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Engines and Armor"
@@ -1999,7 +2074,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_carrier"
 					position = { x = 2000 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Combat Crew"
@@ -2013,7 +2088,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_sub"
 					position = { x = 375 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Canoes"
@@ -2027,7 +2102,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_transport"
 					position = { x = 2750 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Naval Invasions"
@@ -2039,7 +2114,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_armaments"
 					position = { x = 2250 y = 175 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Ship Weaponry"
@@ -2051,7 +2126,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_damage_control"
 					position = { x = 1700 y = 175 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Navigation"
@@ -2063,7 +2138,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_fire_control"
 					position = { x = 2450 y = 50 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Support Crew"
@@ -2076,7 +2151,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "naval_subtitle_mines"
 					position = { x = 2650 y = 150 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "Mine Warfare"
@@ -2222,7 +2297,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "airtech_subtitle_cas"
 				position = { x = 180 y = 80 }
-				textureFile = ""
+				
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
 				text = "AIR_TITLE_BIRB"
@@ -2236,7 +2311,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "airtech_subtitle_nav"
 				position = { x = 735 y = 80 }
-				textureFile = ""
+				
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
 				text = "AIR_TITLE_BALOON"
@@ -2250,7 +2325,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "airtech_subtitle_h_fighter"
 				position = { x = 1005 y = 160 }
-				textureFile = ""
+				
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
 				text = "AIR_TITLE_LIGHT_AIR"
@@ -2264,7 +2339,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "airtech_subtitle_tac"
 				position = { x = 1290 y = 160 }
-				textureFile = ""
+				
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
 				text = "AIR_TITLE_HEAVY_AIR"
@@ -2275,8 +2350,6 @@ guiTypes = {
 				pdx_tooltip = "heavy_bomber_equipment_desc"
 			}
 
-			
-				
 			gridboxtype = {
 				name = "birb_tech_1_tree"
 				position = { x = 100 y = 180 }
@@ -2345,7 +2418,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "airtech_subtitle_cas"
 				position = { x = 180 y = 80 }
-				textureFile = ""
+				
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
 				text = "AIR_TITLE_BIRB"
@@ -2359,7 +2432,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "airtech_subtitle_nav"
 				position = { x = 695 y = 80 }
-				textureFile = ""
+				
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
 				text = "AIR_TITLE_GLIDER"
@@ -2373,7 +2446,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "airtech_subtitle_h_fighter"
 				position = { x = 1185 y = 80 }
-				textureFile = ""
+				
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
 				text = "AIR_TITLE_BISON"
@@ -2410,241 +2483,6 @@ guiTypes = {
 			}
 		}
 
-
-
-#		containerWindowType = {
-#			name = "invention_folder"
-#			position = { x=0 y=47 }
-#			size = { width = 100%% height = 100%% }
-#			margin = { top = 13 left = 13 bottom = 24 right = 25}
-#			drag_scroll = { left middle }
-#			verticalScrollbar = "right_vertical_slider"
-#			horizontalScrollbar = "bottom_horizontal_slider"
-#			scroll_wheel_factor = 60
-#
-#			background = {
-#				name = "Background"
-#				quadTextureSprite ="GFX_tiled_window_2b_border"
-#			}
-#
-#			containerWindowType = {
-#				name = "size_filler"
-#				position = { x=0 y=0 }
-#				size = {
-#					width = 710 height = 1100
-#					min = { width= 100%% height = 100%% }
-#				}
-#				
-#				iconType = {
-#					name ="society_techtree_bg1"
-#					spriteType = "GFX_invention_techtree_bg1"
-#					position = { x=0 y=0 }
-#				}
-#				
-#			}			
-#
-#			containerWindowType = {
-#				name = "wonderweapon_year"
-#				position = { x=850 y=40 }
-#				size = { width = 130 height = 100% }
-#				orientation = upper_left
-#
-#			
-#			}
-#
-#			containerWindowType = {
-#				name = "engineering_year_right"
-#				position = { x=100 y=40 }
-#				size = { width = 130 height = 100% }
-#				orientation = upper_left
-#				
-#			
-#			}
-#
-#			instantTextBoxType = {
-#				name = "inventions_subtitle"
-#				position = { x = 570 y = 60 }
-#				font = "hoi_33"
-#				borderSize = {x = 0 y = 4}
-#				text = "TITLE_INVENTIONS_SUBTITLE"
-#				maxWidth = 600
-#				maxHeight = 62
-#				format = center
-#				Orientation = "UPPER_LEFT"
-#			}
-#			instantTextBoxType = {
-#				name = "domestication_subtitle"
-#				position = { x = 220 y = 120 }
-#				font = "hoi_22tech"
-#				borderSize = {x = 0 y = 4}
-#				text = "TITLE_DOMESTICATION_SUBTITLE"
-#				maxWidth = 200
-#				maxHeight = 62
-#				format = center
-#				Orientation = "UPPER_LEFT"
-#			}
-#			instantTextBoxType = {
-#				name = "industrial_subtitle"
-#				position = { x = 580 y = 120 }
-#				font = "hoi_22tech"
-#				borderSize = {x = 0 y = 4}
-#				text = "TITLE_INDUSTRY_SUBTITLE"
-#				maxWidth = 200
-#				maxHeight = 62
-#				format = center
-#				Orientation = "UPPER_LEFT"
-#			}
-#			instantTextBoxType = {
-#				name = "physic_subtitle"
-#				position = { x = 940 y = 120 }
-#				font = "hoi_22tech"
-#				borderSize = {x = 0 y = 4}
-#				text = "TITLE_PHYSICS_SUBTITLE"
-#				maxWidth = 200
-#				maxHeight = 62
-#				format = center
-#				Orientation = "UPPER_LEFT"
-#			}
-#			instantTextBoxType = {
-#				name = "botanic_subtitle"
-#				position = { x = 1280 y = 120 }
-#				font = "hoi_22tech"
-#				borderSize = {x = 0 y = 4}
-#				text = "TITLE_INTELLECTUAL_SUBTITLE"
-#				maxWidth = 200
-#				maxHeight = 62
-#				format = center
-#				Orientation = "UPPER_LEFT"
-#			}
-#
-#	
-#			gridboxtype = {
-#				name = "domestication_0_tree"
-#				position = { x=350 y=272 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "domestication_1_tree"
-#				position = { x=250 y=222 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "domestication_2_tree"
-#				position = { x=250 y=322 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "the_wheel_tree"
-#				position = { x=550 y=272 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "basic_gear_tree"
-#				position = { x=500 y=372 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "advanced_gear_tree"
-#				position = { x=550 y=472 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "basic_tool_making_tree"
-#				position = { x=600 y=172 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "metal_processing_tree"
-#				position = { x=700 y=222 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "steelmaking_tree"
-#				position = { x=800 y=272 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "steam_engine_tree"
-#				position = { x=650 y=422 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "improved_coal_engine_tree"
-#				position = { x=750 y=472 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "modern_engine_tree"
-#				position = { x=850 y=522 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#
-#			gridboxtype = {
-#				name = "plow_tree"
-#				position = { x=400 y=372 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#
-#			gridboxtype = {
-#				name = "aerodynamics_tree"
-#				position = { x=1000 y=172 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "thermodynamics_tree"
-#				position = { x=1100 y=272 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#
-#			gridboxtype = {
-#				name = "candles_tree"
-#				position = { x=1200 y=172 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "ink_tree"
-#				position = { x=1300 y=172 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "libraries_tree"
-#				position = { x=1250 y=272 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#
-#			gridboxtype = {
-#				name = "botanics_tree"
-#				position = { x=1400 y=322 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			gridboxtype = {
-#				name = "heal_practices_tree"
-#				position = { x=1300 y=372 }
-#				slotsize = { width=60 height= 60 }
-#				format = "UP"
-#			}
-#			
-#		}
-
 		containerWindowType = {
 			name = "industry_folder"
 			position = { x=0 y=47 }
@@ -2659,7 +2497,6 @@ guiTypes = {
 				name = "Background"
 				quadTextureSprite ="GFX_tiled_window_2b_border"
 			}
-			### TODO THESE SHOULD NOT USE RELATIVE POSITIONING, BUT RATHER USE FIXED
 
 			containerWindowType = {
 				name = "size_filler"
@@ -2685,7 +2522,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "industry_subtitle_construction"
 					position = { x = 190 y = 110 }
-					textureFile = ""
+					
 					font = "hoi_22tech"
 					borderSize = {x = 0 y = 4}
 					text = "INDUSTRY_TITLE_CONSTRUCTION"
@@ -2698,7 +2535,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "industry_subtitle"
 					position = { x = 780 y = 20 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "INDUSTRY_TITLE"
@@ -2711,7 +2548,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "industry_subtitle_production"
 					position = { x = 600 y = 110  }
-					textureFile = ""
+					
 					font = "hoi_22tech"
 					borderSize = {x = 0 y = 4}
 					text = "INDUSTRY_TITLE_PRODUCTION"
@@ -2724,7 +2561,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "industry_subtitle_synthetic_oil"
 					position = { x = 1504 y = 110  }
-					textureFile = ""
+					
 					font = "hoi_22tech"
 					borderSize = {x = 0 y = 4}
 					text = "INDUSTRY_TITLE_OIL"
@@ -2820,7 +2657,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "construction_subtitle"
 					position = { x = 400 y = 80 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 2}
 					text = "AGRICULTURE_BUILDINGS"
@@ -2833,7 +2670,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "construction_subtitle_resources"
 					position = { x = 1330 y = 80 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "RESOURCE_BUILDINGS"
@@ -2846,7 +2683,7 @@ guiTypes = {
 				instantTextBoxType = {
 					name = "construction_subtitle_intel"
 					position = { x = 2600 y = 80 }
-					textureFile = ""
+					
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "INTEL_AND_AIR"
@@ -2855,48 +2692,6 @@ guiTypes = {
 					format = center
 					Orientation = "UPPER_LEFT"
 				}		
-
-			#containerWindowType = {
-			#	name = "feudalism_bg"
-			#	position = { x=280 y=220 }
-			#	size = { width = 400 height = 640 }
-			#	clipping = no
-			#
-			#	background = {
-			#		name = "Background"
-			#		quadTextureSprite ="GFX_tiled_research_bg"
-			#	}			
-			#}
-			#containerWindowType = {
-			#	name = "industrialisation_bg"
-			#	position = { x=1120 y=700 }
-			#	size = { width = 400 height = 580 }
-			#	clipping = no
-			#
-			#	background = {
-			#		name = "Background"
-			#		quadTextureSprite ="GFX_tiled_research_bg"
-			#	}			
-			#}
-			#containerWindowType = {
-			#	name = "private_enterprise_bg"
-			#	position = { x=2860 y=300 }
-			#	size = { width = 300 height = 720 }
-			#	clipping = no
-			#
-			#	background = {
-			#		name = "Background"
-			#		quadTextureSprite ="GFX_tiled_research_bg"
-			#	}			
-			#}
-
-			#gridboxtype = {
-			#	name = "reform_0_tree"
-			#	position = { x = 80 y = 180 }
-			#	size = { width = 520 height = 800 }
-			#	slotsize = { width = 70 height = 70 }
-			#	format = "UP"
-			#}		
 
 			gridboxtype = {
 				name = "farm_1_tree"
@@ -2946,8 +2741,6 @@ guiTypes = {
 			
 		}
 
-		
-		
 		containerWindowType = {
 			name = "electronics_folder"
 			position = { x=0 y=47 }
@@ -2994,12 +2787,6 @@ guiTypes = {
 					Orientation = "UPPER_RIGHT"
 				}		
 
-				#iconType = {
-				#	name ="wonderweapons_bg"
-				#	spriteType = "GFX_wonderweapons_bg"
-				#	position = { x=810 y=0 }
-				#	alwaystransparent = yes
-				#}	
 				
 			}			
 
@@ -3053,10 +2840,7 @@ guiTypes = {
 				slotsize = { width=60 height= 60 }
 				format = "UP"
 			}
-			
 		}
-
-		
 
 		containerWindowType = {
 			name = "folder_tabs"
@@ -3088,6 +2872,14 @@ guiTypes = {
 			}
 
 			buttonType = {
+				name = "innovation_army_folder_tab"
+				position = { x = 960 y = 0 }
+				quadTextureSprite = "GFX_innovation_army_folder_tab"
+				frame = 1
+				clicksound = click_default
+			}
+
+			buttonType = {
 				name = "special_forces_folder_tab"
 				position = { x = 378 y = 0 }
 				quadTextureSprite = "GFX_special_forces_folder_tab"
@@ -3101,13 +2893,6 @@ guiTypes = {
 				frame = 1
 				clicksound = click_default
 			}
-			#buttonType = {
-			#	name = "snw_special_forces_folder_tab"
-			#	position = { x = 378 y = 0 }
-			#	quadTextureSprite = "GFX_snw_special_forces_folder_tab"
-			#	frame = 1
-			#	clicksound = click_default
-			#}
 			buttonType = {
 				name = "air_special_forces_folder_tab"
 				position = { x = 378 y = 0 }
@@ -3207,21 +2992,6 @@ guiTypes = {
 				clicksound = click_default
 			}
 
-			#buttonType = {
-			#	position = { x = 800 y = 0 }
-			#	name = "invention_folder_tab"
-			#	quadTextureSprite = "GFX_invention_folder_tab"
-			#	frame = 1
-			#	clicksound = click_default
-			#	
-			#}
-			#iconType = {
-			#	name = "highlight_invention_folder"
-			#	spriteType = "GFX_tutorial_research_folder_icon_glow"
-			#	position = { x= 800 y=0}
-			#	hide = yes
-			#	alwaystransparent = yes
-			#}
 
 			buttonType = {
 				position = { x = 689 y = 0 }
@@ -3259,9 +3029,9 @@ guiTypes = {
 				name = "industry_folder_tab"
 				quadTextureSprite = "GFX_industry_folder_tab"
 				frame = 1
-				clicksound = click_default
-				
+				clicksound = click_default	
 			}
+
 			iconType = {
 				name = "highlight_industry_folder"
 				spriteType = "GFX_tutorial_research_folder_icon_glow"
@@ -3271,19 +3041,6 @@ guiTypes = {
 			}
 
 			
-			#instantTextBoxType = {
-			#	name = "innovation_army_title"
-			#	text = "innovation_army"
-			#	position = { x=1110 y=18}
-			#	font = "hoi_20bs"
-			#	maxWidth = 160
-			#	maxHeight = 20
-			#	format = center
-			#	alwaystransparent = "yes"
-			#}
-
-			
-
 		}
 
 		buttonType = {
@@ -3304,7 +3061,6 @@ guiTypes = {
 		size = { width = 550 height = 550 }
 		Orientation = UPPER_LEFT
 		moveable = yes
-		#clipping = no
 		fade_time = 500
 		fade_type = linear
 		
@@ -3312,7 +3068,6 @@ guiTypes = {
 
 		background = {
 			name = "Background"
-			#SpriteType ="GFX_technology_info_bg"
 			SpriteType = "GFX_tiled_window_thin_border2"
 		}
 		
@@ -3345,7 +3100,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "tech_info_title"
 			position = { x = 40 y = 15 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 0 y = 0}
 			text = ""
@@ -3357,7 +3112,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "tech_info_description"
 			position = { x = 27 y = 121 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 0 y = 0}
 			text = ""
@@ -3380,7 +3135,6 @@ guiTypes = {
 			name = "statsarea"
 			position = { x=20 y=220 }
 			size = { width = -20 height = -20 }
-			#horizontalScrollbar = "bottom_horizontal_slider"
 			verticalScrollbar = "right_vertical_slider"
 			margin = { top = 4 left = 13 right = 5}
 			clipping = yes
@@ -3388,7 +3142,7 @@ guiTypes = {
 			instantTextboxType = {
 				name = "tech_info_special_description"
 				position = { x = 0 y = 0 }
-				textureFile = ""
+				
 				font = "hoi4_typewriter16_inverted"
 				borderSize = {x = 0 y = 0}
 				text = "BABALKBLLALBLAL"
@@ -3418,7 +3172,6 @@ guiTypes = {
 		size = { width = 550 height = 550 }
 		Orientation = UPPER_LEFT
 		moveable = yes
-		#clipping = no
 		fade_time = 500
 		fade_type = linear
 		
@@ -3426,7 +3179,6 @@ guiTypes = {
 
 		background = {
 			name = "Background"
-			#SpriteType ="GFX_technology_info_bg"
 			SpriteType = "GFX_tiled_window_thin_border2"
 		}
 		
@@ -3459,7 +3211,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "tech_info_title"
 			position = { x = 40 y = 15 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 0 y = 0}
 			text = ""
@@ -3471,7 +3223,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "tech_info_description"
 			position = { x = 27 y = 121 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 0 y = 0}
 			text = ""
@@ -3588,7 +3340,6 @@ guiTypes = {
 		}
 
 		gridboxtype = {
-			# contains special_project_specialization
 			name = "special_project_specialization_list"
 		}
 
@@ -3608,7 +3359,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -21 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -3636,7 +3387,6 @@ guiTypes = {
 		}
 			
 		gridboxtype = {
-			# contains special_project_specialization
 			name = "special_project_specialization_list"
 		}
 
@@ -3652,7 +3402,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -3 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "Happy-Go-Lucky-Tank"
@@ -3671,7 +3421,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 111 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -3709,6 +3459,105 @@ guiTypes = {
 	}
 
 	containerWindowType = {
+		name = "techtree_innovation_army_folder_item"
+		position = { x=-36 y=-7 }
+		size = { width = 144 height = 72 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=72 y=36 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=115 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 129 y = -22 }
+
+			font = "hoi_16mbs"
+			borderSize = { x = 4 y = 4 }
+			text = "lol boat"
+			maxWidth = 50
+			maxHeight = 20
+			format = right
+		}
+
+		containerWindowType = {
+			name = "sub_technology_slot_0"
+			position = { x=50 y=80 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=4 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "sub_technology_slot_1"
+			position = { x=100 y=80 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=4 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "sub_technology_slot_2"
+			position = { x=141 y=55 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=4 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+
+	containerWindowType = {
 		name = "techtree_special_forces_folder_small_item"
 		position = { x=0 y=0 }
 		size = { width = 72 height = 72 }
@@ -3735,7 +3584,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -21 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -3774,7 +3623,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -3 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "Happy-Go-Lucky-Tank"
@@ -3793,7 +3642,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 111 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -3857,7 +3706,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -21 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -3896,7 +3745,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -3 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "Happy-Go-Lucky-Tank"
@@ -3915,7 +3764,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 111 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -3952,116 +3801,6 @@ guiTypes = {
 		
 	}
 
-	#containerWindowType = {
-	#	name = "techtree_snw_special_forces_folder_small_item"
-	#	position = { x=0 y=0 }
-	#	size = { width = 72 height = 72 }
-	#	clipping = no
-
-	#	background = {
-	#		name = "bg"
-	#		quadTextureSprite ="GFX_technology_unavailable_item_bg"
-	#	}
-
-	#	iconType = {
-	#		name = "Icon"
-	#		position = { x=3 y=3 }
-	#		spriteType = "GFX_technology_medium"
-	#		alwaystransparent = yes
-	#	}	
-	#	
-	#	iconType = {
-	#		name = "bonus_icon"
-	#		position = { x=-1 y=-22 }
-	#		spriteType = "GFX_tech_bonus"
-	#	}
-	#	
-	#	instantTextBoxType = {
-	#		name = "bonus"
-	#		position = { x = -1 y = -21 }
-	#		textureFile = ""
-	#		font = "hoi_16mbs"
-	#		borderSize = {x = 4 y = 4}
-	#		text = "lol boat"
-	#		maxWidth = 80
-	#		maxHeight = 20
-	#		format = center
-	#	}
-	#}
-
-	#containerWindowType = {
-	#	name = "techtree_snw_special_forces_folder_item"
-	#	position = { x=-56 y=-7 }
-	#	size = { width = 183 height = 84 }
-	#	clipping = no
-
-	#	background = {
-	#		name = "Background"
-	#		quadTextureSprite ="GFX_technology_unavailable_item_bg"
-	#	}
-
-	#	iconType = {
-	#		name = "Icon"
-	#		position = { x=91 y=50 }
-	#		spriteType = "GFX_technology_medium"
-	#		centerposition = yes
-	#		alwaystransparent = yes
-	#	}
-
-	#	
-	#	instantTextBoxType = {
-	#		name = "Name"
-	#		position = { x = 13 y = -3 }
-	#		textureFile = ""
-	#		font = "hoi_20bs"
-	#		borderSize = {x = 4 y = 4}
-	#		text = "Happy-Go-Lucky-Tank"
-	#		maxWidth = 160
-	#		maxHeight = 20
-	#		fixedsize = yes
-	#		format = left
-	#	}
-
-	#	iconType = {
-	#		name = "bonus_icon"
-	#		position = { x=111 y=-22 }
-	#		spriteType = "GFX_tech_bonus"
-	#	}
-	#	
-	#	instantTextBoxType = {
-	#		name = "bonus"
-	#		position = { x = 111 y = -22 }
-	#		textureFile = ""
-	#		font = "hoi_16mbs"
-	#		borderSize = {x = 4 y = 4}
-	#		text = "lol boat"
-	#		maxWidth = 80
-	#		maxHeight = 20
-	#		format = center
-	#	}
-	#	
-	#	
-	#	containerWindowType = {
-	#		name = "sub_technology_slot_0"
-	#		position = { x=141 y=1 }
-	#		size = { width = 35 height = 26 }
-	#		clipping = no
-	#		
-	#		background = {
-	#			name = "Background"
-	#			spriteType ="GFX_subtechnology_unavailable_item_bg"
-	#		}
-	#		
-	#		iconType = {
-	#			name = "picture"
-	#			position = { x=2 y=2 }
-	#			spriteType = "GFX_subtech_rocket"
-	#			alwaystransparent = yes
-	#		}
-	#	}		
-	#	
-	#}
-
 	containerWindowType = {
 		name = "techtree_air_special_forces_folder_small_item"
 		position = { x=0 y=0 }
@@ -4089,7 +3828,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -21 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -4127,7 +3866,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -3 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "Happy-Go-Lucky-Tank"
@@ -4146,7 +3885,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 111 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -4209,7 +3948,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -21 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -4248,7 +3987,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -3 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "Happy-Go-Lucky-Tank"
@@ -4267,7 +4006,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 111 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -4331,7 +4070,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -21 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -4370,7 +4109,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -3 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "Happy-Go-Lucky-Tank"
@@ -4389,7 +4128,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 111 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -4448,7 +4187,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -3 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "Happy-Go-Lucky-Tank"
@@ -4466,7 +4205,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 111 y = -21 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -4529,7 +4268,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -4591,7 +4330,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -4629,7 +4368,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -1 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "Happy-Go-Lucky-Tank"
@@ -4648,7 +4387,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 111 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -4719,54 +4458,6 @@ guiTypes = {
 			position = { x=5 y=55 }
 			spriteType = "GFX_design_team_icon"
 		}
-		
-	}
-
-
-	containerWindowType = {
-		name = "techtree_artillery_folder_small_item"
-		position = { x=0 y=0 }
-		size = { width = 72 height = 72 }
-		clipping = no
-
-		background = {
-			name = "Background"
-			quadTextureSprite ="GFX_technology_unavailable_item_bg"
-		}
-				
-		gridboxtype = {
-			# contains special_project_specialization
-			name = "special_project_specialization_list"
-		}
-
-		iconType = {
-			name = "Icon"
-			position = { x=3 y=3 }
-			spriteType = "GFX_technology_medium"
-			alwaystransparent = yes
-		}
-		iconType = {
-			name = "bonus_icon"
-			position = { x=3 y=-22 }
-			spriteType = "GFX_tech_bonus"
-		}
-		instantTextBoxType = {
-			name = "bonus"
-			position = { x = 17 y = -22 }
-			textureFile = ""
-			font = "hoi_16mbs"
-			borderSize = {x = 4 y = 4}
-			text = "lol boat"
-			maxWidth = 50
-			maxHeight = 20
-			format = right
-		}
-
-		iconType = {
-			name = "can_assign_design_team_icon"
-			position = { x=0 y=42 }
-			spriteType = "GFX_design_team_icon"
-		}
 	}
 
 	containerWindowType = {
@@ -4783,7 +4474,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -1 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "Lortespasserkanon"
@@ -4810,7 +4501,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 111 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "bang bang klik"
@@ -4867,6 +4558,68 @@ guiTypes = {
 	}
 
 	containerWindowType = {
+		name = "techtree_artillery_folder_small_item"
+		position = { x=0 y=0 }
+		size = { width = 120 height = 72 }
+		clipping = no
+
+		background = {
+			name = "bg"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+		
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -22 }
+			
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		containerWindowType = {
+			name = "sub_technology_slot_0"
+			position = { x=72 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+			
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_siege"
+				alwaystransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+
+	containerWindowType = {
 		name = "techtree_air_techs_folder_item"
 		position = { x=-60 y=0 }
 		size = { width = 183 height = 84 }
@@ -4880,7 +4633,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -1 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = ""
@@ -4907,7 +4660,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 111 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -4968,7 +4721,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 17 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -4998,7 +4751,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -1 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = ""
@@ -5025,7 +4778,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 111 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5086,7 +4839,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 17 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5128,7 +4881,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5167,7 +4920,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -1 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5185,7 +4938,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 257 y = -19 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5227,7 +4980,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5266,7 +5019,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -1 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5284,7 +5037,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 257 y = -19 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5326,7 +5079,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5365,7 +5118,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -1 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5383,7 +5136,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 257 y = -19 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5424,7 +5177,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5463,7 +5216,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -1 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5481,7 +5234,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 257 y = -19 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5541,7 +5294,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5580,7 +5333,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -1 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5598,7 +5351,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 257 y = -19 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5658,7 +5411,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5697,7 +5450,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 13 y = -1 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5715,7 +5468,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 257 y = -19 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5777,7 +5530,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5818,7 +5571,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 17 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5861,7 +5614,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 17 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5902,7 +5655,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 17 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -5945,7 +5698,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = 17 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -6008,7 +5761,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "bonus"
 			position = { x = -1 y = -22 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
@@ -6161,7 +5914,7 @@ guiTypes = {
 
 		gridboxtype = {
 			name = "terrain_modifiers_grid"
-			position = { x = 35 y = 65 } # Y set in code
+			position = { x = 35 y = 65 }
 			size = { width = 400 height = 400 }
 			slotsize = { width = 82 height = 70 }
 			max_slots_horizontal = 5
@@ -6190,7 +5943,6 @@ guiTypes = {
 				name ="3d_view"
 				quadTextureSprite = "GFX_3d_view_placeholder"
 				position = { x= 5 y = 10 }
-				##size = { width=300 height=80 }
 			}
 
 			buttonType = {
@@ -6211,7 +5963,6 @@ guiTypes = {
 				name ="3d_switch"
 				quadTextureSprite = "GFX_2d_3d_switch"
 				position = { x= 422 y = 5 }
-				##size = { width=300 height=80 }
 			}
 		}
 	}
@@ -6300,7 +6051,7 @@ guiTypes = {
 		
 		gridboxtype = {
 			name = "terrain_modifiers_grid"
-			position = { x = 35 y = 65 } # Y set in code
+			position = { x = 35 y = 65 }
 			size = { width = 400 height = 400 }
 			slotsize = { width = 82 height = 70 }
 			max_slots_horizontal = 5
@@ -6350,7 +6101,7 @@ guiTypes = {
 		
 		gridboxtype = {
 			name = "terrain_modifiers_grid"
-			position = { x = 35 y = 65 } # Y set in code
+			position = { x = 35 y = 65 }
 			size = { width = 400 height = 400 }
 			slotsize = { width = 82 height = 70 }
 			max_slots_horizontal = 5
@@ -6416,7 +6167,7 @@ guiTypes = {
 		
 		gridboxtype = {
 			name = "terrain_modifiers_grid"
-			position = { x = 35 y = 65 } # Y set in code
+			position = { x = 35 y = 65 }
 			size = { width = 400 height = 400 }
 			slotsize = { width = 82 height = 70 }
 			max_slots_horizontal = 5
@@ -6466,7 +6217,7 @@ guiTypes = {
 		
 		gridboxtype = {
 			name = "terrain_modifiers_grid"
-			position = { x = 35 y = 65 } # Y set in code
+			position = { x = 35 y = 65 }
 			size = { width = 400 height = 400 }
 			slotsize = { width = 82 height = 70 }
 			max_slots_horizontal = 5
@@ -6554,10 +6305,6 @@ guiTypes = {
 		size = { width=402 height=40 }
 		clipping = no
 
-		#background = {
-		#	name = "Background"
-		#	spriteType ="GFX_stats_entry_bg"
-		#}
 		
 		instantTextboxType = {
 			name = "name"
@@ -6582,10 +6329,6 @@ guiTypes = {
 		size = { width=201 height=30 }
 		clipping = no
 
-		#background = {
-		#	name = "Background"
-		#	spriteType ="GFX_stats_entry_bg"
-		#}
 		
 		instantTextboxType = {
 			name = "name"
@@ -6636,15 +6379,6 @@ guiTypes = {
 			format = right
 		}
 		
-		#instantTextboxType = {
-		#	name = "diff"
-		#	position = { x = 195 y = 0 }
-		#	font = "hoi4_typewriter16_inverted"
-		#	text = ""
-		#	maxWidth = 100
-		#	maxHeight = 20
-		#	format = right
-		#}
 	}
 	
 	containerWindowType = {

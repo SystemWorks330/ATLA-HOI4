@@ -35,7 +35,7 @@ VertexStruct VS_OUTPUT
 
 ConstantBuffer( 0, 0 )
 {
-	float4x4 	Matrix;//			: register( c0 );
+	float4x4 	Matrix;
 	float4		ModColor;
 };
 
@@ -83,7 +83,6 @@ PixelShader =
 	[[
 		float4 main( VS_OUTPUT v ) : PDX_COLOR
 		{
-			//return float4( 1, 0, 0, 1 );
 		    float4 OutColor = tex2D( SimpleTexture, v.vTexCoord );
 			OutColor = OutColor * v.vColor;
 		    return OutColor;

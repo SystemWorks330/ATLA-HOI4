@@ -1,9 +1,11 @@
 ﻿l_english:
 MENU_ATLA_FUNDINGS:0 "Support the Developers"
+MENU_ATLA_GUIDE:0 "Find help on the ATLA2 Discord"
+MENU_ATLA_REVIVAL_TT:0 "After a year of long work, we've decided to release the mod. Thank you for supporting us"
 AVATAR_TITLE:0 "Avatar"
 WORLD_TENSION_OVERVIEW:0 "Spirit World Overwiev"
 AVATAR_TOOLTIP:0 "[BrokenCicle]"
-AVATAR_ACTIVE_TOOLTIP:0 "§YAvatar§! \nLearn everything about the current Avatar."
+AVATAR_ACTIVE_TOOLTIP:0 "§YAvatar§!"
 AVATAR_BROKEN_TOOLTIP:0 "§YAvatar§! \nThe §CAvatar Cycle§! is forever §Rbroken§!!"
 
 generic_element:0 "£pluralist_texticon"
@@ -17,7 +19,7 @@ earth_color:0 "§u"
 air_element:0 "£air_texticon"
 air_color:0 "§y"
 
-AVATAR_TOOLTIP:0 "Avatar §Y[?global.avatar.GetTokenLocalizedKey]§!"
+ATLA_AVATAR_PORTRAIT_TOOLTIP:0 "Avatar §Y[AtlaJournalName]§!"
 AVATAR_NAME:0 "[?global.avatar.GetTokenLocalizedKey]"
 
 AVATAR_TEAM_1_TOOLTIP:0 "[GetAvatarTeam1]"
@@ -121,7 +123,7 @@ quality_topbar_tooltip:0 "§HUnit Quality§! \n\nTarget: [?mtth:unit_quality_2|%
 qualityincrease:0 "£increase_texticon  Monthly growth: [?quality_increase|%=+]"
 qualitydecrease:0 "£decrease_texticon  Monthly decrease: [?quality_reduction|%=+]"
 qualitystale:0 "No monthly change"
-qualitymodifiers:0 "£strenght_texticon  Stregth: [?unit_quality_variable|%+=] \n£recovery_texticon  Division Discipline: [?unit_quality_variable|%+=] \n£dig_in_speed_texticon  Entrenchment speed: [?unit_quality_variable|%+=] \n£max_planning_texticon  Max planning factor: [?unit_quality_variable|%+=]"
+qualitymodifiers:0 "£strenght_texticon  Strength: [?unit_quality_variable|%+=] \n£recovery_texticon  Division Discipline: [?unit_quality_variable|%+=] \n£dig_in_speed_texticon  Entrenchment speed: [?unit_quality_variable|%+=] \n£max_planning_texticon  Max planning factor: [?unit_quality_variable|%+=]"
 
 quality_topbar_tooltip_delayed:0 "If an increasing amount of soldiers are unsuited for war, the army will begin to suffer combat penalties."
 
@@ -158,15 +160,15 @@ law_level_2_ttp:0 "\nLaw Level: §YII§!"
 law_level_3_ttp:0 "\nLaw Level: §YIII§!"
 law_level_4_ttp:0 "\nLaw Level: §YIV§!"
 law_level_5_ttp:0 "\nLaw Level: §YV§!"
-law_level_6_ttp:0 "\nLaw Level: §YVI§!
+law_level_6_ttp:0 "\nLaw Level: §YVI§!"
 
 
-NEW_MINISTER_OF_PERSONNEL:0 "Recruit a new §YMinister of Personnel§! \nCost (£pol_power ): [?mtth:minister_cost|R0]"
-NEW_MINISTER_OF_FINANCE:0 "Recruit a new §YMinister of Finance§! \nCost (£pol_power ): [?mtth:minister_cost|R0]"
-NEW_MINISTER_OF_CULTURE:0 "Recruit a new §YMinister of Culture§! \nCost (£pol_power ): [?mtth:minister_cost|R0]"
-NEW_MINISTER_OF_JUSTICE:0 "Recruit a new §YMinister of Justice§! \nCost (£pol_power ): [?mtth:minister_cost|R0]"
-NEW_MINISTER_OF_WORKS:0 "Recruit a new §YMinister of Works§! \nCost (£pol_power ): [?mtth:minister_cost|R0]"
-NEW_MINISTER_OF_RITES:0 "Recruit a new §YMinister of Rites§! \nCost (£pol_power ): [?mtth:minister_cost|R0]"
+NEW_MINISTER_OF_PERSONNEL:0 "Recruit a new §YMinister of Personnel§! \nCost (£pol_power ): [?mtth:minister_cost|R0]\nEach minister recruited increases the recruitment cost in every section by £pol_power §Y5§!."
+NEW_MINISTER_OF_FINANCE:0 "Recruit a new §YMinister of Finance§! \nCost (£pol_power ): [?mtth:minister_cost|R0]\nEach minister recruited increases the recruitment cost in every section by £pol_power §Y5§!."
+NEW_MINISTER_OF_CULTURE:0 "Recruit a new §YMinister of Culture§! \nCost (£pol_power ): [?mtth:minister_cost|R0]\nEach minister recruited increases the recruitment cost in every section by £pol_power §Y5§!."
+NEW_MINISTER_OF_JUSTICE:0 "Recruit a new §YMinister of Justice§! \nCost (£pol_power ): [?mtth:minister_cost|R0]\nEach minister recruited increases the recruitment cost in every section by £pol_power §Y5§!."
+NEW_MINISTER_OF_WORKS:0 "Recruit a new §YMinister of Works§! \nCost (£pol_power ): [?mtth:minister_cost|R0]\nEach minister recruited increases the recruitment cost in every section by £pol_power §Y5§!."
+NEW_MINISTER_OF_RITES:0 "Recruit a new §YMinister of Rites§! \nCost (£pol_power ): [?mtth:minister_cost|R0]\nEach minister recruited increases the recruitment cost in every section by £pol_power §Y5§!."
 
 
 intel_tooltip:0 "£text_infiltrate_civilian_token  Civil Intel: [?ROOT:civilian_intel@FROM|Y0%%] \n£text_infiltrate_army_token  Army Intel: [?ROOT:army_intel@FROM|Y0%%] \n£text_infiltrate_navy_token  Navy Intel: [?ROOT:navy_intel@FROM|Y0%%] \n£text_infiltrate_air_token  Air Intel: [?ROOT:air_intel@FROM|Y0%%] \n\nCypher advantage: [?mtth:cypher_advantage|+=0%]"
@@ -199,6 +201,48 @@ decryption_modifier_tooltip:0 "£decryption_texticon  §YDecryption§! \nBase va
 spy_modifier:0 "£spy_slots_texticon  [?modifier@operative_slot|+0]"
 spy_modifier_tooltip:0 "£spy_slots_texticon  §YAvailable Spies§! \nSpies: [?modifier@operative_slot|+0]"
 
+clan_balance_above_20:0 "Clan balance must be above 20"
+clan_balance_above_30:0 "Clan balance must be above 30"
+clan_balance_above_80:0 "Clan balance must be above 80"
+clan_balance_below_60:0 "Clan balance must be below 60"
+clan_balance_below_70:0 "Clan balance must be below 70"
+clan_loyalist_above_40:0 "Loyalist influence must be above 40"
+clan_reformist_above_40:0 "Reformist influence must be above 40"
+clan_isolationist_above_40:0 "Isolationist influence must be above 40"
+clan_loyalist_dominant_tt:0 "Loyalist influence must be above 55"
+clan_reformist_dominant_tt:0 "Reformist influence must be above 55"
+clan_isolationist_dominant_tt:0 "Isolationist influence must be above 55"
+ 
+clan_loyalist_var_increase_tt:0 "Loyalist influence increases. Other factions weaken."
+clan_reformist_var_increase_tt:0 "Reformist influence increases. Other factions weaken."
+clan_isolationist_var_increase_tt:0 "Isolationist influence increases. Other factions weaken."
+clan_balance_var_decrease_tt:0 "§RClan stability decreases.§! Pushing one faction too hard risks collapse."
+clan_balance_var_increase_tt:0 "§GClan stability increases.§!"
+clan_system_activated_tt:0 "The clan system is now active. Manage faction influence carefully."
+clan_warning_1_tt:0 "§YThe clans grow restless.§! Stability is faltering, act before it is too late."
+clan_warning_2_tt:0 "§RThe clans are on the verge of open conflict.§! Civil war is imminent if nothing is done."
+clan_civil_war_ended_tt:0 "The rebels have been crushed. The dominant faction will now determine the nation's future."
+clan_reunification_loyalist_tt:0 "The Loyalist clans have prevailed. The Fire Nation returns to Sozin's vision, strength, conquest, and fire supremacy."
+clan_reunification_reformist_tt:0 "The Reformist clans have prevailed. The Fire Nation begins to transform, a more measured, sustainable empire emerges."
+clan_reunification_isolationist_tt:0 "The Isolationist clans have prevailed. The Fire Nation turns inward, the wars slow, and the home islands come first."
+clan_loyalist_tournament_tt:0 "The Loyalist champion prevailed. Their prestige grows."
+clan_reformist_tournament_tt:0 "The Reformist champion prevailed. Their prestige grows."
+clan_isolationist_tournament_tt:0 "The Isolationist champion prevailed. Their prestige grows."
+ 
+
+naval_coordination_level_text:0 "Coordination Level: [?naval_coordination_spirit_var|Y0]"
+naval_discipline_level_text:0 "Discipline Level: [?naval_discipline_spirit_var|Y0]"
+naval_quality_level_text:0 "Quality Level: [?naval_quality_spirit_var|Y0]"
+coordination_tooltip:0 "§YNaval Coordination§!\n\nUpgrade cost: £navy_experience §Y50§!\n\nConvoy Escort Efficiency: [?mtth:naval_spirit_escort_efficiency|+=%1]\nCarrier Sortie Efficiency: [?mtth:naval_spirit_sortie_efficiency|+=%1]"
+quality_tooltip:0 "§YNaval Quality§!\n\nUpgrade cost: £navy_experience §Y50§!\n\nNaval Strike Targeting: [?mtth:naval_spirit_strike_targetting|+=%1]\nPort Strike Attack: [?mtth:naval_spirit_port_strike|+=%1]"
+discipline_tooltip:0 "§YNaval Discipline§!\n\nUpgrade cost: £navy_experience §Y50§!\n\nDivision Capacity Per Naval Invasion: [?mtth:naval_spirit_invasion_division_cap|+=0]\nNaval Invasion Preparation Speed: [?mtth:naval_spirit_invasion_prep_speed|+=%1]"
+navy_spirit_tooltip_delayed:0 "§GClick§! to add one level\n§GShift+Click§! to add 10 levels"
+naval_escort_efficiency_modifier:0 "£naval_escort_spirit_texticon [?mtth:naval_spirit_escort_efficiency|+=%1]"
+naval_sortie_efficiency_modifier:0 "£naval_sortie_spirit_texticon [?mtth:naval_spirit_sortie_efficiency|+=%1]"
+naval_strike_targetting_modifier:0 "£naval_strike_targetting_spirit_texticon [?mtth:naval_spirit_strike_targetting|+=%1]"
+naval_port_strike_modifier:0 "£naval_port_strike_spirit_texticon [?mtth:naval_spirit_port_strike|+=%1]"
+naval_invasion_division_cap_modifier:0 "£naval_division_cap_spirit_texticon [?mtth:naval_spirit_invasion_division_cap|+=0]"
+naval_invasion_prep_speed_modifier:0 "£invasion_time_texticon [?mtth:naval_spirit_invasion_prep_speed|+=%1]"
 logistics_spirit_text:0 "Logistics Level: [?logistic_spirit_var|Y0]"
 logistic_name_1:0 "Supply Gathering"
 logistic_name_2:0 "Carried Supplies"
@@ -228,6 +272,7 @@ wages_and_professionalism_tooltip:0 "§Y[GetProfessionalismsName]§!  \n\nUpgrad
 spirit_wages_modifier:0 "£wages_texticon  : [?mtth:spirit_wages_modifier|-=%0]"
 spirit_professionalism_modifier:0 "£unit_quality_texticon  : [?mtth:spirit_unit_quality_modifier|+=%1]"
 unit_leader_text:0 "Academy Level: [?unit_leader_spirit_var|Y0]"
+
 leader_academy_name_1:0 "Academy I"
 leader_academy_name_2:0 "Academy II"
 leader_academy_name_3:0 "Academy III"
@@ -243,10 +288,6 @@ spirit_leader_cost_modifier:0 "£leader_cost_texticon  : [?mtth:spirit_leader_co
 spirit_leader_level_modifier:0 "£leader_starting_level_texticon  : [?mtth:spirit_leader_level_modifier|+=0]"
 
 army_spirit_tooltip_delayed:0 "§GClick§! to add one level \n§GShift+Click§! add 10 levels"
-
-
-
-
 
 PRIORITISE_TOOLTIP:0 "[GetPrioritiseName] \n\nYou can select a prioritised decision category which will be ranked higher in the decision tab. \n\n§GClick§!: §YGeneric§! \n§GRight Click§!: §RMilitary§! \n§GShift Click§!: §OCivil§! \n§GShift Right Click§!: §cResearch§!"
 prioritise_generic:0 "» §YNo Prioritisation§! «"
@@ -282,15 +323,8 @@ industrialist_tooltip_delayed:0 "§LA wealthy upper class with incentives to re 
 clergy_tooltip:0 "§YClergy§! \nOpinion: [?modifier@clergy_opinion|0+]\n\nBender Population Target: [?mtth:clergy_bender|2+%=] \nEducation Laws Cost: [?mtth:clergy_law_cost|2-%]"
 clergy_tooltip_delayed:0 "§LThe Religious institution responsible for the connection of the worldly and spiritual realms.§!"
 
-###  alternate interest groups that could be added to replace when a condition is met
-# laborer
-# industrialist
-# clergy
-
-
 state_culture_tooltip:0 "§YState Culture§! \n£fire_texticon Fire Dominance: [?fire_pop|*Y2%] ([?fire_pop_new|%%=]) \n£earth_texticon Earth Dominance: [?earth_pop|*Y2%] ([?earth_pop_new|%%=]) \n£water_texticon Water Dominance: [?water_pop|*Y2%] ([?water_pop_new|%%=]) \n£air_texticon Air Dominance: [?air_pop|*Y2%] ([?air_pop_new|%%=]) \n£pluralist_texticon Pluralist Dominance: [?nonbender_pop|*Y2%] ([?nonbender_pop_new|%%=]) \n\nModified by:\n[]"
-add_cultural_advisor_tooltip:0 "Boost [ROOT.GetElement] [[ROOT.GetElementTextColor]Culture§! in §Y[From.GetName]§!"
-remove_cultural_advisor_tooltip:0 "Stop Culture boosting"
+add_cultural_advisor_tooltip:0 "Boost £[GetCulturalAdvisorState] [GetElementTextColorState]§Y[GetElementState]§ Culture§! in §Y[This.GetName]§! for §Y30 days§!.\nCost: £pol_power §Y0.5 Political Power§!"
+remove_cultural_advisor_tooltip:0 "Culture in this state is being boosted for up to §Y30 days§!. Click to end the boost early."
 establishing_a_colony:0 "Is already establishing a colony."
 recolonisation_in_progress:0 "Someone else is already recolonising [FROM.GetName]."
-workless_debuff:0 "Unemployed: "

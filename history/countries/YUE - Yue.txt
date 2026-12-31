@@ -9,7 +9,7 @@
 
 capital = 171
 
-OOB = "YUE_12"
+oob = "YUE_12"
 if = {
 	limit = { has_dlc = "Man the Guns" }
 	set_naval_oob = "YUE_12_naval_mtg"
@@ -53,14 +53,9 @@ if = {
 
 }
 
-#set_research_slots = 2
 set_convoys = 10
 set_stability = 0.5
 set_war_support = 0.6
- 
-
-
-
 
 set_politics = {
 	ruling_party = earth_culture
@@ -86,7 +81,6 @@ add_ideas = {
 	no_education
 }
 
-#set_cosmetic_tag = YUE_puppet
 
 if = {
 	limit = { has_dlc = "Man the Guns" }
@@ -94,7 +88,6 @@ if = {
 	create_equipment_variant = {
 		name = "Combat Class"
 		type = junk_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = ship_archers_1
 			fixed_ship_armor_slot = light_hull_reinforcement_1
@@ -107,7 +100,6 @@ if = {
 	create_equipment_variant = {
 		name = "Trading Class"
 		type = barque_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = ship_archers_1
 			fixed_ship_armor_slot = light_hull_reinforcement_1
@@ -119,7 +111,6 @@ if = {
 	create_equipment_variant = {
 		name = "Raider Class"
 		type = galley_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = boarding_crew_1
 			fixed_ship_armor_slot = light_hull_reinforcement_1
@@ -131,6 +122,7 @@ if = {
 
 
 recruit_character = YUE_lubao
+recruit_character = YUE_generic
 
 bender_conscription_effect = yes
 factory_output_calc = yes
@@ -145,21 +137,13 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #       ###   #### 
 
 
-52.5.16 ={
+0052.5.16 ={
 
-	OOB = "empty"
+	oob = "empty"
 	set_naval_oob = "empty"
-	#set_cosmetic_tag = YUE_puppet
 
-	#add_to_war = {
-	#	targeted_alliance = EAR
-	#	enemy = FIR
-	#}
 
 }
-
-
-
 
  ## #####  ##  ###  #####       #  ##    #
 #     #   #  # #  #   #        ## #  #  #
@@ -167,32 +151,8 @@ permanent_spirits_and_modifiers = yes
   #   #   #  # #  #   #         # #  # #  #
 ##    #   #  # #  #   #         #  ##   ##
 
+0106.2.4 ={
 
-
-106.2.4 ={
-
-	#set_cosmetic_tag = YUE_puppet
-# 	set_technology = {
-
-# }
-
-# if = {
-# 	limit = {
-# 		NOT = { has_dlc = "Man the Guns" }
-# 	}
-# 	set_technology = {
-		
-# 	}
-# }
-# if = {
-# 	limit = {
-# 		has_dlc = "Man the Guns"
-# 	}
-# 	set_technology = {
-		
-# 	}
-
-# }
 }
 
 
@@ -202,14 +162,8 @@ permanent_spirits_and_modifiers = yes
   #   #   #  # #  #   #         #   #   #
 ##    #   #  # #  #   #         #   #   #
 
+0111.10.30 ={
 
-
-
-111.10.30 ={
-
-	#set_cosmetic_tag = YUE_puppet
 
 }
 
-# Different Ideology Leaders
-recruit_character = YUE_generic

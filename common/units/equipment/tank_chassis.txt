@@ -1,8 +1,5 @@
 equipments = {
 	
-	### Helpful handy information: modules that depend on other modules (ie, big guns require fixed turrets)
-	### require that the module slots for their equipment archetype are defined in operational order for AI + historical templates.
-	### tldr; If your gun requires a specific turret: define the turret slot first.
 	
 	light_tank_chassis = {
 		year = 1922
@@ -31,11 +28,9 @@ equipments = {
 		interface_category = interface_category_armor
 		priority = 2000
 
-		
-
 		module_slots = {			
 
-			turret_type_slot = { #Turrets must go at the top
+			turret_type_slot = {
 				required = yes
 				allowed_module_categories = {
 					tank_light_turret_type
@@ -182,7 +177,7 @@ equipments = {
 
 	}
 
-	light_tank_chassis_0 = { #also great war tank
+	light_tank_chassis_0 = {
 		abbreviation = "lt0"
 		derived_variant_name = light_tank_equipment_0
 		visual_level = 0
@@ -247,8 +242,6 @@ equipments = {
 			steel = 2
 		}
 	}
-
-	
 
 	medium_tank_chassis = {
 		year = 1922
@@ -361,7 +354,7 @@ equipments = {
 		}
 		module_count_limit = {
 			category = tank_secondary_turret
-			count < 3 #two secondary turrets only
+			count < 3
 		}
 		module_count_limit = {
 			module = amphibious_drive
@@ -422,7 +415,7 @@ equipments = {
 		manpower = 2
 
 	}
-	medium_tank_chassis_0 = { #used for interwar tanks
+	medium_tank_chassis_0 = {
 		abbreviation = "mt0"
 		derived_variant_name = medium_tank_equipment_0
 		visual_level = 0
@@ -663,7 +656,7 @@ equipments = {
 
 	}
 
-	heavy_tank_chassis_0 = { #interwar heavy tanks
+	heavy_tank_chassis_0 = {
 		abbreviation = "hv0"
 		derived_variant_name = heavy_tank_equipment_0
 		visual_level = 0
@@ -1073,7 +1066,7 @@ equipments = {
 		build_cost_ic = 28
 		reliability = 1
 		armor_value = 90
-		hardness = 0 #Hardness doesn't apply to support comapnies, this must be changed if they every become a line battalion. #Was 1
+		hardness = 0
 		
 		resources = {
 			steel = 3
@@ -1280,9 +1273,6 @@ equipments = {
 		module_slots = inherit
 	}
 
-
-
-
 	###################################
 	######## SPECIAL PROJECTS #########
 	###################################
@@ -1318,72 +1308,63 @@ equipments = {
 			lc_main_armament_slot = {
 				required = yes
 				allowed_module_categories = {
-					lc_main_armament
+					
 				}
 			}
 
 			lc_secondary_armament_slot = {
 				required = no
 				allowed_module_categories = {
-					lc_secondary_armament
+					
 				}
 			}
 
 			lc_special_features_slot_1 = {
 				required = no
 				allowed_module_categories = {
-					lc_radio_module
-					lc_aerial_deployment
-					lc_external_features
-					lc_structural_features
+
 				}
 			}
 
 			lc_special_features_slot_2 = {
 				required = no
 				allowed_module_categories = {
-					lc_radio_module
-					lc_aerial_deployment
-					lc_external_features
-					lc_structural_features
+
 				}
 			}
 
 			lc_special_features_slot_3 = {
 				required = no
 				allowed_module_categories = {
-					lc_radio_module
-					lc_aerial_deployment
-					lc_external_features
-					lc_structural_features
+
 				}
 			}
 				
 			lc_additional_armament_slot_1 = {
 				required = no
 				allowed_module_categories = {
-					lc_additional_armament
+					
 				}
 			}
 
 			lc_additional_armament_slot_2 = {
 				required = no
 				allowed_module_categories = {
-					lc_additional_armament
+					
 				}
 			}
 
 			lc_additional_armament_slot_3 = {
 				required = no
 				allowed_module_categories = {
-					lc_additional_armament
+					
 				}
 			}
 
 			lc_additional_armament_slot_4 = {
 				required = no
 				allowed_module_categories = {
-					lc_additional_armament
+					
 				}
 			}
 		}
@@ -1449,17 +1430,15 @@ equipments = {
 		}	
 
 		default_modules = {
-			#lc_main_armament_slot = lc_heavy_naval_guns
-			#lc_secondary_armament_slot = lc_medium_naval_guns
 		}
 
 		fuel_consumption = 12
-		maximum_speed = 5 #shouldn't be slower than infantry, or we ran into problems
+		maximum_speed = 5
 		build_cost_ic = 330
 		reliability = 1
 		armor_value = 150
 		defense = 12
-		hardness = 0 #Hardness doesn't apply to support companies, this must be changed if they every become a line battalion. #Was 10
+		hardness = 0
 		
 		resources = {
 			steel = 8
@@ -1468,7 +1447,7 @@ equipments = {
 
 		lend_lease_cost = 80
 
-		manpower = 30 #Other Tanks: 2
+		manpower = 30
 
 	}
 

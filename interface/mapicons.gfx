@@ -42,7 +42,7 @@ spriteTypes = {
 
 	frameAnimatedSpriteType = {
 		name = "GFX_landbattle_strip"
-		texturefile = "gfx//interface//landbattle_strip.dds"
+		texturefile = "gfx/interface/landbattle_strip.dds"
 		noOfFrames = 20
 		loadType = "INGAME"
 		transparencecheck = yes
@@ -284,17 +284,17 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_onmap_victorypoints_strip"
 		texturefile = "gfx/interface/onmap_victorypoints_strip.dds"
-		noOfFrames = 20
+		noOfFrames = 30
 		alwaystransparent = yes
 	}
 
-	spriteType = { # Texture file is ste in code to proper flag
+	spriteType = {
 		name = "GFX_mapicon_unit_large_flag_stripe"
 		alwaystransparent = yes
 		legacy_lazy_load = no
 		framedirectiony = yes
 	}
-	spriteType = { # Texture file is ste in code to proper flag
+	spriteType = {
 		name = "GFX_mapicon_unit_flag_stripe"
 		alwaystransparent = yes
 		legacy_lazy_load = no
@@ -302,7 +302,7 @@ spriteTypes = {
 		dx_offset = { x=-0.5 y=-0.5 }
 	}
 	
-	spriteType = { # Texture file is ste in code to proper flag
+	spriteType = {
 		name = "GFX_mapicon_unit_flag_stripe_visible"
 		legacy_lazy_load = no
 		framedirectiony = yes
@@ -327,26 +327,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/mapicons/mapicon_bar_str_sprite.dds"
 		dx_offset = { x=0.5 y=-0.5 }
 	}
-	#progressbartype = {
-	#	name = "GFX_mapicon_unit_bar_str"
-	#	color = { 0.0 0.5 0.0 }
-	#	colortwo = { 1.0 0.0 0.0 }
-	#	textureFile1 = "gfx\\interfaceinterface\\mapicons\\mapicon_bar_str.dds"
-	#	textureFile2 = "gfx\\interfaceinterface\\mapicons\\mapicon_bar_bg.dds"
-	#	size = { x = 17 y = 3 }
-	#	effectFile = "gfx/FX/progress.lua"
-	#	horizontal = yes
-	#}
-	#progressbartype = {
-	#	name = "GFX_mapicon_unit_bar_org"
-	#	color = { 0.0 0.5 0.0 }
-	#	colortwo = { 1.0 0.0 0.0 }
-	#	textureFile1 = "gfx\\interfaceinterface\\mapicons\\mapicon_bar_org.dds"
-	#	textureFile2 = "gfx\\interfaceinterface\\mapicons\\mapicon_bar_bg.dds"
-	#	size = { x = 17 y = 3 }
-	#	effectFile = "gfx/FX/progress.lua"
-	#	horizontal = yes
-	#}
 	spriteType = {
 		name = "GFX_mapicon_unit_frame_strip"
 		texturefile = "gfx/interface/mapicons/mapicon_frame_strip.dds"
@@ -468,7 +448,7 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_mapicon_naval_battle_result"
 		texturefile = "gfx/interface/mapicons/mapicon_naval_battle_result.dds"
-		noOfFrames = 2 #frame 2 = port strike, #frame 1 = naval battle
+		noOfFrames = 2
 	}
 	
 	spriteType = {
@@ -570,7 +550,6 @@ spriteTypes = {
 		size = { x = 256 y = 30 }
 		effectFile = "gfx/FX/progress.lua"
 	}
-	# Naval Mission Dominance Good/Bad arrows
 	frameAnimatedSpriteType = {
 		name = "GFX_naval_mission_dominance_anim_arrows_good"
 		texturefile = "gfx/interface/mapicons/naval_mission_dominance_anim_arrows_good.dds"
@@ -690,8 +669,8 @@ spriteTypes = {
 		name = "GFX_naval_mine_progress_positive"
 		color = { 0.0 0.5 0.0 }
 		colortwo = { 1.0 0.0 0.0 }
-		textureFile1 = "gfx//interface//naval_mine_progress_good.dds"
-		textureFile2 = "gfx//interface//naval_mine_progress_bg.dds"
+		textureFile1 = "gfx/interface/naval_mine_progress_good.dds"
+		textureFile2 = "gfx/interface/naval_mine_progress_bg.dds"
 		size = { x = 40 y = 7 }
 		effectFile = "gfx//FX//progress.lua"
 		horizontal = yes
@@ -702,8 +681,8 @@ spriteTypes = {
 		name = "GFX_naval_mine_progress_negative"
 		color = { 0.0 0.5 0.0 }
 		colortwo = { 1.0 0.0 0.0 }
-		textureFile1 = "gfx//interface//naval_mine_progress_bad.dds"
-		textureFile2 = "gfx//interface//naval_mine_progress_bg.dds"
+		textureFile1 = "gfx/interface/naval_mine_progress_bad.dds"
+		textureFile2 = "gfx/interface/naval_mine_progress_bg.dds"
 		size = { x = 40 y = 7 }
 		effectFile = "gfx//FX//progress.lua"
 		horizontal = yes

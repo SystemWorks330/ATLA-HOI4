@@ -9,7 +9,6 @@ guiTypes = {
 		animation_time = 300
 		size = { width=550 height=100%% }
 		
-		#hide_sound = menu_close_window
 		show_sound = menu_open_window
 		
 		background = {
@@ -30,15 +29,41 @@ guiTypes = {
 			font = "hoi_36header"
 			borderSize = {x = 0 y = 0}
 			text = "LOGISTICS_LOGISTICS_LABEL"
-			maxWidth = 240
+			maxWidth = 400
 			maxHeight = 20
 			format = left	
 		}
 		
 		containerWindowType = {
+			name = "resource_strip_container"
+			position = { x = 20 y = 46 }
+			size = { width = 510 height = 35 }
+			clipping = yes
+
+			iconType = {
+				name = "resources_bg"
+				quadTextureSprite = "GFX_trade_filter_bg"
+				position = { x = 0 y = 0 }
+				Orientation = "UPPER_LEFT"
+				alwaystransparent = yes
+			}
+
+			gridBoxType = {
+				orientation = "CENTER_UP"
+				name = "resources_grid"
+				position = { x = -250 y = 4 }
+				size = { width = 100% height = 100% }
+				slotsize = { width = 70 height = 31 }
+				max_slots = { x = 7 y = 1 }
+				add_horizontal = no
+				format = "UPPER_LEFT"
+			}
+		}
+
+		containerWindowType = {
 			name = "materiel"
-			position = { x = 0 y = 47 }
-			size = { width = 550 height = -230 }
+			position = { x = 0 y = 82 }
+			size = { width = 550 height = -235 }
 			margin = { top = 33 bottom = 14}
 			verticalScrollbar = "right_vertical_slider"
 			
@@ -66,20 +91,19 @@ guiTypes = {
 		iconType ={
 			name ="material_header_bg"
 			spriteType = "GFX_deployment_binding"
-			position = { x= 5 y = 47 }
+			position = { x= 5 y = 82 }
 			Orientation = "UPPER_LEFT"
 		}
 		
 		containerWindowType = {
 			name = "headers"
-			position = { x = 18 y = 53 }
+			position = { x = 18 y = 88 }
 			size = { width = -20 height = 25 }
 
 			iconType = {
 				name = "efficiency_icon"
 				position = { x=0 y=0 }
 				spriteType = "GFX_efficiency_icon"
-				#pdx_tooltip = "LOGISTICS_EFFICIENCY_LABEL"
 			}
 
 			instantTextboxType = {
@@ -96,7 +120,6 @@ guiTypes = {
 				name = "producing_icon"
 				position = { x=156 y=0 }
 				spriteType = "GFX_producing_icon"
-				#pdx_tooltip = ""
 			}
 			
 			instantTextboxType = {
@@ -114,21 +137,18 @@ guiTypes = {
 				name = "need_icon"
 				position = { x=254 y=3 }
 				spriteType = "GFX_need_icon"
-				#pdx_tooltip = ""
 			}			
 
 			iconType = {
 				name = "balance_icon"
 				position = { x=295 y=-1 }
 				spriteType = "GFX_balance_icon"
-				#pdx_tooltip = ""
 			}			
 
 			iconType = {
 				name = "in_stock_icon"
 				position = { x=355 y=-1 }
 				spriteType = "GFX_in_stock_icon"
-				#pdx_tooltip = ""
 			}			
 
 			instantTextboxType = {
@@ -145,44 +165,20 @@ guiTypes = {
 		iconType = {
 			name = "viewing_flag"
 			quadTextureSprite ="GFX_flag_small2"
-			position = {  x= 446 y = 4 }
+			position = {  x= 445 y = 13 }
 			Orientation = "UPPER_LEFT"
 		}	
 		
 		iconType ={
 			name ="viewing_flag_border"
 			quadTextureSprite = "GFX_diplo_countrylist_flag_frame"
-			position = { x= 442 y = 2 }
+			position = { x= 440 y = 8 }
 			alwaystransparent = yes
 		}
 
 		containerWindowType = {
-			name = "resource_strip_container"
-			position = { x = 20 y = 46 }
-			size = { width = -20 height = 25 }
-
-			iconType ={
-				name = "resources_bg"
-				quadTextureSprite = "GFX_trade_filter_bg"
-				position = { x= -9999 y = 0 }
-				Orientation = "UPPER_LEFT"
-			}
-
-			gridBoxType = {
-				orientation = "CENTER_UP"
-				name = "resources_grid"
-				position = { x = -99999 y = 4 }
-				size = { width = 100% height = 100% }
-				slotsize = { width = 70 height = 31 }
-				max_slots = { x = 7 y = 1 }
-				add_horizontal = no
-				format = "UPPER_LEFT"
-			}
-		}
-
-		containerWindowType = {
 			name = "fuel_info"
-			position = { x = 0 y = -232 }
+			position = { x = 0 y = -237 }
 			size = { width = 546 height = 70 }
 			verticalScrollbar = "right_vertical_slider"
 			Orientation = LOWER_LEFT
@@ -479,14 +475,13 @@ guiTypes = {
 			background = {
 				name = "Background"
 				spriteType ="GFX_logistics_win_bottom"
-#				position = { x = 0 y = -10% }				
 			}
 		}
 		
 		containerWindowType = {
 			name = "military_factories"
-			position = { x = 14 y = -94 }
-			size = { width = 130 height = 40 }
+			position = { x = 20 y = -94 }
+			size = { width = 130 height = 70 }
 			Orientation = lower_left
 
 			background = {
@@ -497,10 +492,10 @@ guiTypes = {
 			
 			instantTextboxType = {
 				name = "military_factories_label"
-				position = { x=5 y=5 }
+				position = { x=15 y=12 }
 				font = "hoi_16mbs"
 				text = "LOGISTICS_MILITARY_FACTORIES_LABEL"
-				maxWidth = 120
+				maxWidth = 80
 				maxHeight = 20
 				format = left
 				alwaystransparent = yes
@@ -509,7 +504,7 @@ guiTypes = {
 			iconType = {
 				name ="military_factory_icon"
 				spriteType = "GFX_factory_item"
-				position = { x= 106 y = 17 }
+				position = { x= 89 y = 17 }
 				frame = 1
 				alwaystransparent = yes
 			}
@@ -517,15 +512,15 @@ guiTypes = {
 			iconType = {
 				name ="military_factories_usage"
 				spriteType = "GFX_logistics_fuelbar"
-				position = { x= 5 y = 24 }
+				position = { x= 15 y = 48 }
 				alwaystransparent = yes
 			}
 		}
 		
 		containerWindowType = {
 			name = "naval_factories"
-			position = { x = 14 y = -56 }
-			size = { width = 130 height = 40 }
+			position = { x = 205 y = -94 }
+			size = { width = 130 height = 70 }
 			Orientation = lower_left
 
 			background = {
@@ -536,10 +531,10 @@ guiTypes = {
 			
 			instantTextboxType = {
 				name = "naval_factories_label"
-				position = { x=5 y=5 }
+				position = { x=15 y=12 }
 				font = "hoi_16mbs"
 				text = "LOGISTICS_NAVAL_FACTORIES_LABEL"
-				maxWidth = 120
+				maxWidth = 80
 				maxHeight = 20
 				format = left
 				alwaystransparent = yes
@@ -548,7 +543,7 @@ guiTypes = {
 			iconType = {
 				name ="naval_factory_icon"
 				spriteType = "GFX_naval_factory_icon"
-				position = { x= 106 y = 17 }
+				position = { x= 89 y = 17 }
 				frame = 1
 				alwaystransparent = yes
 			}
@@ -556,13 +551,13 @@ guiTypes = {
 			iconType = {
 				name ="naval_factories_usage"
 				spriteType = "GFX_logistics_fuelbar"
-				position = { x= 5 y = 24 }
+				position = { x= 15 y = 48 }
 				alwaystransparent = yes
 			}
 		}
 		containerWindowType = {
 			name = "nuke"
-			position = { x = 391 y = -94 }
+			position = { x = -10000 y = -94 }
 			size = { width = 130 height = 70 }
 			Orientation = lower_left
 
@@ -602,29 +597,6 @@ guiTypes = {
 			}
 		}
 		
-		containerWindowType = {
-			name = "resources"
-			position = { x = -215 y = -90 }
-			size = { width = 200 height = 150 }
-			Orientation = lower_right
-
-			iconType = {
-				name ="logistics_overview_resources_bg"
-				spriteType = "GFX_logistics_overview_resources_bg"
-				position = { x= -23 y = 7 }
-			}
-			
-			gridBoxType = {
-				name = "resources_grid"
-				position = { x = -24 y = 0 }
-				size = { width = 100% height = 100% }
-				slotsize = { width = 50 height = 30 }
-				max_slots = { x = 4 y = 2 }
-				add_horizontal = no
-				format = "UPPER_LEFT"
-			}
-		}
-		
 		buttonType = {
 			name = "close_button"
 			position = { x = -43 y = 10 }
@@ -635,9 +607,7 @@ guiTypes = {
 			clicksound = click_close
 			pdx_tooltip = "CLOSE"
 		}
-		
-		
-		
+
 	}
 	
 	containerWindowType = {

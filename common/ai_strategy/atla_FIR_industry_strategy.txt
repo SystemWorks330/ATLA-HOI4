@@ -1,0 +1,230 @@
+atla_fir_buildup_arms_factory = {
+	allowed = { original_tag = FIR }
+	enable = {
+		is_ai = yes
+		OR = {
+			has_idea = atla_ruthless_construction_drive
+			AND = {
+				has_idea = ruthless_expansionism
+				NOT = { has_country_flag = atla_one_year_buildup_started }
+			}
+		}
+		num_of_military_factories < 150
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 10000
+	}
+}
+
+atla_fir_buildup_harbour = {
+	allowed = { original_tag = FIR }
+	enable = {
+		is_ai = yes
+		OR = {
+			has_idea = atla_ruthless_construction_drive
+			AND = {
+				has_idea = ruthless_expansionism
+				NOT = { has_country_flag = atla_one_year_buildup_started }
+			}
+		}
+		num_of_naval_factories < 30
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = harbour
+		value = 10000
+	}
+}
+
+atla_fir_buildup_lumber_mill = {
+	allowed = { original_tag = FIR }
+	enable = {
+		is_ai = yes
+		OR = {
+			has_idea = atla_ruthless_construction_drive
+			AND = {
+				has_idea = ruthless_expansionism
+				NOT = { has_country_flag = atla_one_year_buildup_started }
+			}
+		}
+		check_variable = { lumber_mill_count < 40 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = lumber_mill
+		value = 10000
+	}
+}
+
+atla_fir_buildup_quarry = {
+	allowed = { original_tag = FIR }
+	enable = {
+		is_ai = yes
+		OR = {
+			has_idea = atla_ruthless_construction_drive
+			AND = {
+				has_idea = ruthless_expansionism
+				NOT = { has_country_flag = atla_one_year_buildup_started }
+			}
+		}
+		check_variable = { quarry_count < 30 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = quarry
+		value = 10000
+	}
+}
+
+atla_fir_buildup_mine = {
+	allowed = { original_tag = FIR }
+	enable = {
+		is_ai = yes
+		OR = {
+			has_idea = atla_ruthless_construction_drive
+			AND = {
+				has_idea = ruthless_expansionism
+				NOT = { has_country_flag = atla_one_year_buildup_started }
+			}
+		}
+		check_variable = { mine_count < 50 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = mine
+		value = 10000
+	}
+}
+
+atla_fir_buildup_farm = {
+	allowed = { original_tag = FIR }
+	enable = {
+		is_ai = yes
+		OR = {
+			has_idea = atla_ruthless_construction_drive
+			AND = {
+				has_idea = ruthless_expansionism
+				NOT = { has_country_flag = atla_one_year_buildup_started }
+			}
+		}
+		check_variable = { farm_count < 40 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = farm
+		value = 10000
+	}
+}
+
+atla_fir_buildup_fishing_stand = {
+	allowed = { original_tag = FIR }
+	enable = {
+		is_ai = yes
+		OR = {
+			has_idea = atla_ruthless_construction_drive
+			AND = {
+				has_idea = ruthless_expansionism
+				NOT = { has_country_flag = atla_one_year_buildup_started }
+			}
+		}
+		check_variable = { fishing_stand_count < 20 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = fishing_stand
+		value = 10000
+	}
+}
+
+atla_fir_buildup_steelworks = {
+	allowed = { original_tag = FIR }
+	enable = {
+		is_ai = yes
+		OR = {
+			has_idea = atla_ruthless_construction_drive
+			AND = {
+				has_idea = ruthless_expansionism
+				NOT = { has_country_flag = atla_one_year_buildup_started }
+			}
+		}
+		check_variable = { steelworks_count < 20 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = steelworks
+		value = 10000
+	}
+}
+
+atla_fir_buildup_carpentry = {
+	allowed = { original_tag = FIR }
+	enable = {
+		is_ai = yes
+		OR = {
+			has_idea = atla_ruthless_construction_drive
+			AND = {
+				has_idea = ruthless_expansionism
+				NOT = { has_country_flag = atla_one_year_buildup_started }
+			}
+		}
+		check_variable = { carpentry_count < 25 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = carpentry
+		value = 10000
+	}
+}
+
+atla_fir_buildup_masonry = {
+	allowed = { original_tag = FIR }
+	enable = {
+		is_ai = yes
+		OR = {
+			has_idea = atla_ruthless_construction_drive
+			AND = {
+				has_idea = ruthless_expansionism
+				NOT = { has_country_flag = atla_one_year_buildup_started }
+			}
+		}
+		check_variable = { masonry_count < 25 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = masonry
+		value = 10000
+	}
+}
+
+atla_fir_buildup_steel_beam_factory = {
+	allowed = { original_tag = FIR }
+	enable = {
+		is_ai = yes
+		OR = {
+			has_idea = atla_ruthless_construction_drive
+			AND = {
+				has_idea = ruthless_expansionism
+				NOT = { has_country_flag = atla_one_year_buildup_started }
+			}
+		}
+		check_variable = { steel_beam_factory_count < 15 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = steel_beam_factory
+		value = 10000
+	}
+}

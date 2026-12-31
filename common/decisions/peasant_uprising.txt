@@ -1,16 +1,11 @@
 peasant_uprising_category = {
 
-
-
-
 	 #### #####  ###   ###  ###    ###
 	#       #   #   # #     #       # 
 	 ###    #   ##### #  ## ##      # 
 	    #   #   #   # #   # #       # 
 	####    #   #   #  ###  ###    ###
 
-
-	
 	peasant_initiate_uprising = {
 
 		icon = peasant_uprising
@@ -113,15 +108,11 @@ peasant_uprising_category = {
 
 	}
 
-
-
 	 #### #####  ###   ###  ###    ### ###
 	#       #   #   # #     #       #   # 
 	 ###    #   ##### #  ## ##      #   # 
 	    #   #   #   # #   # #       #   # 
 	####    #   #   #  ###  ###    ### ###
-
-
 
 	peasants_in_revolt = {
 
@@ -342,7 +333,9 @@ peasant_uprising_category = {
 
 		available = {
 			check_variable = {
-				current_authority <= authority_target
+				var = current_authority
+				value = authority_target
+				compare = less_than_or_equals
 				tooltip = check_liberty_tooltip
 			}
 		}
@@ -399,8 +392,6 @@ peasant_uprising_category = {
 	    #   #   #   # #   # #       #   #   # 
 	####    #   #   #  ###  ###    ### ### ###
 
-	
-
 	peasants_at_war = {
 
 		icon = peasant_uprising
@@ -442,8 +433,6 @@ peasant_uprising_category = {
 	###  ##  #####  ###  ##### # # #   #      #   #   # ##### ###  
 	#    #   #   #     # #   # #  ##   #       # # # #  #   # #  # 
 	#    ### #   # ####  #   # #   #   #        #   #   #   # #  # 
-
-
 
 	peasants_war_progress = {
 
@@ -525,117 +514,4 @@ peasant_uprising_category = {
 		}
 	}
 
-
-
-
-
-###### testing area
-
-
-#	token_variable_test = {
-#		complete_effect = {
-#			random_core_state = {
-#				limit = {
-#					is_owned_by = ROOT
-#				}
-#				set_variable = { ROOT.give_state_name = THIS.id }
-#			}
-#		}
-#	}
-
-#	appease_peasants = {
-#		complete_effect = {
-#			add_to_variable = {
-#				var = peasant_appeasement_variable
-#				value = 5
-#				tooltip = peasant_appeasement_add_tooltip
-#			}
-#		}
-#	}
-#
-#	anger_peasants = {
-#		complete_effect = {
-#			add_to_variable = {
-#				var = peasant_anger_variable
-#				value = 5
-#				tooltip = peasant_anger_add_tooltip
-#			}
-#		}
-#	}
-#
-#	peasants_division = {
-#		complete_effect = {
-#			division_template = {
-#				name = "Angry Peasants"
-#				#is_locked = yes
-#				priority = 0
-#				regiments = {
-#					peasant_unit = { x = 0 y = 0 }
-#					peasant_unit = { x = 0 y = 1 }
-#					peasant_unit = { x = 1 y = 0 }
-#					peasant_unit = { x = 1 y = 1 }
-#				}
-#			}
-#		}
-#	}
-#
-#	discontent_test = {
-#		complete_effect = {
-#			random_core_state = {
-#				add_dynamic_modifier = { modifier = peasant_discontent }
-#			}
-#		}
-#	}
-#
-#	test_peasant_state_controll = {
-#		complete_effect = {
-#			core_turns_unloyal = yes
-#		}
-#	}
-#
-#	test_peasant_war = {
-#		complete_effect = {
-#
-#			peasant_war_effect = yes
-#
-#		}
-#	}
-#
-#	test_peasant_civil_war = {
-#		complete_effect = {
-#
-#			add_civil_war_target = var:ROOT.peasant_tag
-#
-#		}
-#	}
-
-	#my_state_targeted_decision = {
-#
-	#	state_target = yes
-	#	target_trigger = {
-	#		FROM = {
-	#			check_variable = { THIS.removed_core_state = CONTROLLER }
-	#			is_controlled_by = ROOT
-	#		}
-	#	}
-#
-	#	on_map_mode = map_and_decisions_view
-	#	icon = my_icon
-	#	cost = 20
-	#	complete_effect = {
-	#		FROM = {
-	#			every_country_with_original_tag = {
-	#				original_tag_to_check = FROM.controller
-	#				limit = {
-	#					NOT = {
-	#						tag = FROM.controller
-	#					}
-	#				}
-	#				remove_state_core = PREV
-	#			}
-	#			add_core_of = controller
-	#		}
-	#	}
-	#}
-	
 }

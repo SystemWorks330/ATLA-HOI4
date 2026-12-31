@@ -1,0 +1,18 @@
+atla_apply_serpents_pass_art = {
+	if = {
+		limit = { NOT = { has_global_flag = atla_serpents_pass_art_initialized } }
+		233 = {
+			add_province_modifier = {
+				static_modifiers = { terrain_serpents_pass }
+				province = { id = 7259 }
+			}
+		}
+		262 = {
+			add_province_modifier = {
+				static_modifiers = { terrain_serpents_pass }
+				province = { id = 7276 }
+			}
+		}
+		set_global_flag = atla_serpents_pass_art_initialized
+	}
+}

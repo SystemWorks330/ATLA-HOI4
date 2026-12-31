@@ -1,0 +1,50 @@
+add_namespace = fir_clan
+
+country_event = {
+	id = fir_clan.1
+	title = fir_clan.1.t
+	desc = fir_clan.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = fir_clan.1.a
+	}
+}
+
+country_event = {
+	id = fir_clan.2
+	title = fir_clan.2.t
+	desc = fir_clan.2.d
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = clan_collapse_warning_1 }
+	}
+
+	immediate = {
+		set_country_flag = clan_collapse_warning_1
+	}
+
+	option = {
+		name = fir_clan.2.a
+	}
+}
+
+country_event = {
+	id = fir_clan.3
+	title = fir_clan.3.t
+	desc = fir_clan.3.d
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = clan_collapse_warning_2 }
+	}
+
+	immediate = {
+		set_country_flag = clan_collapse_warning_2
+	}
+
+	option = {
+		name = fir_clan.3.a
+	}
+}

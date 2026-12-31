@@ -6,8 +6,7 @@
 capital = 85
 set_country_flag = WAT_navy
 set_country_flag = WATER_special_forces
-#set_cosmetic_tag = SWT_tribes
-OOB = "SWT_12"
+oob = "SWT_12"
 if = {
 	limit = {
 		has_dlc = "Man the Guns"
@@ -23,7 +22,6 @@ set_technology = {
 	water_training_1 = 1
 }
 
-#set_research_slots = 2
 set_convoys = 20
 set_politics = {
 	ruling_party = water_culture
@@ -85,7 +83,6 @@ if = {
 	create_equipment_variant = {
 		name = "Fisher Canoe"
 		type = watertribe_canoe_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = boarding_crew_1
 			fixed_ship_oars_slot = oars_1
@@ -94,7 +91,6 @@ if = {
 	create_equipment_variant = {
 		name = "Expedition Cutter"
 		type = watertribe_cutter_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = ship_waterbender_crew_1
 			fixed_ship_sails_slot = sails_1
@@ -105,7 +101,6 @@ if = {
 	create_equipment_variant = {
 		name = "Transport Raft"
 		type = watertribe_raft_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = ship_waterbender_crew_1
 		}
@@ -125,8 +120,8 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #       ###   #### 
 
 
-52.5.16 = {
-	OOB = "SWT_52"
+0052.5.16 = {
+	oob = "SWT_52"
 	set_naval_oob = "empty"
 	set_variable = {
 		var = SWT_unity_support
@@ -164,9 +159,9 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #         #  ##   ##
 
 
-106.2.4 = {
+0106.2.4 = {
 
-	OOB = "SWT_106"
+	oob = "SWT_106"
 	set_variable = {
 		var = SWT_unity_support
 		value = 24
@@ -186,8 +181,6 @@ permanent_spirits_and_modifiers = yes
 		water_raids_100
 	}
 
-
-
 	retire_character = SWT_salota
 
 
@@ -201,23 +194,18 @@ permanent_spirits_and_modifiers = yes
 	}
 	set_variable = { SWT.sokka_birth_event = 96 }
 
-
-	set_technology = {
-	}
 	if = {
 		limit = {
 			NOT = {
 				has_dlc = "Man the Guns"
 			}
 		}
-		set_technology = {
-		}
+		
 	}
 	if = {
 		limit = {
 			has_dlc = "Man the Guns"
 		}
-		set_technology = {
-		}
+		
 	}
 }

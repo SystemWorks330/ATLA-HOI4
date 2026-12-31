@@ -1,0 +1,206 @@
+atla_led_air_invasion = {
+	has_variable = atla_air_invasion_leader
+	check_variable = { atla_air_invasion_leader = country_leader }
+}
+
+atla_hostile_to_avatar = {
+	has_country_flag = atla_extinguished_air_temple
+	atla_led_air_invasion = yes
+}
+
+atla_aang_rejects_leader = {
+	OR = {
+		atla_hostile_to_avatar = yes
+		AND = {
+			has_variable = atla_aang_rejected_leader
+			check_variable = { atla_aang_rejected_leader = country_leader }
+		}
+	}
+}
+
+atla_air_nomad_country = {
+	OR = {
+		has_faction_template = faction_template_atla_air_nomads
+		original_tag = SAT
+		original_tag = NAT
+		original_tag = EAT
+		original_tag = WAT
+		atla_host_element_air = yes
+	}
+}
+
+atla_aang_hidden_in_ice = {
+	has_global_flag = avatar_iceberg
+	atla_aang_early_journey = yes
+}
+
+atla_aang_trusts_host = {
+	atla_aang_rejects_leader = no
+	check_variable = { var = mtth:avatar_opinion value = 70 compare = greater_than_or_equals }
+}
+
+atla_aang_may_serve = {
+	atla_hosts_aang = yes
+	atla_aang_trusts_host = yes
+	atla_aang_has_required_mastery = yes
+}
+
+atla_aang_contender = {
+	atla_aang_lifetime = yes
+	atla_avatar_unrevealed = no
+	OR = {
+		is_ai = no
+		is_major = yes
+		atla_hosts_aang = yes
+		has_country_flag = atla_aang_envoys
+		atla_air_nomad_country = yes
+		tag = EAR
+		tag = FIR
+		tag = NWT
+		tag = SWT
+		tag = OMS
+		tag = KYI
+	}
+	NOT = { tag = GIF }
+}
+
+atla_aang_can_receive = {
+	exists = yes
+	has_capitulated = no
+	atla_aang_rejects_leader = no
+	capital_scope = { is_owned_by = PREV is_controlled_by = PREV }
+}
+
+atla_aang_valid_bid = {
+	atla_aang_contactable = yes
+	atla_aang_can_receive = yes
+	atla_aang_trusts_host = yes
+}
+
+atla_aang_has_bid = {
+	is_in_array = { array = global.atla_aang_invitations value = THIS.id }
+}
+
+atla_air_player_hosts_aang = {
+	is_ai = no
+	atla_hosts_aang = yes
+	atla_air_nomad_country = yes
+}
+
+atla_aang_needs_permission = {
+	any_country = { atla_air_player_hosts_aang = yes }
+}
+
+atla_aang_training_host = {
+	atla_air_nomad_country = no
+	atla_local_lesson_available = yes
+}
+
+atla_can_approve_training = {
+	atla_air_player_hosts_aang = yes
+	exists = yes
+	has_capitulated = no
+	has_variable = global.atla_training_destination
+	check_variable = { THIS.id = global.atla_training_sender }
+	check_variable = { global.avatar_location = global.atla_vote_origin }
+	var:global.atla_training_destination = {
+		atla_aang_has_bid = yes
+		atla_aang_valid_bid = yes
+		atla_aang_training_host = yes
+	}
+}
+
+atla_can_invite_visit = {
+	atla_aang_valid_bid = yes
+	atla_aang_has_bid = no
+	NOT = {
+		has_variable = global.atla_training_destination
+		has_variable = global.atla_aang_stay_days
+		has_variable = global.atla_aang_hunt_days
+	}
+	OR = {
+		atla_hosts_aang = no
+		has_variable = global.atla_aang_vote_days
+	}
+}
+
+atla_can_insult_aang = {
+	atla_aang_contactable = yes
+	atla_aang_rejects_leader = no
+	NOT = { has_variable = atla_aang_insult_days }
+	check_variable = { var = mtth:avatar_opinion value = 15 compare = greater_than_or_equals }
+}
+
+atla_can_hunt_aang = {
+	atla_aang_contactable = yes
+	atla_aang_rejects_leader = no
+	NOT = {
+		has_variable = global.atla_training_destination
+		has_political_power < 50
+		has_variable = global.atla_aang_hunt_wait
+		has_variable = global.atla_aang_hunt_days
+	}
+}
+
+atla_can_guard_aang = {
+	atla_avatar_unrevealed = no
+	atla_hosts_aang = yes
+	atla_aang_rejects_leader = no
+	has_variable = global.atla_aang_hunt_days
+	check_variable = { global.avatar_location = global.atla_hunt_origin }
+	NOT = { has_political_power < 25 }
+}
+
+atla_aang_has_structure = {
+	OR = {
+		check_variable = { building_level@farm > 0 }
+		check_variable = { building_level@industrial_complex > 0 }
+		check_variable = { building_level@arms_factory > 0 }
+		check_variable = { building_level@infrastructure > 0 }
+	}
+}
+
+atla_aang_host_decisions = {
+	atla_avatar_unrevealed = no
+	atla_hosts_aang = yes
+	atla_aang_rejects_leader = no
+	has_capitulated = no
+}
+
+atla_aang_can_practice = {
+	atla_aang_host_decisions = yes
+	NOT = {
+		has_variable = global.atla_aang_injury
+		has_variable = global.atla_practice_days
+	}
+}
+
+atla_local_lesson_available = {
+	OR = {
+		AND = { atla_air_nomad_country = yes check_variable = { global.avatar_airbender_skill < 100 } }
+		AND = {
+			atla_air_nomad_country = no
+			OR = {
+				AND = { atla_host_element_water = yes check_variable = { global.avatar_waterbender_skill < 100 } }
+				AND = { atla_host_element_earth = yes check_variable = { global.avatar_earthbender_skill < 100 } }
+				AND = { atla_host_element_fire = yes check_variable = { global.avatar_firebender_skill < 100 } }
+			}
+		}
+	}
+}
+
+atla_can_train_aang = {
+	atla_aang_can_practice = yes
+	atla_local_lesson_available = yes
+}
+
+atla_can_meditate = {
+	atla_aang_can_practice = yes
+	check_variable = { global.avatar_spirituality < 100 }
+}
+
+atla_can_practice_state = {
+	atla_aang_can_practice = yes
+	check_variable = { var = global.avatar_spirituality value = 35 compare = greater_than_or_equals }
+	check_variable = { global.avatar_state < 100 }
+}

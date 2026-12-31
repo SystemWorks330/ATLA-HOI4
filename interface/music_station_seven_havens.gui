@@ -1,0 +1,137 @@
+guiTypes = {
+	containerWindowType = {
+		name = "seven_havens_faceplate"
+		position = { x = 0 y = 0 }
+		size = { width = 590 height = 46 }
+
+		containerWindowType = {
+			name = "atla_radio_dial"
+			position = { x = 69 y = 14 }
+			size = { width = 456 height = 42 }
+			clipping = yes
+
+			iconType = {
+				name = "dial_backlight"
+				spriteType = "GFX_atla_radio_backlight"
+				position = { x = -69 y = -14 }
+				alwaystransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "musicplayer_header_bg"
+			spriteType = "GFX_atla_seven_havens_radio"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+
+		instantTextboxType = {
+			name = "track_name"
+			position = { x = 72 y = 18 }
+			font = "atla_radio_title"
+			maxWidth = 450
+			maxHeight = 25
+			format = center
+		}
+
+		instantTextboxType = {
+			name = "track_elapsed"
+			position = { x = 126 y = 34 }
+			font = "atla_radio_title"
+			text = "00:00"
+			maxWidth = 50
+			maxHeight = 25
+			format = center
+		}
+
+		instantTextboxType = {
+			name = "track_duration"
+			position = { x = 418 y = 34 }
+			font = "atla_radio_title"
+			text = "00:00"
+			maxWidth = 50
+			maxHeight = 25
+			format = center
+		}
+
+		buttonType = {
+			name = "prev_button"
+			position = { x = 355 y = 15 }
+			quadTextureSprite = "GFX_atla_radio_previous"
+			buttonFont = "Main_14_black"
+			orientation = "LOWER_LEFT"
+			clicksound = click_close
+			pdx_tooltip = "MUSICPLAYER_PREV"
+		}
+
+		buttonType = {
+			name = "play_button"
+			position = { x = 400 y = 12 }
+			quadTextureSprite = "GFX_atla_radio_play"
+			buttonFont = "Main_14_black"
+			orientation = "LOWER_LEFT"
+			clicksound = click_close
+		}
+
+		buttonType = {
+			name = "next_button"
+			position = { x = 460 y = 15 }
+			quadTextureSprite = "GFX_atla_radio_next"
+			buttonFont = "Main_14_black"
+			orientation = "LOWER_LEFT"
+			clicksound = click_close
+			pdx_tooltip = "MUSICPLAYER_NEXT"
+		}
+
+		extendedScrollbarType = {
+			name = "volume_slider"
+			position = { x = 80 y = 37 }
+			size = { width = 90 height = 16 }
+			tileSize = { width = 12 height = 12 }
+			maxValue = 100
+			minValue = 0
+			stepSize = 1
+			startValue = 50
+			horizontal = yes
+			orientation = lower_left
+			origo = lower_left
+			setTrackFrameOnChange = yes
+
+			slider = {
+				name = "Slider"
+				quadTextureSprite = "GFX_scroll_drager"
+				position = { x = 0 y = 1 }
+				pdx_tooltip = "MUSICPLAYER_ADJUST_VOL"
+			}
+
+			track = {
+				name = "Track"
+				quadTextureSprite = "GFX_atla_radio_volume"
+				position = { x = 0 y = 3 }
+				alwaystransparent = yes
+				pdx_tooltip = "MUSICPLAYER_ADJUST_VOL"
+			}
+		}
+
+		buttonType = {
+			name = "shuffle_button"
+			position = { x = 180 y = 15 }
+			quadTextureSprite = "GFX_atla_radio_shuffle"
+			buttonFont = "Main_14_black"
+			orientation = "LOWER_LEFT"
+			clicksound = click_close
+		}
+	}
+
+	containerWindowType={
+		name = "seven_havens_stations_entry"
+		size = { width = 162 height = 130 }
+		
+		checkBoxType = {
+			name = "select_station_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_seven_havens_album_art"
+			clicksound = decisions_ui_button
+		}
+	}
+}

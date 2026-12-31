@@ -75,8 +75,6 @@ ConstantBuffer( 2, 48 )
 	float2 vTime_Transparency;
 };
 
-
-
 VertexShader =
 {
 	MainCode VertexShader
@@ -95,13 +93,11 @@ VertexShader =
 			float4 vDistortedPos = pos - float4( vCamLookAtDir * 0.05f, 0.0f );
 			pos = mul( ViewProjectionMatrix, pos );
 			
-			// move z value slightly closer to camera to avoid intersections with terrain
 			float vNewZ = dot( vDistortedPos, float4( GetMatrixData( ViewProjectionMatrix, 2, 0 ), GetMatrixData( ViewProjectionMatrix, 2, 1 ), GetMatrixData( ViewProjectionMatrix, 2, 2 ), GetMatrixData( ViewProjectionMatrix, 2, 3 ) ) );
 			VertexOut.position = float4( pos.xy, vNewZ, pos.w );
 		
 			VertexOut.uv = VertexIn.uv;
 			
-			// Output the screen-space texture coordinates
 			VertexOut.vScreenCoord.x = ( VertexOut.position.x * 0.5 + VertexOut.position.w * 0.5 );
 			VertexOut.vScreenCoord.y = ( VertexOut.position.w * 0.5 - VertexOut.position.y * 0.5 );
 		#ifdef PDX_OPENGL
@@ -126,14 +122,10 @@ PixelShader =
 		{
 			float4 vColor = tex2D( BorderDiffuse, float2( Input.uv.y * BORDER_TILE, Input.uv.x ) );
 						
-			//float4 vMudSnow = GetMudSnowColor( Input.pos, SnowMudData );	
-			//float vIsSnow = saturate( GetSnow( vMudSnow ) * 5.0 );
-			//vColor.rgb = lerp(vColor.rgb, vec3(0.5) - vColor.rgb, (1.0 - vIsSnow));
 			
 			float vPulseFactor = saturate( smoothstep( 0.0f, 1.0f, ( 0.8f - abs( Input.uv.x - 0.5f ) ) + sin( vTime_Transparency.x * 2.5f ) * 0.15f ) ) * vSelectionColor.a; 
 			vColor.rgb = saturate( vColor.rgb + vSelectionColor.rgb * saturate( vPulseFactor - vColor.a * 0.35f ) );
 			
-			// Grab the shadow term
 			float fShadowTerm = GetShadowScaled( SHADOW_WEIGHT_BORDER, Input.vScreenCoord, ShadowMap );		
 			vColor.rgb *=  fShadowTerm;
 			

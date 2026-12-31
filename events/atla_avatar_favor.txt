@@ -1,0 +1,154 @@
+add_namespace = atla_favor
+
+country_event = {
+	id = atla_favor.1
+	title = atla_favor.1.t
+	desc = atla_favor.1.d
+	picture = GFX_report_event_fire_operation
+	is_triggered_only = yes
+
+	option = { name = atla_favor.1.cancel }
+	option = {
+		name = atla_favor.1.confirm
+		trigger = { atla_can_hunt_aang = yes }
+		custom_effect_tooltip = ATLA_LEADER_BAN_TT
+		hidden_effect = { atla_dispatch_hunters = yes }
+	}
+}
+
+country_event = {
+	id = atla_favor.2
+	title = atla_favor.2.t
+	desc = atla_favor.2.d
+	picture = GFX_report_event_south_temple
+	is_triggered_only = yes
+	option = { name = ATLA_REPLY_ACK }
+}
+
+country_event = {
+	id = atla_favor.3
+	title = atla_favor.3.t
+	desc = atla_favor.3.d
+	picture = GFX_report_event_south_temple
+	is_triggered_only = yes
+	option = { name = ATLA_REPLY_ACK }
+}
+
+country_event = {
+	id = atla_favor.6
+	title = atla_favor.6.t
+	desc = atla_favor.6.d
+	picture = GFX_report_event_gyatso_and_aang
+	is_triggered_only = yes
+	option = { name = ATLA_REPLY_ACK }
+}
+
+country_event = {
+	id = atla_favor.7
+	title = atla_favor.7.t
+	desc = atla_favor.7.d
+	picture = GFX_report_event_gyatso_and_aang
+	is_triggered_only = yes
+
+	option = {
+		name = atla_favor.7.a
+		trigger = { atla_hosts_aang = yes atla_can_invite_visit = yes }
+		hidden_effect = {
+			if = {
+				limit = { atla_hosts_aang = yes has_variable = global.atla_aang_vote_days }
+				atla_invite_visit = yes
+			}
+		}
+	}
+	option = { name = ATLA_REPLY_ACK }
+}
+
+country_event = {
+	id = atla_favor.8
+	title = atla_favor.8.t
+	desc = atla_favor.8.d
+	picture = GFX_report_event_gyatso_and_aang
+	is_triggered_only = yes
+	option = { name = ATLA_REPLY_ACK }
+}
+
+country_event = {
+	id = atla_favor.9
+	title = atla_favor.9.t
+	desc = atla_favor.9.d
+	picture = GFX_report_event_gyatso_and_aang
+	is_triggered_only = yes
+	option = { name = ATLA_REPLY_ACK }
+}
+
+country_event = {
+	id = atla_favor.10
+	title = atla_favor.10.t
+	desc = atla_favor.10.d
+	picture = GFX_report_event_fire_operation
+	is_triggered_only = yes
+
+	option = {
+		name = atla_favor.10.a
+		trigger = { atla_can_guard_aang = yes }
+		hidden_effect = { atla_guard_aang = yes }
+	}
+	option = { name = ATLA_REPLY_ACK }
+}
+
+country_event = {
+	id = atla_favor.11
+	title = atla_favor.11.t
+	desc = atla_favor.11.d
+	picture = GFX_report_event_fire_operation
+	is_triggered_only = yes
+	option = { name = ATLA_REPLY_ACK }
+}
+
+country_event = {
+	id = atla_favor.12
+	title = atla_favor.12.t
+	desc = atla_favor.12.d
+	picture = GFX_report_event_fire_operation
+	is_triggered_only = yes
+	option = { name = ATLA_REPLY_ACK }
+}
+
+country_event = {
+	id = atla_favor.13
+	title = atla_favor.13.t
+	desc = atla_favor.13.d
+	picture = GFX_report_event_fire_operation
+	is_triggered_only = yes
+	option = { name = ATLA_REPLY_ACK }
+}
+
+country_event = {
+	id = atla_favor.14
+	title = atla_favor.14.t
+	desc = atla_favor.14.d
+	picture = GFX_report_event_gyatso_and_aang
+	is_triggered_only = yes
+	option = { name = ATLA_REPLY_ACK }
+}
+
+country_event = {
+	id = atla_favor.15
+	title = atla_favor.15.t
+	desc = atla_favor.15.d
+	picture = GFX_report_event_gyatso_and_aang
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = atla_favor.15.keep
+		hidden_effect = { atla_decline_training = yes }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = atla_favor.15.approve
+		trigger = { atla_can_approve_training = yes }
+		custom_effect_tooltip = ATLA_APPROVE_TRAINING_TT
+		hidden_effect = { atla_approve_training = yes }
+		ai_chance = { base = 0 }
+	}
+}

@@ -6,20 +6,22 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			navy_experience = -100
+		}
+
 		path = {
 			leads_to_tech = shore_bombardment
 			research_cost_coeff = 1
 		}
+		
 
 		invasion_preparation = -0.3
 		amphibious_invasion = 0.25
 		navy_max_range_factor = 0.05
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = -4 y = 2 }
 		}
 
@@ -49,18 +51,19 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			navy_experience = -100
+		}
+
 		path = {
 			leads_to_tech = naval_firepower
 			research_cost_coeff = 1
 		}
 
 		shore_bombardment_bonus = 0.2
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = -4 y = 4 }
 		}
 
@@ -86,14 +89,15 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			navy_experience = -100
+		}
+
 		naval_hit_chance = 0.05
 		ships_at_battle_start = 0.25
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = -4 y = 6 }
 		}
 
@@ -119,6 +123,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			air_experience = -100
+		}
+
 		path = {
 			leads_to_tech = strategic_bombing
 			research_cost_coeff = 1
@@ -127,12 +135,9 @@ technologies = {
 		air_range_factor = 0.1
 		experience_gain_air_factor = 0.1
 		army_bonus_air_superiority_factor = 0.05
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = -4 y = 10 }
 		}
 
@@ -158,18 +163,19 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			air_experience = -100
+		}
+
 		path = {
 			leads_to_tech = mass_destruction
 			research_cost_coeff = 1
 		}
 
 		air_strategic_bomber_bombing_factor = 0.2
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = -4 y = 12 }
 		}
 
@@ -195,13 +201,14 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			navy_experience = -100
+		}
+
 		air_strategic_bomber_bombing_factor = 0.2
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = -4 y = 14 }
 		}
 
@@ -230,6 +237,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		allow = {
 			NOT = {
 				has_tech = substance
@@ -238,7 +249,6 @@ technologies = {
 			}
 		}
 
-		#xor = { substance change freedom }
 
 		path = {
 			leads_to_tech = desire_and_will
@@ -255,18 +265,14 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		enable_tactic = tactic_volley_fire
 
 		category_front_army = {
 			hard_attack = 0.1
 			breakthrough = 0.1
 		}
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 0 y = 0 }
 		}
 
@@ -285,9 +291,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	desire_and_will = {
@@ -295,6 +298,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = energy_and_drive
@@ -319,11 +326,8 @@ technologies = {
 		}
 		org_loss_when_moving = -0.1
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 0 y = 8 }
 		}
 
@@ -342,9 +346,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 
 	}
 
@@ -353,6 +354,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = root_a
@@ -364,11 +369,8 @@ technologies = {
 			default_morale = 0.1
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 0 y = 16 }
 		}
 
@@ -387,20 +389,18 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 
 	}
-
-
-
 
 	military_might = {
 
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = fleet_in_being
@@ -411,12 +411,9 @@ technologies = {
 			hard_attack = 0.1
 			max_organisation = 4
 		}
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 4 y = 2 }
 		}
 
@@ -442,6 +439,10 @@ technologies = {
 		xp_research_type = navy
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			navy_experience = -100
+		}
 
 		path = {
 			leads_to_tech = floating_fortress
@@ -473,12 +474,9 @@ technologies = {
 			surface_detection = 0.05
 		}
 		mines_planting_by_fleets_factor = 0.1
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 4 y = 4 }
 		}
 
@@ -505,16 +503,17 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			navy_experience = -100
+		}
+
 		firenation_cruiser = {
 			max_organisation = 5
 			defense = 0.15			
 		}
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 4 y = 6 }
 		}
 
@@ -542,6 +541,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		path = {
 			leads_to_tech = multiplanar_warfare
 			research_cost_coeff = 1
@@ -551,12 +554,9 @@ technologies = {
 			max_organisation = 4
 		}
 		land_reinforce_rate = 0.02
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 4 y = 10 }
 		}
 
@@ -583,6 +583,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		path = {
 			leads_to_tech = flying_fortress
 			research_cost_coeff = 1
@@ -590,12 +594,9 @@ technologies = {
 
 		max_planning = 0.1
 		planning_speed = 0.1
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 4 y = 12 }
 		}
 
@@ -622,13 +623,14 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			air_experience = -100
+		}
+
 		air_strategic_bomber_defence_factor = 0.25
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 4 y = 14 }
 		}
 
@@ -649,11 +651,6 @@ technologies = {
 		}
 	}
 
-
-
-
-
-
 	substance = {
 
 		doctrine_name = "SUBSTANCE"
@@ -661,6 +658,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		allow = {
 			NOT = {
@@ -670,7 +671,6 @@ technologies = {
 			}
 		}
 		
-		#xor = { power change freedom }
 
 		path = {
 			leads_to_tech = persistence
@@ -679,6 +679,7 @@ technologies = {
 
 		path = {
 			leads_to_tech = military_might
+			ignore_for_layout = yes
 			research_cost_coeff = 1
 		}
 
@@ -687,16 +688,12 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		enable_tactic = tactic_shield_wall
 		category_front_army = {
 			defense = 0.2
 		}
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 8 y = 0 }
 		}
 
@@ -715,9 +712,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	persistence = {
@@ -725,6 +719,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		spearmen = {
 			combat_width = -0.5
@@ -741,6 +739,7 @@ technologies = {
 
 		path = {
 			leads_to_tech = military_modernization
+			ignore_for_layout = yes
 			research_cost_coeff = 1
 		}
 
@@ -749,11 +748,8 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 8 y = 8 }
 		}
 
@@ -772,9 +768,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 
 	}
 
@@ -784,8 +777,13 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		path = {
 			leads_to_tech = root_a
+			ignore_for_layout = yes
 			research_cost_coeff = 1
 		}
 		path = {
@@ -798,11 +796,8 @@ technologies = {
 		}
 		land_reinforce_rate = 0.05
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 8 y = 16 }
 		}
 
@@ -821,20 +816,18 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 
 	}
-
-
-
 
 	amphibious_warfare = {
 
 		xp_research_type = navy
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			navy_experience = -100
+		}
 
 		path = {
 			leads_to_tech = marine_corps
@@ -843,12 +836,9 @@ technologies = {
 
 		invasion_preparation = -0.1
 		shore_bombardment_bonus = 0.2
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 12 y = 2 }
 		}
 
@@ -875,6 +865,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			navy_experience = -100
+		}
+
 		path = {
 			leads_to_tech = battlefield_concentration
 			research_cost_coeff = 1
@@ -882,12 +876,9 @@ technologies = {
 
 		naval_invasion_capacity = 5
 		convoy_escort_efficiency = 0.15
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 12 y = 4 }
 		}
 
@@ -914,14 +905,15 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			navy_experience = -100
+		}
+
 		naval_enemy_fleet_size_ratio_penalty_factor = 0.15
 		strike_force_movement_org_loss = -0.2
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 12 y = 6 }
 		}
 
@@ -949,18 +941,19 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			navy_experience = -100
+		}
+
 		path = {
 			leads_to_tech = convoy_escort
 			research_cost_coeff = 1
 		}
 
 		convoy_escort_efficiency = 0.1
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 12 y = 10 }
 		}
 
@@ -987,18 +980,19 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			navy_experience = -100
+		}
+
 		path = {
 			leads_to_tech = integrated_convoy_defense
 			research_cost_coeff = 1
 		}
 
 		convoy_escort_efficiency = 0.2
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 12 y = 12 }
 		}
 
@@ -1025,13 +1019,14 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			navy_experience = -100
+		}
+
 		convoy_escort_efficiency = 0.3
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 12 y = 14 }
 		}
 
@@ -1052,9 +1047,6 @@ technologies = {
 		}
 	}
 
-
-
-
 	change = {
 
 		doctrine_name = "CHANGE"
@@ -1062,6 +1054,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		allow = {
 			NOT = {
@@ -1071,7 +1067,6 @@ technologies = {
 			}
 		}
 
-		#xor = { power substance freedom }
 
 		path = {
 			leads_to_tech = adaptation
@@ -1080,6 +1075,7 @@ technologies = {
 
 		path = {
 			leads_to_tech = amphibious_warfare
+			ignore_for_layout = yes
 			research_cost_coeff = 1
 		}
 
@@ -1088,17 +1084,13 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		enable_tactic = tactic_ambush
 		land_night_attack = 0.25
 		category_all_foot = {
 			default_morale = 0.2
 		}
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 16 y = 0 }
 		}
 
@@ -1117,9 +1109,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	adaptation = {
@@ -1128,6 +1117,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		path = {
 			leads_to_tech = communal_unity
 			research_cost_coeff = 1
@@ -1135,6 +1128,7 @@ technologies = {
 
 		path = {
 			leads_to_tech = convoy_sailing
+			ignore_for_layout = yes
 			research_cost_coeff = 1
 		}
 
@@ -1148,12 +1142,9 @@ technologies = {
 		category_all_foot = {
 			acclimatization_cold_climate_gain_factor = 0.05
 		}
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 16 y = 8 }
 		}
 
@@ -1172,9 +1163,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 
 	}
 
@@ -1184,8 +1172,13 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		path = {
 			leads_to_tech = root_b
+			ignore_for_layout = yes
 			research_cost_coeff = 1
 		}
 		path = {
@@ -1195,11 +1188,8 @@ technologies = {
 
 		resistance_damage_to_garrison_on_our_occupied_states = 0.4
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 16 y = 16 }
 		}
 
@@ -1218,19 +1208,18 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 
 	}
-
-
 
 	naval_mobility = {
 
 		xp_research_type = navy
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			navy_experience = -100
+		}
 
 		path = {
 			leads_to_tech = raiding_operations
@@ -1242,12 +1231,9 @@ technologies = {
 			surface_detection = 0.15
 		}
 		naval_speed_factor = 0.5
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 20 y = 2 }
 		}
 
@@ -1273,6 +1259,10 @@ technologies = {
 		xp_research_type = navy
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			navy_experience = -100
+		}
 
 		path = {
 			leads_to_tech = convoy_interception
@@ -1303,12 +1293,9 @@ technologies = {
 
 		naval_retreat_chance = 0.1
 		naval_retreat_speed = 0.5
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 20 y = 4 }
 		}
 
@@ -1335,13 +1322,14 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			navy_experience = -100
+		}
+
 		convoy_raiding_efficiency_factor = 0.1
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 20 y = 6 }
 		}
 
@@ -1369,6 +1357,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		path = {
 			leads_to_tech = infiltration
 			research_cost_coeff = 1
@@ -1377,12 +1369,9 @@ technologies = {
 		category_front_army = {
 			default_morale = 0.2
 		}
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 20 y = 10 }
 		}
 
@@ -1409,6 +1398,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		path = {
 			leads_to_tech = camouflage
 			research_cost_coeff = 1
@@ -1416,12 +1409,9 @@ technologies = {
 
 		enable_tactic = tactic_infiltration
 		supply_consumption_factor = -0.10
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 20 y = 12 }
 		}
 
@@ -1448,15 +1438,16 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			navy_experience = -100
+		}
+
 		category_all_foot = {
 			defense = 0.15
 		}
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 20 y = 14 }
 		}
 
@@ -1477,8 +1468,6 @@ technologies = {
 		}
 	}
 
-
-
 	freedom = {
 
 		doctrine_name = "FREEDOM"
@@ -1486,6 +1475,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		allow = {
 			NOT = {
@@ -1495,7 +1488,6 @@ technologies = {
 			}
 		}
 
-		#xor = { power substance change }
 
 		path = {
 			leads_to_tech = peace
@@ -1504,6 +1496,7 @@ technologies = {
 
 		path = {
 			leads_to_tech = naval_mobility
+			ignore_for_layout = yes
 			research_cost_coeff = 1
 		}
 
@@ -1512,15 +1505,11 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		enable_tactic = tactic_hold_chokepoint
 		army_speed_factor = 0.10
 		org_loss_when_moving = -0.25
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 24 y = 0 }
 		}
 
@@ -1539,9 +1528,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	peace = {
@@ -1550,6 +1536,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		path = {
 			leads_to_tech = detachment
 			research_cost_coeff = 1
@@ -1557,6 +1547,7 @@ technologies = {
 
 		path = {
 			leads_to_tech = assimetrical_warfare
+			ignore_for_layout = yes
 			research_cost_coeff = 1
 		}
 
@@ -1570,11 +1561,8 @@ technologies = {
 			defense = 0.15
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 24 y = 8 }
 		}
 
@@ -1593,9 +1581,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 
 	}
 
@@ -1605,8 +1590,13 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		path = {
 			leads_to_tech = root_c
+			ignore_for_layout = yes
 			research_cost_coeff = 1
 		}
 
@@ -1615,11 +1605,8 @@ technologies = {
 			soft_attack = 0.10
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 24 y = 16 }
 		}
 
@@ -1638,20 +1625,18 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 
 	}
-
-
-
 
 	aerial_warfare = {
 
 		xp_research_type = air
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			air_experience = -100
+		}
 
 		path = {
 			leads_to_tech = home_defense
@@ -1660,12 +1645,9 @@ technologies = {
 
 		air_superiority_detect_factor = 0.1
 		air_superiority_efficiency = 0.2
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 28 y = 2 }
 		}
 
@@ -1691,6 +1673,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			air_experience = -100
+		}
+
 		path = {
 			leads_to_tech = direct_ground_support
 			research_cost_coeff = 1
@@ -1698,12 +1684,9 @@ technologies = {
 
 		air_interception_detect_factor = 0.1
 		air_intercept_efficiency = 0.2
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 28 y = 4 }
 		}
 
@@ -1729,13 +1712,14 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			air_experience = -100
+		}
+
 		air_cas_present_factor = 0.20
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 28 y = 6 }
 		}
 
@@ -1762,6 +1746,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			air_experience = -100
+		}
+
 		path = {
 			leads_to_tech = dogfighting
 			research_cost_coeff = 1
@@ -1769,12 +1757,9 @@ technologies = {
 
 		air_intercept_efficiency = 0.2
 		air_mission_xp_gain_factor = 0.1
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 28 y = 10 }
 		}
 
@@ -1800,18 +1785,19 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			air_experience = -100
+		}
+
 		path = {
 			leads_to_tech = hunt_and_destroy
 			research_cost_coeff = 1
 		}
 
 		air_superiority_efficiency = 0.2
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 28 y = 12 }
 		}
 
@@ -1837,14 +1823,15 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			air_experience = -100
+		}
+
 		air_ace_generation_chance_factor = 0.15
 		air_close_air_support_org_damage_factor = 0.1
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 28 y = 14 }
 		}
 
@@ -1864,12 +1851,6 @@ technologies = {
 		}
 	}
 
-
-
-
-
-
-
 	root_a = {
 		dependencies = {
 			metaphysics = 1
@@ -1879,13 +1860,16 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		allow = {
 			NOT = {
 				has_tech = root_b
 				has_tech = root_c
 			}
 		}
-		#xor = { root_b root_c }
 
 		path = {
 			leads_to_tech = sacral_a
@@ -1898,12 +1882,8 @@ technologies = {
 			soft_attack = 0.05
 		}
 
-
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 4 y = 18 }
 		}
 
@@ -1923,9 +1903,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	sacral_a = {
@@ -1934,19 +1911,19 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		path = {
 			leads_to_tech = solar_plexus_a
 			research_cost_coeff = 1
 		}
 
-		enable_tactic = tactic_bait_distraction
 		enable_tactic = tactic_infiltration
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 4 y = 20 }
 		}
 
@@ -1966,9 +1943,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	solar_plexus_a = {
@@ -1977,6 +1951,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			navy_experience = -100
+		}
+
 		path = {
 			leads_to_tech = hearth_a
 			research_cost_coeff = 1
@@ -1984,11 +1962,8 @@ technologies = {
 
 		invasion_preparation = -0.3
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 4 y = 22 }
 		}
 
@@ -2008,9 +1983,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	hearth_a = {
@@ -2018,6 +1990,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = throat_a
@@ -2029,11 +2005,8 @@ technologies = {
 		}
 		army_morale_factor = 0.05
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 4 y = 24 }
 		}
 
@@ -2053,9 +2026,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	throat_a = {
@@ -2063,6 +2033,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = third_eye_a
@@ -2075,11 +2049,8 @@ technologies = {
 			soft_attack = 0.1
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 4 y = 26 }
 		}
 
@@ -2099,9 +2070,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	third_eye_a = {
@@ -2109,6 +2077,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = crown_chakra_a
@@ -2122,13 +2094,8 @@ technologies = {
 			breakthrough = 0.15
 		}
 
-		enable_tactic = tactic_oblique_assault
-		
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 4 y = 28 }
 		}
 
@@ -2148,9 +2115,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	crown_chakra_a = {
@@ -2158,6 +2122,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = inner_peace
@@ -2180,11 +2148,8 @@ technologies = {
 			max_organisation = 4
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 4 y = 30 }
 		}
 
@@ -2204,14 +2169,7 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
-
-
-
-
 
 	inner_peace = {
 		dependencies = {
@@ -2221,6 +2179,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		allow = {
 			NOT = {
 				has_tech = attack
@@ -2228,7 +2190,6 @@ technologies = {
 			}
 		}
 		
-		#xor = { attack advance }
 
 		path = {
 			leads_to_tech = balance_tech
@@ -2239,17 +2200,13 @@ technologies = {
 			energy_and_drive = 1
 		}
 
-		enable_tactic = tactic_hammer_and_anvil
 		category_healer = {
 			casualty_trickleback = 0.10
 		}
 		experience_loss_factor = -0.15
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = -2 y = 32 }
 		}
 
@@ -2268,9 +2225,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	balance_tech = {
@@ -2278,6 +2232,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = power_from_chi
@@ -2289,11 +2247,8 @@ technologies = {
 			defense = 0.2
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = -2 y = 34 }
 		}
 
@@ -2312,9 +2267,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	power_from_chi = {
@@ -2326,6 +2278,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		category_bender= {
 			hard_attack = 0.15
 			soft_attack = 0.15
@@ -2333,12 +2289,8 @@ technologies = {
 			max_organisation = 2
 		}
 
-
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = -2 y = 36 }
 		}
 
@@ -2357,13 +2309,7 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
-
-
-
 
 	attack = {
 		dependencies = {
@@ -2373,6 +2319,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		allow = {
 			NOT = {
 				has_tech = inner_peace
@@ -2380,23 +2330,18 @@ technologies = {
 			}
 		}
 
-		#xor = { inner_peace advance }
 
 		path = {
 			leads_to_tech = immense_power
 			research_cost_coeff = 1
 		}
 		
-		enable_tactic = tactic_rushed_assault
 		category_bender = {
 			breakthrough = 0.15
 		}
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 2 y = 32 }
 		}
 
@@ -2416,9 +2361,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	immense_power = {
@@ -2426,6 +2368,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = glorious_charge
@@ -2441,12 +2387,8 @@ technologies = {
 			max_organisation = 2
 		}
 
-
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 2 y = 34 }
 		}
 
@@ -2466,9 +2408,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	glorious_charge = {
@@ -2476,6 +2415,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		category_all_cavalry = {
 			breakthrough = 0.10
@@ -2486,11 +2429,8 @@ technologies = {
 			hard_attack = 0.20
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 2 y = 36 }
 		}
 
@@ -2510,12 +2450,7 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
-
-
 
 	advance = {
 		dependencies = {
@@ -2526,6 +2461,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		allow = {
 			NOT = {
 				has_tech = inner_peace
@@ -2533,21 +2472,16 @@ technologies = {
 			}
 		}
 
-		#xor = { inner_peace attack }
 
 		path = {
 			leads_to_tech = unstoppable_force
 			research_cost_coeff = 1
 		}
 
-		enable_tactic = tactic_cautious_advance
 		army_speed_factor = 0.15
-		
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 6 y = 32 }
 		}
 
@@ -2567,9 +2501,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	unstoppable_force = {
@@ -2577,6 +2508,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = organized_assault
@@ -2591,12 +2526,8 @@ technologies = {
 			max_organisation = 4
 		}
 
-
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 6 y = 34 }
 		}
 
@@ -2616,9 +2547,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	organized_assault = {
@@ -2627,17 +2555,18 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		org_loss_when_moving = -0.1
 		category_all_cavalry = {
 			breakthrough = 0.15
 			max_organisation = 2
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 6 y = 36 }
 		}
 
@@ -2657,16 +2586,7 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
-
-
-
-
-
-
 
 	root_b = {
 		dependencies = {
@@ -2677,6 +2597,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		allow = {
 			NOT = {
 				has_tech = root_a
@@ -2684,7 +2608,6 @@ technologies = {
 			}
 		}
 
-		#xor = { root_a root_c }
 
 		path = {
 			leads_to_tech = sacral_b
@@ -2697,11 +2620,8 @@ technologies = {
 		max_dig_in = 10
 		dig_in_speed_factor = 0.25
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 12 y = 18 }
 		}
 
@@ -2721,9 +2641,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	sacral_b = {
@@ -2732,19 +2649,17 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		path = {
 			leads_to_tech = solar_plexus_b
 			research_cost_coeff = 1
 		}
 
-		enable_tactic = tactic_mass_charge
-		enable_tactic = tactic_force_concentration
-
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 12 y = 20 }
 		}
 
@@ -2764,9 +2679,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	solar_plexus_b = {
@@ -2774,6 +2686,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = hearth_b
@@ -2785,11 +2701,8 @@ technologies = {
 			hard_attack = 0.1
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 12 y = 22 }
 		}
 
@@ -2809,9 +2722,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	hearth_b = {
@@ -2819,6 +2729,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = throat_b
@@ -2830,11 +2744,8 @@ technologies = {
 		}
 		supply_consumption_factor = -0.10
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 12 y = 24 }
 		}
 
@@ -2854,9 +2765,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	throat_b = {
@@ -2864,6 +2772,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = third_eye_b
@@ -2875,11 +2787,8 @@ technologies = {
 		}
 		land_reinforce_rate = 0.05
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 12 y = 26 }
 		}
 
@@ -2899,9 +2808,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	third_eye_b = {
@@ -2909,6 +2815,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = crown_chakra_b
@@ -2920,13 +2830,8 @@ technologies = {
 		}
 		max_planning = 0.20
 
-		enable_tactic = tactic_pincer_movement
-		
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 12 y = 28 }
 		}
 
@@ -2946,9 +2851,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	crown_chakra_b = {
@@ -2956,6 +2858,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = wait
@@ -2973,11 +2879,8 @@ technologies = {
 		}
 		dig_in_speed_factor = 0.15
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 12 y = 30 }
 		}
 
@@ -2997,13 +2900,7 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
-
-
-
 
 	wait = {
 		dependencies = {
@@ -3014,6 +2911,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		xor = { listen }
 
 		path = {
@@ -3022,13 +2923,9 @@ technologies = {
 		}
 
 		max_dig_in = 15
-		enable_tactic = tactic_field_traps
-
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 10 y = 32 }
 		}
 
@@ -3048,9 +2945,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	immovable_object = {
@@ -3058,6 +2952,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = the_anvil
@@ -3074,11 +2972,8 @@ technologies = {
 			soft_attack = 0.1
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 10 y = 34 }
 		}
 
@@ -3098,9 +2993,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	the_anvil = {
@@ -3109,17 +3001,18 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		out_of_supply_factor = -0.2
 		spearmen = {
 			combat_width = -0.5
 			hard_attack = 0.1
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 10 y = 36 }
 		}
 
@@ -3139,13 +3032,7 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
-
-
-
 
 	listen = {
 		dependencies = {
@@ -3156,6 +3043,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		xor = { wait }
 
 		path = {
@@ -3165,13 +3056,8 @@ technologies = {
 
 		max_planning = 0.15
 
-		enable_tactic = tactic_scattered_defense
-
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 14 y = 32 }
 		}
 
@@ -3191,9 +3077,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	counter_offensive = {
@@ -3201,6 +3084,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = the_hammer
@@ -3213,11 +3100,8 @@ technologies = {
 			breakthrough = 0.2
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 14 y = 34 }
 		}
 
@@ -3237,9 +3121,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	the_hammer = {
@@ -3247,6 +3128,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		category_all_cavalry = {
 			hard_attack = 0.2
@@ -3257,12 +3142,8 @@ technologies = {
 			breakthrough = 0.2
 		}
 
-
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 14 y = 36 }
 		}
 
@@ -3282,15 +3163,7 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
-
-
-
-
-
 
 	root_c = {
 		dependencies = {
@@ -3301,6 +3174,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		allow = {
 			NOT = {
 				has_tech = root_b
@@ -3308,7 +3185,6 @@ technologies = {
 			}
 		}
 
-		#xor = { root_b root_a }
 
 		path = {
 			leads_to_tech = sacral_c
@@ -3318,11 +3194,8 @@ technologies = {
 		army_speed_factor = 0.10
 		army_morale_factor = 0.25
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 20 y = 18 }
 		}
 
@@ -3342,9 +3215,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	sacral_c = {
@@ -3353,19 +3223,19 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		path = {
 			leads_to_tech = solar_plexus_c
 			research_cost_coeff = 1
 		}
 
 		enable_tactic = tactic_defeat_in_detail
-		enable_tactic = tactic_field_traps
-
-		#doctrine = yes
-		research_cost = 1.5
 
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 20 y = 20 }
 		}
 
@@ -3385,9 +3255,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	solar_plexus_c = {
@@ -3395,6 +3262,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = hearth_c
@@ -3406,11 +3277,8 @@ technologies = {
 			default_morale = 0.2
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 20 y = 22 }
 		}
 
@@ -3430,9 +3298,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	hearth_c = {
@@ -3440,6 +3305,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = throat_c
@@ -3451,11 +3320,8 @@ technologies = {
 		}
 		experience_loss_factor = -0.1
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 20 y = 24 }
 		}
 
@@ -3475,9 +3341,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	throat_c = {
@@ -3485,6 +3348,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = third_eye_c
@@ -3498,11 +3365,8 @@ technologies = {
 			hard_attack = 0.2
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 20 y = 26 }
 		}
 
@@ -3522,9 +3386,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	third_eye_c = {
@@ -3532,6 +3393,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = crown_chakra_c
@@ -3546,11 +3411,8 @@ technologies = {
 
 		enable_tactic = tactic_hit_and_run
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 20 y = 28 }
 		}
 
@@ -3570,9 +3432,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	crown_chakra_c = {
@@ -3580,6 +3439,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = retreat
@@ -3602,11 +3465,8 @@ technologies = {
 			default_morale = 0.2
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 20 y = 30 }
 		}
 
@@ -3626,13 +3486,7 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
-
-
-
 
 	retreat = {
 		dependencies = {
@@ -3643,6 +3497,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		allow = {
 			NOT = {
 				has_tech = evade
@@ -3650,7 +3508,6 @@ technologies = {
 			}
 		}
 
-		#xor = { evade the_void }
 
 		path = {
 			leads_to_tech = improvise
@@ -3660,11 +3517,8 @@ technologies = {
 		resistance_damage_to_garrison_on_our_occupied_states = 0.1
 		enable_tactic = tactic_feint_retreat
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 18 y = 32 }
 		}
 
@@ -3684,9 +3538,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	improvise = {
@@ -3694,6 +3545,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = last_stand
@@ -3705,11 +3560,8 @@ technologies = {
 		}
 		dig_in_speed_factor = 0.2
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 18 y = 34 }
 		}
 
@@ -3729,9 +3581,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	last_stand = {
@@ -3740,15 +3589,16 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		no_supply_grace = 192
 		out_of_supply_factor = -0.30
 		army_core_defence_factor = 0.1
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 18 y = 36 }
 		}
 
@@ -3768,12 +3618,7 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
-
-
 
 	evade = {
 		dependencies = {
@@ -3784,6 +3629,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		allow = {
 			NOT = {
 				has_tech = retreat
@@ -3791,7 +3640,6 @@ technologies = {
 			}
 		}
 
-		#xor = { retreat the_void }
 
 		path = {
 			leads_to_tech = surprise
@@ -3802,11 +3650,8 @@ technologies = {
 		org_loss_when_moving = -0.15
 		enable_tactic = tactic_evade_battle
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 22 y = 32 }
 		}
 
@@ -3826,9 +3671,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	surprise = {
@@ -3836,6 +3678,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = hit_and_run
@@ -3849,11 +3695,8 @@ technologies = {
 		land_night_attack = 0.25
 		planning_speed = 0.25
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 22 y = 34 }
 		}
 
@@ -3873,9 +3716,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	hit_and_run = {
@@ -3884,17 +3724,18 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		category_ranged = {
 			hard_attack = 0.15
 			soft_attack = 0.20
 			max_organisation = 4
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 22 y = 36 }
 		}
 
@@ -3914,12 +3755,7 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
-
-
 
 	the_void = {
 		dependencies = {
@@ -3930,6 +3766,10 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		allow = {
 			NOT = {
 				has_tech = retreat
@@ -3937,7 +3777,6 @@ technologies = {
 			}
 		}
 
-		#xor = { retreat evade}
 
 		path = {
 			leads_to_tech = spiritual_drive
@@ -3954,11 +3793,8 @@ technologies = {
 
 		enable_tactic = tactic_square_formation
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 26 y = 32 }
 		}
 
@@ -3977,9 +3813,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	spiritual_drive = {
@@ -3987,6 +3820,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 100
 		doctrine = yes
+
+		on_research_complete = {
+			army_experience = -100
+		}
 
 		path = {
 			leads_to_tech = become_wind
@@ -3998,11 +3835,8 @@ technologies = {
 			soft_attack = 0.20
 		}
 
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 26 y = 34 }
 		}
 
@@ -4021,9 +3855,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
 
 	become_wind = {
@@ -4035,18 +3866,18 @@ technologies = {
 		xp_unlock_cost = 100
 		doctrine = yes
 
+		on_research_complete = {
+			army_experience = -100
+		}
+
 		army_speed_factor = 0.25
 		category_bender = {
 			max_organisation = 4
 			breakthrough = 0.20
 		}
 
-
-		#doctrine = yes
-		research_cost = 1.5
-
 		folder = {
-			name = special_forces_doctrine_folder
+			name = innovation_army_folder
 			position = { x = 26 y = 36 }
 		}
 
@@ -4065,53 +3896,6 @@ technologies = {
 			}
 		}
 
-		#ai_research_weights = {
-		#	armor = 4.0
-		#}
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 }

@@ -1,0 +1,527 @@
+guiTypes = {
+	containerWindowType = {
+		name = "atla_atlas_view"
+		position = { x = -520 y = -330 }
+		size = { width = 1040 height = 660 }
+		orientation = center
+		moveable = yes
+		click_to_front = yes
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+		}
+
+		iconType = {
+			name = "atla_map_parchment"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_atla_calendar_valley"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "atla_atlas_title_stroke"
+			position = { x = 427 y = 37 }
+			spriteType = "GFX_ink_1"
+			centerPosition = yes
+			scale = 0.7
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "atla_atlas_title_ink"
+			position = { x = 535 y = 37 }
+			spriteType = "GFX_ink_1"
+			centerPosition = yes
+			scale = 0.7
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "atla_atlas_title_tail"
+			position = { x = 632 y = 37 }
+			spriteType = "GFX_ink_2"
+			centerPosition = yes
+			scale = 0.7
+			alwaystransparent = yes
+		}
+
+		instantTextboxType = {
+			name = "atla_map_title"
+			position = { x = 320 y = 15 }
+			text = "ATLA_ATLAS_TITLE"
+			font = "hoi_30header"
+			maxWidth = 400
+			maxHeight = 42
+			format = centre
+			vertical_alignment = center
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "atla_atlas_back"
+			position = { x = 29 y = 24 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonText = "ATLA_RETURN"
+			buttonFont = "hoi_16mbs"
+			clicksound = "click_default"
+			pdx_tooltip = "ATLA_ATLAS_BACK_TT"
+		}
+
+		buttonType = {
+			name = "atla_atlas_close"
+			position = { x = 977 y = 23 }
+			quadTextureSprite = "GFX_closebutton"
+			shortcut = "ESCAPE"
+			clicksound = "click_close"
+			pdx_tooltip = "CLOSE"
+		}
+
+		containerWindowType = {
+			name = "atla_chart"
+			position = { x = 16 y = 67 }
+			size = { width = 736 height = 566 }
+
+			background = {
+				name = "atla_chart_back"
+				quadTextureSprite = "GFX_tiled_window2_1b_border"
+				alwaystransparent = yes
+			}
+
+			containerWindowType = {
+				name = "atla_map_surface"
+				position = { x = 8 y = 8 }
+				size = { width = 720 height = 474 }
+
+				iconType = {
+					name = "atla_world_chart"
+					position = { x = 0 y = 0 }
+					spriteType = "GFX_atla_atlas_world"
+					scale = 0.4
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "atla_map_key"
+				position = { x = 8 y = 487 }
+				size = { width = 720 height = 71 }
+
+				background = {
+					name = "atla_map_key_back"
+					quadTextureSprite = "GFX_tiled_plain_bg_small"
+					alwaystransparent = yes
+				}
+
+				buttonType = {
+					name = "atla_show_log"
+					position = { x = 9 y = 6 }
+					quadTextureSprite = "GFX_button_94x31"
+					buttonText = "ATLA_ATLAS_LOG"
+					buttonFont = "hoi_16mbs"
+					clicksound = "click_default"
+				}
+
+				buttonType = {
+					name = "atla_show_friendly"
+					position = { x = 108 y = 6 }
+					quadTextureSprite = "GFX_button_94x31"
+					buttonText = "ATLA_ATLAS_FRIENDLY"
+					buttonFont = "hoi_16mbs"
+					clicksound = "click_default"
+				}
+
+				buttonType = {
+					name = "atla_show_control"
+					position = { x = 207 y = 6 }
+					quadTextureSprite = "GFX_button_94x31"
+					buttonText = "ATLA_ATLAS_INK"
+					buttonFont = "hoi_16mbs"
+					clicksound = "click_default"
+				}
+
+				buttonType = {
+					name = "atla_show_art"
+					position = { x = 306 y = 5 }
+					quadTextureSprite = "GFX_button_148x34"
+					buttonText = "ATLA_ATLAS_ART"
+					buttonFont = "hoi_16mbs"
+					clicksound = "click_default"
+				}
+
+				iconType = {
+					name = "atla_legend_current"
+					position = { x = 478 y = 22 }
+					spriteType = "GFX_atla_atlas_current"
+					centerPosition = yes
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "atla_now"
+					position = { x = 493 y = 4 }
+					text = "ATLA_ATLAS_CURRENT"
+					font = "hoi_16mbs"
+					maxWidth = 219
+					maxHeight = 35
+					format = left
+					vertical_alignment = center
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "atla_legend"
+					position = { x = 12 y = 39 }
+					text = "ATLA_ATLAS_LEGEND"
+					font = "hoi_16mbs"
+					maxWidth = 696
+					maxHeight = 27
+					format = centre
+					vertical_alignment = center
+					alwaystransparent = yes
+				}
+			}
+		}
+
+		containerWindowType = {
+			name = "atla_itinerary"
+			position = { x = 760 y = 67 }
+			size = { width = 264 height = 566 }
+
+			background = {
+				name = "atla_itinerary_back"
+				quadTextureSprite = "GFX_tiled_window2_1b_border"
+				alwaystransparent = yes
+			}
+
+			containerWindowType = {
+				name = "atla_place_strip"
+				position = { x = 7 y = 5 }
+				size = { width = 250 height = 40 }
+
+				background = {
+					name = "atla_place_strip_back"
+					quadTextureSprite = "GFX_atla_journal_leather"
+					alwaystransparent = yes
+				}
+			}
+
+			instantTextboxType = {
+				name = "atla_place_name"
+				position = { x = 10 y = 5 }
+				text = "ATLA_ATLAS_PLACE"
+				font = "hoi_18mbs"
+				maxWidth = 244
+				maxHeight = 40
+				format = centre
+				vertical_alignment = center
+				pdx_tooltip = "ATLA_ATLAS_PLACE_TT"
+			}
+
+			instantTextboxType = {
+				name = "atla_no_place"
+				position = { x = 10 y = 5 }
+				text = "ATLA_ATLAS_UNKNOWN"
+				font = "hoi_18mbs"
+				maxWidth = 244
+				maxHeight = 40
+				format = centre
+				vertical_alignment = center
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "atla_place_illustration"
+				position = { x = 16 y = 48 }
+				spriteType = "GFX_terrain_unknown"
+				scale = 0.83
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "atla_unknown_illustration"
+				position = { x = 16 y = 48 }
+				spriteType = "GFX_terrain_unknown"
+				scale = 0.83
+				alwaystransparent = yes
+			}
+
+			containerWindowType = {
+				name = "atla_inspector"
+				position = { x = 12 y = 160 }
+				size = { width = 240 height = 70 }
+
+				background = {
+					name = "atla_inspector_back"
+					quadTextureSprite = "GFX_tiled_plain_bg_small"
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "atla_log_strip"
+				position = { x = 7 y = 234 }
+				size = { width = 250 height = 43 }
+
+				background = {
+					name = "atla_log_strip_back"
+					quadTextureSprite = "GFX_atla_journal_leather"
+					alwaystransparent = yes
+				}
+			}
+		}
+	}
+
+	containerWindowType = {
+		name = "atla_visit_layer"
+		position = { x = 24 y = 75 }
+		size = { width = 720 height = 474 }
+
+		gridBoxType = {
+			name = "atla_land_grid"
+			position = { x = 0 y = 0 }
+			size = { width = 720 height = 474 }
+			slotsize = { width = 720 height = 0 }
+			max_slots_horizontal = 1
+			add_horizontal = no
+		}
+
+		gridBoxType = {
+			name = "atla_map_pins"
+			position = { x = 0 y = 0 }
+			size = { width = 720 height = 474 }
+			slotsize = { width = 720 height = 0 }
+			max_slots_horizontal = 1
+			add_horizontal = no
+		}
+
+		iconType = {
+			name = "atla_nation_ring"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_atla_atlas_selection"
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "atla_occupation_layer"
+		position = { x = 24 y = 75 }
+		size = { width = 720 height = 474 }
+
+		gridBoxType = {
+			name = "atla_plot_grid"
+			position = { x = 0 y = 0 }
+			size = { width = 720 height = 474 }
+			slotsize = { width = 720 height = 0 }
+			max_slots_horizontal = 1
+			add_horizontal = no
+		}
+
+		iconType = {
+			name = "atla_target_ring"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_atla_atlas_selection"
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "atla_nations_page"
+		position = { x = 772 y = 227 }
+		size = { width = 241 height = 394 }
+
+		instantTextboxType = {
+			name = "atla_nation_name"
+			position = { x = 6 y = 1 }
+			text = "ATLA_ATLAS_COUNTRY"
+			font = "hoi_16mbs"
+			maxWidth = 228
+			maxHeight = 36
+			format = centre
+			vertical_alignment = center
+			pdx_tooltip = "ATLA_ATLAS_COUNTRY_TT"
+		}
+
+		instantTextboxType = {
+			name = "atla_nation_opinion"
+			position = { x = 6 y = 36 }
+			text = "ATLA_ATLAS_STANCE"
+			font = "hoi_16mbs"
+			maxWidth = 133
+			maxHeight = 26
+			format = centre
+			vertical_alignment = center
+			pdx_tooltip = "ATLA_ATLAS_FRIENDLY_TT"
+		}
+
+		instantTextboxType = {
+			name = "atla_nation_visit"
+			position = { x = 140 y = 36 }
+			text = "ATLA_ATLAS_ATTENDANCE"
+			font = "hoi_16mbs"
+			maxWidth = 94
+			maxHeight = 26
+			format = centre
+			vertical_alignment = center
+			alwaystransparent = yes
+		}
+
+		instantTextboxType = {
+			name = "atla_pick_land"
+			position = { x = 10 y = 4 }
+			text = "ATLA_ATLAS_PICK"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 62
+			format = centre
+			vertical_alignment = center
+			alwaystransparent = yes
+		}
+
+		instantTextboxType = {
+			name = "atla_log_heading"
+			position = { x = 1 y = 74 }
+			text = "ATLA_ATLAS_LIST"
+			font = "hoi_18mbs"
+			maxWidth = 238
+			maxHeight = 43
+			format = centre
+			vertical_alignment = center
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "atla_travel_scroll"
+			position = { x = 0 y = 123 }
+			size = { width = 241 height = 270 }
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 38
+			smooth_scrolling = yes
+			clipping = yes
+
+			gridBoxType = {
+				name = "atla_travel_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 221 height = 268 }
+				slotsize = { width = 221 height = 38 }
+				max_slots_horizontal = 1
+				format = "UPPER_LEFT"
+			}
+		}
+
+		instantTextboxType = {
+			name = "atla_log_empty"
+			position = { x = 9 y = 134 }
+			text = "ATLA_ATLAS_EMPTY"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 80
+			format = centre
+			vertical_alignment = center
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "atla_land_entry"
+		position = { x = 0 y = 0 }
+
+		buttonType = {
+			name = "atla_land_patch"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_atla_lands_1"
+			buttonFont = "hoi_16mbs"
+			clicksound = "click_default"
+			pdx_tooltip = "ATLA_ATLAS_LAND_TT"
+		}
+	}
+
+	containerWindowType = {
+		name = "atla_map_pin_entry"
+		position = { x = 0 y = 0 }
+
+		buttonType = {
+			name = "atla_map_pin"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_atla_atlas_visited"
+			buttonFont = "hoi_16mbs"
+			clicksound = "click_default"
+			pdx_tooltip = "ATLA_ATLAS_PIN_TT"
+		}
+
+		iconType = {
+			name = "atla_map_current"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_atla_atlas_current"
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "atla_log_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 221 height = 38 }
+
+		buttonType = {
+			name = "atla_map_row"
+			position = { x = 0 y = 3 }
+			quadTextureSprite = "GFX_spymaster_button"
+			buttonFont = "hoi_16mbs"
+			clicksound = "click_default"
+			pdx_tooltip = "ATLA_ATLAS_NATION_TT"
+		}
+
+		iconType = {
+			name = "atla_row_flag"
+			position = { x = 7 y = 6 }
+			spriteType = "GFX_flag_small"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "atla_row_selected"
+			position = { x = 17 y = 19 }
+			spriteType = "GFX_atla_atlas_selection"
+			centerPosition = yes
+			alwaystransparent = yes
+		}
+
+		instantTextboxType = {
+			name = "atla_row_name"
+			position = { x = 33 y = 1 }
+			text = "ATLA_ATLAS_NAME"
+			font = "hoi_16mbs"
+			maxWidth = 141
+			maxHeight = 36
+			format = left
+			vertical_alignment = center
+			alwaystransparent = yes
+		}
+
+		instantTextboxType = {
+			name = "atla_row_score"
+			position = { x = 175 y = 3 }
+			text = "ATLA_ATLAS_SCORE"
+			font = "hoi_16mbs"
+			maxWidth = 38
+			maxHeight = 32
+			format = right
+			vertical_alignment = center
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "atla_plot_entry"
+		position = { x = 0 y = 0 }
+
+		buttonType = {
+			name = "atla_control_patch"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_atla_control_EAR"
+			buttonFont = "hoi_16mbs"
+			clicksound = "click_default"
+			pdx_tooltip = "ATLA_ATLAS_CONTROL_TT"
+		}
+	}
+}

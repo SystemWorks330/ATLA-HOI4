@@ -3,7 +3,6 @@ add_namespace = centralisation
 add_namespace = population
 
 
-#### invention
 country_event = {
 	id = centralisation.1
 	title = centralisation.1.title
@@ -35,9 +34,6 @@ country_event = {
 
 }
 
-
-
-#### carpentry
 country_event = {
 	id = centralisation.2
 	title = centralisation.2.title
@@ -68,7 +64,6 @@ country_event = {
 
 }
 
-#### masonry
 country_event = {
 	id = centralisation.3
 	title = centralisation.3.title
@@ -99,7 +94,6 @@ country_event = {
 
 }
 
-#### farm
 country_event = {
 	id = centralisation.4
 	title = centralisation.4.title
@@ -130,7 +124,6 @@ country_event = {
 
 }
 
-#### ranch
 country_event = {
 	id = centralisation.5
 	title = centralisation.5.title
@@ -161,7 +154,6 @@ country_event = {
 
 }
 
-#### mill
 country_event = {
 	id = centralisation.6
 	title = centralisation.6.title
@@ -192,7 +184,6 @@ country_event = {
 
 }
 
-#### lumber mill
 country_event = {
 	id = centralisation.7
 	title = centralisation.7.title
@@ -223,7 +214,6 @@ country_event = {
 
 }
 
-#### quarry
 country_event = {
 	id = centralisation.8
 	title = centralisation.8.title
@@ -254,7 +244,6 @@ country_event = {
 
 }
 
-#### weaving
 country_event = {
 	id = centralisation.9
 	title = centralisation.9.title
@@ -294,7 +283,6 @@ country_event = {
 
 }
 
-#### shop
 country_event = {
 	id = centralisation.10
 	title = centralisation.10.title
@@ -325,9 +313,6 @@ country_event = {
 
 }
 
-
-
-#### luxury store
 country_event = {
 	id = centralisation.11
 	title = centralisation.11.title
@@ -358,7 +343,6 @@ country_event = {
 
 }
 
-#### wagons
 country_event = {
 	id = centralisation.12
 	title = centralisation.12.title
@@ -388,7 +372,6 @@ country_event = {
 	}
 }
 
-#### political power
 country_event = {
 	id = centralisation.13
 	title = centralisation.13.title
@@ -416,7 +399,6 @@ country_event = {
 }
 
 
-#### smelting
 country_event = {
 	id = centralisation.14
 	title = centralisation.14.title
@@ -447,7 +429,6 @@ country_event = {
 
 }
 
-#### mine
 country_event = {
 	id = centralisation.15
 	title = centralisation.15.title
@@ -479,7 +460,6 @@ country_event = {
 }
 
 
-#### steel beam factory
 country_event = {
 	id = centralisation.16
 	title = centralisation.16.title
@@ -511,7 +491,6 @@ country_event = {
 
 }
 
-#### manufactory
 country_event = {
 	id = centralisation.17
 	title = centralisation.17.title
@@ -529,8 +508,6 @@ country_event = {
 	option = {
 		name = centralisation.17.a
 
-		
-		
 		ai_chance = {
 			base = 0
 		}
@@ -538,7 +515,6 @@ country_event = {
 
 }
 
-#### fishing stands
 country_event = {
 	id = centralisation.18
 	title = centralisation.18.title
@@ -569,9 +545,6 @@ country_event = {
 
 }
 
-
-
-#### child labour
 country_event = {
 	id = population.1
 	title = population.1.title
@@ -581,7 +554,7 @@ country_event = {
 	
 	is_triggered_only = yes
 	trigger = {
-		check_variable = { max_manpower_k > 1 }
+		check_variable = { max_manpower_k < 1 }
 		NOT = {
 			has_country_flag = child_labour_event
 		}

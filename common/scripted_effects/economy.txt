@@ -1,119 +1,4 @@
 
-
-#### replaced by dynamic modifier donations
-#civil_factory_output = {
-#	if = {
-#		limit = {
-#			check_variable = {
-#				civil_capacity < ic
-#			}
-#		}
-#		ROOT = {
-#			add_offsite_building = {
-#				type = industrial_complex
-#				level = 1
-#			}
-#		}
-#		add_to_variable = {
-#			civil_capacity = 1
-#		}
-#		civil_factory_output = yes
-#	}
-#	if = {
-#		limit = {
-#			check_variable = {
-#				civil_capacity > ic
-#			}
-#		}
-#		ROOT = {
-#			add_offsite_building = {
-#				type = industrial_complex
-#				level = -1
-#			}
-#		}
-#		add_to_variable = {
-#			civil_capacity = -1
-#		}
-#		civil_factory_output = yes
-#	}
-#}
-#
-#extra_factory_output = {
-#	if = {
-#		limit = {
-#			check_variable = {
-#				extra_mils < factory_duplicator
-#			}
-#		}
-#		ROOT = {
-#			add_offsite_building = {
-#				type = arms_factory
-#				level = 1
-#			}
-#		}
-#		add_to_variable = {
-#			extra_mils = 1
-#		}
-#		extra_factory_output = yes
-#	}
-#	if = {
-#		limit = {
-#			check_variable = {
-#				extra_mils > factory_duplicator
-#			}
-#		}
-#		ROOT = {
-#			add_offsite_building = {
-#				type = arms_factory
-#				level = -1
-#			}
-#		}
-#		add_to_variable = {
-#			extra_mils = -1
-#		}
-#		extra_factory_output = yes
-#	}
-#}
-#
-#extra_dockyard_output = {
-#	if = {
-#		limit = {
-#			check_variable = {
-#				extra_docks < dockyard_duplicator
-#			}
-#		}
-#		ROOT = {
-#			add_offsite_building = {
-#				type = harbour
-#				level = 1
-#			}
-#		}
-#		add_to_variable = {
-#			extra_docks = 1
-#		}
-#		extra_dockyard_output = yes
-#	}
-#	if = {
-#		limit = {
-#			check_variable = {
-#				extra_docks > dockyard_duplicator
-#			}
-#		}
-#		ROOT = {
-#			add_offsite_building = {
-#				type = harbour
-#				level = -1
-#			}
-#		}
-#		add_to_variable = {
-#			extra_docks = -1
-#		}
-#		extra_dockyard_output = yes
-#	}
-#}
-
-
-
 migrant_per_state_recalc = {
 	add_to_variable = { THIS.migrant_check_state = 1 }
 	if = {
@@ -160,6 +45,10 @@ increase_civ_buy_effect = {
 	recalc_civ_buy_clamp = yes
 }
 recalc_civ_buy_clamp = {
+	if = {
+		limit = { NOT = { check_variable = { civ_buy_factor > -999 } } }
+		set_variable = { civ_buy_factor = 0.5 }
+	}
 	set_variable = { treasury_min = modifier@min_civil_percentage }
 	set_variable = { treasury_max = 1 }
 	subtract_from_variable = { treasury_max = modifier@min_treasury_percentage }
@@ -192,6 +81,10 @@ increase_factory_effect = {
 	recalc_increase_factory_clamp = yes
 }
 recalc_increase_factory_clamp = {
+	  if = {
+        limit = { NOT = { check_variable = { deposit_percentage > -999 } } }
+    }
+	set_variable = { deposit_percentage = 0.5 }
 	set_variable = { deposit_min = modifier@min_deposit_percentage }
 	set_variable = { deposit_max = 1 }
 	subtract_from_variable = { deposit_max = modifier@min_factory_percentage }
@@ -218,7 +111,6 @@ recalc_increase_factory_clamp = {
 
 @deposit_construction_cost = 15
 
-####### state construction not instant
 
 add_farm_here = {
 

@@ -1,5 +1,4 @@
 equipments = {
-	#archetype
 	train_equipment = {
 		year = 1910
 
@@ -13,7 +12,7 @@ equipments = {
 
 		interface_category = interface_category_land
 
-		armor_value = 0 # HP = BASE_TRAIN_HP + armor_value
+		armor_value = 0
 
 		lend_lease_cost = 20
 
@@ -22,21 +21,19 @@ equipments = {
 			steel = 1
 		}
 	}
-	# regular trains
 	train_equipment_1 = {
 		year = 1910
 
 		archetype = train_equipment
 		priority = 10
 
-		armor_value = 0 # HP = BASE_TRAIN_HP + armor_value
+		armor_value = 0
 
 		build_cost_ic = 70
 		resources = {
 			steel = 1
 		}
 	}
-	# cheap trains
 	train_equipment_2 = {
 		year = 1940
 
@@ -49,7 +46,6 @@ equipments = {
 			steel = 1
 		}
 	}
-	# armored trains
 	train_equipment_3 = {
 		year = 1936
 
@@ -57,7 +53,7 @@ equipments = {
 		parent = train_equipment_1
 		priority = 30
 
-		armor_value = 250 # HP = BASE_TRAIN_HP + armor_value
+		armor_value = 250
 		air_attack = 18
 
 		build_cost_ic = 105

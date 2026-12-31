@@ -1,7 +1,7 @@
 characters={
 
 	SAT_monk_pasang={
-		name="Pasang"
+		name=SAT_pasang
 		portraits={
 			civilian={
 			 large = "GFX_Portrait_Southernairtemple_Pasang"
@@ -42,7 +42,7 @@ characters={
 			id=-1
 		}
 		field_marshal = {
-			traits = { 
+			traits = { air_prodigy_trait 
 				defensive_infantry 
 				fast_planner 
 			}
@@ -66,10 +66,8 @@ characters={
 				small = "GFX_Portrait_SAT_aang_small"
 			}
 		}
-		field_marshal = {
-			traits = {
-				
-			}
+		corps_commander = {
+			traits = { avatar_trait air_prodigy_trait }
 			skill = 1
 			attack_skill = 1
 			defense_skill = 1
@@ -77,6 +75,7 @@ characters={
 			logistics_skill = 1
 
 			visible = { 
+				has_character_flag = atla_aang_commission
 				has_character_flag = character_born
 				has_character_flag = character_general
 				NOT = { has_character_flag = character_death } 
@@ -142,7 +141,7 @@ characters={
 	}
 	
 	SAT_extinct_nation={
-		name= "Extinct Nation"
+		name=SAT_extinct_nation
 		portraits={
 			civilian={
 				large="gfx/leaders/SAT/Portrait_Southernairtemple_Extinct.dds"
@@ -159,7 +158,7 @@ characters={
 		}
 	}
 	SAT_council = {
-		name = "Council of Elders"
+		name = SAT_council
 		portraits = {
 			civilian = {
 				large = "gfx/leaders/SAT/Portrait_Southernairtemple_Council.dds"
@@ -171,11 +170,9 @@ characters={
 			id = -1
 		}
 	}
-	
-
 
 	SAT_generic={
-		name="Generic"
+		name=SAT_generic
 		portraits={
 			civilian={
 				large="gfx/leaders/SAT/Portrait_Southernairtemple_colonialism.dds"
@@ -207,7 +204,6 @@ characters={
 		}
 	}
 	##############
-	## Advisors ##
 	##############
 	SAT_minister_of_personnel_1 = { 
 		name = sat_minister_of_personnel_1

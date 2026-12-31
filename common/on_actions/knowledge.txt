@@ -6,7 +6,6 @@ on_actions = {
 				set_variable = { literacy_variable = modifier@knowledge_gain }
 				clamp_variable = { var = literacy_variable min = 0 max = 100 }
 
-				#### ages
 
 				recalculate_age = yes
 			}
@@ -17,20 +16,16 @@ on_actions = {
 		effect = {
 			set_variable = { knowledge_daily = 0 }
 
-			# base gain
 			add_to_variable = { knowledge_daily = 0.1 }
 
-			# modifiers
 			add_to_variable = { knowledge_daily = modifier@knowledge }
 
-			# factor
 			set_variable = { knowledge_factor_calc = literacy_variable }
 			divide_variable = { knowledge_factor_calc = 100 }
 			add_to_variable = { knowledge_factor_calc = 1 }
 			clamp_variable = { 
 				var = knowledge_factor_calc 
 				min = 0 
-				#max = 0
 			}
 			multiply_variable = { knowledge_daily = knowledge_factor_calc }
 
@@ -66,8 +61,6 @@ on_actions = {
 				min = 0 
 				max = knowledge_cap
 			}
-
-
 
 			if = {
 				limit = {

@@ -1,0 +1,366 @@
+atla_refresh_courts = {
+	if = {
+		limit = { atla_avatar_unrevealed = yes }
+		clear_array = atla_courts
+		clear_array = atla_court_scores
+	}
+	else = {
+		get_sorted_scored_countries = {
+			scorer = atla_avatar_opinion_ranking
+			array = atla_courts
+			scores = atla_court_scores
+		}
+		if = {
+			limit = { atla_aang_contender = yes NOT = { is_in_array = { array = atla_courts value = THIS.id } } }
+			add_to_array = { atla_courts = THIS.id }
+		}
+	}
+}
+
+atla_clear_invitations = {
+	clear_array = global.atla_aang_invitations
+	clear_variable = global.atla_aang_vote_days
+	clear_variable = global.atla_vote_origin
+	clear_variable = global.atla_training_destination
+	clear_variable = global.atla_training_sender
+}
+
+atla_invite_visit = {
+	if = {
+		limit = { atla_can_invite_visit = yes }
+		if = {
+			limit = { NOT = { has_variable = global.atla_aang_vote_days } }
+			clear_array = global.atla_aang_invitations
+			set_variable = { global.atla_vote_origin = global.avatar_location }
+			set_variable = { global.atla_aang_vote_days = 7 }
+			every_country = {
+				limit = { is_ai = no atla_hosts_aang = yes atla_air_nomad_country = no atla_aang_rejects_leader = no }
+				country_event = { id = atla_favor.7 }
+			}
+		}
+		add_to_array = { global.atla_aang_invitations = THIS.id }
+		set_country_flag = atla_aang_envoys
+	}
+}
+
+atla_arrive_at_court = {
+	if = {
+		limit = { atla_hosts_aang = no }
+		if = {
+			limit = {
+				has_variable = global.atla_aang_vote_days
+				NOT = { has_variable = global.atla_training_destination }
+			}
+			every_other_country = {
+				limit = {
+					is_ai = no
+					atla_hosts_aang = yes
+					atla_aang_has_bid = no
+					atla_aang_rejects_leader = no
+				}
+				country_event = { id = atla_favor.9 }
+			}
+		}
+		capital_scope = { set_variable = { global.avatar_location = THIS.id } }
+		atla_record_journey_stop = yes
+		every_other_country = {
+			limit = { has_character = SAT_aang }
+			atla_check_aang_commission = yes
+		}
+	}
+	set_variable = { global.atla_aang_stay_days = 60 }
+	set_variable = { global.atla_stay_origin = global.avatar_location }
+	if = {
+		limit = { is_ai = no }
+		if = {
+			limit = { has_variable = global.atla_aang_hunt_days }
+			country_event = { id = atla_favor.14 }
+		}
+		else = { country_event = { id = atla_favor.8 } }
+	}
+}
+
+atla_finish_invitations = {
+	for_each_scope_loop = {
+		array = global.atla_aang_invitations
+		if = {
+			limit = {
+				is_ai = no
+				exists = yes
+				atla_hosts_aang = no
+				NOT = {
+					AND = {
+						has_variable = global.atla_training_sender
+						check_variable = { THIS.id = global.atla_training_sender }
+					}
+				}
+			}
+			country_event = { id = atla_favor.9 }
+		}
+	}
+	atla_clear_invitations = yes
+}
+
+atla_resolve_invitations = {
+	set_temp_variable = { atla_high_score = -1 }
+	every_country = {
+		limit = { atla_air_player_hosts_aang = yes }
+		set_variable = { global.atla_training_sender = THIS.id }
+	}
+	for_each_scope_loop = {
+		array = global.atla_aang_invitations
+		if = {
+			limit = {
+				atla_aang_valid_bid = yes
+				OR = {
+					NOT = { has_variable = global.atla_training_sender }
+					atla_hosts_aang = yes
+					atla_aang_training_host = yes
+				}
+				check_variable = { mtth:avatar_opinion > atla_high_score }
+			}
+			set_temp_variable = { atla_high_score = mtth:avatar_opinion }
+			set_temp_variable = { atla_chosen_host = THIS.id }
+		}
+	}
+	if = {
+		limit = {
+			has_variable = global.atla_training_sender
+			check_variable = { atla_high_score > 0 }
+			NOT = { check_variable = { global.atla_training_sender = atla_chosen_host } }
+		}
+		set_variable = { global.atla_training_destination = atla_chosen_host }
+		set_variable = { global.atla_aang_vote_days = 14 }
+		var:global.atla_training_sender = { country_event = { id = atla_favor.15 } }
+	}
+	else = {
+		if = {
+			limit = { check_variable = { atla_high_score > 0 } }
+			var:atla_chosen_host = { atla_arrive_at_court = yes }
+		}
+		atla_finish_invitations = yes
+	}
+}
+
+atla_approve_training = {
+	if = {
+		limit = { atla_can_approve_training = yes }
+		var:global.atla_training_destination = {
+			atla_arrive_at_court = yes
+			set_variable = { global.atla_study_nation = THIS.id }
+		}
+		atla_finish_invitations = yes
+	}
+}
+
+atla_decline_training = {
+	if = {
+		limit = { atla_can_approve_training = yes }
+		set_variable = { global.atla_aang_stay_days = 60 }
+		set_variable = { global.atla_stay_origin = global.avatar_location }
+		atla_finish_invitations = yes
+	}
+}
+
+atla_dispatch_hunters = {
+	if = {
+		limit = { atla_can_hunt_aang = yes }
+		add_political_power = -50
+		atla_aang_reject_current_leader = yes
+		atla_clear_invitations = yes
+		set_variable = { global.atla_hunt_origin = global.avatar_location }
+		set_variable = { global.atla_hunting_country = THIS.id }
+		set_variable = { global.atla_aang_hunt_days = 14 }
+		set_variable = { global.atla_aang_hunt_wait = 90 }
+		every_country = {
+			limit = { atla_hosts_aang = yes is_ai = no atla_aang_rejects_leader = no }
+			country_event = { id = atla_favor.10 }
+		}
+	}
+}
+
+atla_end_hunt = {
+	clear_variable = global.atla_aang_hunt_days
+	clear_variable = global.atla_hunt_origin
+	clear_variable = global.atla_hunting_country
+}
+
+atla_guard_aang = {
+	if = {
+		limit = { atla_can_guard_aang = yes }
+		add_political_power = -25
+		set_temp_variable = { atla_opinion_gain = 5 }
+		atla_aang_add_goodwill = yes
+		var:global.atla_hunting_country = {
+			if = {
+				limit = { is_ai = no exists = yes }
+				country_event = { id = atla_favor.11 }
+			}
+		}
+		atla_end_hunt = yes
+	}
+}
+
+atla_resolve_hunt = {
+	if = {
+		limit = { atla_aang_needs_permission = no }
+		random_country = {
+			limit = {
+				atla_aang_contactable = yes
+				atla_aang_can_receive = yes
+				check_variable = { var = mtth:avatar_opinion value = 50 compare = greater_than_or_equals }
+				atla_hosts_aang = no
+				NOT = { tag = GIF check_variable = { THIS.id = global.atla_hunting_country } }
+			}
+			every_other_country = {
+				limit = { is_ai = no atla_hosts_aang = yes }
+				country_event = { id = atla_favor.12 }
+			}
+			atla_arrive_at_court = yes
+		}
+	}
+	var:global.atla_hunting_country = {
+		if = {
+			limit = { exists = yes is_ai = no }
+			country_event = { id = atla_favor.13 }
+		}
+	}
+	atla_end_hunt = yes
+}
+
+atla_tick_visits = {
+	atla_clear_spent_light = yes
+	if = {
+		limit = { has_variable = global.atla_practice_days }
+		subtract_from_variable = { global.atla_practice_days = 1 }
+		if = {
+			limit = { check_variable = { global.atla_practice_days < 1 } }
+			clear_variable = global.atla_practice_days
+		}
+	}
+	if = {
+		limit = { has_variable = global.atla_aang_hunt_wait }
+		subtract_from_variable = { global.atla_aang_hunt_wait = 1 }
+		if = {
+			limit = { check_variable = { global.atla_aang_hunt_wait < 1 } }
+			clear_variable = global.atla_aang_hunt_wait
+		}
+	}
+	if = {
+		limit = { has_variable = global.atla_aang_stay_days }
+		if = {
+			limit = {
+				OR = {
+					atla_aang_contactable = no
+					NOT = { check_variable = { global.avatar_location = global.atla_stay_origin } }
+				}
+			}
+			clear_variable = global.atla_aang_stay_days
+			clear_variable = global.atla_stay_origin
+		}
+		else = {
+			subtract_from_variable = { global.atla_aang_stay_days = 1 }
+			if = {
+				limit = { check_variable = { global.atla_aang_stay_days < 1 } }
+				clear_variable = global.atla_aang_stay_days
+				clear_variable = global.atla_stay_origin
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = global.atla_study_nation }
+		var:global.atla_study_nation = {
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = global.atla_aang_stay_days }
+						atla_aang_host_decisions = no
+						atla_aang_training_host = no
+					}
+				}
+				clear_variable = global.atla_study_nation
+			}
+			else_if = {
+				limit = { atla_can_train_aang = yes }
+				atla_teach_element = yes
+				clear_variable = global.atla_study_nation
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = global.atla_aang_vote_days }
+		if = {
+			limit = {
+				OR = {
+					atla_aang_contactable = no
+					NOT = { check_variable = { global.avatar_location = global.atla_vote_origin } }
+				}
+			}
+			atla_clear_invitations = yes
+		}
+		else_if = {
+			limit = { has_variable = global.atla_training_destination }
+			subtract_from_variable = { global.atla_aang_vote_days = 1 }
+			if = {
+				limit = { NOT = { var:global.atla_training_sender = { atla_can_approve_training = yes } } }
+				atla_clear_invitations = yes
+			}
+			else_if = {
+				limit = { check_variable = { global.atla_aang_vote_days < 1 } }
+				var:global.atla_training_sender = { atla_decline_training = yes }
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { global.atla_aang_vote_days = 4 } }
+				every_country = {
+					limit = { is_ai = yes atla_aang_contender = yes atla_can_invite_visit = yes }
+					if = {
+						limit = { atla_hosts_aang = yes }
+						random = { chance = 65 atla_invite_visit = yes }
+					}
+					else = { random = { chance = 20 atla_invite_visit = yes } }
+				}
+			}
+			subtract_from_variable = { global.atla_aang_vote_days = 1 }
+			if = {
+				limit = { check_variable = { global.atla_aang_vote_days < 1 } }
+				atla_resolve_invitations = yes
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = global.atla_aang_hunt_days }
+		if = {
+			limit = {
+				OR = {
+					atla_aang_contactable = no
+					NOT = { check_variable = { global.avatar_location = global.atla_hunt_origin } }
+					var:global.atla_hunting_country = { OR = { exists = no atla_aang_rejects_leader = no } }
+				}
+			}
+			atla_end_hunt = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = { global.atla_aang_hunt_days = 7 }
+				any_country = { is_ai = yes atla_can_guard_aang = yes has_political_power > 65 }
+			}
+			every_country = {
+				limit = { is_ai = yes atla_can_guard_aang = yes has_political_power > 65 }
+				random = { chance = 60 atla_guard_aang = yes }
+			}
+			if = {
+				limit = { has_variable = global.atla_aang_hunt_days }
+				subtract_from_variable = { global.atla_aang_hunt_days = 1 }
+			}
+		}
+		else = {
+			subtract_from_variable = { global.atla_aang_hunt_days = 1 }
+			if = {
+				limit = { check_variable = { global.atla_aang_hunt_days < 1 } }
+				atla_resolve_hunt = yes
+			}
+		}
+	}
+}

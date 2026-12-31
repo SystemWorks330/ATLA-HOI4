@@ -6,19 +6,28 @@ guiTypes = {
 		size = { width=1 height =1}
 	}
 
-	### bookmark entry
 	containerWindowType = {
 		name = "bookmark_entry"
 		position = { x= 30 y = 14 }
 		size = { width=232 height=211}
 		clipping = no
-		fade_time = 500
-		fade_type = linear
 
 		background = {
 			name = "background"
 			quadTextureSprite = "GFX_bookmark_entry_bg"
 			clicksound = click_checkbox
+		}
+
+		instantTextBoxType = {
+			name = "atla_scenario_warning"
+			position = { x = 27 y = 72 }
+			font = "hoi_16mbs"
+			text = "ATLA_SCENARIO_UNSTABLE"
+			maxWidth = 180
+			maxHeight = 16
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
 		}
 
 		iconType = {
@@ -124,7 +133,6 @@ guiTypes = {
 		}
 	}
 	
-	### country entry
 	containerWindowType = {
 		name = "country_entry"
 
@@ -152,13 +160,6 @@ guiTypes = {
 			scale=0.5
 			clicksound = click_checkbox
 		}
-				
-		buttonType = {
-			name = "country_shine"
-			quadTextureSprite = "GFX_country_selection_entry_shine"
-			position = { x=0 y =0 }
-			clicksound = click_checkbox
-		}
 
 		instantTextBoxType = {
 			name = "country_name"
@@ -171,17 +172,39 @@ guiTypes = {
 			format = center
 			Orientation = "UPPER_LEFT"
 		}
-	}
 	
-	### country entry
+
+		iconType = {
+			name = "new_content"
+			position = { x = 42 y = 0 }
+			spriteType = "GFX_unplayed_content_notification"
+			alwaystransparent = yes
+		}
+}
+	
 	containerWindowType = {
+		name = "country_filter"
+		size = { width = 149 height = 33 }
+
+		buttonType = {
+			name = "button"
+			quadTextureSprite = "GFX_country_filter_entry"
+			buttonText = "FILTER"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			oversound = ui_menu_over
+			frame = 2
+		}
+	}
+
+containerWindowType = {
 		name = "country_entry_medium"
 				
 			
 		buttonType = {
 			name = "country"	
 			quadTextureSprite = "GFX_country_selection_minor_entry"
-			position = { x=8 y =11 }
+			position = { x=26 y =22 }
 			clicksound = click_checkbox
 		}
 	
@@ -192,9 +215,15 @@ guiTypes = {
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}	
-	}
+
+		iconType = {
+			name = "new_content"
+			position = { x = 92 y = 20 }
+			spriteType = "GFX_unplayed_content_notification"
+			alwaystransparent = yes
+		}
+}
 	
-	### country entry
 	containerWindowType = {
 		name = "country_entry_mini"
 
@@ -212,17 +241,9 @@ guiTypes = {
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
-
-		buttonType = {
-			name = "country_shine"
-			quadTextureSprite = "GFX_mini_country_selector_shine"
-			position = { x=0 y =0 }
-			clicksound = click_checkbox
-		}
 	}
 	
 	
-	### LOAD GAME
 	containerWindowType = {
 		name ="gamesetup_load"
 		position = { x = -350 y = -150 }
@@ -349,7 +370,7 @@ guiTypes = {
 		instantTextBoxType={
 			name = "saves_dirs"
 			position = { x = 10 y = 375 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 0 y = 4}
 			text = ""	
@@ -423,7 +444,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "localgames_label"
 			position = { x = 115 y = 131 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 0 y = 0}
 			text = "MENU_BAR_LOCALGAMES"	
@@ -438,7 +459,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "cloudgames_label"
 			position = { x = 269 y = 131 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 0 y = 0}
 			text = "MENU_BAR_CLOUDGAMES"	
@@ -453,7 +474,7 @@ guiTypes = {
 				instantTextBoxType = {
 			name = "menu_label"
 			position = { x = 145 y = 85 }
-			textureFile = ""
+			
 			font = "hoi_20bs"
 			borderSize = {x = 0 y = 0}
 			text = "MENU_BAR_IRONMAN_SAVE"
@@ -528,7 +549,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "title"
 			position = { x = 410 y = 35 }
-			textureFile = ""
+			
 			font = "hoi_20b"
 			borderSize = {x = 0 y = 0}
 			text = "FE_SELECT_SCENARIO"
@@ -625,7 +646,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "title"
 			position = { x = 30 y = 30 }
-			textureFile = ""
+			
 			font = "hoi_24header"
 			borderSize = {x = 0 y = 0}
 			text = "FE_SELECT_COUNTRY"
@@ -683,14 +704,15 @@ guiTypes = {
 			
 		containerWindowType = {
 			name ="countries_medium"
-			position = { x = 85 y = 70 }
+			position = { x = 85 y = 52 }
 			size = { width = -15 height = 120}
 			
 			gridboxType = {
 				name ="countries_grid"
 				position = { x = 0 y = 0 }
 				size = { width = 100% height = 100% }
-				slotsize = { width = 103 height = 92 }
+				
+				slotsize = { width = 103 height = 114 }
 				add_horizontal = yes
 				max_slots_horizontal = 4
 				max_slots_vertical = 4
@@ -758,7 +780,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "leader"
 				position = { x = 0 y = 12 }
-				textureFile = ""
+				
 				font = "hoi4_typewriter16"
 				borderSize = {x = 0 y = 0}
 				text = ""
@@ -769,7 +791,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "ideology_label"
 				position = { x = 0 y = 40 }
-				textureFile = ""
+				
 				font = "hoi4_typewriter16"
 				borderSize = {x = 0 y = 0}
 				text = "IDEOLOGY"
@@ -919,7 +941,58 @@ guiTypes = {
 			maxHeight = 30	
 			format = left
 		}
-	}
+	
+
+OverlappingElementsBoxType = {
+			name = "filters"
+			position = { x = 22 y = 321 }
+			size = { x = 1181 y = 32 }
+			format = center
+			spacing = 14.0
+		}
+
+
+dropDownBoxType = {
+			name = "more_countries"
+			position = { x = 10 y = 432 }
+
+			expandButton = {
+				name = "expand_button"
+				position = { x = 1168 y = -4 }
+				quadTextureSprite = "GFX_peace_drop_down_button"
+				clicksound = click_default
+			}
+
+			expandedWindow = {
+				name = "expanded_window"
+				position = { x=0 y= -300 }
+				show_position = { x = 0 y = 25 }
+				show_animation_type = decelerated
+				hide_animation_type = accelerated
+				animation_time = 300
+				size = { width=1205 height=58 }
+				verticalScrollbar = "right_vertical_slider"
+				scroll_wheel_factor = 50
+				smooth_scrolling = yes
+				margin = { top = 7 bottom = 7 right = 6 }
+
+				background = {
+					name = "Background"
+					quadTextureSprite ="GFX_tiled_window_1b_thin_border"
+				}
+
+				gridBoxType = {
+					name = "countries_mini_expanded"
+					position = { x = 8 y = 0 }
+					size = { width = 199 height = 100%% }
+					slotsize = { width = 52 height = 38 }
+					add_horizontal = yes
+					max_slots_horizontal = 22
+					format = "UPPER_LEFT"
+				}
+			}
+		}
+}
 
 	containerWindowType = {
 		name ="gamesetup_important_message_window"
@@ -936,7 +1009,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "important_message"
 			position = { x = 0 y = 20 }
-			textureFile = ""
+			
 			font = "hoi_20b"
 			borderSize = {x = 4 y = 4}
 			text = "HOST_PREPARING_GAME"	
@@ -980,7 +1053,6 @@ guiTypes = {
 			name ="pol_faction_icon"
 			spriteType = "GFX_pol_factions_strip"
 			position = { x= 105 y = 30 }
-			#Orientation = "UPPER_LEFT"
 			frame = 1
 		}
 		
@@ -1082,7 +1154,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "government"
 				position = { x = 60 y = 58 }
-				textureFile = ""
+				
 				font = "hoi_20bs"
 				borderSize = {x = 0 y = 0}
 				maxWidth = 340
@@ -1092,7 +1164,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "elections_label"
 				position = { x = 0 y = 87 }
-				textureFile = ""
+				
 				font = "hoi_20bs"
 				borderSize = {x = 0 y = 0}
 				text = "POLITICS_NEXTELECTION"
@@ -1103,7 +1175,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "elections"
 				position = { x = 60 y = 87 }
-				textureFile = ""
+				
 				font = "hoi_20bs"
 				borderSize = {x = 0 y = 0}
 				maxWidth = 340
@@ -1113,7 +1185,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "party_label"
 				position = { x = 999900 y = 96 }
-				textureFile = ""
+				
 				font = "hoi_20bs"
 				borderSize = {x = 0 y = 0}
 				text = "RULING_PARTY"
@@ -1124,7 +1196,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "party"
 				position = { x = 99990130 y = 96 }
-				textureFile = ""
+				
 				font = "hoi_20bs"
 				borderSize = {x = 0 y = 0}
 				maxWidth = 270
@@ -1354,11 +1426,6 @@ guiTypes = {
 			position = { x = 15 y = 15 }
 			size = { width = 636 height = 40 }
 
-#			background = {
-#				name = "group_header_bg"
-#				quadTextureSprite = "GFX_tiled_header_1"
-#				clicksound = click_default
-#			}
 
 			instantTextboxType = {
 				name = "window_title"
@@ -1462,7 +1529,7 @@ guiTypes = {
 		buttonType = {
 			name = "expand_button"
 			position = { x = 11 y = 11 }
-			quadTextureSprite = "GFX_expand_collapse_sideways" # Frame 1 = expanded, 2 = collapsed
+			quadTextureSprite = "GFX_expand_collapse_sideways"
 			buttonFont = "Main_14_black"
 			Orientation = "UPPER_LEFT"
 			clicksound = click_default
@@ -1488,11 +1555,6 @@ guiTypes = {
 			quadTextureSprite ="GFX_tiled_generic_bg_1"
 		}
 		
-#		background = {
-#			name = "on_indicator"
-#			quadTextureSprite ="GFX_changed_slider_indicator"
-#			position = { x = 602 y = 10 }
-#		}
 		
 		iconType = {
 			name = "custom_difficulty_icon"
@@ -1587,7 +1649,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "option_name"
 			position = { x = 4 y = 2 }
-			textureFile = ""
+			
 			font = "hoi_16mbs"
 			maxWidth = 230
 			maxHeight = 16
@@ -2012,7 +2074,6 @@ guiTypes = {
 					shortcut = "c"
 				}
 				
-				# 1st BUTTON (BIG)
 				buttonType = {
 					name = "mapmode_button_1"
 					position = { x=-50 y=160 }	
@@ -2033,7 +2094,6 @@ guiTypes = {
 					frame = 1					
 				}
 				
-				# 2st BUTTON (BIG)
 				buttonType = {
 					name = "mapmode_button_2"
 					position = { x=20 y=160 }	
@@ -2121,7 +2181,7 @@ guiTypes = {
 			instantTextBoxType = {
 				name = "selected_nation_label"
 				position = { x = -365 y = 55 }
-				textureFile = ""
+				
 				font = "hoi_20bs"
 				borderSize = {x = 0 y = 0}
 				text = "FE_NO_COUNTRY_SELECTED"
@@ -2206,9 +2266,7 @@ guiTypes = {
 				buttonText = "FE_START"
 				buttonFont = "hoi_30header"
 				Orientation = "LOWER_RIGHT"
-				#clicksound = start_game_01 # Don't add this here. I intentionally removed it because otherwise the sound is played when the client clicks on Ready/Unready button. The sound should only play when the host starts the game (or when it's SP) which is done in the code.  
 				shortcut = "RETURN"
-#				frame = 1
 			}
 			
 			ButtonType = {
@@ -2218,7 +2276,6 @@ guiTypes = {
 				buttonText = "READY"
 				buttonFont = "hoi_30header"
 				Orientation = "LOWER_RIGHT"
-				#clicksound = start_game_01 # Don't add this here. I intentionally removed it because otherwise the sound is played when the client clicks on Ready/Unready button. The sound should only play when the host starts the game (or when it's SP) which is done in the code.  
 				shortcut = "RETURN"
 				frame = 1
 			}	

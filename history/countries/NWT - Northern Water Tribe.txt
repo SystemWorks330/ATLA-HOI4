@@ -9,7 +9,7 @@
 
 capital = 17
 
-OOB = "NWT_12"
+oob = "NWT_12"
 if = {
 	limit = { has_dlc = "Man the Guns" }
 	set_naval_oob = "NWT_12_naval_mtg"
@@ -22,13 +22,11 @@ set_country_flag = WAT_navy
  
 set_country_flag = WATER_special_forces
 
-#set_cosmetic_tag = NWT_tribes
 
 set_variable = { legitimacy_var = 180 }
 
 water_generic_starting_tech = yes
 
-#set_research_slots = 2
 
 set_convoys = 60
 
@@ -94,8 +92,9 @@ recruit_character = NWT_unification_minister
 
 recruit_character = NWT_buthaka
 recruit_character = NWT_sangok
+recruit_character = NWT_generic
 
-create_faction = Water_Tribes
+create_faction_from_template = faction_template_atla_water_tribes
 add_to_faction = SWT
 
 if = {
@@ -104,7 +103,6 @@ if = {
 	create_equipment_variant = {
 		name = "Fisher Canoe"
 		type = watertribe_canoe_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = boarding_crew_1
 			fixed_ship_oars_slot = oars_1
@@ -114,7 +112,6 @@ if = {
 	create_equipment_variant = {
 		name = "Expedition Cutter"
 		type = watertribe_cutter_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = ship_waterbender_crew_1
 			fixed_ship_sails_slot = sails_1
@@ -126,16 +123,12 @@ if = {
 	create_equipment_variant = {
 		name = "Transport Raft"
 		type = watertribe_raft_hull_1
-		#parent_version = 0
 		modules = {
 			fixed_ship_crew_slot = ship_waterbender_crew_1
     	}
 	}
 
 }
-
-
-
 
 bender_conscription_effect = yes
 factory_output_calc = yes
@@ -150,7 +143,7 @@ permanent_spirits_and_modifiers = yes
 ##    #   #  # #  #   #       ###   #### 
 
 
-52.5.16 ={
+0052.5.16 ={
 	oob = "NWT_52"
 	
 	set_variable = { var = NWT_unity_support value = 47 }
@@ -179,7 +172,11 @@ permanent_spirits_and_modifiers = yes
 
 }
 
-
+ ## #####  ##  ###  #####       #  ##    #
+#     #   #  # #  #   #        ## #  #  #
+ #    #   #### ###    #       # # #  # #  #
+  #   #   #  # #  #   #         # #  # #  #
+##    #   #  # #  #   #         #  ##   ##
 
  ## #####  ##  ###  #####       #  ##    #
 #     #   #  # #  #   #        ## #  #  #
@@ -187,18 +184,7 @@ permanent_spirits_and_modifiers = yes
   #   #   #  # #  #   #         # #  # #  #
 ##    #   #  # #  #   #         #  ##   ##
 
-
-
-
- ## #####  ##  ###  #####       #  ##    #
-#     #   #  # #  #   #        ## #  #  #
- #    #   #### ###    #       # # #  # #  #
-  #   #   #  # #  #   #         # #  # #  #
-##    #   #  # #  #   #         #  ##   ##
-
-
-
-106.2.4 ={
+0106.2.4 ={
 
 	remove_from_faction = SWT
 	drop_cosmetic_tag = yes
@@ -224,18 +210,13 @@ permanent_spirits_and_modifiers = yes
 
 }
 
-
-
  ## #####  ##  ###  #####       #   #   #
 #     #   #  # #  #   #        ##  ##  ##
  #    #   #### ###    #       # # # # # #
   #   #   #  # #  #   #         #   #   #
 ##    #   #  # #  #   #         #   #   #
 
-
-
-
-111.10.30 = {
+0111.10.30 = {
 
 
 	drop_cosmetic_tag = yes
@@ -247,5 +228,3 @@ permanent_spirits_and_modifiers = yes
 
 }
 
-# Different Ideology Leaders
-recruit_character = NWT_generic

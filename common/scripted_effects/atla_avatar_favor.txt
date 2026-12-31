@@ -1,0 +1,160 @@
+atla_aang_reject_current_leader = {
+	if = {
+		limit = { atla_aang_lifetime = yes }
+		set_variable = { atla_aang_rejected_leader = country_leader }
+		clear_variable = atla_aang_goodwill
+		set_variable = { avatar_opinion = -100 }
+		if = {
+			limit = { atla_avatar_unrevealed = no }
+			set_country_flag = atla_aang_envoys
+		}
+		if = {
+			limit = { atla_aang_has_bid = yes }
+			remove_from_array = { global.atla_aang_invitations = THIS.id }
+		}
+		atla_check_aang_commission = yes
+	}
+}
+
+atla_record_temple_extinction = {
+	if = {
+		limit = { NOT = { has_country_flag = atla_extinguished_air_temple } }
+		set_country_flag = atla_extinguished_air_temple
+		if = {
+			limit = {
+				NOT = { has_country_flag = atla_air_invasion_committed has_variable = atla_air_invasion_leader }
+			}
+			set_variable = { atla_air_invasion_leader = country_leader }
+		}
+		if = {
+			limit = { atla_hostile_to_avatar = yes }
+			atla_aang_reject_current_leader = yes
+			set_variable = { opinion_of_avatar = -100 }
+		}
+	}
+}
+
+atla_insult_aang = {
+	if = {
+		limit = { atla_can_insult_aang = yes }
+		set_temp_variable = { atla_opinion_gain = -15 }
+		atla_aang_add_goodwill = yes
+		set_variable = { atla_aang_insult_days = 90 }
+		add_political_power = 10
+		atla_check_aang_commission = yes
+	}
+}
+
+atla_tick_opinion = {
+	if = {
+		limit = { has_variable = atla_air_invasion_leader atla_led_air_invasion = no }
+		clear_variable = atla_air_invasion_leader
+	}
+	if = {
+		limit = {
+			is_ai = no
+			atla_journal_open = yes
+			check_variable = { atla_atlas_open = 2 }
+		}
+		atla_refresh_map = yes
+	}
+	if = {
+		limit = {
+			is_ai = no
+			atla_journal_open = yes
+			NOT = { check_variable = { atla_atlas_open = 2 } }
+			check_variable = { atla_journal_page = 3 }
+		}
+		atla_refresh_courts = yes
+	}
+	if = {
+		limit = { has_variable = atla_aang_rejected_leader atla_aang_rejects_leader = no }
+		clear_variable = atla_aang_rejected_leader
+		if = {
+			limit = { is_ai = no atla_aang_lifetime = yes atla_avatar_unrevealed = no }
+			country_event = { id = atla_favor.6 }
+		}
+	}
+	if = {
+		limit = { has_variable = atla_aang_insult_days }
+		subtract_from_variable = { atla_aang_insult_days = 1 }
+		if = {
+			limit = { check_variable = { atla_aang_insult_days < 1 } }
+			clear_variable = atla_aang_insult_days
+		}
+	}
+}
+
+atla_rebuild_opinion = {
+	if = {
+		limit = {
+			atla_aang_contactable = yes
+			atla_aang_rejects_leader = no
+			has_war = no
+			atla_aang_trusts_host = no
+		}
+		set_temp_variable = { atla_opinion_gain = 70 }
+		subtract_from_temp_variable = { atla_opinion_gain = mtth:avatar_opinion }
+		clamp_temp_variable = { var = atla_opinion_gain min = 0 max = 5 }
+		atla_aang_add_goodwill = yes
+	}
+}
+
+atla_teach_element = {
+	if = {
+		limit = { atla_can_train_aang = yes }
+		if = {
+			limit = { atla_air_nomad_country = yes }
+			add_to_variable = { global.avatar_airbender_skill = 10 }
+			clamp_variable = { var = global.avatar_airbender_skill min = 0 max = 100 }
+		}
+		else_if = {
+			limit = { atla_host_element_water = yes }
+			add_to_variable = { global.avatar_waterbender_skill = 10 }
+			clamp_variable = { var = global.avatar_waterbender_skill min = 0 max = 100 }
+		}
+		else_if = {
+			limit = { atla_host_element_earth = yes }
+			add_to_variable = { global.avatar_earthbender_skill = 10 }
+			clamp_variable = { var = global.avatar_earthbender_skill min = 0 max = 100 }
+		}
+		else_if = {
+			limit = { atla_host_element_fire = yes }
+			add_to_variable = { global.avatar_firebender_skill = 10 }
+			clamp_variable = { var = global.avatar_firebender_skill min = 0 max = 100 }
+		}
+		set_variable = { global.atla_practice_days = 14 }
+	}
+}
+
+atla_teach_meditation = {
+	if = {
+		limit = { atla_can_meditate = yes }
+		add_to_variable = { global.avatar_spirituality = 10 }
+		clamp_variable = { var = global.avatar_spirituality min = 0 max = 100 }
+		set_variable = { global.atla_practice_days = 14 }
+	}
+}
+
+atla_teach_control = {
+	if = {
+		limit = { atla_can_practice_state = yes }
+		add_to_variable = { global.avatar_state = 5 }
+		clamp_variable = { var = global.avatar_state min = 0 max = 100 }
+		set_variable = { global.atla_practice_days = 14 }
+	}
+}
+
+atla_ai_seek_aang = {
+	if = {
+		limit = { atla_can_appoint_aang = yes }
+		atla_appoint_aang = yes
+	}
+	if = {
+		limit = {
+			atla_can_invite_visit = yes
+			NOT = { has_variable = global.atla_aang_vote_days }
+		}
+		random = { chance = 6 atla_invite_visit = yes }
+	}
+}

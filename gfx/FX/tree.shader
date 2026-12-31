@@ -241,7 +241,6 @@ VertexShader =
 			
 			Out.vShadowProj = mul( ShadowMapTextureMatrix, float4( Out.vPos, 1.0f ) );	
 			
-			// Output the screen-space texture coordinates
 			Out.vScreenCoord.x = ( Out.vPosition.x * 0.5 + Out.vPosition.w * 0.5 );
 			Out.vScreenCoord.y = ( Out.vPosition.w * 0.5 - Out.vPosition.y * 0.5 );
 		#ifdef PDX_OPENGL
@@ -312,7 +311,6 @@ PixelShader =
 		float3 ApplySnowTree( float3 vColor, float3 vPos, inout float3 vNormal, float4 vFoWColor, out float vSnowAlpha )
 		{
 			float vIsSnow = GetSnow( vFoWColor );
-			//float vSnowFade = saturate( saturate( vNormal.y - saturate( 1.0f - vIsSnow ) )*vIsSnow*5.5f*saturate( ( vNormal.y - 0.8f ) * 1000.0f ) );
 			float vSnowFade = saturate( vIsSnow * 0.2f );
 			
 			float vOpacity = cam_distance( SNOW_CAM_MIN, SNOW_CAM_MAX );
@@ -320,8 +318,6 @@ PixelShader =
 			
 			vColor = lerp( vColor, SNOW_COLOR, vSnowFade * vOpacity );
 			
-			//vNormal.y += 1.0f * vSnowFade;
-			//vNormal = normalize( vNormal );
 			vSnowAlpha = vSnowFade * vOpacity;
 			
 			return vColor;
@@ -356,11 +352,9 @@ PixelShader =
 			vColor = ApplySnowTree( vColor, In.vPos, vNormal, vFoWColor, vSnowAlpha );	
 		#endif
 
-			// Gradient Borders
 			float vBloomAlpha = 0.0f;
 			gradient_border_apply( vColor.rgb, vNormal, uv, GradientBorderChannel1, GradientBorderChannel2, 1.0f, vGBCamDistOverride_GBOutlineCutoff.zw, vGBCamDistOverride_GBOutlineCutoff.xy, vBloomAlpha );
 
-			// Secondary color mask
 			secondary_color_mask( vColor.rgb, vNormal, uv, ProvinceSecondaryColorMap, vBloomAlpha );			
 
 			float vSpecular 	= TREE_SPECULAR;
@@ -404,7 +398,6 @@ PixelShader =
 			vColor.rgb = DayNight( vColor.rgb, vGlobalNormal );
 
 			DebugReturn(vColor, lightingProperties, fShadowTerm);
-			//return float4( vColor, 1.0 - saturate( (length(vEyeVec) - 100.0) / 200.0 ) );
 			return float4( vColor, vTreeFade );
 		}
 	]]
@@ -432,7 +425,6 @@ PixelShader =
 			
 			clip( 0.17 - GetTreeMask( TreeMaskTexture, In.vPos ) );
 		
-			// Grab the shadow term
 			float fShadowTerm = CalculateShadow( In.vShadowProj, ShadowMap);
 			
 			float FogColorFactor = 0.0;

@@ -4,7 +4,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "tactics_list_entry"
 		position = { x = 0 y = 0 }
-		size = { width = 350 height = 112 } # height sum of topbar and bottom bar. The rest is stretched.
+		size = { width = 350 height = 112 }
 
 		background = {
 			name = "Background"
@@ -143,7 +143,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "command_power_cost"
 			position = { x = 255 y = 35 }
-			textureFile = ""
+			
 			font = "hoi_18mbs"
 			maxWidth = 100
 			maxHeight = 20
@@ -155,9 +155,12 @@ guiTypes = {
 	
 	containerWindowType = {
 		name = "tactics_list_view"
-		position = { x = -512 y = -256 }
-		#orientation = center
-		size = { width = 392 height = 613 } # height sum of topbar and bottom bar. The rest is stretched.
+		position = { x = 544 y = 110 }
+		show_position = { x = 544 y = 110 }
+		show_animation_type = decelerated
+		animation_time = 1
+		orientation = upper_left
+		size = { width = 392 height = 613 }
 		moveable = yes
 
 		background = {
@@ -222,7 +225,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "window_title"
 			position = { x = 0 y = 8 }
-			textureFile = ""
+			
 			font = "hoi_20b"
 			borderSize = {x = 0 y = 0}
 			text = "TACTICS_LIST_VIEW_TITLE"
@@ -235,7 +238,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "current_phase"
 			position = { x = 0 y = 42 }
-			textureFile = ""
+			
 			font = "hoi_18mbs"
 			maxWidth = 358
 			maxHeight = 20
@@ -258,7 +261,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "tactics_list_container"
 			position = { x = 0 y = 125 }
-			size = { width = 393 height = 474 }
+			size = { width = 392 height = 474 }
 			margin = { top = 0 left = 13 bottom = 0 right = 25}
 			verticalScrollbar = "right_vertical_slider"
 			scroll_wheel_factor = 47
@@ -284,7 +287,7 @@ guiTypes = {
 		name = "landcombatview"
 		position = {x=-302 y=-256}
 		orientation = center
-		size = { width=567 height=617 } # height sum of topbar and bottom bar. The rest is stretched.
+		size = { width=567 height=617 }
 		clipping = no
 		moveable = yes
 		click_to_front = yes		
@@ -296,7 +299,7 @@ guiTypes = {
 
 		buttonType = {
 			name = "close"
-			quadTextureSprite ="GFX_dd_closebutton" 
+			quadTextureSprite ="GFX_closebutton"
 			buttonFont = "Main_14_black"
 			position = { x=-40 y=-25 }
 			Orientation = "UPPER_RIGHT"
@@ -306,7 +309,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "window_title"
 			position = { x = 55 y = 2 }
-			textureFile = ""
+			
 			font = "hoi_30header"
 			borderSize = {x = 0 y = 0}
 			text = "BATTLE_BATTLE"
@@ -315,9 +318,6 @@ guiTypes = {
 			format = centre	
 		}
 
-		# Data about combat ###############
-
-		
 		iconType = {
 			name = "terrain_picture"
 			position = { x = 143 y= 42 }
@@ -578,12 +578,11 @@ guiTypes = {
 			text = "99"
 		}
 
-		# flexible part containing combatants ###########
 		containerWindowType = { 
 			name = "attacker_window"
 			position = {x=0 y=300}
 			orientation = upper_left
-			size = {width=215 height=272} # height flexible
+			size = {width=215 height=272}
 			clipping = no
 
 			background = {
@@ -685,7 +684,7 @@ guiTypes = {
 			name = "defender_window"
 			position = {x=287 y=300}
 			orientation = upper_left
-			size = {width=215 height=272} # height flexible
+			size = {width=215 height=272}
 			clipping = no
 
 			background = {
@@ -788,7 +787,6 @@ guiTypes = {
 			name = "attacker_air_icon"
 			spriteType = "GFX_navalcombat_air_icon_medium_plane"
 			position = { x = 150 y = 50 }
-			#centerPosition = yes
 			frame = 2
 		}
 		instantTextboxType = {
@@ -798,7 +796,6 @@ guiTypes = {
 			maxWidth = 60
 			maxHeight = 20
 			format = left
-			#alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "attacker_air_text"
@@ -807,7 +804,6 @@ guiTypes = {
 			maxWidth = 180
 			maxHeight = 50
 			format = left
-			#alwaystransparent = yes
 		}
 		
 		iconType = {
@@ -815,7 +811,6 @@ guiTypes = {
 			spriteType = "GFX_navalcombat_air_icon_medium_plane"
 			position = { x = -183 y = 50 }
 			Orientation = "UPPER_RIGHT"
-			#centerPosition = yes
 		}
 		
 		instantTextboxType = {
@@ -826,7 +821,6 @@ guiTypes = {
 			maxHeight = 50
 			format = right
 			Orientation = "UPPER_RIGHT"
-			#alwaystransparent = yes
 		}
 
 		instantTextboxType = {
@@ -837,11 +831,8 @@ guiTypes = {
 			maxHeight = 20
 			format = right
 			Orientation = "UPPER_RIGHT"
-			#alwaystransparent = yes
 		}
 	}
-
-
 
 	containerWindowType = {
 		name = "reserve_combat_entry"
@@ -872,7 +863,7 @@ guiTypes = {
 			name = "name"
 			position = { x = 40 y = 7  }
 			format = left
-			textureFile = ""
+			
 			font = "Arial12"
 			borderSize = {x = 0 y = 0}
 			text = ""	

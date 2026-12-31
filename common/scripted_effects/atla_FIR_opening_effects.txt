@@ -1,0 +1,79 @@
+FIR_initialize_opening_reserves = {
+	set_variable = { FIR_opening_oil = resource@oil }
+	multiply_variable = { FIR_opening_oil = -2 }
+	add_to_variable = { FIR_opening_oil = 10 }
+	clamp_variable = { var = FIR_opening_oil min = 0 }
+
+	set_variable = { FIR_opening_chromium = resource@chromium }
+	multiply_variable = { FIR_opening_chromium = -2 }
+	add_to_variable = { FIR_opening_chromium = 10 }
+	clamp_variable = { var = FIR_opening_chromium min = 0 }
+
+	set_variable = { FIR_opening_tungsten = resource@tungsten }
+	multiply_variable = { FIR_opening_tungsten = -2 }
+	add_to_variable = { FIR_opening_tungsten = 10 }
+	clamp_variable = { var = FIR_opening_tungsten min = 0 }
+
+	set_variable = { FIR_opening_aluminium = resource@aluminium }
+	multiply_variable = { FIR_opening_aluminium = -2 }
+	add_to_variable = { FIR_opening_aluminium = 10 }
+	clamp_variable = { var = FIR_opening_aluminium min = 0 }
+
+	set_variable = { FIR_opening_stone = resource@stone }
+	multiply_variable = { FIR_opening_stone = -2 }
+	add_to_variable = { FIR_opening_stone = 10 }
+	clamp_variable = { var = FIR_opening_stone min = 0 }
+
+	set_variable = { FIR_opening_rubber = resource@rubber }
+	multiply_variable = { FIR_opening_rubber = -2 }
+	add_to_variable = { FIR_opening_rubber = 10 }
+	clamp_variable = { var = FIR_opening_rubber min = 0 }
+
+	set_variable = { FIR_opening_iron = resource@iron }
+	multiply_variable = { FIR_opening_iron = -2 }
+	add_to_variable = { FIR_opening_iron = 10 }
+	clamp_variable = { var = FIR_opening_iron min = 0 }
+
+	set_variable = { FIR_opening_steel = resource@steel }
+	multiply_variable = { FIR_opening_steel = -2 }
+	add_to_variable = { FIR_opening_steel = 10 }
+	clamp_variable = { var = FIR_opening_steel min = 0 }
+
+	set_variable = { FIR_opening_food_resource = resource@food_resource }
+	multiply_variable = { FIR_opening_food_resource = -2 }
+	add_to_variable = { FIR_opening_food_resource = 10 }
+	clamp_variable = { var = FIR_opening_food_resource min = 0 }
+
+	set_variable = { FIR_opening_consumer_goods_resource = resource@consumer_goods_resource }
+	multiply_variable = { FIR_opening_consumer_goods_resource = -2 }
+	add_to_variable = { FIR_opening_consumer_goods_resource = 10 }
+	clamp_variable = { var = FIR_opening_consumer_goods_resource min = 0 }
+
+	set_variable = { FIR_opening_luxury_goods_resource = resource@luxury_goods_resource }
+	multiply_variable = { FIR_opening_luxury_goods_resource = -2 }
+	add_to_variable = { FIR_opening_luxury_goods_resource = 10 }
+	clamp_variable = { var = FIR_opening_luxury_goods_resource min = 0 }
+
+	set_variable = { FIR_opening_planks_resource = resource@planks_resource }
+	multiply_variable = { FIR_opening_planks_resource = -2 }
+	add_to_variable = { FIR_opening_planks_resource = 10 }
+	clamp_variable = { var = FIR_opening_planks_resource min = 0 }
+
+	set_variable = { FIR_opening_bricks_resource = resource@bricks_resource }
+	multiply_variable = { FIR_opening_bricks_resource = -2 }
+	add_to_variable = { FIR_opening_bricks_resource = 10 }
+	clamp_variable = { var = FIR_opening_bricks_resource min = 0 }
+
+	set_variable = { FIR_opening_steel_beams_resource = resource@steel_beams_resource }
+	multiply_variable = { FIR_opening_steel_beams_resource = -2 }
+	add_to_variable = { FIR_opening_steel_beams_resource = 10 }
+	clamp_variable = { var = FIR_opening_steel_beams_resource min = 0 }
+
+	add_dynamic_modifier = {
+		modifier = FIR_opening_reserves
+		days = 30
+	}
+	force_update_dynamic_modifier = yes
+	set_variable = { food_supply = resource@food_resource }
+	set_country_flag = FIR_opening_reserves_initialized
+}
