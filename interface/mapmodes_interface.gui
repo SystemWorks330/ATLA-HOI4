@@ -5,12 +5,11 @@ guiTypes = {
 	#	position = { x=41 y=0 }
 	#}
 
-	containerWindowType =  {
+	containerWindowType = {
 		name = "MapmodesInterface_Ingame"
 		position = { x=-631 y=-244 }
 		size = { width=314 height=31 }
 		Orientation = lower_RIGHT
-
 		containerWindowType = {
 			name = "social_view_interface_window"
 			position = { x = 564 y = -30 }
@@ -73,7 +72,7 @@ guiTypes = {
 			position = { x=590 y=0 }
 			quadTextureSprite ="GFX_find_screen_button"
 			pdx_tooltip = "SEARCH"
-			shortcut = "f"
+			shortcut = "ctrl+f"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
@@ -537,17 +536,16 @@ guiTypes = {
 					relative = yes #It is default set to yes ( to the gui object )
 				}	
 			}
-		
-	# 1.20 uyumu: eklendi
-	iconType = {
+
+			# 10th BUTTON (SMALL)
+			iconType = {
 				name = "mapmode_button_12_s_bg"
 				quadTextureSprite = "GFX_mapmode_button_depressed"
 				alwaysTransparent = no
 				position = { x=606 y=205 }
 			}
 
-	# 1.20 uyumu: eklendi
-	buttonType = {
+			buttonType = {
 				name = "mapmode_button_12"
 				position = { x=608 y=205 }
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_small"
@@ -561,9 +559,7 @@ guiTypes = {
 					relative = yes #It is default set to yes ( to the gui object )
 				}
 			}
-
-	# 1.20 uyumu: eklendi
-	buttonType = {
+			buttonType = {
 				name = "mapmode_button_12_s"
 				position = { x=608 y=205 }
 				quadTextureSprite ="GFX_mapmode_buttons_selected_small"
@@ -575,7 +571,7 @@ guiTypes = {
 					relative = yes #It is default set to yes ( to the gui object )
 				}
 			}
-}
+		}
 
 		### Mapmode 4 button layout LaR/DLC - selected in code
 		# note that all buttons are duplicated so if more added they need to be in both layouts
@@ -583,23 +579,22 @@ guiTypes = {
 			name = "4_button_mapmode"
 			size = { width = 50 height = 153 }			
 
-			## 1st BUTTON (BIG)
-					
+			# 1st BUTTON (BIG)
+			
 			iconType = {
 				name = "mapmode_button_1_bg"
 				quadTextureSprite = "GFX_mapmode_button_bg"
 				alwaysTransparent = no
-				position = { x=560 y=38 }
+				position = { x=560 y=34 }
 			}
-		
-
-
+			
 			buttonType = {
 				name = "mapmode_button_1"
-				position = { x=564 y=48 }	
+				position = { x=564 y=45 }	
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_big"
 				#shortcut = "q"
 				clicksound = ui_mapmode_strategic_land
+				oversound = ui_menu_over
 				shortcut = "F1"
 				pdx_tooltip_anchor =
 				{
@@ -610,7 +605,7 @@ guiTypes = {
 			}
 			buttonType = {
 				name = "mapmode_button_1_s"
-				position = { x=564 y=48 }	
+				position = { x=564 y=45 }	
 				quadTextureSprite ="GFX_mapmode_buttons_selected_big"
 				#shortcut = "q"
 				shortcut = "F1"
@@ -623,44 +618,37 @@ guiTypes = {
 			}
 			iconType = {
 				name = "tutorial_highlight_default_mapmode"
-				position = { x=562 y=46 }
+				position = { x=562 y=43 }	
 				quadTextureSprite ="GFX_tutorial_default_mapmode_highlight"
 				alwaystransparent = yes
 				hide = yes
 			}
 
 			iconType = {
-				name = "logistics_tutorial_glow_1"
+				name = "logistics_tutorial_glow"
 				position = { x = 601 y = 36 }
 				quadTextureSprite = "GFX_logistics_tutorial_glow"
 				Orientation = "UPPER_LEFT"
 				hide = yes
 			}
-
-			iconType = {
-				name = "logistics_tutorial_glow_2"
-				position = { x = 601 y = 36 }
-				quadTextureSprite = "GFX_logistics_tutorial_glow"
-				Orientation = "UPPER_LEFT"
-				hide = yes
-			}			
-		
+			
 			# 2nd BUTTON (BIG)
-		
-		
+			
+			
 			iconType = {
 				name = "mapmode_button_2_bg"
 				quadTextureSprite = "GFX_mapmode_button_bg"
 				alwaysTransparent = no
-				position = { x=560 y=85 }
+				position = { x=560 y=70 }
 			}
-		
+			
 			buttonType = {
 				name = "mapmode_button_2"
-				position = { x=564 y=95 }	
+				position = { x=564 y=80 }	
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_big"
 				#shortcut = "w"
 				clicksound = ui_mapmode_strategic_navy
+				oversound = ui_menu_over
 				shortcut = "F2"
 				pdx_tooltip_anchor =
 				{
@@ -671,7 +659,7 @@ guiTypes = {
 			}
 			buttonType = {
 				name = "mapmode_button_2_s"
-				position = { x=564 y=95 }	
+				position = { x=564 y=80 }	
 				quadTextureSprite ="GFX_mapmode_buttons_selected_big"
 				#shortcut = "w"
 				shortcut = "F2"
@@ -682,22 +670,25 @@ guiTypes = {
 					relative = yes #It is default set to yes ( to the gui object )
 				}	
 			}
-		
+			
+			
+			
 			# 3rd BUTTON (BIG)
-		
+			
 			iconType = {
 				name = "mapmode_button_3_bg"
 				quadTextureSprite = "GFX_mapmode_button_bg"
 				alwaysTransparent = no
-				position = { x=560 y=133 }
+				position = { x=560 y=107 }
 			}
-		
+			
 			buttonType = {
 				name = "mapmode_button_3"
-				position = { x=564 y=143 }	
+				position = { x=564 y=117 }	
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_big"
 				#shortcut = "e"
 				clicksound = ui_mapmode_strategic_air
+				oversound = ui_menu_over
 				shortcut = "F3"
 				pdx_tooltip_anchor =
 				{
@@ -708,7 +699,7 @@ guiTypes = {
 			}
 			buttonType = {
 				name = "mapmode_button_3_s"
-				position = { x=564 y=143 }	
+				position = { x=564 y=117 }	
 				quadTextureSprite ="GFX_mapmode_buttons_selected_big"
 				#shortcut = "e"
 				shortcut = "F3"
@@ -717,17 +708,18 @@ guiTypes = {
 					x = -190
 					y = 0
 					relative = yes #It is default set to yes ( to the gui object )
-				}	
+				}
 			}
 
-			# 4th BUTTON (BIG) # will probably be hidden by code but needs to exist for safety
+
+
+			# 4th BUTTON (BIG)
 
 			iconType = {
 				name = "mapmode_button_4_bg"
 				quadTextureSprite = "GFX_mapmode_button_bg"
 				alwaysTransparent = no
 				position = { x=559 y=143 }
-				hide = yes
 			}
 
 			buttonType = {
@@ -736,14 +728,14 @@ guiTypes = {
 				quadTextureSprite ="GFX_mapmode_buttons_deselected_big"
 				#shortcut = "e"
 				clicksound = ui_mapmode_operatives
+				oversound = ui_menu_over
 				#shortcut = "F3"
 				pdx_tooltip_anchor =
 				{
 					x = -190
 					y = 0
 					relative = yes #It is default set to yes ( to the gui object )
-				}		
-				hide = yes	
+				}			
 			}
 			buttonType = {
 				name = "mapmode_button_4_s"
@@ -757,7 +749,6 @@ guiTypes = {
 					y = 0
 					relative = yes #It is default set to yes ( to the gui object )
 				}	
-				hide = yes
 			}
 
 			iconType = {
@@ -765,7 +756,6 @@ guiTypes = {
 				quadTextureSprite = "GFX_mapmode_button_depressed"
 				alwaysTransparent = no
 				position = { x=606 y=153 }
-				hide = yes
 			}
 
 			# 4th BUTTON (SMALL)
@@ -1039,16 +1029,7 @@ guiTypes = {
 					relative = yes #It is default set to yes ( to the gui object )
 				}	
 			}
-		
-	# 1.20 uyumu: eklendi
-	iconType = {
-				name = "logistics_tutorial_glow"
-				position = { x = 601 y = 36 }
-				quadTextureSprite = "GFX_logistics_tutorial_glow"
-				Orientation = "UPPER_LEFT"
-				hide = yes
-			}
-}
+		}
 
 		iconType = {
 			name = "mapmode_day_night_toggle_bg"
@@ -1061,7 +1042,7 @@ guiTypes = {
 			name = "day_night_toggle"
 			position = { x=557 y=220 }
 			quadTextureSprite ="GFX_day_night_toggle"
-			shortcut = "n"
+			shortcut = "ctrl+n"
 			clicksound = click_default
 			oversound = ui_menu_over
 			pdx_tooltip = "TOGGLE_NIGHT_ENABLED"
@@ -1323,8 +1304,8 @@ guiTypes = {
 	# A window with the list of all possible map modes that is attached to the "WindowWithMapModeSlots".
 	containerWindowType =  {
 		name = "WindowWithAllMapModes"
-		position = { x=-255 y=-300 }	
-		size = { width=180 height=274 }
+		position = { x=-255 y=-322 }
+		size = { width=180 height=296 }
 		Orientation = lower_RIGHT
 		fade_time = 500
 		fade_type = linear
@@ -1337,7 +1318,7 @@ guiTypes = {
 		gridboxtype = {
 			name = "slots"
 			position = { x = 0 y = 5 }
-			size = { width = 160 height = 242 }
+			size = { width = 160 height = 264 }
 			slotsize = { width = 156 height = 22 }
 			max_slots_horizontal = 1
 		}
@@ -1346,8 +1327,8 @@ guiTypes = {
 	# A window with the list of all possible map modes that is attached to the main map-modes window.
 	containerWindowType =  {
 		name = "WindowWithAllMapModes_Standalone"
-		position = { x=-255 y=-300 }	
-		size = { width=180 height=274 }
+		position = { x=-255 y=-292 }
+		size = { width=180 height=296 }
 		Orientation = lower_RIGHT
 		fade_time = 500
 		fade_type = linear
@@ -1360,10 +1341,9 @@ guiTypes = {
 		gridboxtype = {
 			name = "slots"
 			position = { x = 2 y = 5 }
-			size = { width = 160 height = 262 }
+			size = { width = 160 height = 284 }
 			slotsize = { width = 160 height = 22 }
 			max_slots_horizontal = 1
 		}
-	}	
-	
+	}
 }

@@ -20,7 +20,7 @@ guiTypes = {
 		}
 		
 	}
-
+	
 	containerWindowType = {
 		name = "owned_dlc_item"
 		size = { width = 50 height = 50 }
@@ -61,6 +61,101 @@ guiTypes = {
 	}
 	
 	containerWindowType = {
+		name = "change_background"
+		size = { width = 100 height = 40 }
+		position = { x = -20 y = -20 }
+		Orientation = lower_right
+		Origo = lower_right
+
+		buttonType = {
+			name ="change_background_button"
+			position = { x = -206 y = -24 }
+			
+			quadTextureSprite = "GFX_button_238x38"
+			buttonText = "CHANGE_BACKGROUND"
+			buttonFont = "hoi_24header"
+			Orientation = center
+		}
+
+		containerWindowType = {
+			name = "background_selection"
+			size = { width = 238 height = 700 }
+			position = { x = -156 y = -700 }
+			margin = { top = 18 bottom = 13 left = 8}
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window2_1b_border"
+			}
+			
+			checkboxType = {
+					name = "select_all_checkbox"
+					position = { x = 13 y = 0 }
+					quadTextureSprite ="GFX_generic_checkbox"
+					buttonText = ""
+					buttonFont = "Main_14_black"
+					clicksound = click_checkbox
+				}
+			instantTextBoxType={
+					position = {x = 53 y = 6 }
+					name = "select_all_label"
+					font = "hoi_18mbs"
+					borderSize = {x = 0 y = 0}	
+					maxWidth = 150
+					maxHeight = 18
+					text = "SELECT_ALL"	
+					orientation = "UPPER_LEFT"
+					format = left
+					
+			}
+						
+		containerWindowType = {
+			name = "background_selection_list"
+			size = { width = 230 height = 576 }
+			position = { x = 0 y = 90 }
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 63
+			smooth_scrolling = yes
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_transparent"
+			}
+			
+				gridBoxType = {
+					position = { x = 9 y = 0 }
+					name = "available_backgrounds"
+					size = { width = 200 height = 0 }
+					slotsize = { width = 200 height = 150 }
+					max_slots_horizontal = 1		
+				}
+
+			}
+		}
+	}
+
+	containerWindowType = {
+		name = "available_background"
+		size = { width = 190 height = 140 }
+		position = { x = 0 y = 0 }
+
+		buttonType = {
+			name = "change_background_button"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_tiled_window_1b_border"
+		}
+		
+		containerWindowType = {
+		name = "highlight"
+		size = { width = 192 height = 144 }
+			background = {
+				name = "glowup"
+				quadTextureSprite = "GFX_tiled_frame_selected"
+				alwaysTransparent = yes
+			}
+		}
+	}
+
+	containerWindowType = {
 		name = "unowned_dlc_item"
 		size = { width = 50 height = 50 }
 		
@@ -93,47 +188,58 @@ guiTypes = {
 	
 	### MAIN MENU PANEL (DLC Ownership) 
 	containerWindowType = {
-		name  ="mainmenu_dlc_ownership"
+		name = "mainmenu_dlc_ownership"
 		position = { x=5 y =0 }
-		size = { width = 370 height = 528}
-		Orientation = upper_left
-		origo = upper_left
-		hide = yes
+		size = { width = 370 height = 734}
+		Orientation = lower_left
+		origo = lower_left
 		
 		gridBoxType = {
 			name = "potential_dlc_list"
 			position = { x = 0 y = 0}
-			size = { width = 50 height = 400 }
+			size = { width = 50 height = 300 }
 			#Orientation = upper_left
 			slotsize = {width=50 height=51 }
 			max_slots_vertical = 1
 			format = "RIGHT"
 		}
-		
 	}
-
+	
 	### MAIN MENU PANEL (upperleft)
 	containerWindowType = {
 		name  ="mainmenu_panel_upperleft"
-		position = { x= 0 y =-400 }
-		show_position = { x= 0 y = -200 }
+		position = { x=0 y =-200 }
+		show_position = { x=0 y =-1 }
 		animation_type = decelerated
 		animation_time = 1000
-		size = { width = 175 height = 448}
-		Orientation = CENTER
-		Origo = center
-
+		size = { width = 256 height = 768}
+		
 		iconType =
 		{
 			name ="frontend_game_logo"
 			spriteType = "GFX_frontend_game_logo"
-			position = { x= -300 y = 0 }
-			Orientation = upper_right
+			position = { x= 20 y = 20 }
 		}
 		
 	}
+
+	#containerWindowType = {
+	#	name  ="frontend_alpha_stamp"
+	#	position = { x=100 y =-100  }
+	#	size = { width = 131 height = 132}
+	#	orientation = lower_left
+	#	origo = lower_left
+	#	
+	#	iconType =
+	#	{
+	#		name ="frontend_alpha_stamp"
+	#		spriteType = "GFX_alpha_stamp"
+	#		position = { x= 0 y = 20 }
+	#	}		
+	#	
+	#}	
 	
-	### MAIN MENU PANEL (lowerleft)
+	### MAIN MENU PANEL (upperright)
 	containerWindowType = {
 		name ="mainmenu_panel_upperright"
 		position = { x=0 y =600 }
@@ -212,7 +318,7 @@ guiTypes = {
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
-
+		
 		iconType = {
 			name = "sp_continue_flag_left"
 			quadTextureSprite ="GFX_flag_small2_not_masked"
@@ -291,13 +397,13 @@ guiTypes = {
 	containerWindowType = {
 		name ="mainmenu_panel_bottom"
 		position = { x=0 y =0}
-		size = { width = 320 height = 395}
+		size = { width = 320 height = 450 }
 		Orientation = CENTER
 		Origo = center		
 
 		positionType = {
 			name = "subscription_size"
-			position = { x = 320 y = 563 }
+			position = { x = 320 y = 575 }
 		}
 				
 		background = {
@@ -335,19 +441,19 @@ guiTypes = {
 		instantTextBoxType = {
 
 			name ="version_label"
-			position = { x = 35 y = 356 }
+			position = { x = 0 y = 411 }
 			textureFile = ""
 			font = "hoi_18b"
 			borderSize = {x = 0 y = 0}
 			text = "ALPHA"	
 			format = centre
-			maxWidth = 250
+			maxWidth = 320
 			maxHeight = 20	
 		}
 
 		positionType = {
 			name = "version_label_subscription_position"
-			position = { x = 35 y = 524 }
+			position = { x = 0 y = 539 }
 		}
 		
 		
@@ -360,7 +466,7 @@ guiTypes = {
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
-
+		
 		buttonType = {
 			name = "career_profile_button"
 			position = { x = 16 y = 138 }
@@ -370,39 +476,8 @@ guiTypes = {
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
-
-		ButtonType = {
-			name = "credits_button"
-			position = {  x = 16 y = 178 }
-			quadTextureSprite ="GFX_main_lobby_button"	
-			buttonText = "FE_CREDITS"
-			buttonFont = "hoi_24header"
-			clicksound = click_default
-			oversound = ui_menu_over
-		}
 		
-		ButtonType = {
-			name = "nudge_button"
-			position = { x = 16 y = 218 }
-			quadTextureSprite ="GFX_main_lobby_button"	
-			buttonText = "Nudge!"
-			buttonFont = "hoi_24header"
-		}
-		
-
-		ButtonType = {
-			name = "exit_button"
-			position = { x = 16 y = 260 }
-			quadTextureSprite ="GFX_main_lobby_button"
-			font = "hoi_24header"			
-			text = "FE_EXIT"			
-			clicksound = click_default
-			oversound = ui_menu_over
-			
-		}
-	
-	# 1.20 uyumu: eklendi
-	iconType = {
+		iconType = {
 			name = "career_profile_button_star"
 			position = { x = -37 y = 155 }
 			spriteType = "GFX_icon_best_in_career"
@@ -410,9 +485,8 @@ guiTypes = {
 			orientation = upper_right
 			alwaysTransparent = yes
 		}
-
-	# 1.20 uyumu: eklendi
-	buttonType = {
+		
+		buttonType = {
 			name = "friends_button"
 			position = { x = 16 y = 178 }
 			quadTextureSprite ="GFX_main_lobby_button"
@@ -422,15 +496,42 @@ guiTypes = {
 			oversound = ui_menu_over
 		}
 
-	# 1.20 uyumu: eklendi
-	iconType = {
+		ButtonType = {
+			name = "credits_button"
+			position = {  x = 16 y = 218 }
+			quadTextureSprite ="GFX_main_lobby_button"	
+			buttonText = "FE_CREDITS"
+			buttonFont = "hoi_24header"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		
+		ButtonType = {
+			name = "nudge_button"
+			position = { x = 16 y = 258 }
+			quadTextureSprite ="GFX_main_lobby_button"	
+			buttonText = "Nudge!"
+			buttonFont = "hoi_24header"
+		}
+
+		ButtonType = {
+			name = "exit_button"
+			position = { x = 16 y = 300 }
+			quadTextureSprite ="GFX_main_lobby_button"
+			font = "hoi_24header"			
+			text = "FE_EXIT"			
+			clicksound = click_default
+			oversound = ui_menu_over
+			
+		}
+
+		iconType = {
 			name = "subscription_divider"
 			position = { x = 4 y = 336 }
 			spriteType = "GFX_main_lobby_divider"
 		}
 
-	# 1.20 uyumu: eklendi
-	containerWindowType = {
+		containerWindowType = {
 			name = "subscription_widget"
 			position = { x = 16 y = 352 }
 			size = { width = 288 height = 108 }
@@ -445,8 +546,7 @@ guiTypes = {
 			}
 		}
 
-	# 1.20 uyumu: eklendi
-	containerWindowType = {
+		containerWindowType = {
 			name = "subscription_widget_simp_chinese"
 			position = { x = 16 y = 352 }
 			size = { width = 288 height = 108 }
@@ -464,8 +564,7 @@ guiTypes = {
 			}
 		}
 
-	# 1.20 uyumu: eklendi
-	containerWindowType = {
+		containerWindowType = {
 			name = "subscription_widget_subscribed"
 			position = { x = 16 y = 352 }
 			size = { width = 288 height = 108 }
@@ -480,7 +579,7 @@ guiTypes = {
 				multiline = yes
 			}
 		}
-}
+	}
 	
 	containerWindowType = {
 		name = "mainmenu_social_buttons"
@@ -491,7 +590,7 @@ guiTypes = {
 		
 		positionType = {
 			name = "position_without_social_gui"
-			position = { x = 0 y = 155 }
+			position = { x = 0 y = 175 }
 		}
 
 		positionType = {
@@ -548,48 +647,7 @@ guiTypes = {
 				pdx_tooltip = "SOCIAL_NEW_FRIEND"
 			}
 		}
-		
-		ButtonType = {
-			name = "homepage_button"
-			position = { x=0 y=0 }
-			quadTextureSprite ="homepage"
-			clicksound = click_default
-			pdx_tooltip = "MENU_HOMEPAGE"
-		}
-		ButtonType = {
-			name = "forum_button"
-			position = { x=50 y=0 }
-			quadTextureSprite ="forum"
-			clicksound = click_default
-			pdx_tooltip = "MENU_FORUM"
-			web_link = "http://forum.paradoxplaza.com/forum/forumdisplay.php?844-Hearts-of-Iron-IV"
-		}
-		ButtonType = {
-			name = "facebook_button"
-			position = { x=100 y=0 }
-			quadTextureSprite ="facebook"
-			clicksound = click_default
-			pdx_tooltip = "MENU_FACEBOOK"
-			web_link = "https://www.facebook.com/Heartsofiron"
-		}
-		ButtonType = {
-			name = "twitter_button"
-			position = { x=150 y=0 }
-			quadTextureSprite ="twitter"
-			#clicksound = click_default
-			pdx_tooltip = "MENU_TWITTER"
-			web_link = "https://twitter.com/hoi_game"
-		}
-		ButtonType = {
-			name = "privacy_policy_button"
-			position = { x=200 y=0 }
-			quadTextureSprite ="privacy"
-			#clicksound = click_default
-			pdx_tooltip = "MENU_PRIVACY_POLICY"
-		}
-	
-	# 1.20 uyumu: eklendi
-	containerWindowType = {
+        containerWindowType = {
             name = "first_row"
 			position = { x=48 y=-17 }
             ButtonType = {
@@ -627,9 +685,7 @@ guiTypes = {
                 scale = 0.9
             }
         }
-
-	# 1.20 uyumu: eklendi
-	containerWindowType = {
+        containerWindowType = {
             name = "second_row"
 			position = { x=30 y=19 }
             ButtonType = {
@@ -679,7 +735,7 @@ guiTypes = {
                 scale = 0.9
             }
 		}
-}
+	}
 
 	## This position needs updated
 	containerWindowType = {
@@ -695,102 +751,5 @@ guiTypes = {
 			quadTextureSprite ="achievements"
 			pdx_tooltip = "MENU_ACHIEVEMENTS"
 		}		
-	}
-
-	# 1.20 uyumu: eklendi
-	containerWindowType = {
-		name = "change_background"
-		size = { width = 100 height = 40 }
-		position = { x = -20 y = -20 }
-		Orientation = lower_right
-		Origo = lower_right
-
-		buttonType = {
-			name ="change_background_button"
-			position = { x = -206 y = -24 }
-			
-			quadTextureSprite = "GFX_button_238x38"
-			buttonText = "CHANGE_BACKGROUND"
-			buttonFont = "hoi_24header"
-			Orientation = center
-		}
-
-		containerWindowType = {
-			name = "background_selection"
-			size = { width = 238 height = 700 }
-			position = { x = -156 y = -700 }
-			margin = { top = 18 bottom = 13 left = 8}
-
-			background = {
-				name = "Background"
-				quadTextureSprite ="GFX_tiled_window2_1b_border"
-			}
-			
-			checkboxType = {
-					name = "select_all_checkbox"
-					position = { x = 13 y = 0 }
-					quadTextureSprite ="GFX_generic_checkbox"
-					buttonText = ""
-					buttonFont = "Main_14_black"
-					clicksound = click_checkbox
-				}
-			instantTextBoxType={
-					position = {x = 53 y = 6 }
-					name = "select_all_label"
-					font = "hoi_18mbs"
-					borderSize = {x = 0 y = 0}	
-					maxWidth = 150
-					maxHeight = 18
-					text = "SELECT_ALL"	
-					orientation = "UPPER_LEFT"
-					format = left
-					
-			}
-						
-		containerWindowType = {
-			name = "background_selection_list"
-			size = { width = 230 height = 576 }
-			position = { x = 0 y = 90 }
-			verticalScrollbar = "right_vertical_slider"
-			scroll_wheel_factor = 63
-			smooth_scrolling = yes
-			background = {
-				name = "Background"
-				quadTextureSprite ="GFX_tiled_window_transparent"
-			}
-			
-				gridBoxType = {
-					position = { x = 9 y = 0 }
-					name = "available_backgrounds"
-					size = { width = 200 height = 0 }
-					slotsize = { width = 200 height = 150 }
-					max_slots_horizontal = 1		
-				}
-
-			}
-		}
-	}
-
-	# 1.20 uyumu: eklendi
-	containerWindowType = {
-		name = "available_background"
-		size = { width = 190 height = 140 }
-		position = { x = 0 y = 0 }
-
-		buttonType = {
-			name = "change_background_button"
-			position = { x = 0 y = 0 }
-			spriteType = "GFX_tiled_window_1b_border"
-		}
-		
-		containerWindowType = {
-		name = "highlight"
-		size = { width = 192 height = 144 }
-			background = {
-				name = "glowup"
-				quadTextureSprite = "GFX_tiled_frame_selected"
-				alwaysTransparent = yes
-			}
-		}
 	}
 }

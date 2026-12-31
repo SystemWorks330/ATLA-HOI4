@@ -1,4 +1,3 @@
-@fade_time = 1000
 guiTypes = {
 
  ##   ##  #  # #  # ### ###  #   #     ### #   # ### #  # ###  ## 
@@ -113,11 +112,10 @@ guiTypes = {
 				format = "UPPER_LEFT"
 			}
 		
-	# 1.20 uyumu: eklendi
 	iconType = {
 				name ="event_pic_clip"
 				spriteType = "GFX_event_pic_clip"
-				position = { x = -3 y = 35 }
+				position = { x = -9000 y = 35 }
 				Orientation = "UPPER_LEFT"
 			}
 }
@@ -393,7 +391,6 @@ guiTypes = {
 		}
 	}
 
-	# 1.20 uyumu: eklendi
 	containerWindowType = {
 		name = "EventWindow_Operative"
 		position = { x=-282 y=-310 }	
@@ -416,7 +413,7 @@ guiTypes = {
 			moveable = yes
 			Orientation = UPPER_LEFT
 			fade_type = linear
-			fade_time = @fade_time
+			fade_time = 1000
 
 			#background = {
 			#	name = "Background"	
@@ -464,7 +461,7 @@ guiTypes = {
 			clipping = no
 			Orientation = UPPER_LEFT	
 			fade_type = linear
-			fade_time = @fade_time
+			fade_time = 1000
 
 
 			containerWindowType = {

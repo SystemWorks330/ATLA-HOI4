@@ -5,9 +5,12 @@ atla_grant_category = {
 		original_tag = FIR
 	}
 	visible = {
-		atla_gr_any_colony = yes
-		NOT = { has_country_flag = atla_fir_fallen }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_grant = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_fir_work
+		}
 	}
 	visible_when_empty = yes
 	priority = {

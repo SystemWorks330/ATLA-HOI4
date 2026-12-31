@@ -29,11 +29,12 @@ atla_an_a2_category = {
 		original_tag = SAT
 	}
 	visible = {
-		has_start_date < 13.1.1
-		date < 60.1.1
-		NOT = { has_country_leader_with_trait = extinguished_population }
-		NOT = { has_country_flag = air_council_dissolved }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_an_a2 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_sat_life
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -48,12 +49,12 @@ atla_an_a3_category = {
 		original_tag = SAT
 	}
 	visible = {
-		has_start_date < 13.1.1
-		date < 60.1.1
-		NOT = { has_country_leader_with_trait = extinguished_population }
-		NOT = { has_country_flag = air_council_dissolved }
-		NOT = { has_global_flag = air_nomad_genocide }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_an_a3 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_sat_four
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -68,13 +69,12 @@ atla_an_a4_category = {
 		original_tag = SAT
 	}
 	visible = {
-		has_start_date < 13.1.1
-		date < 60.1.1
-		NOT = { has_country_leader_with_trait = extinguished_population }
-		NOT = { has_country_flag = air_council_dissolved }
-		date > 12.2.1
-		NOT = { has_global_flag = south_temple_survived }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_an_a4 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_sat_storm
+		}
 	}
 	visible_when_empty = yes
 	priority = {

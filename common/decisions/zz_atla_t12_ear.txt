@@ -41,91 +41,6 @@ atla_t1_category = {
 		ai_will_do = { factor = 5 }
 	}
 
-	atla_t_oath = {
-		icon = green_scroll
-		priority = 86
-		allowed = {
-			tag = EAR
-		}
-		cost = 20
-		days_re_enable = 200
-		complete_effect = {
-			if = {
-				limit = {
-					has_power_balance = { id = atla_court_bop }
-				}
-				add_power_balance_value = { id = atla_court_bop value = -0.05 }
-			}
-			add_political_power = 10
-			add_war_support = 0.01
-		}
-		ai_will_do = { factor = 5 }
-	}
-
-	atla_t_thieves = {
-		icon = reveal_ourselves
-		priority = 84
-		allowed = {
-			tag = EAR
-		}
-		cost = 15
-		days_re_enable = 120
-		complete_effect = {
-			if = {
-				limit = {
-					has_power_balance = { id = atla_court_bop }
-				}
-				add_power_balance_value = { id = atla_court_bop value = 0.06 }
-			}
-			add_to_variable = {
-				var = knowledge_variable
-				value = 4
-				tooltip = atla_knowledge_tt
-			}
-		}
-		ai_will_do = { factor = 5 }
-	}
-
-	atla_t_lamps = {
-		icon = generic_political_discourse
-		priority = 82
-		allowed = {
-			tag = EAR
-		}
-		custom_cost_trigger = {
-			check_variable = {
-				var = money_variable
-				compare = greater_than_or_equals
-				value = 60
-			}
-		}
-		custom_cost_text = expenses_60
-		days_re_enable = 200
-		complete_effect = {
-			hidden_effect = {
-				scoped_sound_effect = "lose_gold"
-			}
-			subtract_from_variable = {
-				var = money_variable
-				value = 60
-			}
-			if = {
-				limit = {
-					has_power_balance = { id = atla_court_bop }
-				}
-				add_power_balance_value = { id = atla_court_bop value = 0.1 }
-			}
-			add_stability = 0.02
-		}
-		ai_will_do = {
-			factor = 5
-			modifier = {
-				factor = 0
-				check_variable = { var = money_variable compare = less_than value = 180 }
-			}
-		}
-	}
-
 	atla_t_bells = {
 		icon = ear_castle_wall
 		priority = 80
@@ -264,5 +179,106 @@ atla_t1_category = {
 			add_war_support = 0.03
 		}
 		ai_will_do = { factor = 5 }
+	}
+}
+
+# opened by Expand the Headquarters
+EAR_dai_li_category = {
+
+	atla_t_oath = {
+		icon = green_scroll
+		priority = 86
+		visible = {
+			has_start_date < 13.1.1
+			date < 40.1.1
+		}
+		allowed = {
+			tag = EAR
+		}
+		cost = 20
+		days_re_enable = 200
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_court_bop }
+				}
+				add_power_balance_value = { id = atla_court_bop value = -0.05 }
+			}
+			add_political_power = 10
+			add_war_support = 0.01
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_thieves = {
+		icon = reveal_ourselves
+		priority = 84
+		visible = {
+			has_start_date < 13.1.1
+			date < 40.1.1
+		}
+		allowed = {
+			tag = EAR
+		}
+		cost = 15
+		days_re_enable = 120
+		complete_effect = {
+			if = {
+				limit = {
+					has_power_balance = { id = atla_court_bop }
+				}
+				add_power_balance_value = { id = atla_court_bop value = 0.06 }
+			}
+			add_to_variable = {
+				var = knowledge_variable
+				value = 4
+				tooltip = atla_knowledge_tt
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	atla_t_lamps = {
+		icon = generic_political_discourse
+		priority = 82
+		visible = {
+			has_start_date < 13.1.1
+			date < 40.1.1
+		}
+		allowed = {
+			tag = EAR
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = money_variable
+				compare = greater_than_or_equals
+				value = 60
+			}
+		}
+		custom_cost_text = expenses_60
+		days_re_enable = 200
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "lose_gold"
+			}
+			subtract_from_variable = {
+				var = money_variable
+				value = 60
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = atla_court_bop }
+				}
+				add_power_balance_value = { id = atla_court_bop value = 0.1 }
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				check_variable = { var = money_variable compare = less_than value = 180 }
+			}
+		}
 	}
 }

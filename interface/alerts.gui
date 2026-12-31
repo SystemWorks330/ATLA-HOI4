@@ -65,6 +65,12 @@ guiTypes = {
 		moveable = no
 		Orientation = UPPER_LEFT
 		
+		iconType = {
+			name ="alert_stack"
+			quadTextureSprite = "GFX_global_alert_stack"
+			position = { x = -3 y = -2 }
+			Orientation = "UPPER_LEFT"			
+		}
 		buttonType = {
 			name = "icon"
 			spriteType = "GFX_global_diplorequest_icons"	
@@ -75,29 +81,18 @@ guiTypes = {
 		iconType = {
 			name ="country_flag"
 			quadTextureSprite = "GFX_flag_smallest"
-			position = { x= 14 y = 46 }
+			position = { x = 14 y = 46 }
 			Orientation = "UPPER_LEFT"
-			alwaystransparent = yes
-		}
-	
-	# 1.20 uyumu: eklendi
-	iconType = {
-			name ="alert_stack"
-			quadTextureSprite = "GFX_global_alert_stack"
-			position = { x = -3 y = -2 }
-			Orientation = "UPPER_LEFT"			
 		}
 
-	# 1.20 uyumu: eklendi
-	iconType = {
+		iconType = {
 			name ="alert_counter"
 			quadTextureSprite = "GFX_global_alert_counter"
 			position = { x= 25 y = -5 }
 			Orientation = "UPPER_LEFT"
 		}
 
-	# 1.20 uyumu: eklendi
-	instantTextboxType = {
+		instantTextboxType = {
 			name = "alert_counter_value"
 			position = { x = 27 y = -4 }
 			font = "hoi_16mbs"
@@ -107,5 +102,5 @@ guiTypes = {
 			fixedsize = yes
 			format = center
 		}
-}
+	}
 }

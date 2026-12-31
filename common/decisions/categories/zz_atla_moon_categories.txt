@@ -2,7 +2,11 @@ atla_moon_category = {
 	icon = GFX_decision_category_water_unity
 	allowed = { original_tag = NWT }
 	visible = {
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_nwt_moon
+		}
 	}
 	visible_when_empty = yes
 	priority = { base = 500 }

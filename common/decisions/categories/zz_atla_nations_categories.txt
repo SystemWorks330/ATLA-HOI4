@@ -6,11 +6,12 @@ atla_f1_category = {
 		original_tag = FIR
 	}
 	visible = {
-		NOT = { has_country_flag = atla_fir_fallen }
-		date > 111.9.1
-		NOT = { has_country_flag = atla_hunt_over }
-		NOT = { has_global_flag = atla_finale_done }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_f1 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_fir_avatar
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -25,17 +26,12 @@ atla_f2_category = {
 		original_tag = FIR
 	}
 	visible = {
-		NOT = { has_country_flag = atla_fir_fallen }
+		atla_cv_atla_f2 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
 		OR = {
-			date > 111.9.1
-			atla_y111_early = yes
+			is_ai = yes
+			has_country_flag = atla_ms_fir_north
 		}
-		date < 114.1.1
-		OR = {
-			NOT = { has_country_flag = atla_north_done }
-			has_idea = atla_fleet_lost_i
-		}
-		NOT = { has_country_flag = hide_country_decisions }
 	}
 	visible_when_empty = yes
 	priority = {
@@ -50,26 +46,12 @@ atla_f3_category = {
 		original_tag = FIR
 	}
 	visible = {
-		NOT = { has_country_flag = atla_fir_fallen }
+		atla_cv_atla_f3 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
 		OR = {
-			date > 111.12.15
-			atla_y111_early = yes
+			is_ai = yes
+			has_country_flag = atla_ms_fir_east
 		}
-		has_character = FIR_azula
-		FIR_azula = {
-			has_character_flag = character_born
-		}
-		NOT = {
-			has_country_leader = { character = FIR_zuko ruling_only = yes }
-		}
-		NOT = {
-			AND = {
-				is_ai = yes
-				has_country_leader = { character = FIR_iroh ruling_only = yes }
-			}
-		}
-		NOT = { has_global_flag = atla_finale_done }
-		NOT = { has_country_flag = hide_country_decisions }
 	}
 	visible_when_empty = yes
 	priority = {
@@ -84,8 +66,12 @@ atla_f4_category = {
 		original_tag = FIR
 	}
 	visible = {
-		NOT = { has_country_flag = atla_fir_fallen }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_f4 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_fir_home
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -100,9 +86,12 @@ atla_f5_category = {
 		original_tag = FIR
 	}
 	visible = {
-		NOT = { has_country_flag = atla_fir_fallen }
-		date > 111.12.1
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_f5 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_fir_avatar
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -117,8 +106,12 @@ atla_r1_category = {
 		original_tag = EAR
 	}
 	visible = {
-		NOT = { has_country_flag = atla_bss_fallen }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_r1 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_ear_city
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -133,9 +126,12 @@ atla_r2_category = {
 		original_tag = EAR
 	}
 	visible = {
-		NOT = { has_country_flag = atla_bss_fallen }
-		date > 105.1.1
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_r2 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			atla_dai_li_open = yes
+			has_active_mission = atla_r2_plot
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -150,7 +146,11 @@ atla_r3_category = {
 		original_tag = EAR
 	}
 	visible = {
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_ear_def
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -165,8 +165,12 @@ atla_r4_category = {
 		original_tag = EAR
 	}
 	visible = {
-		NOT = { has_global_flag = atla_distorted }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_r4 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_ear_war
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -187,7 +191,7 @@ atla_r5_category = {
 			has_country_flag = atla_returned
 			has_global_flag = atla_finale_done
 		}
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_emergency_decisions }
 	}
 	visible_when_empty = yes
 	priority = {

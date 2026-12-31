@@ -2,11 +2,12 @@ atla_comet_category = {
 	icon = GFX_decision_category_atla_f3
 	allowed = { original_tag = FIR }
 	visible = {
-		# As soon as the Avatar is awake, whatever the year
-		has_global_flag = avatar_thawed
-		NOT = { has_global_flag = atla_finale_done }
-		NOT = { has_country_flag = hide_country_decisions }
-		atla_ozai_line_rules = yes
+		atla_cv_atla_comet = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_fir_avatar
+		}
 	}
 	visible_when_empty = yes
 	priority = { base = 70 }

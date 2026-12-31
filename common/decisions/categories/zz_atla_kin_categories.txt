@@ -6,8 +6,12 @@ atla_kin_category = {
 		original_tag = FIR
 	}
 	visible = {
-		atla_kin_open = yes
-		NOT = { has_country_flag = atla_fir_fallen }
+		atla_cv_atla_kin = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_fir_family
+		}
 	}
 	visible_when_empty = yes
 	priority = {

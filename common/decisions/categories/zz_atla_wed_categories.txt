@@ -6,20 +6,12 @@ atla_wed_category = {
 		original_tag = FIR
 	}
 	visible = {
+		atla_cv_atla_wed = yes
+		NOT = { has_country_flag = hide_mission_decisions }
 		OR = {
-			AND = {
-				has_country_flag = atla_wed_open
-				NOT = { has_country_flag = atla_ty_lee_married }
-				check_variable = { mtth:azula_age > 17 }
-			}
-			AND = {
-				has_country_flag = atla_mai_wed_open
-				NOT = { has_country_flag = atla_mai_married }
-				NOT = { has_country_flag = atla_yue_married }
-			}
+			is_ai = yes
+			has_country_flag = atla_ms_fir_family
 		}
-		atla_zuko_rules = yes
-		NOT = { has_country_flag = hide_country_decisions }
 	}
 	visible_when_empty = yes
 	priority = {

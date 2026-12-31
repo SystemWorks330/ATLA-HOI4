@@ -23,11 +23,12 @@ atla_b2_category = {
 		original_tag = EAR
 	}
 	visible = {
-		date > 105.1.1
-		NOT = { has_country_flag = atla_bss_fallen }
-		NOT = { has_country_flag = atla_b_state }
-		NOT = { has_country_flag = atla_lf_rules }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_b2 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_ear_king
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -42,10 +43,9 @@ atla_b3_category = {
 		original_tag = EAR
 	}
 	visible = {
-		date > 105.1.1
-		NOT = { has_country_flag = atla_bss_fallen }
-		NOT = { has_country_flag = atla_b_crowned }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_b3 = yes
+		atla_dai_li_open = yes
+		NOT = { has_country_flag = hide_mission_decisions }
 	}
 	visible_when_empty = yes
 	priority = {
@@ -60,17 +60,12 @@ atla_b4_category = {
 		original_tag = EAR
 	}
 	visible = {
+		atla_cv_atla_b4 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
 		OR = {
-			AND = {
-				date > 105.1.1
-				NOT = { has_country_flag = atla_bss_fallen }
-				NOT = { has_country_flag = atla_b_crowned }
-				has_war_with = FIR
-			}
-			has_country_flag = atla_b_pact
-			has_country_flag = atla_b_vassal
+			is_ai = yes
+			has_country_flag = atla_ms_ear_war
 		}
-		NOT = { has_country_flag = hide_country_decisions }
 	}
 	visible_when_empty = yes
 	priority = {
@@ -85,12 +80,12 @@ atla_b5_category = {
 		original_tag = EAR
 	}
 	visible = {
-		date > 105.1.1
-		NOT = { has_country_flag = atla_bss_fallen }
-		NOT = { has_country_flag = atla_b_crowned }
-		NOT = { has_country_flag = atla_b_pact }
-		NOT = { has_country_flag = atla_b_vassal }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_b5 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_ear_city
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -107,7 +102,7 @@ atla_b6_category = {
 	visible = {
 		has_idea = atla_b_siege_i
 		NOT = { has_country_flag = atla_bss_fallen }
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_emergency_decisions }
 	}
 	visible_when_empty = yes
 	priority = {
@@ -122,15 +117,12 @@ atla_b7_category = {
 		original_tag = FIR
 	}
 	visible = {
-		date > 105.1.1
-		country_exists = EAR
-		has_war_with = EAR
-		EAR = {
-			NOT = { has_country_flag = atla_bss_fallen }
-			NOT = { has_country_flag = atla_b_crowned }
+		atla_cv_atla_b7 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_fir_east
 		}
-		NOT = { has_country_flag = atla_b7_done }
-		NOT = { has_country_flag = hide_country_decisions }
 	}
 	visible_when_empty = yes
 	priority = {

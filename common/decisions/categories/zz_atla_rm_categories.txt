@@ -6,7 +6,11 @@ atla_imp_category = {
 		original_tag = FIR
 	}
 	visible = {
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_fir_home
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -21,7 +25,11 @@ atla_roku_category = {
 		original_tag = FIR
 	}
 	visible = {
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_fir_avatar
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -36,8 +44,16 @@ atla_clan_category = {
 		original_tag = FIR
 	}
 	visible = {
-		NOT = { has_country_flag = atla_clans_gone }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_clan = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_fir_home
+			has_active_mission = atla_nr_crisis
+			has_active_mission = atla_n2_patience
+			has_active_mission = atla_n3_dark
+			has_active_mission = atla_clan_brink
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -52,7 +68,12 @@ atla_src_category = {
 		original_tag = FIR
 	}
 	visible = {
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_fir_home
+			has_active_mission = atla_src_poach_crisis
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -67,7 +88,13 @@ atla_ind_category = {
 		original_tag = FIR
 	}
 	visible = {
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_fir_work
+			has_active_mission = atla_ind_ironclads_m
+			has_active_mission = atla_ind_rebellion_m
+		}
 	}
 	visible_when_empty = yes
 	priority = {

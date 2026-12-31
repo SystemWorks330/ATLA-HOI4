@@ -428,16 +428,8 @@ guiTypes = {
 					Orientation = "UPPER_LEFT"			
 				}
 
-				gridBoxType = {
-					name = "dynamic_modifiers_grid"
-					position = { x = 150 y = 115 }
-					size = { width = 40 height = 0 }
-					format = "LOWER_LEFT"
-					slotsize = { width = 40 height = 50 }
-					max_slots_vertical = 1
-				}
+				
 			
-	# 1.20 uyumu: eklendi
 	iconType = {
 					name = "unplanned_offensive_icon"
 					spriteType = "GFX_modifiers_unplanned_offensive_icon"
@@ -445,7 +437,6 @@ guiTypes = {
 					Orientation = "UPPER_LEFT"			
 				}
 
-	# 1.20 uyumu: eklendi
 	iconType = {
 					name = "the_great_wall_icon"
 					spriteType = "GFX_modifiers_the_great_wall_icon"
@@ -502,25 +493,23 @@ guiTypes = {
 			}					
 			
 		
-	# 1.20 uyumu: eklendi
+	gridBoxType = {
+					name = "dynamic_modifiers_grid"
+					position = { x = 150 y = 115 }
+					size = { width = 40 height = 0 }
+					format = "LOWER_LEFT"
+					slotsize = { width = 40 height = 50 }
+					max_slots_vertical = 1
+				}
+
 	instantTextboxType = {
 				name = "state_modifiers"
 				text = "STATE_MODIFIERS"
-				position = { x = 28 y= -83 }
+				position = { x = -9000 y = 0 }
 				font = "hoi_16mbs"
 				maxWidth = 200
 				maxHeight = 30
 				format = left
-			}
-
-	# 1.20 uyumu: eklendi
-	gridBoxType = {
-				name = "dynamic_modifiers_grid"
-				position = { x = -5 y = -32 }
-				size = { width = 0 height = 0 }
-				format = "LOWER_LEFT"
-				slotsize = { width = 33 height = 33 }
-				max_slots_vertical = 1
 			}
 }	
 		
@@ -855,7 +844,6 @@ guiTypes = {
 		}
 	}
 
-	# 1.20 uyumu: eklendi
 	containerWindowType = {
 		name = "province_view_strategic_location_entry"
 		size = { width = 40 height = 47 }

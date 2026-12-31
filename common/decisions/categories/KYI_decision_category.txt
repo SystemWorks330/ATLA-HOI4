@@ -2,7 +2,10 @@ KYI_industrialization_category = {
 	allowed = {
 		tag = KYI
 	}
-	visible = {always = yes}
+	visible = {
+		NOT = { has_country_flag = hide_mission_decisions }
+		always = yes
+	}
 	available = {always = yes}
 	visible_when_empty = yes
 	priority = {base = 5}

@@ -6,7 +6,14 @@ atla_n1_category = {
 		original_tag = NWT
 	}
 	visible = {
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_nwt_def
+			has_active_mission = atla_n1_black_snow
+			has_active_mission = atla_n1_siege
+			has_active_mission = atla_n1_streets
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -21,7 +28,12 @@ atla_n3_category = {
 		original_tag = NWT
 	}
 	visible = {
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_nwt_home
+			has_active_mission = atla_n3_heir
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -36,7 +48,12 @@ atla_n4_category = {
 		original_tag = NWT
 	}
 	visible = {
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_nwt_gates
+			has_active_mission = atla_n4_crisis
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -51,7 +68,13 @@ atla_n5_category = {
 		original_tag = NWT
 	}
 	visible = {
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_nwt_fleet
+			has_active_mission = atla_n5_program
+			has_active_mission = atla_n5_season
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -66,8 +89,13 @@ atla_s1_category = {
 		original_tag = SWT
 	}
 	visible = {
-		NOT = { has_country_flag = atla_empire }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_s1 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_swt_raids
+			has_active_mission = atla_s1_raid
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -82,8 +110,12 @@ atla_s2_category = {
 		original_tag = SWT
 	}
 	visible = {
-		NOT = { has_country_flag = atla_empire }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_s2 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_swt_tribe
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -98,8 +130,12 @@ atla_s3_category = {
 		original_tag = SWT
 	}
 	visible = {
-		NOT = { has_country_flag = atla_empire }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_s3 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_swt_fleet
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -114,9 +150,12 @@ atla_s4_category = {
 		original_tag = SWT
 	}
 	visible = {
-		date > 97.1.1
-		NOT = { has_country_flag = atla_empire }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_s4 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_swt_ice
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -131,8 +170,12 @@ atla_s5_category = {
 		original_tag = SWT
 	}
 	visible = {
-		NOT = { has_country_flag = atla_empire }
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_s5 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_swt_build
+		}
 	}
 	visible_when_empty = yes
 	priority = {

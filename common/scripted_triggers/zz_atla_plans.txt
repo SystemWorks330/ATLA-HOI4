@@ -1,0 +1,404 @@
+# Decision tabs: the player chooses the subjects, they open under Missions
+atla_cv_atla_saga_ear = {
+	OR = {
+		has_start_date > 13.1.1
+		date > 100.1.1
+	}
+}
+
+atla_mv_ear_def = {
+	always = yes
+}
+
+atla_cv_atla_b2 = {
+	date > 105.1.1
+	NOT = { has_country_flag = atla_bss_fallen }
+	NOT = { has_country_flag = atla_b_state }
+	NOT = { has_country_flag = atla_lf_rules }
+}
+
+atla_mv_ear_king = {
+	atla_cv_atla_b2 = yes
+}
+
+atla_cv_atla_r1 = {
+	NOT = { has_country_flag = atla_bss_fallen }
+}
+
+atla_cv_atla_b5 = {
+	date > 105.1.1
+	NOT = { has_country_flag = atla_bss_fallen }
+	NOT = { has_country_flag = atla_b_crowned }
+	NOT = { has_country_flag = atla_b_pact }
+	NOT = { has_country_flag = atla_b_vassal }
+}
+
+atla_mv_ear_city = {
+	OR = {
+		atla_cv_atla_r1 = yes
+		atla_cv_atla_b5 = yes
+	}
+}
+
+atla_cv_atla_r4 = {
+	NOT = { has_global_flag = atla_distorted }
+}
+
+atla_cv_atla_b4 = {
+	OR = {
+		AND = {
+			date > 105.1.1
+			NOT = { has_country_flag = atla_bss_fallen }
+			NOT = { has_country_flag = atla_b_crowned }
+			has_war_with = FIR
+		}
+		has_country_flag = atla_b_pact
+		has_country_flag = atla_b_vassal
+	}
+}
+
+atla_mv_ear_war = {
+	OR = {
+		atla_cv_atla_r4 = yes
+		atla_cv_atla_b4 = yes
+	}
+}
+
+atla_cv_atla_f1 = {
+	NOT = { has_country_flag = atla_fir_fallen }
+	date > 111.9.1
+	NOT = { has_country_flag = atla_hunt_over }
+	NOT = { has_global_flag = atla_finale_done }
+}
+
+atla_cv_atla_f5 = {
+	NOT = { has_country_flag = atla_fir_fallen }
+	date > 111.12.1
+}
+
+atla_cv_atla_comet = {
+	has_global_flag = avatar_thawed
+	NOT = { has_global_flag = atla_finale_done }
+	atla_ozai_line_rules = yes
+}
+
+atla_mv_fir_avatar = {
+	always = yes
+}
+
+atla_cv_atla_f2 = {
+	NOT = { has_country_flag = atla_fir_fallen }
+	OR = {
+		date > 111.9.1
+		atla_y111_early = yes
+	}
+	date < 114.1.1
+	OR = {
+		NOT = { has_country_flag = atla_north_done }
+		has_idea = atla_fleet_lost_i
+	}
+}
+
+atla_cv_atla_sp = {
+	atla_sp_zhao = yes
+	OR = {
+		NOT = { has_global_flag = atla_moon_dead }
+		NOT = { has_global_flag = atla_ocean_dead }
+	}
+}
+
+atla_mv_fir_north = {
+	OR = {
+		atla_cv_atla_f2 = yes
+		atla_cv_atla_sp = yes
+	}
+}
+
+atla_cv_atla_f3 = {
+	NOT = { has_country_flag = atla_fir_fallen }
+	OR = {
+		date > 111.12.15
+		atla_y111_early = yes
+	}
+	has_character = FIR_azula
+	FIR_azula = {
+		has_character_flag = character_born
+	}
+	NOT = {
+		has_country_leader = { character = FIR_zuko ruling_only = yes }
+	}
+	NOT = {
+		AND = {
+			is_ai = yes
+			has_country_leader = { character = FIR_iroh ruling_only = yes }
+		}
+	}
+	NOT = { has_global_flag = atla_finale_done }
+}
+
+atla_cv_atla_saga_fir = {
+	OR = {
+		has_start_date > 13.1.1
+		date > 100.1.1
+	}
+}
+
+atla_cv_atla_b7 = {
+	date > 105.1.1
+	country_exists = EAR
+	has_war_with = EAR
+	EAR = {
+		NOT = { has_country_flag = atla_bss_fallen }
+		NOT = { has_country_flag = atla_b_crowned }
+	}
+	NOT = { has_country_flag = atla_b7_done }
+}
+
+atla_mv_fir_east = {
+	OR = {
+		atla_cv_atla_f3 = yes
+		atla_cv_atla_saga_fir = yes
+		atla_cv_atla_b7 = yes
+	}
+}
+
+atla_cv_atla_zuko_childhood = {
+	has_start_date < 111.1.1
+	has_character = FIR_zuko
+	FIR_zuko = {
+		has_character_flag = character_born
+		NOT = {
+			has_character_flag = in_exile
+			has_character_flag = burned_face
+			has_character_flag = FIR_character_death
+		}
+	}
+	check_variable = { mtth:zuko_age < 16 }
+	NOT = { has_country_flag = atla_zuko_war_meeting }
+}
+
+atla_cv_atla_sibling = {
+	has_start_date < 111.1.1
+	atla_siblings_at_home = yes
+	NOT = { has_country_flag = atla_siblings_reconciled }
+	check_variable = { mtth:azula_age > 6 }
+}
+
+atla_cv_atla_kin = {
+	atla_kin_open = yes
+	NOT = { has_country_flag = atla_fir_fallen }
+}
+
+atla_cv_atla_wed = {
+	OR = {
+		AND = {
+			has_country_flag = atla_wed_open
+			NOT = { has_country_flag = atla_ty_lee_married }
+			check_variable = { mtth:azula_age > 17 }
+		}
+		AND = {
+			has_country_flag = atla_mai_wed_open
+			NOT = { has_country_flag = atla_mai_married }
+			NOT = { has_country_flag = atla_yue_married }
+		}
+	}
+	atla_zuko_rules = yes
+}
+
+atla_mv_fir_family = {
+	OR = {
+		atla_cv_atla_zuko_childhood = yes
+		atla_cv_atla_sibling = yes
+		atla_cv_atla_kin = yes
+		atla_cv_atla_wed = yes
+	}
+}
+
+atla_cv_atla_f4 = {
+	NOT = { has_country_flag = atla_fir_fallen }
+}
+
+atla_cv_atla_clan = {
+	NOT = { has_country_flag = atla_clans_gone }
+}
+
+atla_mv_fir_home = {
+	always = yes
+}
+
+atla_cv_atla_grant = {
+	atla_gr_any_colony = yes
+	NOT = { has_country_flag = atla_fir_fallen }
+}
+
+atla_mv_fir_work = {
+	always = yes
+}
+
+atla_cv_atla_saga_nwt = {
+	OR = {
+		has_start_date > 13.1.1
+		date > 100.1.1
+		AND = {
+			country_exists = FIR
+			FIR = {
+				has_country_flag = atla_roku_path
+			}
+		}
+	}
+}
+
+atla_mv_nwt_def = {
+	always = yes
+}
+
+atla_mv_nwt_fleet = {
+	always = yes
+}
+
+atla_mv_nwt_home = {
+	always = yes
+}
+
+atla_cv_NWT_isolation_policies = {
+	TAG = NWT
+}
+
+atla_mv_nwt_gates = {
+	always = yes
+}
+
+atla_mv_nwt_moon = {
+	always = yes
+}
+
+atla_cv_atla_s1 = {
+	NOT = { has_country_flag = atla_empire }
+}
+
+atla_cv_atla_saga_swt = {
+	OR = {
+		has_start_date > 13.1.1
+		date > 100.1.1
+	}
+	NOT = { has_country_flag = atla_empire }
+}
+
+atla_mv_swt_raids = {
+	OR = {
+		atla_cv_atla_s1 = yes
+		atla_cv_atla_saga_swt = yes
+	}
+}
+
+atla_cv_atla_s2 = {
+	NOT = { has_country_flag = atla_empire }
+}
+
+atla_mv_swt_tribe = {
+	atla_cv_atla_s2 = yes
+}
+
+atla_cv_atla_s3 = {
+	NOT = { has_country_flag = atla_empire }
+}
+
+atla_mv_swt_fleet = {
+	atla_cv_atla_s3 = yes
+}
+
+atla_cv_atla_s4 = {
+	date > 97.1.1
+	NOT = { has_country_flag = atla_empire }
+}
+
+atla_mv_swt_ice = {
+	atla_cv_atla_s4 = yes
+}
+
+atla_cv_atla_s5 = {
+	NOT = { has_country_flag = atla_empire }
+}
+
+atla_mv_swt_build = {
+	atla_cv_atla_s5 = yes
+}
+
+atla_cv_atla_e2 = {
+	has_country_flag = atla_empire
+}
+
+atla_mv_swt_heirs = {
+	atla_cv_atla_e2 = yes
+}
+
+atla_cv_atla_e3 = {
+	has_country_flag = atla_empire
+}
+
+atla_cv_atla_e4 = {
+	has_country_flag = atla_empire
+}
+
+atla_mv_swt_seas = {
+	OR = {
+		atla_cv_atla_e3 = yes
+		atla_cv_atla_e4 = yes
+	}
+}
+
+atla_cv_atla_an_a2 = {
+	has_start_date < 13.1.1
+	date < 60.1.1
+	NOT = { has_country_leader_with_trait = extinguished_population }
+	NOT = { has_country_flag = air_council_dissolved }
+}
+
+atla_mv_sat_life = {
+	atla_cv_atla_an_a2 = yes
+}
+
+atla_cv_atla_an_a3 = {
+	has_start_date < 13.1.1
+	date < 60.1.1
+	NOT = { has_country_leader_with_trait = extinguished_population }
+	NOT = { has_country_flag = air_council_dissolved }
+	NOT = { has_global_flag = air_nomad_genocide }
+}
+
+atla_mv_sat_four = {
+	atla_cv_atla_an_a3 = yes
+}
+
+atla_cv_atla_an_a4 = {
+	has_start_date < 13.1.1
+	date < 60.1.1
+	NOT = { has_country_leader_with_trait = extinguished_population }
+	NOT = { has_country_flag = air_council_dissolved }
+	date > 12.2.1
+	NOT = { has_global_flag = south_temple_survived }
+}
+
+atla_mv_sat_storm = {
+	atla_cv_atla_an_a4 = yes
+}
+
+atla_dai_li_open = {
+	OR = {
+		is_ai = yes
+		has_country_flag = dai_li_category_active
+		has_country_flag = dai_li_country_decision
+		has_idea = dai_li_headquaters
+	}
+}
+
+atla_cv_atla_b3 = {
+	date > 105.1.1
+	NOT = { has_country_flag = atla_bss_fallen }
+	NOT = { has_country_flag = atla_b_crowned }
+}
+
+atla_cv_atla_r2 = {
+	NOT = { has_country_flag = atla_bss_fallen }
+	date > 105.1.1
+}

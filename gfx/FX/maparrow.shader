@@ -164,6 +164,8 @@ ConstantBuffer( 3, 32 ) # For arrow shader
 	float vShadowFactor;
 	float vNormalMapFactor;
 	float SeethroughOpacity;
+	float TotalLength;          // arrow's full length in map units
+	float UvToAbsoluteLength;   // multiplier that turns uv_isHead_variant.x into a map-unit position
 };
 
 ConstantBuffer( 4, 32 ) # For symbol shader
@@ -204,7 +206,7 @@ VertexShader =
 			VertexOut.vScreenCoord.w = VertexOut.position.w;
 			return VertexOut;
 		}
-		
+
 	]]
 
 	MainCode SymbolVertexShader
@@ -421,6 +423,17 @@ PixelShader =
 			//clip( vMask.a <= 0 ? -1 : 1 );
 			vMask.rgb = vMask.rgb * ArrowMask.rgb * vMask.a;
 			float vMaskValue = saturate( vMask.r + vMask.g + vMask.b );
+
+			// fade_in / fade_out are in map units along the curve. Recover the
+			// absolute position by undoing the ANIM_TEXTURE time offset and
+			// scaling. The +EPS / max(fade, EPS) trick avoids a 0/0 NaN at the
+			// endpoints when fade is 0, so we don't need ternaries.
+			const float Epsilon = 0.0001f;
+			float AlongUV = Input.uv_isHead_variant.x + vTime_IsSelected_FadeInOut.x * vOfsX_vOfsTex_vOfsFx.y;
+			float AbsLen = AlongUV * UvToAbsoluteLength;
+			vMaskValue *= saturate( ( AbsLen + Epsilon ) / max( vTime_IsSelected_FadeInOut.z, Epsilon ) );
+			vMaskValue *= saturate( ( TotalLength - AbsLen + Epsilon ) / max( vTime_IsSelected_FadeInOut.w, Epsilon ) );
+
 			clip( vMaskValue <= 0 ? -1 : 1 );
 
 			float4 vPattern = tex2D( TexPattern, vUV );
@@ -440,7 +453,7 @@ PixelShader =
 				float4 vColor = saturate( vPattern * vArrowColor );
 				vColor.rgb = CalculateLighting( Input.prepos, Input.vScreenCoord, vNormal, vColor );
 			#endif
-			
+
 			vColor.rgb *= GetShadowScaled( vShadowFactor * SHADOW_WEIGHT_TERRAIN, Input.vScreenCoord, ShadowMap );
 			vColor.rgb = ApplyDistanceFog( vColor.rgb, Input.prepos );
 			vColor.rgb = DayNightWithBlend( vColor.rgb, CalcGlobeNormal( Input.prepos.xz ), 0.2f );
@@ -449,7 +462,7 @@ PixelShader =
 			#endif
 			return float4( vColor.rgb, vColor.a * vMaskValue );
 		}
-		
+
 	]]
 
 	MainCode SymbolPixelShader

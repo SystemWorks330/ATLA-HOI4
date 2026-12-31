@@ -2,17 +2,12 @@ atla_saga_nwt_category = {
 	icon = GFX_decision_category_water_unity
 	allowed = { original_tag = NWT }
 	visible = {
+		atla_cv_atla_saga_nwt = yes
+		NOT = { has_country_flag = hide_mission_decisions }
 		OR = {
-			has_start_date > 13.1.1
-			date > 100.1.1
-			AND = {
-				country_exists = FIR
-				FIR = {
-					has_country_flag = atla_roku_path
-				}
-			}
+			is_ai = yes
+			has_country_flag = atla_ms_nwt_def
 		}
-		NOT = { has_country_flag = hide_country_decisions }
 	}
 	visible_when_empty = yes
 	priority = { base = 400 }
@@ -22,11 +17,12 @@ atla_saga_swt_category = {
 	icon = GFX_decision_category_water_unity
 	allowed = { original_tag = SWT }
 	visible = {
+		atla_cv_atla_saga_swt = yes
+		NOT = { has_country_flag = hide_mission_decisions }
 		OR = {
-			has_start_date > 13.1.1
-			date > 100.1.1
+			is_ai = yes
+			has_country_flag = atla_ms_swt_raids
 		}
-		NOT = { has_country_flag = atla_empire } NOT = { has_country_flag = hide_country_decisions }
 	}
 	visible_when_empty = yes
 	priority = { base = 400 }
@@ -36,11 +32,12 @@ atla_saga_ear_category = {
 	icon = GFX_decision_category_refugees
 	allowed = { original_tag = EAR }
 	visible = {
+		atla_cv_atla_saga_ear = yes
+		NOT = { has_country_flag = hide_mission_decisions }
 		OR = {
-			has_start_date > 13.1.1
-			date > 100.1.1
+			is_ai = yes
+			has_country_flag = atla_ms_ear_def
 		}
-		NOT = { has_country_flag = hide_country_decisions }
 	}
 	visible_when_empty = yes
 	priority = { base = 400 }
@@ -64,11 +61,12 @@ atla_saga_fir_category = {
 	icon = GFX_decision_category_conquest
 	allowed = { original_tag = FIR }
 	visible = {
+		atla_cv_atla_saga_fir = yes
+		NOT = { has_country_flag = hide_mission_decisions }
 		OR = {
-			has_start_date > 13.1.1
-			date > 100.1.1
+			is_ai = yes
+			has_country_flag = atla_ms_fir_east
 		}
-		NOT = { has_country_flag = hide_country_decisions }
 	}
 	visible_when_empty = yes
 	priority = { base = 400 }

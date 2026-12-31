@@ -7,7 +7,7 @@ atla_sp_pacts = {
 	}
 	visible = {
 		has_global_flag = atla_spirits_active
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_emergency_decisions }
 	}
 	visible_when_empty = yes
 	priority = {
@@ -38,12 +38,12 @@ atla_sp_category = {
 		original_tag = FIR
 	}
 	visible = {
-		atla_sp_zhao = yes
+		atla_cv_atla_sp = yes
+		NOT = { has_country_flag = hide_mission_decisions }
 		OR = {
-			NOT = { has_global_flag = atla_moon_dead }
-			NOT = { has_global_flag = atla_ocean_dead }
+			is_ai = yes
+			has_country_flag = atla_ms_fir_north
 		}
-		NOT = { has_country_flag = hide_country_decisions }
 	}
 	visible_when_empty = yes
 	priority = {
@@ -62,7 +62,7 @@ atla_sp_world = {
 			has_global_flag = atla_moon_dead
 			has_global_flag = atla_ocean_dead
 		}
-		NOT = { has_country_flag = hide_country_decisions }
+		NOT = { has_country_flag = hide_emergency_decisions }
 	}
 	visible_when_empty = yes
 	priority = {

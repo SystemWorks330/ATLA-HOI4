@@ -3,6 +3,7 @@ NWT_tribe_union = {
 	icon = GFX_decision_category_water_unity
 
 	visible = {
+		NOT = { has_country_flag = hide_country_decisions }
 		TAG = NWT
 	}
 	visible_when_empty = yes
@@ -20,7 +21,12 @@ NWT_isolation_policies = {
 	picture = GFX_decision_cat_water_isolation
 
 	visible = {
-		TAG = NWT
+		atla_cv_NWT_isolation_policies = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_nwt_gates
+		}
 	}
 
 	priority = {

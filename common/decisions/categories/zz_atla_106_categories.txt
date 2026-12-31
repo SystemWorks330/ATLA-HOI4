@@ -2,18 +2,12 @@ atla_zuko_childhood_category = {
 	icon = GFX_decision_category_royal_family
 	allowed = { original_tag = FIR }
 	visible = {
-		has_start_date < 111.1.1
-		has_character = FIR_zuko
-		FIR_zuko = {
-			has_character_flag = character_born
-			NOT = {
-				has_character_flag = in_exile
-				has_character_flag = burned_face
-				has_character_flag = FIR_character_death
-			}
+		atla_cv_atla_zuko_childhood = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_fir_family
 		}
-		check_variable = { mtth:zuko_age < 16 }
-		NOT = { has_country_flag = atla_zuko_war_meeting }
 	}
 	visible_when_empty = yes
 	priority = { base = 500 }

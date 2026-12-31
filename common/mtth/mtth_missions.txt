@@ -40,6 +40,18 @@ get_emergencies = {
 		}
 		add = 1
 	}
+	# the spirits, a civil war or the fall of the capital
+	modifier = {
+		OR = {
+			has_global_flag = atla_spirits_active
+			AND = {
+				has_country_flag = atla_total_war
+				country_exists = TEJ
+			}
+			has_country_flag = atla_bss_fallen
+		}
+		add = 1
+	}
 }
 
 get_mission_cap = {

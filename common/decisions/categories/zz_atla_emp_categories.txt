@@ -38,8 +38,12 @@ atla_e2_category = {
 		original_tag = SWT
 	}
 	visible = {
-		has_country_flag = atla_empire
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_e2 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_swt_heirs
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -54,8 +58,18 @@ atla_e3_category = {
 		original_tag = SWT
 	}
 	visible = {
-		has_country_flag = atla_empire
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_e3 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_swt_seas
+			has_active_mission = atla_e3_truce
+			has_active_mission = atla_e3_wm_1
+			has_active_mission = atla_e3_wm_2
+			has_active_mission = atla_e3_wm_3
+			has_active_mission = atla_e3_wm_4
+			has_active_mission = atla_e3_wm_5
+		}
 	}
 	visible_when_empty = yes
 	priority = {
@@ -70,8 +84,12 @@ atla_e4_category = {
 		original_tag = SWT
 	}
 	visible = {
-		has_country_flag = atla_empire
-		NOT = { has_country_flag = hide_country_decisions }
+		atla_cv_atla_e4 = yes
+		NOT = { has_country_flag = hide_mission_decisions }
+		OR = {
+			is_ai = yes
+			has_country_flag = atla_ms_swt_seas
+		}
 	}
 	visible_when_empty = yes
 	priority = {

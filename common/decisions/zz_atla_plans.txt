@@ -1,0 +1,1280 @@
+# Decision tabs: the player chooses the subjects, they open under Missions
+atla_plans_ear = {
+	atla_o_ear_def = {
+		icon = focus_on_defense
+		priority = 100
+		allowed = {
+			original_tag = EAR
+		}
+		visible = {
+			atla_mv_ear_def = yes
+			NOT = { has_country_flag = atla_ms_ear_def }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_ear_def
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_ear_def = {
+		icon = focus_on_defense
+		priority = 60
+		allowed = {
+			original_tag = EAR
+		}
+		visible = {
+			atla_mv_ear_def = yes
+			has_country_flag = atla_ms_ear_def
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_ear_def
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_ear_king = {
+		icon = generic_political_discourse
+		priority = 99
+		allowed = {
+			original_tag = EAR
+		}
+		visible = {
+			atla_mv_ear_king = yes
+			NOT = { has_country_flag = atla_ms_ear_king }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_ear_king
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_ear_king = {
+		icon = generic_political_discourse
+		priority = 59
+		allowed = {
+			original_tag = EAR
+		}
+		visible = {
+			atla_mv_ear_king = yes
+			has_country_flag = atla_ms_ear_king
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_ear_king
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_ear_city = {
+		icon = ba_sing_se_buildup
+		priority = 98
+		allowed = {
+			original_tag = EAR
+		}
+		visible = {
+			atla_mv_ear_city = yes
+			NOT = { has_country_flag = atla_ms_ear_city }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_ear_city
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_ear_city = {
+		icon = ba_sing_se_buildup
+		priority = 58
+		allowed = {
+			original_tag = EAR
+		}
+		visible = {
+			atla_mv_ear_city = yes
+			has_country_flag = atla_ms_ear_city
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_ear_city
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_ear_war = {
+		icon = confront_the_firenation
+		priority = 97
+		allowed = {
+			original_tag = EAR
+		}
+		visible = {
+			atla_mv_ear_war = yes
+			NOT = { has_country_flag = atla_ms_ear_war }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_ear_war
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_ear_war = {
+		icon = confront_the_firenation
+		priority = 57
+		allowed = {
+			original_tag = EAR
+		}
+		visible = {
+			atla_mv_ear_war = yes
+			has_country_flag = atla_ms_ear_war
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_ear_war
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_ear_all = {
+		icon = generic_political_discourse
+		priority = 20
+		allowed = {
+			original_tag = EAR
+		}
+		visible = {
+			NOT = {
+				AND = {
+					has_country_flag = atla_ms_ear_def
+					has_country_flag = atla_ms_ear_king
+					has_country_flag = atla_ms_ear_city
+					has_country_flag = atla_ms_ear_war
+				}
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_ear_def
+				set_country_flag = atla_ms_ear_king
+				set_country_flag = atla_ms_ear_city
+				set_country_flag = atla_ms_ear_war
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_ear_all = {
+		icon = generic_political_discourse
+		priority = 19
+		allowed = {
+			original_tag = EAR
+		}
+		visible = {
+			OR = {
+				has_country_flag = atla_ms_ear_def
+				has_country_flag = atla_ms_ear_king
+				has_country_flag = atla_ms_ear_city
+				has_country_flag = atla_ms_ear_war
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_ear_def
+				clr_country_flag = atla_ms_ear_king
+				clr_country_flag = atla_ms_ear_city
+				clr_country_flag = atla_ms_ear_war
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+
+atla_plans_fir = {
+	atla_o_fir_avatar = {
+		icon = generic_political_discourse
+		priority = 100
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			atla_mv_fir_avatar = yes
+			NOT = { has_country_flag = atla_ms_fir_avatar }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_fir_avatar
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_fir_avatar = {
+		icon = generic_political_discourse
+		priority = 60
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			atla_mv_fir_avatar = yes
+			has_country_flag = atla_ms_fir_avatar
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_fir_avatar
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_fir_north = {
+		icon = fire_navy
+		priority = 99
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			atla_mv_fir_north = yes
+			NOT = { has_country_flag = atla_ms_fir_north }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_fir_north
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_fir_north = {
+		icon = fire_navy
+		priority = 59
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			atla_mv_fir_north = yes
+			has_country_flag = atla_ms_fir_north
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_fir_north
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_fir_east = {
+		icon = attack_plan
+		priority = 98
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			atla_mv_fir_east = yes
+			NOT = { has_country_flag = atla_ms_fir_east }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_fir_east
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_fir_east = {
+		icon = attack_plan
+		priority = 58
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			atla_mv_fir_east = yes
+			has_country_flag = atla_ms_fir_east
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_fir_east
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_fir_family = {
+		icon = fire_succession_crisis
+		priority = 97
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			atla_mv_fir_family = yes
+			NOT = { has_country_flag = atla_ms_fir_family }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_fir_family
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_fir_family = {
+		icon = fire_succession_crisis
+		priority = 57
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			atla_mv_fir_family = yes
+			has_country_flag = atla_ms_fir_family
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_fir_family
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_fir_home = {
+		icon = generic_army_support
+		priority = 96
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			atla_mv_fir_home = yes
+			NOT = { has_country_flag = atla_ms_fir_home }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_fir_home
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_fir_home = {
+		icon = generic_army_support
+		priority = 56
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			atla_mv_fir_home = yes
+			has_country_flag = atla_ms_fir_home
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_fir_home
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_fir_work = {
+		icon = factory_investment
+		priority = 95
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			atla_mv_fir_work = yes
+			NOT = { has_country_flag = atla_ms_fir_work }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_fir_work
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_fir_work = {
+		icon = factory_investment
+		priority = 55
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			atla_mv_fir_work = yes
+			has_country_flag = atla_ms_fir_work
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_fir_work
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_fir_all = {
+		icon = generic_political_discourse
+		priority = 20
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			NOT = {
+				AND = {
+					has_country_flag = atla_ms_fir_avatar
+					has_country_flag = atla_ms_fir_north
+					has_country_flag = atla_ms_fir_east
+					has_country_flag = atla_ms_fir_family
+					has_country_flag = atla_ms_fir_home
+					has_country_flag = atla_ms_fir_work
+				}
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_fir_avatar
+				set_country_flag = atla_ms_fir_north
+				set_country_flag = atla_ms_fir_east
+				set_country_flag = atla_ms_fir_family
+				set_country_flag = atla_ms_fir_home
+				set_country_flag = atla_ms_fir_work
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_fir_all = {
+		icon = generic_political_discourse
+		priority = 19
+		allowed = {
+			original_tag = FIR
+		}
+		visible = {
+			OR = {
+				has_country_flag = atla_ms_fir_avatar
+				has_country_flag = atla_ms_fir_north
+				has_country_flag = atla_ms_fir_east
+				has_country_flag = atla_ms_fir_family
+				has_country_flag = atla_ms_fir_home
+				has_country_flag = atla_ms_fir_work
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_fir_avatar
+				clr_country_flag = atla_ms_fir_north
+				clr_country_flag = atla_ms_fir_east
+				clr_country_flag = atla_ms_fir_family
+				clr_country_flag = atla_ms_fir_home
+				clr_country_flag = atla_ms_fir_work
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+
+atla_plans_nwt = {
+	atla_o_nwt_def = {
+		icon = focus_on_defense
+		priority = 100
+		allowed = {
+			original_tag = NWT
+		}
+		visible = {
+			atla_mv_nwt_def = yes
+			NOT = { has_country_flag = atla_ms_nwt_def }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_nwt_def
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_nwt_def = {
+		icon = focus_on_defense
+		priority = 60
+		allowed = {
+			original_tag = NWT
+		}
+		visible = {
+			atla_mv_nwt_def = yes
+			has_country_flag = atla_ms_nwt_def
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_nwt_def
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_nwt_fleet = {
+		icon = fire_navy
+		priority = 99
+		allowed = {
+			original_tag = NWT
+		}
+		visible = {
+			atla_mv_nwt_fleet = yes
+			NOT = { has_country_flag = atla_ms_nwt_fleet }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_nwt_fleet
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_nwt_fleet = {
+		icon = fire_navy
+		priority = 59
+		allowed = {
+			original_tag = NWT
+		}
+		visible = {
+			atla_mv_nwt_fleet = yes
+			has_country_flag = atla_ms_nwt_fleet
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_nwt_fleet
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_nwt_home = {
+		icon = generic_political_discourse
+		priority = 98
+		allowed = {
+			original_tag = NWT
+		}
+		visible = {
+			atla_mv_nwt_home = yes
+			NOT = { has_country_flag = atla_ms_nwt_home }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_nwt_home
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_nwt_home = {
+		icon = generic_political_discourse
+		priority = 58
+		allowed = {
+			original_tag = NWT
+		}
+		visible = {
+			atla_mv_nwt_home = yes
+			has_country_flag = atla_ms_nwt_home
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_nwt_home
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_nwt_gates = {
+		icon = convoy
+		priority = 97
+		allowed = {
+			original_tag = NWT
+		}
+		visible = {
+			atla_mv_nwt_gates = yes
+			NOT = { has_country_flag = atla_ms_nwt_gates }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_nwt_gates
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_nwt_gates = {
+		icon = convoy
+		priority = 57
+		allowed = {
+			original_tag = NWT
+		}
+		visible = {
+			atla_mv_nwt_gates = yes
+			has_country_flag = atla_ms_nwt_gates
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_nwt_gates
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_nwt_moon = {
+		icon = book
+		priority = 96
+		allowed = {
+			original_tag = NWT
+		}
+		visible = {
+			atla_mv_nwt_moon = yes
+			NOT = { has_country_flag = atla_ms_nwt_moon }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_nwt_moon
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_nwt_moon = {
+		icon = book
+		priority = 56
+		allowed = {
+			original_tag = NWT
+		}
+		visible = {
+			atla_mv_nwt_moon = yes
+			has_country_flag = atla_ms_nwt_moon
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_nwt_moon
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_nwt_all = {
+		icon = generic_political_discourse
+		priority = 20
+		allowed = {
+			original_tag = NWT
+		}
+		visible = {
+			NOT = {
+				AND = {
+					has_country_flag = atla_ms_nwt_def
+					has_country_flag = atla_ms_nwt_fleet
+					has_country_flag = atla_ms_nwt_home
+					has_country_flag = atla_ms_nwt_gates
+					has_country_flag = atla_ms_nwt_moon
+				}
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_nwt_def
+				set_country_flag = atla_ms_nwt_fleet
+				set_country_flag = atla_ms_nwt_home
+				set_country_flag = atla_ms_nwt_gates
+				set_country_flag = atla_ms_nwt_moon
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_nwt_all = {
+		icon = generic_political_discourse
+		priority = 19
+		allowed = {
+			original_tag = NWT
+		}
+		visible = {
+			OR = {
+				has_country_flag = atla_ms_nwt_def
+				has_country_flag = atla_ms_nwt_fleet
+				has_country_flag = atla_ms_nwt_home
+				has_country_flag = atla_ms_nwt_gates
+				has_country_flag = atla_ms_nwt_moon
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_nwt_def
+				clr_country_flag = atla_ms_nwt_fleet
+				clr_country_flag = atla_ms_nwt_home
+				clr_country_flag = atla_ms_nwt_gates
+				clr_country_flag = atla_ms_nwt_moon
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+
+atla_plans_swt = {
+	atla_o_swt_raids = {
+		icon = focus_on_defense
+		priority = 100
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_raids = yes
+			NOT = { has_country_flag = atla_ms_swt_raids }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_swt_raids
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_swt_raids = {
+		icon = focus_on_defense
+		priority = 60
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_raids = yes
+			has_country_flag = atla_ms_swt_raids
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_swt_raids
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_swt_tribe = {
+		icon = generic_political_discourse
+		priority = 99
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_tribe = yes
+			NOT = { has_country_flag = atla_ms_swt_tribe }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_swt_tribe
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_swt_tribe = {
+		icon = generic_political_discourse
+		priority = 59
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_tribe = yes
+			has_country_flag = atla_ms_swt_tribe
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_swt_tribe
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_swt_fleet = {
+		icon = fire_navy
+		priority = 98
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_fleet = yes
+			NOT = { has_country_flag = atla_ms_swt_fleet }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_swt_fleet
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_swt_fleet = {
+		icon = fire_navy
+		priority = 58
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_fleet = yes
+			has_country_flag = atla_ms_swt_fleet
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_swt_fleet
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_swt_ice = {
+		icon = book
+		priority = 97
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_ice = yes
+			NOT = { has_country_flag = atla_ms_swt_ice }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_swt_ice
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_swt_ice = {
+		icon = book
+		priority = 57
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_ice = yes
+			has_country_flag = atla_ms_swt_ice
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_swt_ice
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_swt_build = {
+		icon = factory_investment
+		priority = 96
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_build = yes
+			NOT = { has_country_flag = atla_ms_swt_build }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_swt_build
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_swt_build = {
+		icon = factory_investment
+		priority = 56
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_build = yes
+			has_country_flag = atla_ms_swt_build
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_swt_build
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_swt_heirs = {
+		icon = fire_succession_crisis
+		priority = 95
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_heirs = yes
+			NOT = { has_country_flag = atla_ms_swt_heirs }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_swt_heirs
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_swt_heirs = {
+		icon = fire_succession_crisis
+		priority = 55
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_heirs = yes
+			has_country_flag = atla_ms_swt_heirs
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_swt_heirs
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_swt_seas = {
+		icon = attack_plan
+		priority = 94
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_seas = yes
+			NOT = { has_country_flag = atla_ms_swt_seas }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_swt_seas
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_swt_seas = {
+		icon = attack_plan
+		priority = 54
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			atla_mv_swt_seas = yes
+			has_country_flag = atla_ms_swt_seas
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_swt_seas
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_swt_all = {
+		icon = generic_political_discourse
+		priority = 20
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			NOT = {
+				AND = {
+					has_country_flag = atla_ms_swt_raids
+					has_country_flag = atla_ms_swt_tribe
+					has_country_flag = atla_ms_swt_fleet
+					has_country_flag = atla_ms_swt_ice
+					has_country_flag = atla_ms_swt_build
+					has_country_flag = atla_ms_swt_heirs
+					has_country_flag = atla_ms_swt_seas
+				}
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_swt_raids
+				set_country_flag = atla_ms_swt_tribe
+				set_country_flag = atla_ms_swt_fleet
+				set_country_flag = atla_ms_swt_ice
+				set_country_flag = atla_ms_swt_build
+				set_country_flag = atla_ms_swt_heirs
+				set_country_flag = atla_ms_swt_seas
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_swt_all = {
+		icon = generic_political_discourse
+		priority = 19
+		allowed = {
+			original_tag = SWT
+		}
+		visible = {
+			OR = {
+				has_country_flag = atla_ms_swt_raids
+				has_country_flag = atla_ms_swt_tribe
+				has_country_flag = atla_ms_swt_fleet
+				has_country_flag = atla_ms_swt_ice
+				has_country_flag = atla_ms_swt_build
+				has_country_flag = atla_ms_swt_heirs
+				has_country_flag = atla_ms_swt_seas
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_swt_raids
+				clr_country_flag = atla_ms_swt_tribe
+				clr_country_flag = atla_ms_swt_fleet
+				clr_country_flag = atla_ms_swt_ice
+				clr_country_flag = atla_ms_swt_build
+				clr_country_flag = atla_ms_swt_heirs
+				clr_country_flag = atla_ms_swt_seas
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+
+atla_plans_sat = {
+	atla_o_sat_life = {
+		icon = generic_political_discourse
+		priority = 100
+		allowed = {
+			original_tag = SAT
+		}
+		visible = {
+			atla_mv_sat_life = yes
+			NOT = { has_country_flag = atla_ms_sat_life }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_sat_life
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_sat_life = {
+		icon = generic_political_discourse
+		priority = 60
+		allowed = {
+			original_tag = SAT
+		}
+		visible = {
+			atla_mv_sat_life = yes
+			has_country_flag = atla_ms_sat_life
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_sat_life
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_sat_four = {
+		icon = convoy
+		priority = 99
+		allowed = {
+			original_tag = SAT
+		}
+		visible = {
+			atla_mv_sat_four = yes
+			NOT = { has_country_flag = atla_ms_sat_four }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_sat_four
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_sat_four = {
+		icon = convoy
+		priority = 59
+		allowed = {
+			original_tag = SAT
+		}
+		visible = {
+			atla_mv_sat_four = yes
+			has_country_flag = atla_ms_sat_four
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_sat_four
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_sat_storm = {
+		icon = focus_on_defense
+		priority = 98
+		allowed = {
+			original_tag = SAT
+		}
+		visible = {
+			atla_mv_sat_storm = yes
+			NOT = { has_country_flag = atla_ms_sat_storm }
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_sat_storm
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_sat_storm = {
+		icon = focus_on_defense
+		priority = 58
+		allowed = {
+			original_tag = SAT
+		}
+		visible = {
+			atla_mv_sat_storm = yes
+			has_country_flag = atla_ms_sat_storm
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_sat_storm
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_o_sat_all = {
+		icon = generic_political_discourse
+		priority = 20
+		allowed = {
+			original_tag = SAT
+		}
+		visible = {
+			NOT = {
+				AND = {
+					has_country_flag = atla_ms_sat_life
+					has_country_flag = atla_ms_sat_four
+					has_country_flag = atla_ms_sat_storm
+				}
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_open_tt
+			hidden_effect = {
+				set_country_flag = atla_ms_sat_life
+				set_country_flag = atla_ms_sat_four
+				set_country_flag = atla_ms_sat_storm
+				clr_country_flag = hide_mission_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	atla_x_sat_all = {
+		icon = generic_political_discourse
+		priority = 19
+		allowed = {
+			original_tag = SAT
+		}
+		visible = {
+			OR = {
+				has_country_flag = atla_ms_sat_life
+				has_country_flag = atla_ms_sat_four
+				has_country_flag = atla_ms_sat_storm
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = atla_plan_close_tt
+			hidden_effect = {
+				clr_country_flag = atla_ms_sat_life
+				clr_country_flag = atla_ms_sat_four
+				clr_country_flag = atla_ms_sat_storm
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
